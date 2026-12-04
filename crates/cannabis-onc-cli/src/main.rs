@@ -3,6 +3,7 @@ use cannabis_onc_compute::load_and_verify_manifest;
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, LicenseLane, Provenance, evaluate_gate2,
 };
+use cannabis_onc_ingest::run_somatic_bridge;
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
@@ -43,9 +44,15 @@ enum Commands {
         #[arg(long, default_value_t = 0)]
         pains_alerts: u32,
     },
+    #[command(about = "Fetch pan-cancer TCGA/cBioPortal/CCLE somatic signals and NCI GDC metadata for the 17-gene panel.")]
+    IngestSomatic {
+        #[arg(long, default_value = "data/curated/2d_somatic_tcga_cbioportal.json")]
+        output: PathBuf,
+    },
 }
 
-fn main() -> Result<()> {
+#[tokio::main]
+async fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Commands::Targets => {
@@ -93,6 +100,15 @@ fn main() -> Result<()> {
             };
             let verdict = evaluate_gate2(&record);
             println!("{}", serde_json::to_string_pretty(&verdict)?);
+        }
+        Commands::IngestSomatic { output } => {
+            let (path, digest, rows) = run_somatic_bridge(&output).await?;
+            println!(
+                "SOMATIC_INGEST_OK rows={} output={} sha256={}",
+                rows,
+                path.display(),
+                digest
+            );
         }
     }
     Ok(())
