@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-04T07:50:38Z",
+  "total_curated_records": 153,
+  "counts_by_evidence_type": {
+    "preclinical_in_vitro": 47,
+    "human_clinical_or_cohort": 8,
+    "preclinical_in_vivo_and_in_vitro": 32,
+    "review_or_meta_analysis": 8,
+    "preclinical_or_clinical_indexed": 54,
+    "preprint_not_peer_reviewed": 4
+  },
+  "counts_by_primary_tumor": {
+    "glioblastoma_or_cns": 38,
+    "colorectal_cancer": 8,
+    "hematologic_malignancy": 5,
+    "pancreatic_cancer": 9,
+    "pan_cancer_or_solid": 40,
+    "breast_cancer": 9,
+    "melanoma": 7,
+    "prostate_cancer": 1,
+    "unspecified": 35,
+    "lung_cancer": 1
+  },
+  "counts_by_mechanism": {
+    "apoptosis": 37,
+    "angiogenesis": 15,
+    "er_stress_autophagy": 23,
+    "metastasis_invasion": 23,
+    "ici_immunomodulation": 38
+  },
+  "counts_by_ici_signal": {
+    "not_applicable": 115,
+    "mixed_or_descriptive": 20,
+    "potential_blunting_or_worse_outcome": 12,
+    "potential_synergy_or_enhancement": 6
+  },
+  "records_mentioning_receptor_rescue_or_ko": 13,
+  "europepmc_oa_matches": 49,
+  "biorxiv_preprints_included": 4
+}
