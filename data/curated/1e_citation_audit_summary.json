@@ -25,7 +25,7 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "f0df7f2cbfe70b7397c1f731ba2c27774af72bf811a8e5069349531cd22acfc5"
+      "provenance_sha256": "8d6cfa082da09a2508cca881ed0e6c7b0c9f84eb7911b5c54abb5a81c314d264"
     },
     {
       "ref_id": "ref-2",
@@ -38,7 +38,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "ee7945ff8a1fe76e96f9d91761860fba904569efe7f311194bd71aad37a21602"
+      "provenance_sha256": "f49ba2610437c7e02a5be097c2c1f9e8000ecc1f9005cfcca5a33611b1c76893"
     },
     {
       "ref_id": "ref-3",
@@ -51,7 +51,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "c54c2c6ebe0efd8fbb220f9337bc54e0aef93d6cf695121727c023072b06c023"
+      "provenance_sha256": "43dc4cb3c357095924a4953e63901a2d19adae447f3bef1c7ca36bbd4b874130"
     },
     {
       "ref_id": "ref-4",
@@ -64,7 +64,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "4bbbb682ad1bed07832cd03e35680eab1543c6c00d5daf5ccc5994258fd3a30d"
+      "provenance_sha256": "45516f964b0787476e0e881651f6a1b816bbc19dcbc3a7e5212d09b1a24db478"
     },
     {
       "ref_id": "ref-5",
@@ -77,7 +77,7 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "c374a914c40d7c84cb352a7d4f51c927807e6b2fcff3efdcf7dee332a69b3358"
+      "provenance_sha256": "2c46a0acc7af251980ab6c5639c63c4a7b04f20c13b849df88142d9104d23848"
     },
     {
       "ref_id": "ref-6",
@@ -90,7 +90,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "f4b3e55f492b385c81e8e7e41310327d275d1a7b303c851033cd78b16e1c9bba"
+      "provenance_sha256": "5204f6eb79058c214f861b8fb23994f82d965d090c0d164fd2b8709767c45829"
     },
     {
       "ref_id": "ref-7",
@@ -103,7 +103,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "a37efc3f223fa84bc540e73e5bb28e36c2b36648c2cb746b6e6d2ec3660af137"
+      "provenance_sha256": "b04097c510e0a220d73a4bbd7806874146995e8b285306c2b9a8c65dd1c8c517"
     },
     {
       "ref_id": "ref-8",
@@ -116,7 +116,8 @@
       "evidence_tier": "clinical",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "580495d5e932b842e08c9d6ec73fc0b5cb8075ad57f5ae01d8cb6d0002f965f2"
+      "provenance_sha256": "19ea9c13a46101b361aad9dcc0593afb39a8249e5c2eb07355aad263e5704aae",
+      "erratum_note": "Published erratum/correction in Cancers 2022;14(8):1957 (PMID:35454955, doi:10.3390/cancers14081957)."
     },
     {
       "ref_id": "ref-9",
@@ -129,7 +130,7 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "27301e33b340603b3239d1a8c2914bcb59e7a830cd5c7df2b8cd2ab2170b42df"
+      "provenance_sha256": "61c07328eb2aa458cfc8dff684efd6e980400f7145fc2720a10e40b8e439727e"
     },
     {
       "ref_id": "ref-10",
@@ -142,7 +143,7 @@
       "evidence_tier": null,
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "57c4e94a403ce6c2231168163e74b12573ffe23cb69fc3858c35331b547210ff"
+      "provenance_sha256": "782c74370b5f75c0c68549c81ee64b8a4087e48489c94ab2186304047d5e2d63"
     }
   ],
   "provenance": {

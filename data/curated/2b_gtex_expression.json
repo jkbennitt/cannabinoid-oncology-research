@@ -1,6 +1,7 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:52:26Z",
+  "schema_version": "2.0",
+  "generated_utc": "2026-12-04T20:57:39Z",
+  "license_lane": "permissive_core",
   "biological_controls": {
     "cnr1_cns_enriched_positive_control": {
       "passed": true,
@@ -111,28 +112,18 @@
         "Vagina": 4.2987,
         "Whole_Blood": 0.1893
       },
-      "hpa_rna_tissue_specificity": "Low tissue specificity",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "Medium consistency between antibody staining and RNA expression data. Antibody staining in cells/structures not annotated, view images. "
-      },
-      "hpa_subcellular_main_location": [
-        "Plasma membrane"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000118432.13|ENSG00000118432",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000118432.13",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000118432.13|ENSG00000118432",
+      "source_id": "ENSG00000118432.13",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "021cb750df99166f9d8a374c6fef80d4859b47c490910d42538b426b60b17766"
+      "provenance_sha256": "4cf4a445a81e2339f144cc2d2884d25262abc831ff978747e41141a6b133ac81"
     },
     {
       "symbol": "CNR2",
@@ -224,26 +215,18 @@
         "Vagina": 0.0236,
         "Whole_Blood": 1.4019
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": {
-        "reliability": "uncertain",
-        "description": "Low consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000188822.8|ENSG00000188822",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000188822.8",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000188822.8|ENSG00000188822",
+      "source_id": "ENSG00000188822.8",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ecdcf60033539ae2cc609944267541b9170bfd36d0698916f7b0998a6a652579"
+      "provenance_sha256": "9235aa310ddc453a6963dfbf6c355b2ae190d3af17c7c424812d6c43d53d2aba"
     },
     {
       "symbol": "GPR55",
@@ -335,23 +318,18 @@
         "Vagina": 0.5509,
         "Whole_Blood": 0.9792
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": null,
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000135898.10|ENSG00000135898",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000135898.10",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000135898.10|ENSG00000135898",
+      "source_id": "ENSG00000135898.10",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c0402871e40503a437b9d626ed1e1899d5098ce7906388baa10694c3f2864632"
+      "provenance_sha256": "6f60f8f7055a43a3d24af8b47fcb2fe62bca13325d5201954945a2ce69361f82"
     },
     {
       "symbol": "GPR18",
@@ -443,26 +421,18 @@
         "Vagina": 0.5902,
         "Whole_Blood": 3.3749
       },
-      "hpa_rna_tissue_specificity": "Group enriched",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "High consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000125245.14|ENSG00000125245",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000125245.14",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000125245.14|ENSG00000125245",
+      "source_id": "ENSG00000125245.14",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "def53f0fe342180fda64a2b990246b36a6369d2d3e59c2d978d5cf9a1b5084a9"
+      "provenance_sha256": "4fd06fe72a202b4fe3ce102e418df7c4968b579c1255ecc73a842bee11f0187a"
     },
     {
       "symbol": "GPR119",
@@ -554,23 +524,18 @@
         "Vagina": 0.0,
         "Whole_Blood": 0.0
       },
-      "hpa_rna_tissue_specificity": "Tissue enriched",
-      "hpa_rna_tissue_distribution": "Detected in single",
-      "hpa_rna_protein_agreement": null,
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000147262.5|ENSG00000147262",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000147262.5",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000147262.5|ENSG00000147262",
+      "source_id": "ENSG00000147262.5",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "354c5a4cedcce5a40a15fced0b7eb08c0a9f1e5dab7f5fe6922652feb5204586"
+      "provenance_sha256": "3adc98a304d6e9fb21ef76dfe77d1ee56a6b42bdd2f8715e1a05e02cf60f2f0c"
     },
     {
       "symbol": "TRPV1",
@@ -662,23 +627,18 @@
         "Vagina": 12.6146,
         "Whole_Blood": 0.9569
       },
-      "hpa_rna_tissue_specificity": "Low tissue specificity",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": null,
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000196689.13|ENSG00000196689",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000196689.13",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000196689.13|ENSG00000196689",
+      "source_id": "ENSG00000196689.13",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4cb593e24d913b9a55cb16323530d7038a1899a50a0bb2b2fc7c0b8359f96930"
+      "provenance_sha256": "77c28cb10b865d5bd74835d40d988340a29912ef6a84e43a6cd81acac277a4e6"
     },
     {
       "symbol": "TRPV2",
@@ -770,28 +730,18 @@
         "Vagina": 14.0123,
         "Whole_Blood": 35.2864
       },
-      "hpa_rna_tissue_specificity": "Low tissue specificity",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": {
-        "reliability": "uncertain",
-        "description": "Low consistency between antibody staining and RNA expression data. Pending external verification. "
-      },
-      "hpa_subcellular_main_location": [
-        "Plasma membrane"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000187688.15|ENSG00000187688",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000187688.15",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000187688.15|ENSG00000187688",
+      "source_id": "ENSG00000187688.15",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "934ebcc2eadc2d28dc2b8232b6e9d18335eed64d30b55c82184987c0c86c978c"
+      "provenance_sha256": "b1cb2e8ddfcee893dc05041e9baba5f7d55be52f13057ab36425ddb03d72aa10"
     },
     {
       "symbol": "TRPA1",
@@ -883,23 +833,18 @@
         "Vagina": 0.2065,
         "Whole_Blood": 0.0
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": null,
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000104321.11|ENSG00000104321",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000104321.11",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000104321.11|ENSG00000104321",
+      "source_id": "ENSG00000104321.11",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0c7b1dc234d3af8aa65b4dd792c37676ab2fb1956113916c212e9b95cbe5d22f"
+      "provenance_sha256": "3b90db0402faa20b990fc3c2c7cb79a28722dc782ed6cabff134a460d63b851d"
     },
     {
       "symbol": "TRPM8",
@@ -991,23 +936,18 @@
         "Vagina": 0.0254,
         "Whole_Blood": 0.0101
       },
-      "hpa_rna_tissue_specificity": "Group enriched",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": null,
-      "hpa_subcellular_main_location": [],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000144481.17|ENSG00000144481",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000144481.17",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000144481.17|ENSG00000144481",
+      "source_id": "ENSG00000144481.17",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7dfb0b3732d70db25d8c239de19d1c8073de5d1fbbf40bc9715ef40a551b3896"
+      "provenance_sha256": "28ba44ef2d87ef174ecf58ded780c3d2d5766581c783991d61295274626e6923"
     },
     {
       "symbol": "PPARG",
@@ -1099,29 +1039,18 @@
         "Vagina": 5.4515,
         "Whole_Blood": 1.1465
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": {
-        "reliability": "approved",
-        "description": "Low consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Nucleoplasm",
-        "Vesicles"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000132170.24|ENSG00000132170",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000132170.24",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000132170.24|ENSG00000132170",
+      "source_id": "ENSG00000132170.24",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f26e44cea80e8c8c4b4e5ebc3b45177f3a50718c09229145025554e84f3b45a6"
+      "provenance_sha256": "552f40766d8735639d26cf26ff0271285f3b55540a3fe7d33ec5ed043048c9d5"
     },
     {
       "symbol": "FAAH",
@@ -1213,28 +1142,18 @@
         "Vagina": 22.9831,
         "Whole_Blood": 5.0385
       },
-      "hpa_rna_tissue_specificity": "Low tissue specificity",
-      "hpa_rna_tissue_distribution": "Detected in all",
-      "hpa_rna_protein_agreement": {
-        "reliability": "approved",
-        "description": "Medium consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Cytosol"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000117480.16|ENSG00000117480",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000117480.16",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000117480.16|ENSG00000117480",
+      "source_id": "ENSG00000117480.16",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "400bc2acdd10756e689b4c57e50884a423a67df7b685ccd2e6ddd7061996a4ec"
+      "provenance_sha256": "d672db544882ab2cfef8d7acf8aa229ef43c676dc3915e8aac397e725ff9af02"
     },
     {
       "symbol": "MGLL",
@@ -1326,28 +1245,18 @@
         "Vagina": 28.3716,
         "Whole_Blood": 2.2993
       },
-      "hpa_rna_tissue_specificity": "Low tissue specificity",
-      "hpa_rna_tissue_distribution": "Detected in all",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "Medium consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Vesicles"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000074416.16|ENSG00000074416",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000074416.16",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000074416.16|ENSG00000074416",
+      "source_id": "ENSG00000074416.16",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9bc05b55fe2f47d653d357e3ff30694f008310b2c92d811bfbf38e9742fcd03a"
+      "provenance_sha256": "4f2d089d0858e10c66c9a4323411ce223134bc9cbdf362ff643ccd08bf8aaf49"
     },
     {
       "symbol": "ABCB1",
@@ -1439,28 +1348,18 @@
         "Vagina": 4.3892,
         "Whole_Blood": 1.0844
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": {
-        "reliability": "approved",
-        "description": "Medium consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Plasma membrane"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000085563.15|ENSG00000085563",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000085563.15",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000085563.15|ENSG00000085563",
+      "source_id": "ENSG00000085563.15",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "597c265c896313ae5fe97bfdf484528461fe56ae439394f585882a79b58d15f3"
+      "provenance_sha256": "3112449b337d542b1330fb6088c102227c8db3992145b67cc63ef5a25ace65f7"
     },
     {
       "symbol": "ABCG2",
@@ -1552,28 +1451,18 @@
         "Vagina": 5.7038,
         "Whole_Blood": 0.2843
       },
-      "hpa_rna_tissue_specificity": "Tissue enhanced",
-      "hpa_rna_tissue_distribution": "Detected in many",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "Medium consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Plasma membrane"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000118777.12|ENSG00000118777",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000118777.12",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000118777.12|ENSG00000118777",
+      "source_id": "ENSG00000118777.12",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b266ee4e0ddd9eb0670f8ef2cfe5e19f402cb239d177717c54e1d179cd33d699"
+      "provenance_sha256": "fb282d0881061980e91fd1c9454c5182d474b0bda131a6b8dc5a0b488530fdce"
     },
     {
       "symbol": "CYP2C9",
@@ -1665,28 +1554,18 @@
         "Vagina": 1.1223,
         "Whole_Blood": 0.0199
       },
-      "hpa_rna_tissue_specificity": "Tissue enriched",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "High consistency between antibody staining and RNA expression data. Caution, targets protein from more than one gene. "
-      },
-      "hpa_subcellular_main_location": [
-        "Vesicles"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000138109.11|ENSG00000138109",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000138109.11",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000138109.11|ENSG00000138109",
+      "source_id": "ENSG00000138109.11",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f70e90c41245a49d2412303019be7207cbc2692c81623b3daa3cf05888ecd1db"
+      "provenance_sha256": "d97bbc6934b00e493bab40945a2c9d9399946b6628a4559ccd1aef842e122bc8"
     },
     {
       "symbol": "CYP2C19",
@@ -1778,28 +1657,18 @@
         "Vagina": 1.0514,
         "Whole_Blood": 0.0
       },
-      "hpa_rna_tissue_specificity": "Tissue enriched",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": {
-        "reliability": "supported",
-        "description": "Medium consistency between antibody staining and RNA expression data. Caution, targets protein from more than one gene. "
-      },
-      "hpa_subcellular_main_location": [
-        "Vesicles"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000165841.11|ENSG00000165841",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000165841.11",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000165841.11|ENSG00000165841",
+      "source_id": "ENSG00000165841.11",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "600ce573c15a977df47d9ab3ce650c3ad546eedd257130274c5c8f50cbee2917"
+      "provenance_sha256": "e8ed395460b052e5b4540623d9669815cf5b44e3811af42b00f6624fbc54abb9"
     },
     {
       "symbol": "CYP3A4",
@@ -1891,28 +1760,18 @@
         "Vagina": 0.2186,
         "Whole_Blood": 0.0613
       },
-      "hpa_rna_tissue_specificity": "Tissue enriched",
-      "hpa_rna_tissue_distribution": "Detected in some",
-      "hpa_rna_protein_agreement": {
-        "reliability": "enhanced",
-        "description": "High consistency between antibody staining and RNA expression data. "
-      },
-      "hpa_subcellular_main_location": [
-        "Cytosol"
-      ],
-      "hpa_tissue_expression_summary": {},
       "provenance": {
-        "source_db": "GTEx_APIv2+HPA_Latest",
-        "source_id": "ENSG00000160868.16|ENSG00000160868",
-        "retrieved_utc": "2026-12-04T07:52:26Z",
+        "source_db": "GTEx_APIv2",
+        "source_id": "ENSG00000160868.16",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
         "license_lane": "permissive_core",
-        "upstream_license": "GTEx_Open_Access/HPA_CC-BY-SA-3.0"
+        "upstream_license": "GTEx_Open_Access"
       },
-      "source_id": "ENSG00000160868.16|ENSG00000160868",
+      "source_id": "ENSG00000160868.16",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "29d7020546414a9f5e73e961fabe754795e168d55e51ebcd4f23229d0da1b862"
+      "provenance_sha256": "d0c6807c903231473573bdd562260e18f520a6f76be8fd66d527b1f0848d95fe"
     }
   ]
 }

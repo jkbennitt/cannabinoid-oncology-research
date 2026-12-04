@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:52:04Z",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T21:00:57Z",
   "species_taxon_id": 9606,
   "reactome_all17_fdr05": [
     {
@@ -15,7 +15,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cceeaf37b33b506e205e875fe20b20645ac74be07c4a2ffbe01a510030913401"
+      "provenance_sha256": "ede7fe4c9dd0f4d6c4699912f30671a544ee0e683cd56f43e0064cf1d451fe5d"
     },
     {
       "stId": "R-BTA-3295583",
@@ -29,7 +29,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ea0f8bf30b3616bdaa9b12b7907c1d8ab488e9f94d75477daa875e53262a9766"
+      "provenance_sha256": "13b22e502c3f820b935e213ab85ea16e6fab1e68117b230ca4df775460cef1a3"
     },
     {
       "stId": "R-SSC-3295583",
@@ -43,7 +43,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d5f198de6546a35729bee637820933f7ebeafd962332157c7bb17de51148229a"
+      "provenance_sha256": "c2b169c5dd362a7a42bb58c4e15cd5684782aceaeaaf7d6c75274d5316317eef"
     },
     {
       "stId": "R-CFA-3295583",
@@ -57,7 +57,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f24feccd57c89e9322a7d81a21dbdc8cb21d8e63a41af1efe6d7096bbcc86a2f"
+      "provenance_sha256": "1bbceed457b6ea0a5634f6cc7ef2a0661e2f24998c28d5e9f14dce9f3ba3d824"
     },
     {
       "stId": "R-GGA-3295583",
@@ -71,7 +71,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1d95ddc0322a55865e92ebc4cdc1d5c5cac049c76ceaed54b833c90b7704ec41"
+      "provenance_sha256": "091f317216e16a1f3ad31bb850ffbb4caca6b97741ffcb4972d16a850d8b58fa"
     },
     {
       "stId": "R-HSA-2161517",
@@ -85,7 +85,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "17267c1b5e6000001b90c5b70ca06b7cb48aa2b0f12af8a3c6a5317a1a10538a"
+      "provenance_sha256": "ba9ba5142f8efb3a375a8d890a6a44f7ea08b6c67edaf91bf1c88443d1efd885"
     },
     {
       "stId": "R-HSA-9841922",
@@ -99,7 +99,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a792e5fbe9c75d226e3cc26d4f5c0c91c1d69e04dcda7573e21cb224e8ebfa54"
+      "provenance_sha256": "15d0ff4a7e7554cb30114b56d6da24a84a0898a2f2d626a4a035979664340fb8"
     },
     {
       "stId": "R-HSA-9851695",
@@ -113,7 +113,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fe120ffb6c87b5c4c1a72973bd02e326161768edf444b6b9f8fa87f537a3260a"
+      "provenance_sha256": "6e070e31ab4ceca759cbe3f081302716611f68bf19bff74c672bb4d80a2cdfbd"
     },
     {
       "stId": "R-HSA-9818564",
@@ -127,7 +127,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1bb595b0f5cf9f4e1d4fb69b26252b83ccdd006a591d8358851c9688b1095b3b"
+      "provenance_sha256": "db016cd80cda399098edd3943d8539a7749b6a663ed4a9f023d4290c0f75d6e3"
     },
     {
       "stId": "R-HSA-9022707",
@@ -141,7 +141,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4b0e51b632bafb3da229c9ca8b67894758cd9331f0c1d7d84c2cfd59097aced7"
+      "provenance_sha256": "1e939bd34e6ae750f727e718e58a988c587ea0a51176393f20dcb3c3e795fe89"
     },
     {
       "stId": "R-XTR-3295583",
@@ -155,7 +155,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a2ce93051bf07e6bd6e8a1f732da69392a300c6520dff08aec36ddf93ffc06b1"
+      "provenance_sha256": "d305eed137ec4de11fa23f59f59783129062e97f85e62e70b8c1d2219f1cbbe0"
     },
     {
       "stId": "R-HSA-9818032",
@@ -169,7 +169,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "41388cf423591030852b4aeeec61036ae30ab9da479011d122a71585d11b23e2"
+      "provenance_sha256": "467d196a5ed5d981c42a67d25473f085d8bd6ea9179e8364c8438e23e3b189c5"
     },
     {
       "stId": "R-HSA-9843743",
@@ -183,7 +183,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "586ba93d52512ab77abd4cae40f432dd1760e5e0eee397e4b84534189e032765"
+      "provenance_sha256": "ed2799df9ec5636dd24451d7406801f624784c1dce3fd0fc8f2857146b2b90f6"
     },
     {
       "stId": "R-HSA-9844594",
@@ -197,7 +197,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2a8bc637d4534003835bee13956377cfe574e176cca5a7914eda2c4c5497d186"
+      "provenance_sha256": "1d43606a908a7abe4aefb95c45feb0d787c1065b59a392b813c5164df8fc0557"
     },
     {
       "stId": "R-HSA-9917777",
@@ -211,7 +211,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a6e0497b884039d1e6a3b2a72a140da8500403501e820f3b03398240519e9062"
+      "provenance_sha256": "961d6801c5b26c7e672614ba402d237113f539b341e2ffc52a66c4a0bce813e0"
     },
     {
       "stId": "R-HSA-2672351",
@@ -225,7 +225,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b1fbf595b9abe44f1cd3389a2ecfd5ba64d70951225267652a648e4ea2bc2fff"
+      "provenance_sha256": "cab9cec2cdfe70df837a5cba38e4af3ad246b8aad05c24545b9c3e05d0208904"
     },
     {
       "stId": "R-HSA-9754706",
@@ -239,7 +239,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6b7d52d5d84cb123cbe2b6e57c5cccf428ea1bbb82053fc6dc73d5ee2fb00c75"
+      "provenance_sha256": "7e04119df3135646b7fe544696f6a2f6ef2c0aa0a1fa37d926fbbb190d8a03da"
     },
     {
       "stId": "R-HSA-2142816",
@@ -253,7 +253,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "514aa72f2564af1cdfe2348b25624ec8ee1016bc03665d59ddb5f337e680e7c3"
+      "provenance_sha256": "75d3f50dd9bb3d50eee4cd8cec8f5ad443639da8720ab03eb353d3a67fb4af60"
     },
     {
       "stId": "R-HSA-9027307",
@@ -267,7 +267,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d8495d168cf1eb48e4622b49c9a65f5810acb94832bb3ebedbbe8d6cdec985ce"
+      "provenance_sha256": "7e0ef80d6e22eb61e596b22da903670d77929763dddb5ad4ac91dfb0c2242fa5"
     },
     {
       "stId": "R-HSA-2142670",
@@ -281,7 +281,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e20360128fd1eefe1602a7eb109702ed77f329354b09add85e562f340fab2add"
+      "provenance_sha256": "5fe794e2de0de2e78e25b6fbd6a69d5c6219ad61cb16b48ba170b6e0c2f7ae4c"
     },
     {
       "stId": "R-HSA-211981",
@@ -295,7 +295,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "508f197b2c7e320600c7868e7135981852950ce7a48d20a2871a3b7b0b8b0803"
+      "provenance_sha256": "8952005b46253ae6e95f30152a06cb57aa1d621cd2b4aa9e54e6f0b8c54a2b4f"
     },
     {
       "stId": "R-HSA-9843745",
@@ -309,7 +309,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8a852dda25ffa02129d0a954270c65b7993dddd49fe661f0fc54544b52d6d355"
+      "provenance_sha256": "07dc691dcf2d7251d3009b12557ef2c341c28143fed4e76d71e160915a48badd"
     },
     {
       "stId": "R-HSA-9749641",
@@ -323,7 +323,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "498c320ae369c857cdfd17f360684c06a6fbce087d0ce4627dc27183135aec83"
+      "provenance_sha256": "7165ed1470a51ffc2a3fcd63dfa2c39e094be92e6e66680584aad995b7f6e565"
     },
     {
       "stId": "R-HSA-9748784",
@@ -337,7 +337,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5279ddd5e031a5c67e55b9d8874ad1d4503371293d3d8c5abd8491790686485f"
+      "provenance_sha256": "6a4c886fb6013f7f47c05751ae6c5628def4fa3ecca12f68da5f353ffc9b2c8d"
     },
     {
       "stId": "R-HSA-9018682",
@@ -351,7 +351,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "443cd1f1a778d91575da8eba4fe71767371c3c23bc8784aa8317f92063a0ee9e"
+      "provenance_sha256": "ac1df9361f37cb820c8c211273b58cf007060f322ee8bf378fed4f41b30cd3ea"
     }
   ],
   "reactome_therapeutic12_fdr05": [
@@ -367,7 +367,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cceeaf37b33b506e205e875fe20b20645ac74be07c4a2ffbe01a510030913401"
+      "provenance_sha256": "bd54099d2e7addbe243fefa1d48cd79dc660874342036a84f50a6177752321a1"
     },
     {
       "stId": "R-BTA-3295583",
@@ -381,7 +381,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ea0f8bf30b3616bdaa9b12b7907c1d8ab488e9f94d75477daa875e53262a9766"
+      "provenance_sha256": "3d50b799b98becf37f1af12639b27bed6c918450d0e3591d3f1be453ec757fe1"
     },
     {
       "stId": "R-SSC-3295583",
@@ -395,7 +395,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d5f198de6546a35729bee637820933f7ebeafd962332157c7bb17de51148229a"
+      "provenance_sha256": "d1c2c3c6a0b8a702e35d30656d3fd387f37e22cd335610c8fb84c556168343bc"
     },
     {
       "stId": "R-CFA-3295583",
@@ -409,7 +409,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f24feccd57c89e9322a7d81a21dbdc8cb21d8e63a41af1efe6d7096bbcc86a2f"
+      "provenance_sha256": "07897a676dc344f3555587501c82697c322816163e2889c03d9e9d9e313a80c3"
     },
     {
       "stId": "R-GGA-3295583",
@@ -423,7 +423,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1d95ddc0322a55865e92ebc4cdc1d5c5cac049c76ceaed54b833c90b7704ec41"
+      "provenance_sha256": "c89a8ba0645729d70b70aac0ffc25f9c3dd56b5ad0b8f551817f70f25294f20d"
     },
     {
       "stId": "R-HSA-9841922",
@@ -437,7 +437,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a792e5fbe9c75d226e3cc26d4f5c0c91c1d69e04dcda7573e21cb224e8ebfa54"
+      "provenance_sha256": "c61104266b598dca61160200f77aa8ec57512fb80983ae192f5b119ec71a6e9c"
     },
     {
       "stId": "R-HSA-9851695",
@@ -451,7 +451,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fe120ffb6c87b5c4c1a72973bd02e326161768edf444b6b9f8fa87f537a3260a"
+      "provenance_sha256": "1a65c44f3fe89f3b55097fae28fdcf79c9b26121e51f70491c9f18bca159e81f"
     },
     {
       "stId": "R-HSA-9818564",
@@ -465,7 +465,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1bb595b0f5cf9f4e1d4fb69b26252b83ccdd006a591d8358851c9688b1095b3b"
+      "provenance_sha256": "bd6c2937b1c7d344e078326f0bb7811ba72edcb9749d7a083df4a92e3b5b3d2b"
     },
     {
       "stId": "R-HSA-9022707",
@@ -479,7 +479,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4b0e51b632bafb3da229c9ca8b67894758cd9331f0c1d7d84c2cfd59097aced7"
+      "provenance_sha256": "8f1677a29964e63ae7764c88826de8cbe2cb123772dae69f4311634193d4926f"
     },
     {
       "stId": "R-XTR-3295583",
@@ -493,7 +493,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a2ce93051bf07e6bd6e8a1f732da69392a300c6520dff08aec36ddf93ffc06b1"
+      "provenance_sha256": "9ed5227234b3b917e230730dbc252acf116f0745d44fb52c6028151a4dab46d3"
     },
     {
       "stId": "R-HSA-9843743",
@@ -507,7 +507,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "586ba93d52512ab77abd4cae40f432dd1760e5e0eee397e4b84534189e032765"
+      "provenance_sha256": "24f296cbf8999c777ded1392e99110e7faf3274638ca74dffbbe0c8e59536c77"
     },
     {
       "stId": "R-HSA-9844594",
@@ -521,7 +521,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2a8bc637d4534003835bee13956377cfe574e176cca5a7914eda2c4c5497d186"
+      "provenance_sha256": "423edb13982818dd6ed7244eb0a6ad839c0592f5d37c214f8531eeca8ef680d1"
     },
     {
       "stId": "R-HSA-9917777",
@@ -535,7 +535,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a6e0497b884039d1e6a3b2a72a140da8500403501e820f3b03398240519e9062"
+      "provenance_sha256": "d68b8f83e5b461c0df4889699b6da17cf2f71c0d3c5679f51d1374ef8daeba8a"
     },
     {
       "stId": "R-HSA-2672351",
@@ -549,7 +549,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b1fbf595b9abe44f1cd3389a2ecfd5ba64d70951225267652a648e4ea2bc2fff"
+      "provenance_sha256": "e652d8bd0575497bb8b2d98f963ec0f86e3af8a0b3df4d59f86d577fe5520145"
     },
     {
       "stId": "R-HSA-9843745",
@@ -563,7 +563,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8a852dda25ffa02129d0a954270c65b7993dddd49fe661f0fc54544b52d6d355"
+      "provenance_sha256": "22a031ca87c9306e41ebb53053cd81a186796d870cc3d53b26029d0883b369f3"
     }
   ],
   "string_mapped_proteins": [
@@ -2817,7 +2817,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9e7630f61f35bfa735e45fc42012fc64fe93add70a89eddc25bcf02c68a87918"
+      "provenance_sha256": "3d7e4a2af33b98af2e4c4ca54c0cb8b94833acaaae810ad7bf3de6d737290f9f"
     },
     {
       "symbol": "CNR2",
@@ -2877,7 +2877,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "62112b024894ed3bd46707e3dea1ca7def2eb93d39a55df14c0385ec508c0988"
+      "provenance_sha256": "189631a5ad2d09070bba1f34189a0500a333b460cb20fcc4cbe207e7769fdb64"
     },
     {
       "symbol": "GPR55",
@@ -2969,7 +2969,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "46b79cac1ddac665e506e223e36488f214e923c5357954a818855afa86f09a48"
+      "provenance_sha256": "bd039ec014c896093d94429a137224c2a738f7177654cbac16ff98a1c58dc667"
     },
     {
       "symbol": "GPR18",
@@ -2997,7 +2997,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "67168a3b4d2a15d0f387759f3b6b57cf354c280466af6cdc6a40c466a38dad54"
+      "provenance_sha256": "6e7cf416d04e2f5c37c37b6d2252144a2d4d83a22dc47550621c39d75fe52e35"
     },
     {
       "symbol": "GPR119",
@@ -3025,7 +3025,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "17dc11fde1837bce43e65ebc27ab3161465177a032eeab2b052c81c7bf9543b1"
+      "provenance_sha256": "afc2b7641d8d2df5f9c3319060cf9b1cf0b2a20bd54e12711d2985cfa27f336d"
     },
     {
       "symbol": "TRPV1",
@@ -3117,7 +3117,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e6a583cc3c27f2d782ee6f7ecf374bf15260155a6e9f21363410b1f470bc89ab"
+      "provenance_sha256": "dae5cd2b7579112812fae551e24a6be334af89383fb65a810715a41e4ed976e7"
     },
     {
       "symbol": "TRPV2",
@@ -3161,7 +3161,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a039cd84510571c4c23fe99fb7c0094e083c49708c40ca0faf74b4abd2a1a477"
+      "provenance_sha256": "aed9272e7f94af13ad8cb493b13b580866dec929718184d1c8f3d44983d09fec"
     },
     {
       "symbol": "TRPA1",
@@ -3253,7 +3253,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "840710ed81d810b5a09b6d4f0e01334692ced66bbea30223438be0e5657809c1"
+      "provenance_sha256": "f6feea8b563be6bce56f02e3d673af486b215b3b3a68738d6ae2b0e11f241f8c"
     },
     {
       "symbol": "TRPM8",
@@ -3289,7 +3289,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "db7ff4e8ed4cb382e9e78551008f4fd907172fb1f3c0a4212aa43765515d3b8c"
+      "provenance_sha256": "9d246be49faf1f13791b978139758a578d864f30765756327f8e31651285ad3a"
     },
     {
       "symbol": "PPARG",
@@ -3461,7 +3461,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "38eca5ed760b670e4646a84cde2d0df792238f27c55f00433b89d890e5b28769"
+      "provenance_sha256": "5a6b65c68deed050513f8f8e287c10cc3fb562889d51f293bbfcb05966448e6e"
     },
     {
       "symbol": "FAAH",
@@ -3497,7 +3497,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "425fe182e21aa9fc7c975af75cceac94519d0b774a153752b2a24fe190d2e87b"
+      "provenance_sha256": "2c4ee6e016f53f81a715bf5bed868fa7f97cb742e76535392c20a800f27ff248"
     },
     {
       "symbol": "MGLL",
@@ -3541,7 +3541,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7a2976b2b63d3888b5d3f8a973f802f86afcccb0d7b3943073ef4b1d2ff4b0d2"
+      "provenance_sha256": "50ad4c0b4534488602e3a960dd8fed66bf0be12176e5f99f1a44680fb936710f"
     },
     {
       "symbol": "ABCB1",
@@ -3753,7 +3753,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ef87682cc2060f1fdf1e81a23eb10fe750b35925ae6918a82c4f269d2fbf2435"
+      "provenance_sha256": "c5a87226be7589aef19fc6450ae2bfe501c6137dd5b712a2d018bf8438fec121"
     },
     {
       "symbol": "ABCG2",
@@ -3933,7 +3933,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "183223a75c3083e85f72e357bfbd381a2b34a9687eb6ed658a8c8f6b9e0930af"
+      "provenance_sha256": "43cba682329ccc157a6a7c57f54c63a85c81c44bcc787441c2afdeb59fe9db53"
     },
     {
       "symbol": "CYP2C9",
@@ -4137,7 +4137,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "762be26e2b30d3a059568405f685f6febdc2efe0c1c79b6748bb27dd39635dd8"
+      "provenance_sha256": "d531e3618fe2006365fa5d68b84613772c433fcdc6757116a4e9960514956323"
     },
     {
       "symbol": "CYP2C19",
@@ -4269,7 +4269,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6db15e76e6c10a77bc7ea61a898fbbb9314cb0bbda2e535ad5b786b0e70a9ce2"
+      "provenance_sha256": "fde69ff88606c32f9889d6848daf90f3a812731d925cb67fd219eec7ab616536"
     },
     {
       "symbol": "CYP3A4",
@@ -4481,13 +4481,13 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c5a5189fb4d66300e2cd0d87d197662bb9dff74e6529b724b146b3de495165ae"
+      "provenance_sha256": "486071607f1c68b03a6949f46c23bcbcd04ba0eb0118abc0fa8f84e63680529b"
     }
   ],
   "provenance": {
     "source_db": "Reactome+STRING_9606+QuickGO_ECO0000269",
     "source_id": "17-gene-panel-human",
-    "retrieved_utc": "2026-12-04T07:52:04Z",
+    "retrieved_utc": "2026-12-04T21:00:57Z",
     "license_lane": "permissive_core",
     "upstream_license": "CC0/CC-BY-4.0"
   }

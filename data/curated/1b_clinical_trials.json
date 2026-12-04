@@ -1,14 +1,18 @@
 [
   {
     "nct_id": "NCT00046709",
+    "study_group_id": "NCT00046709",
     "brief_title": "Marijuana for Cancer Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "TERMINATED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Neoplasms"
     ],
@@ -29,8 +33,7 @@
       "source_id": "NCT00046709",
       "paper_id": "NCT00046709",
       "source_type": "registry",
-      "target_text": "Marijuana for Cancer Pain | Primary outcomes: Change in level of cancer pain as recorded on a 100mm Visual Analog Scale.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -38,18 +41,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f3fcc9999bfdb73f7460709bcb94714807344034cb6eb8964d6d8c99e9701ab1"
+    "provenance_sha256": "9454c0b1ce6a3cf8552dd1b41c236469f6ab0c97f0b39d78e5a51d83a83b16c6"
   },
   {
     "nct_id": "NCT00285051",
+    "study_group_id": "NCT00285051",
     "brief_title": "Comparison of Delta-8-THC to Ondansetron in the Prevention of Acute Nausea From Moderately Emetogenic Chemotherapy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cinv_nausea_vomiting",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "TERMINATED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -70,8 +77,7 @@
       "source_id": "NCT00285051",
       "paper_id": "NCT00285051",
       "source_type": "registry",
-      "target_text": "Comparison of Delta-8-THC to Ondansetron in the Prevention of Acute Nausea From Moderately Emetogenic Chemotherapy | Primary outcomes: VAS scale for nausea",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -79,18 +85,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b440acc2b3c0630e77cc51dcc86fcdc2e9adae1bfc33c495267e6a3f64013a07"
+    "provenance_sha256": "db19c5db0fde6642bc6c47461c200caeb2467b003cfcb44ba3615cd426ff5dce"
   },
   {
     "nct_id": "NCT00314808",
+    "study_group_id": "NCT00314808",
     "brief_title": "A Pilot Study of Dronabinol for Adult Patients With Primary Gliomas",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Brain Neoplasms",
       "Nausea",
@@ -114,8 +126,7 @@
       "source_id": "NCT00314808",
       "paper_id": "NCT00314808",
       "source_type": "registry",
-      "target_text": "A Pilot Study of Dronabinol for Adult Patients With Primary Gliomas | Primary outcomes: Tolerability Rate | Unacceptable Toxicity Rate",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -123,18 +134,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f5b0bea8243589a12a3cce568c413b4195be9db17ee11c37baa11e18812d216c"
+    "provenance_sha256": "989255a16f2e676552d7f30aafb7d656c9371c171a7515f6ffbca1df42638e9c"
   },
   {
     "nct_id": "NCT00316563",
+    "study_group_id": "NCT00316563",
     "brief_title": "Orexigenic Therapy With Delta-9-tetrahydrocannabinol in Advanced Cancer Patients With Chemosensory Abnormalities - a Pilot Study",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Anorexia",
@@ -159,8 +174,7 @@
       "source_id": "NCT00316563",
       "paper_id": "NCT00316563",
       "source_type": "registry",
-      "target_text": "Orexigenic Therapy With Delta-9-tetrahydrocannabinol in Advanced Cancer Patients With Chemosensory Abnormalities - a Pilot Study | Primary outcomes: Total caloric intake",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -168,18 +182,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f2af467514a2ab8167abc073227f649c9c7d9a839dad44782b217a84eac0eb38"
+    "provenance_sha256": "ec6875ce101f763beb653867fab562627fdbe8450f0ded578387a6ecb266a3d5"
   },
   {
     "nct_id": "NCT00380965",
+    "study_group_id": "NCT00380965",
     "brief_title": "Evaluation of the Efficacy of Cesamet\u2122 for the Treatment of Pain in Patients With Chemotherapy-Induced Neuropathy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE4",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Peripheral Neuropathy",
       "Antineoplastic Combined Chemotherapy Protocols"
@@ -201,8 +219,7 @@
       "source_id": "NCT00380965",
       "paper_id": "NCT00380965",
       "source_type": "registry",
-      "target_text": "Evaluation of the Efficacy of Cesamet\u2122 for the Treatment of Pain in Patients With Chemotherapy-Induced Neuropathy | Primary outcomes: The Average Pain Score at target site.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -210,18 +227,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f5d43be47c971edd86cf97074917c483a9532ff0198044e89e924eb8fa33ed4e"
+    "provenance_sha256": "5bb4d10fa03793ecb5d867086f806bf6a10990959de586e19a229bd1d799890e"
   },
   {
     "nct_id": "NCT00530764",
+    "study_group_id": "NCT00530764",
     "brief_title": "A Study of Sativex\u00ae for Pain Relief in Patients With Advanced Malignancy.",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Palliative Care",
       "Pain",
@@ -246,8 +267,7 @@
       "source_id": "NCT00530764",
       "paper_id": "NCT00530764",
       "source_type": "registry",
-      "target_text": "A Study of Sativex\u00ae for Pain Relief in Patients With Advanced Malignancy. | Primary outcomes: Number of Patients With at Least 30% Improvement in Numerical Rating Scale (NRS) Average Pain Score From Baseline",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -255,18 +275,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "cc5d9d439f47c07beb0a6b04149fcf08c80b3395c9bbeb540c584091f21fca58"
+    "provenance_sha256": "924426202aaa8746bf486404a9a72463b1446dfff85b186c71375917ac3797f9"
   },
   {
     "nct_id": "NCT00553059",
+    "study_group_id": "NCT00553059",
     "brief_title": "Palonosetron and Dexamethasone With or Without Dronabinol in Preventing Nausea and Vomiting in Patients Receiving Chemotherapy For Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cinv_nausea_vomiting",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Chemotherapy-induced Nausea and Vomiting",
       "Unspecified Adult Solid Tumor, Protocol Specific"
@@ -291,8 +315,7 @@
       "source_id": "NCT00553059",
       "paper_id": "NCT00553059",
       "source_type": "registry",
-      "target_text": "Palonosetron and Dexamethasone With or Without Dronabinol in Preventing Nausea and Vomiting in Patients Receiving Chemotherapy For Cancer | Primary outcomes: Number of Participants With Total Protection in the Acute, Delayed and Overall Periods",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -300,18 +323,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "955456ccc12bca8163937ec00515d94ea50bcf122d34d8cc2ddf9ffd396bd4ac"
+    "provenance_sha256": "21f8a6d2f406f323c3fd799bf3117ad72840e8750f0d537d92f2820be7937ca5"
   },
   {
     "nct_id": "NCT00674609",
+    "study_group_id": "NCT00674609",
     "brief_title": "A Study of Sativex\u00ae for Pain Relief in Patients With Advanced Malignancy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Palliative Care",
       "Pain",
@@ -337,8 +364,7 @@
       "source_id": "NCT00674609",
       "paper_id": "NCT00674609",
       "source_type": "registry",
-      "target_text": "A Study of Sativex\u00ae for Pain Relief in Patients With Advanced Malignancy | Primary outcomes: The Change in Mean Pain Numerical Rating Scale (NRS) Score From Baseline to the End of the Treatment. | The Consumption of Escape Analgesic Medication.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -346,18 +372,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "09e36681b97350afae8e626327810101fa319be4761dc86d2a6a013c1dc4e69e"
+    "provenance_sha256": "c508e916aa931d9e1a019c8f1ece3e1e0048361b7f5870c3eab0e4bc984465e9"
   },
   {
     "nct_id": "NCT00675948",
+    "study_group_id": "NCT00675948",
     "brief_title": "Study to Compare the Safety and Tolerability of Sativex\u00ae in Patients With Cancer Related Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Cancer"
@@ -380,8 +410,7 @@
       "source_id": "NCT00675948",
       "paper_id": "NCT00675948",
       "source_type": "registry",
-      "target_text": "Study to Compare the Safety and Tolerability of Sativex\u00ae in Patients With Cancer Related Pain | Primary outcomes: The Incidence of Adverse Events as a Measure of Subject Safety",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -389,18 +418,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "ebbf9f1e6148713c7842198fdf9e6781c46f87f8f2c8c13374ed3133e303fcc2"
+    "provenance_sha256": "21cd12b27efa3338f61f876038e479297f13eb6fe555719c1b8a9b72ef7419eb"
   },
   {
     "nct_id": "NCT01262651",
+    "study_group_id": "NCT01262651",
     "brief_title": "Sativex\u00ae for Relieving Persistent Pain in Participants With Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Advanced Cancer"
@@ -423,8 +456,7 @@
       "source_id": "NCT01262651",
       "paper_id": "NCT01262651",
       "source_type": "registry",
-      "target_text": "Sativex\u00ae for Relieving Persistent Pain in Participants With Advanced Cancer | Primary outcomes: Percent Improvement From Baseline In Mean NRS Average Pain At End Of Treatment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -432,18 +464,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "bbf3b71e11bbc8c21e83c6959ef18c5221c0243689b5c54047348d756a615209"
+    "provenance_sha256": "06b29b342996bab04f8c3d10c46a6b3b0e6615d5ca8f4538ce9da8740e9e9d72"
   },
   {
     "nct_id": "NCT01337089",
+    "study_group_id": "NCT01337089",
     "brief_title": "Long Term Safety of Sativex Oromucosal Spray (Sativex\u00ae; Nabiximols) as Adjunctive Therapy in Patients With Uncontrolled Persistent Chronic Cancer Related Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Advanced Cancer"
@@ -465,8 +501,7 @@
       "source_id": "NCT01337089",
       "paper_id": "NCT01337089",
       "source_type": "registry",
-      "target_text": "Long Term Safety of Sativex Oromucosal Spray (Sativex\u00ae; Nabiximols) as Adjunctive Therapy in Patients With Uncontrolled Persistent Chronic Cancer Related Pain | Primary outcomes: Percent Of Participants With Treatment-emergent Adverse Events",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -474,18 +509,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "1f2c58799536074b722b002d734af5d39f7f9f6b2c9594beca47ec9ff37ee98f"
+    "provenance_sha256": "620a3b257b07e8e3ff7b20138c685adefb7ff1ad1dd823aa1616028dcb02a81c"
   },
   {
     "nct_id": "NCT01361607",
+    "study_group_id": "NCT01361607",
     "brief_title": "Sativex\u00ae for Relieving Persistent Pain in Patients With Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Advanced Cancer"
@@ -508,8 +547,7 @@
       "source_id": "NCT01361607",
       "paper_id": "NCT01361607",
       "source_type": "registry",
-      "target_text": "Sativex\u00ae for Relieving Persistent Pain in Patients With Advanced Cancer | Primary outcomes: Percent Improvement From Baseline In Mean NRS Average Pain At End Of Treatment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -517,18 +555,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "7f6adc13ace6c0a6f9af4d0f0e8276eb58ce59b7d2848f427f0898cbde53b4ca"
+    "provenance_sha256": "709886a26de5b53be8f974c6d256f1dfbbd66827c90c8bac1beed3ae8a4202de"
   },
   {
     "nct_id": "NCT01424566",
+    "study_group_id": "NCT01424566",
     "brief_title": "A Two-Part Study of Sativex\u00ae Oromucosal Spray for Relieving Uncontrolled Persistent Pain in Patients With Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Advanced Cancer"
@@ -551,8 +593,7 @@
       "source_id": "NCT01424566",
       "paper_id": "NCT01424566",
       "source_type": "registry",
-      "target_text": "A Two-Part Study of Sativex\u00ae Oromucosal Spray for Relieving Uncontrolled Persistent Pain in Patients With Advanced Cancer | Primary outcomes: Change From Randomization Baseline In Mean NRS Average Pain At End Of Treatment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -560,18 +601,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "10c07e9c111b61f2ca9ec52bec5ae5418f23839d6f18bceb2f265c27d838b021"
+    "provenance_sha256": "2e05e31339eee0467d2f7e01d327022727b945fad73bd359fc5c8bfa1225e7e0"
   },
   {
     "nct_id": "NCT01489826",
+    "study_group_id": "NCT01489826",
     "brief_title": "A Phase 1 Study of Dexanabinol in Patients With Advanced Solid Tumours",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Solid Tumour"
     ],
@@ -593,8 +638,7 @@
       "source_id": "NCT01489826",
       "paper_id": "NCT01489826",
       "source_type": "registry",
-      "target_text": "A Phase 1 Study of Dexanabinol in Patients With Advanced Solid Tumours | Primary outcomes: Number of Patients Experiencing Dose Limiting Toxicity (DLT)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -602,18 +646,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "57f027d7672130d3b6399035f15b8bd79aa231ca2a2873af6582d4e057f50f39"
+    "provenance_sha256": "6fd3151d7151168c86299ecb9811176a6c46a21128c0137b0e5e3595d9ba205b"
   },
   {
     "nct_id": "NCT01654497",
+    "study_group_id": "NCT01654497",
     "brief_title": "Dexanabinol in Patients With Brain Cancer",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Brain Cancer"
     ],
@@ -634,8 +684,7 @@
       "source_id": "NCT01654497",
       "paper_id": "NCT01654497",
       "source_type": "registry",
-      "target_text": "Dexanabinol in Patients With Brain Cancer | Primary outcomes: Rate of dose limiting toxicities and the maximum tolerated dose (MTD) of weekly dexanabinol",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -643,18 +692,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f11cf74e48cab5e392e4677936176876748f2799e19db163eccee0b31f9f102f"
+    "provenance_sha256": "1e981787417a449750286395875bfccf79155bfbecc7cc571ddb19546b58717c"
   },
   {
     "nct_id": "NCT01812603",
+    "study_group_id": "GWCA1208",
     "brief_title": "A Safety Study of Sativex in Combination With Dose-intense Temozolomide in Patients With Recurrent Glioblastoma",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Cancer"
     ],
@@ -675,8 +730,7 @@
       "source_id": "NCT01812603",
       "paper_id": "NCT01812603",
       "source_type": "registry",
-      "target_text": "A Safety Study of Sativex in Combination With Dose-intense Temozolomide in Patients With Recurrent Glioblastoma | Primary outcomes: The incidence of adverse events in patients receiving Sativex in combination with dose-intense Temozolomide in the open-label phase of the study",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -684,18 +738,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "cbd4fde498e884d1f2b8cfcbdfe22b0cd88196e649b64e508da432908c541c8b"
+    "provenance_sha256": "136ff9a7777f15e782ae635ca3e510bc3c0b3258f62738de3c2420898dab496b"
   },
   {
     "nct_id": "NCT01812616",
+    "study_group_id": "GWCA1208",
     "brief_title": "A Safety Study of Sativex Compared With Placebo (Both With Dose-intense Temozolomide) in Recurrent Glioblastoma Patients",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Cancer"
     ],
@@ -717,8 +777,7 @@
       "source_id": "NCT01812616",
       "paper_id": "NCT01812616",
       "source_type": "registry",
-      "target_text": "A Safety Study of Sativex Compared With Placebo (Both With Dose-intense Temozolomide) in Recurrent Glioblastoma Patients | Primary outcomes: Incidence of Adverse Events as a Measure of Patient Safety.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -726,18 +785,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "281365f847cbbbdb5fb85ab6c26b128a5c4aa584539448fd10a1087bc8a2fbcf"
+    "provenance_sha256": "bb7a4093d9dad6b9c9b12abaa52b1a161a3e6252365cd97335ada14eb610184b"
   },
   {
     "nct_id": "NCT01975688",
+    "study_group_id": "NCT01975688",
     "brief_title": "A Pharmacokinetic Study of Single Doses of Sativex in Treatment-induced Mucositis",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "TERMINATED",
     "tumor_group": "head_and_neck",
+    "attributed_cohorts": [
+      "TCGA-HNSC"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Head and Neck Squamous Cell Carcinoma"
     ],
@@ -760,8 +825,7 @@
       "source_id": "NCT01975688",
       "paper_id": "NCT01975688",
       "source_type": "registry",
-      "target_text": "A Pharmacokinetic Study of Single Doses of Sativex in Treatment-induced Mucositis | Primary outcomes: The time to peak plasma concentration (Cmax) of THC, 11-hydroxy-THC, CBD, 7-hydroxy-CBD and 6-hydroxy-CBD after a single dose of Sativex | Area under the concentration-time curve from administration until the last sampling point (t) equal o",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -769,18 +833,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "a04daac9db7660e3fc97c3507685c7562625ee3d50efe70f61d5cae886e249c0"
+    "provenance_sha256": "0bf7ed7c3de17ec2d18761f4424410c264842d9e7965dfe1abb8127713e023f5"
   },
   {
     "nct_id": "NCT01983267",
+    "study_group_id": "NCT01983267",
     "brief_title": "Evaluation Prospectively the Level of Reduction in Cognitive Functions of Cancer Patients Who Are on Active Oncology Treatments and Use Cannabis. The Second Goal is to Identify High-risk Groups for Cognitive Impairment Due to Cannabis Use.",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "1- Cancer Patients During Chemotherapy Treatment",
       "2- Use of Cannabis Comparing to Control Without Cannabis Use"
@@ -802,8 +870,7 @@
       "source_id": "NCT01983267",
       "paper_id": "NCT01983267",
       "source_type": "registry",
-      "target_text": "Evaluation Prospectively the Level of Reduction in Cognitive Functions of Cancer Patients Who Are on Active Oncology Treatments and Use Cannabis. The Second Goal is to Identify High-risk Groups for Cognitive Impairment Due to Cannabis Use. | Primary outcomes: Cannabis effect on cognitive function during chemotherapy",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -811,18 +878,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6c6a1b35d9b4351cfe915d93319382de59218a6183e95f8163aa0e0f6e8c28b3"
+    "provenance_sha256": "47456c630b4066ecf27971e5960926980cacff641b359282ab3f87e4ad5ae540"
   },
   {
     "nct_id": "NCT02073474",
+    "study_group_id": "NCT02073474",
     "brief_title": "An Observational Post-Marketing Safety Registry of Sativex\u00ae",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Multiple Sclerosis",
       "Diabetes",
@@ -846,8 +917,7 @@
       "source_id": "NCT02073474",
       "paper_id": "NCT02073474",
       "source_type": "registry",
-      "target_text": "An Observational Post-Marketing Safety Registry of Sativex\u00ae | Primary outcomes: Incidence rates of adverse events.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -855,18 +925,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2dedf9a180787f4dcbe3c24a289f3868b126165dad044dfd15309fc59b75328b"
+    "provenance_sha256": "d532781cd96651e53e000ad3562b0d1806ec6ad90be51926e26e7e6e426d4f29"
   },
   {
     "nct_id": "NCT02255292",
+    "study_group_id": "NCT02255292",
     "brief_title": "A Study: Pure CBD as Single-agent for Solid Tumor.",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Solid Tumor"
     ],
@@ -887,8 +961,7 @@
       "source_id": "NCT02255292",
       "paper_id": "NCT02255292",
       "source_type": "registry",
-      "target_text": "A Study: Pure CBD as Single-agent for Solid Tumor. | Primary outcomes: Overall Response Rate according to RECIST 1.1",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -896,18 +969,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "eb13ffe361297baa5ed5f9f206d0a8c8082321fed89e30ec661562f9f346f811"
+    "provenance_sha256": "460921d00b4f0af6cafad0d221bf8247a98908b94ae92c522a06d922c8cffe22"
   },
   {
     "nct_id": "NCT02332655",
+    "study_group_id": "NCT02332655",
     "brief_title": "Cannabidiol Expanded Access Study in Medically Refractory Sturge-Weber Syndrome",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Sturge-Weber Syndrome"
     ],
@@ -928,8 +1005,7 @@
       "source_id": "NCT02332655",
       "paper_id": "NCT02332655",
       "source_type": "registry",
-      "target_text": "Cannabidiol Expanded Access Study in Medically Refractory Sturge-Weber Syndrome | Primary outcomes: Number of Seizures Per Month",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -937,18 +1013,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8d49ea1866a94532e673911705aa3d707fe3bf7e1cb3ab3ecb234186d420a035"
+    "provenance_sha256": "488abcd533f801b06086620d191effcef4bb7aa5765f29bd68d773c36829ce43"
   },
   {
     "nct_id": "NCT02359123",
+    "study_group_id": "NCT02359123",
     "brief_title": "Cannabics Capsules as Treatment to Improve Cancer Related CACS in Advanced Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cachexia_anorexia",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer Cachexia",
       "Atypical Anorexia Nervosa"
@@ -970,8 +1050,7 @@
       "source_id": "NCT02359123",
       "paper_id": "NCT02359123",
       "source_type": "registry",
-      "target_text": "Cannabics Capsules as Treatment to Improve Cancer Related CACS in Advanced Cancer Patients | Primary outcomes: weight gain of \u226510% from baseline weight assessed.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -979,18 +1058,25 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "aa426e6e733670c48be3bc22c32b2a39a2f990838df2fdaa9f2db43f5b9e6124"
+    "provenance_sha256": "0453e1486b5ab35c75eb1a1edcf59dc5a22932fcacf518e792b395a7750a52de"
   },
   {
     "nct_id": "NCT02423239",
+    "study_group_id": "NCT02423239",
     "brief_title": "A Study of Dexanabinol in Combination With Chemotherapy in Patients With Advanced Tumours",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "UNKNOWN",
     "tumor_group": "pancreatic_cancer",
+    "attributed_cohorts": [
+      "TCGA-LIHC",
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 2,
     "conditions": [
       "Hepatocellular Carcinoma",
       "Pancreatic Cancer"
@@ -1017,8 +1103,7 @@
       "source_id": "NCT02423239",
       "paper_id": "NCT02423239",
       "source_type": "registry",
-      "target_text": "A Study of Dexanabinol in Combination With Chemotherapy in Patients With Advanced Tumours | Primary outcomes: Maximum Tolerated Dose (MTD) of dexanabinol given in combination with standard chemotherapies | Number of adverse events (AEs) in patients receiving dexanabinol monotherapy | Number of adverse events (AEs) in patients receiving dexanabinol ",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1026,18 +1111,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "54c1e9d70f44c7d26d0666f0b75402d2a04080fb30e670ca492df0064af08635"
+    "provenance_sha256": "34a5a4e9d1ad5481c05c76f7c88717c1ab5bcd922e9da9b8f451657d4f040b2b"
   },
   {
     "nct_id": "NCT02432612",
+    "study_group_id": "NCT02432612",
     "brief_title": "A Study to Assess the Pharmacokinetic (PK) Properties of Sativex\u00ae in Patients With Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "WITHDRAWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Advanced Cancer"
     ],
@@ -1062,8 +1151,7 @@
       "source_id": "NCT02432612",
       "paper_id": "NCT02432612",
       "source_type": "registry",
-      "target_text": "A Study to Assess the Pharmacokinetic (PK) Properties of Sativex\u00ae in Patients With Advanced Cancer | Primary outcomes: Pharmacokinetic endpoints of the analyte delta 9-tetrahydrocannabinol (THC). | Pharmacokinetic endpoints of the analyte THC. | Pharmacokinetic endpoints of the analyte THC. | Pharmacokinetic endpoints of the analyte 11-hydroxy-delta 9-tetra",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1071,18 +1159,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "78bca8b6c8aaaadec81dd19c40e828c9aac97bbbba6099f1dfd9c5cdbee1a0f8"
+    "provenance_sha256": "8cb6a52840d8b3eeb3a3d55f7b0079844944780cfe8ef1924ba8e3f6d38f7bad"
   },
   {
     "nct_id": "NCT02544750",
+    "study_group_id": "NCT02544750",
     "brief_title": "An Open-label Extension Trial of Cannabidiol (GWP42003-P, CBD) for Seizures in Tuberous Sclerosis Complex (GWPCARE6)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Tuberous Sclerosis Complex",
       "Seizures"
@@ -1105,8 +1197,7 @@
       "source_id": "NCT02544750",
       "paper_id": "NCT02544750",
       "source_type": "registry",
-      "target_text": "An Open-label Extension Trial of Cannabidiol (GWP42003-P, CBD) for Seizures in Tuberous Sclerosis Complex (GWPCARE6) | Primary outcomes: Number of Participants With Any Treatment-emergent Adverse Events, Discontinuations Due to AEs, Serious AEs, and Treatment-related AEs (TEAE) | Number of Participants With Any TEAE, by Severity",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1114,18 +1205,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b00c688775865870877a7e5ba287bb90e1179e0b82386a868628877be38bb996"
+    "provenance_sha256": "98472069cc6ed5843d5eeb4e87fe801f5f4f2ede205084af7d606dec40541298"
   },
   {
     "nct_id": "NCT02544763",
+    "study_group_id": "NCT02544763",
     "brief_title": "A Randomized Controlled Trial of Cannabidiol (GWP42003-P, CBD) for Seizures in Tuberous Sclerosis Complex (GWPCARE6)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Tuberous Sclerosis Complex",
       "Seizures"
@@ -1148,8 +1243,7 @@
       "source_id": "NCT02544763",
       "paper_id": "NCT02544763",
       "source_type": "registry",
-      "target_text": "A Randomized Controlled Trial of Cannabidiol (GWP42003-P, CBD) for Seizures in Tuberous Sclerosis Complex (GWPCARE6) | Primary outcomes: Percent Change From Baseline in the Number of Tuberous Sclerosis Complex (TSC)-Associated Seizures During the Treatment Period (Maintenance and Titration)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1157,18 +1251,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "69d645af40d1b18922d07747c552afe0bce5e0d55bb32cdcc5f9551e27e89351"
+    "provenance_sha256": "e80658a1a899cb8b41d2c332b11e543df039629e16281ebfd37bb7f3a87fbc73"
   },
   {
     "nct_id": "NCT02675842",
+    "study_group_id": "NCT02675842",
     "brief_title": "Investigation of Cannabis for Pain and Inflammation in Lung Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "WITHDRAWN",
     "tumor_group": "lung_cancer",
+    "attributed_cohorts": [
+      "TCGA-LUAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Lung Cancer"
     ],
@@ -1194,8 +1294,7 @@
       "source_id": "NCT02675842",
       "paper_id": "NCT02675842",
       "source_type": "registry",
-      "target_text": "Investigation of Cannabis for Pain and Inflammation in Lung Cancer | Primary outcomes: Change in pain ratings using The McGill Pain Questionnaire | Change in sickness-related impairment using the Sickness Impact Profile Questionnaire | changes in physical and emotional well being using RAND 36 item medical outcomes survey | C",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1203,18 +1302,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4831494a1dc1ad6af1dc1d6caa06e4e0a0a055f7213a218b101085b0d3aec1e7"
+    "provenance_sha256": "268718b0c07e66ac0ced3fb5836900ed5b79ca4e1254d5502a9469279abae0d6"
   },
   {
     "nct_id": "NCT02735941",
+    "study_group_id": "NCT02735941",
     "brief_title": "Study on Cannabinoid Receptor Expression in Gastrointestinal Diseases",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "colorectal_cancer",
+    "attributed_cohorts": [
+      "TCGA-COAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Ulcerative Colitis",
       "Crohn's Disease",
@@ -1235,8 +1340,7 @@
       "source_id": "NCT02735941",
       "paper_id": "NCT02735941",
       "source_type": "registry",
-      "target_text": "Study on Cannabinoid Receptor Expression in Gastrointestinal Diseases | Primary outcomes: Analysis of cannabinoid receptors in blood leukocytes and biopsies from patients with IBD and colon cancer",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1244,18 +1348,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "df74297a0c73644ad844f900e49db40116c0ef4dc9cb66ca3b74c4cc06544117"
+    "provenance_sha256": "8093dd28d25ed7614aad757f08cf0c71fd2e71260ab82bcc1bd0b24f3bfd7f56"
   },
   {
     "nct_id": "NCT02802540",
+    "study_group_id": "NCT02802540",
     "brief_title": "Nabilone Effect on the Attenuation of Anorexia, Nutritional Status and Quality of Life in Lung Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cachexia_anorexia",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2/PHASE3",
     "overall_status": "UNKNOWN",
     "tumor_group": "lung_cancer",
+    "attributed_cohorts": [
+      "TCGA-LUAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Non-Small Cell Lung Cancer",
       "Anorexia",
@@ -1284,8 +1394,7 @@
       "source_id": "NCT02802540",
       "paper_id": "NCT02802540",
       "source_type": "registry",
-      "target_text": "Nabilone Effect on the Attenuation of Anorexia, Nutritional Status and Quality of Life in Lung Cancer Patients | Primary outcomes: anorexia | percentage weight loss | Body Mass Index | Subjective Global Assessment | energy consumption",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1293,18 +1402,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8905aaeeeeb8bd8f12dd7fef8e9132a4df862eb69823ad2162cb693b1617500b"
+    "provenance_sha256": "dfbefa9523411c453ec29b08ecf569f7577ab176098dbff6e03cda2752f38163"
   },
   {
     "nct_id": "NCT03052738",
+    "study_group_id": "NCT03052738",
     "brief_title": "Medical Marijuana in the Pediatric Central Nervous System Tumor Population",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Central Nervous System Tumor",
       "Brain Tumor",
@@ -1325,8 +1440,7 @@
       "source_id": "NCT03052738",
       "paper_id": "NCT03052738",
       "source_type": "registry",
-      "target_text": "Medical Marijuana in the Pediatric Central Nervous System Tumor Population | Primary outcomes: Overall Quality of Life",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1334,18 +1448,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "e8701b6e18cb49478d1c4145ec36218a87090cbaebbbd966a1eea6fab5e7b1cc"
+    "provenance_sha256": "ac51574445e1a3b881a9f6165ac24957e9ab9ff0769eb5503789c6387b616146"
   },
   {
     "nct_id": "NCT03245658",
+    "study_group_id": "NCT03245658",
     "brief_title": "The Effect of Cannabis in Pancreatic Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "WITHDRAWN",
     "tumor_group": "pancreatic_cancer",
+    "attributed_cohorts": [
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Neoplasms Pancreatic",
       "Cachexia; Cancer",
@@ -1372,8 +1492,7 @@
       "source_id": "NCT03245658",
       "paper_id": "NCT03245658",
       "source_type": "registry",
-      "target_text": "The Effect of Cannabis in Pancreatic Cancer | Primary outcomes: Energy and protein intake",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1381,18 +1500,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "ad17861cea6ccb1371e2d97cbcd236ca33628e9270e2fb304cf4828579b8fd2e"
+    "provenance_sha256": "7da240db5bfd69fd52ab097bde671a4a9545ef0659fb82c0d571c9032756ed4d"
   },
   {
     "nct_id": "NCT03246113",
+    "study_group_id": "NCT03246113",
     "brief_title": "Tolerability of Cannabis in Patients Receiving Concurrent Chemoradiation for Glioblastoma",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "TERMINATED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Glioblastoma"
     ],
@@ -1415,8 +1540,7 @@
       "source_id": "NCT03246113",
       "paper_id": "NCT03246113",
       "source_type": "registry",
-      "target_text": "Tolerability of Cannabis in Patients Receiving Concurrent Chemoradiation for Glioblastoma | Primary outcomes: Incidence of Treatment-Emergent Adverse Events [Safety and Tolerability]",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1424,18 +1548,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "daa8f9dfb5847eb04159c097818526b0bc1b874a1cc18e71ccc28a726c87d3c6"
+    "provenance_sha256": "357856b07d704a66cf68fd48fb6eadb2acc66510792a34b535aafd3977592ed0"
   },
   {
     "nct_id": "NCT03339622",
+    "study_group_id": "NCT03339622",
     "brief_title": "Safety and Efficacy of Smoked Cannabis for Improving Quality of Life in Advanced Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "TERMINATED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Chronic Pain Due to Malignancy (Finding)"
@@ -1458,8 +1586,7 @@
       "source_id": "NCT03339622",
       "paper_id": "NCT03339622",
       "source_type": "registry",
-      "target_text": "Safety and Efficacy of Smoked Cannabis for Improving Quality of Life in Advanced Cancer Patients | Primary outcomes: improve Health Related Quality of Life (HRQoL) of patients with uncontrolled cancer pain and incurable malignancy",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1467,18 +1594,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3d464d55b2d419abab9f4f9a3583ffc1be761eec3ed0319ec0ca823f80d396f6"
+    "provenance_sha256": "519fc61113ba784555dbe1df7d6791a89be45ec9e17acb1c65eeb7264fe462a1"
   },
   {
     "nct_id": "NCT03360799",
+    "study_group_id": "NCT03360799",
     "brief_title": "Questionnaires in Assessing Attitudes About Legalization of Marijuana Use in Participants With Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Malignant Neoplasm"
     ],
@@ -1499,8 +1630,7 @@
       "source_id": "NCT03360799",
       "paper_id": "NCT03360799",
       "source_type": "registry",
-      "target_text": "Questionnaires in Assessing Attitudes About Legalization of Marijuana Use in Participants With Cancer | Primary outcomes: Positive attitude regarding the legalization of medical marijuana for medical purposes",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1508,18 +1638,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "d7420c09b9afad5eea8fbcdd14b7ae003f05264099177cc2f57e2526b54667eb"
+    "provenance_sha256": "e1d48827175c11bfd076c7e24735f0e9e0fd9faa19cacc38c876d50b3fbbc7ec"
   },
   {
     "nct_id": "NCT03431363",
+    "study_group_id": "NCT03431363",
     "brief_title": "Medical Cannabis During Chemoradiation for Head and Neck Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "head_and_neck",
+    "attributed_cohorts": [
+      "TCGA-HNSC"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Head and Neck Cancer"
     ],
@@ -1540,8 +1676,7 @@
       "source_id": "NCT03431363",
       "paper_id": "NCT03431363",
       "source_type": "registry",
-      "target_text": "Medical Cannabis During Chemoradiation for Head and Neck Cancer | Primary outcomes: Patients' adherence to registering for medically certified cannabis - Aim 1 | Patients' adherence to procuring medically certified cannabis - Aim 2 | Duration of time for patients to obtain medically certified cannabis",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1549,18 +1684,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3b1f35d50cc5a3407a1e6948d94acd13047c05afd3e330f4a553ab8bb56b2c5b"
+    "provenance_sha256": "c275eabf02d90bbd68ad84eddd921b74df09e3e1a7f64ec811c43f686b759af7"
   },
   {
     "nct_id": "NCT03522467",
+    "study_group_id": "NCT03522467",
     "brief_title": "Cannabis Oil for Pain Effectiveness",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Chronic Pain"
@@ -1582,8 +1721,7 @@
       "source_id": "NCT03522467",
       "paper_id": "NCT03522467",
       "source_type": "registry",
-      "target_text": "Cannabis Oil for Pain Effectiveness | Primary outcomes: Sustained pain response",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1591,18 +1729,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3ab714c77f448d6d8ee0fb8c3176b6261bee9d9eee6bc09f350a5c80e4b9690c"
+    "provenance_sha256": "c5ff37d012dd1a2e15a49cba8cd8b83d0c46ab7dfb893358ade2cc5b09ca992b"
   },
   {
     "nct_id": "NCT03529448",
+    "study_group_id": "NCT03529448",
     "brief_title": "TN-TC11G (THC+CBD) Combination With Temozolomide and Radiotherapy in Patients With Newly-diagnosed Glioblastoma",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Glioblastoma"
     ],
@@ -1626,8 +1770,7 @@
       "source_id": "NCT03529448",
       "paper_id": "NCT03529448",
       "source_type": "registry",
-      "target_text": "TN-TC11G (THC+CBD) Combination With Temozolomide and Radiotherapy in Patients With Newly-diagnosed Glioblastoma | Primary outcomes: THC-CBD Maximum tolerated dose | Incidence of Treatment-Emergent Adverse Events",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1635,18 +1778,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "734fd1ba7a9254b0c82492d98c87fee025754eddb01be1025d747b0018cefeeb"
+    "provenance_sha256": "a21495f59d9460a0773d8cfa617789838077303bb476a4360f097d516fba8da0"
   },
   {
     "nct_id": "NCT03564548",
+    "study_group_id": "NCT03564548",
     "brief_title": "Inhaled Cannabinoids Versus Immediate-release Oral Opioids for the Management of Breakthrough Cancer Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Breakthrough Cancer Pain"
@@ -1669,8 +1816,7 @@
       "source_id": "NCT03564548",
       "paper_id": "NCT03564548",
       "source_type": "registry",
-      "target_text": "Inhaled Cannabinoids Versus Immediate-release Oral Opioids for the Management of Breakthrough Cancer Pain | Primary outcomes: Time weighted Sum of Pain Intensity Differences from 0 to 30 minutes (SPID30).",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1678,18 +1824,27 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b3fb5e8b69509f09b09cb0f8097b9e4d583a94303b86f345a34529dd77ce80bc"
+    "provenance_sha256": "565da5468ef8325d598937bca12109620b4c927284be928bd07688e82bda69fe"
   },
   {
     "nct_id": "NCT03607643",
+    "study_group_id": "NCT03607643",
     "brief_title": "A Study of the Efficacy of Cannabidiol in Patients With Multiple Myeloma, Glioblastoma Multiforme, and GI Malignancies",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-COAD",
+      "TCGA-GBM",
+      "TCGA-LIHC",
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 4,
     "conditions": [
       "Cancer of Pancreas",
       "Cancer of Liver",
@@ -1724,8 +1879,7 @@
       "source_id": "NCT03607643",
       "paper_id": "NCT03607643",
       "source_type": "registry",
-      "target_text": "A Study of the Efficacy of Cannabidiol in Patients With Multiple Myeloma, Glioblastoma Multiforme, and GI Malignancies | Primary outcomes: Response rate",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1733,18 +1887,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6127cd74d82cdb6f93ebe53ffaead8bc808c555a5e3fa129c0479007000e6c39"
+    "provenance_sha256": "ef1a4e38feb6100b334e19fc99dbc61c485f8095a89b9573fbfb02bb6813f110"
   },
   {
     "nct_id": "NCT03617692",
+    "study_group_id": "NCT03617692",
     "brief_title": "Cannabis Use in Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Solid Tumor, Adult"
     ],
@@ -1763,8 +1921,7 @@
       "source_id": "NCT03617692",
       "paper_id": "NCT03617692",
       "source_type": "registry",
-      "target_text": "Cannabis Use in Cancer Patients | Primary outcomes: Likelihood of Accruing Participants: Feasibility of Enrollment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1772,18 +1929,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b67d2d4ccbb8c87b982243d9c98097975b1247d9f9195adcb92750afcd7fc212"
+    "provenance_sha256": "adf73b6051065cc5592ab69ac73de2bcfc38778459db0ec5d17ca50e704194b7"
   },
   {
     "nct_id": "NCT03635593",
+    "study_group_id": "NCT03635593",
     "brief_title": "Cannabis Oil for Chronic Non-Cancer Pain Treatment",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Chronic Non-cancer Pain"
     ],
@@ -1806,8 +1967,7 @@
       "source_id": "NCT03635593",
       "paper_id": "NCT03635593",
       "source_type": "registry",
-      "target_text": "Cannabis Oil for Chronic Non-Cancer Pain Treatment | Primary outcomes: Average Pain Score",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1815,18 +1975,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "fb3bb85551a9adbf617a683aabab320354e7eb3be3980a49f3c3fd43617a8a51"
+    "provenance_sha256": "c0fb8d945f8e4a11d1eea70ce6e3bfcfc58f206c4c6e2e83db601e8af568f638"
   },
   {
     "nct_id": "NCT03661892",
+    "study_group_id": "NCT03661892",
     "brief_title": "Pilot, Syndros, Decreasing Use of Opioids in Breast Cancer Subjects With Bone Mets",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Bone Metastases",
       "Breast Cancer",
@@ -1849,8 +2015,7 @@
       "source_id": "NCT03661892",
       "paper_id": "NCT03661892",
       "source_type": "registry",
-      "target_text": "Pilot, Syndros, Decreasing Use of Opioids in Breast Cancer Subjects With Bone Mets | Primary outcomes: Need for opiate pain medication",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1858,18 +2023,26 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "95a3f8ec95fcccc453fb05c2c050d92e777a000e10542f5db7406de1813dee5f"
+    "provenance_sha256": "03dcd2ab0c9b4f45eedb591e8f40286b9b14df8a2fa84e73cac637b1b156445a"
   },
   {
     "nct_id": "NCT03763851",
+    "study_group_id": "NCT03763851",
     "brief_title": "Cannabis Oil and Radiation Therapy for the Management of Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "TERMINATED",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-LUAD",
+      "TCGA-PRAD"
+    ],
+    "multi_tumor_cohort_count": 3,
     "conditions": [
       "Metastatic Prostate Cancer",
       "Lung Cancer",
@@ -1894,8 +2067,7 @@
       "source_id": "NCT03763851",
       "paper_id": "NCT03763851",
       "source_type": "registry",
-      "target_text": "Cannabis Oil and Radiation Therapy for the Management of Pain | Primary outcomes: Cancer pain intensity assessed by Pain Intensity (PI) measurement a numerical rating scale | Cancer pain quality using the Brief Pain Inventory-SF (BPI-SF)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1903,18 +2075,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8dda0866a2f113f0369e84cd96e947ecfdb6505d8c6efa7224fab06db65e3594"
+    "provenance_sha256": "0a1d72d04737ae58b20983ae7233bb63a4a9d859f0fbc7854b15a1de530c0ede"
   },
   {
     "nct_id": "NCT03886753",
+    "study_group_id": "NCT03886753",
     "brief_title": "Pharmacokinetic (PK) and Pharmacodynamics (PD) Study of Ilera Specific Products",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "TERMINATED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "ALS",
       "Autism Spectrum Disorder",
@@ -1953,8 +2129,7 @@
       "source_id": "NCT03886753",
       "paper_id": "NCT03886753",
       "source_type": "registry",
-      "target_text": "Pharmacokinetic (PK) and Pharmacodynamics (PD) Study of Ilera Specific Products | Primary outcomes: Change in symptoms",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -1962,18 +2137,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c5138a075acfd10613fa52d6562db1fa617524b948f9dfb67bc61d28dba5bbe3"
+    "provenance_sha256": "baed457c546409184649f99c54b7fff9276a21dab5cd8949ea705bd12a441e56"
   },
   {
     "nct_id": "NCT03944447",
+    "study_group_id": "NCT03944447",
     "brief_title": "Outcomes Mandate National Integration With Cannabis as Medicine",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Chronic Pain",
       "Chronic Pain Syndrome",
@@ -2029,8 +2208,7 @@
       "source_id": "NCT03944447",
       "paper_id": "NCT03944447",
       "source_type": "registry",
-      "target_text": "Outcomes Mandate National Integration With Cannabis as Medicine | Primary outcomes: Prevention of COVID-19 | Treatment of COVID-19 | Treatment of Symptoms",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2038,18 +2216,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8fceb720bad0851b6f9bbfb53590c20501d2c2ba0b473f4cc12d436dad50c0db"
+    "provenance_sha256": "557644d29e755a17c6d3d83c2dfe9d1179160afeec1a5abf20f6155bceddfdf4"
   },
   {
     "nct_id": "NCT03948074",
+    "study_group_id": "NCT03948074",
     "brief_title": "Cannabis For Cancer-Related Symptoms",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Pain",
       "Nausea",
@@ -2073,8 +2255,7 @@
       "source_id": "NCT03948074",
       "paper_id": "NCT03948074",
       "source_type": "registry",
-      "target_text": "Cannabis For Cancer-Related Symptoms | Primary outcomes: Average Patients' Global Impression of Change (PGIC) for overall cancer-related symptoms",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2082,18 +2263,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "735ede6339d1c9ca69462551b8f60bbed0b79aff1ccce32dddd8db571f755607"
+    "provenance_sha256": "9682f705ae231d459c4b342b289bf084b14ac15cfd7888b9b9ad7ece258b594b"
   },
   {
     "nct_id": "NCT03984214",
+    "study_group_id": "NCT03984214",
     "brief_title": "Efficacy and Safety of Dronabinol in the Improvement of Chemotherapy-induced and Tumor-related Symptoms in Advanced Pancreatic Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "COMPLETED",
     "tumor_group": "pancreatic_cancer",
+    "attributed_cohorts": [
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Pancreatic Cancer Non-resectable",
       "Chemotherapy-induced Nausea and Vomiting",
@@ -2117,8 +2304,7 @@
       "source_id": "NCT03984214",
       "paper_id": "NCT03984214",
       "source_type": "registry",
-      "target_text": "Efficacy and Safety of Dronabinol in the Improvement of Chemotherapy-induced and Tumor-related Symptoms in Advanced Pancreatic Cancer | Primary outcomes: Standardized area under the curve of the European Organisation for Research and Treatment of Cancer (EORTC) quality of life questionnaire (QLQ)-C30 symptom summary score over the on-treatment period.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2126,18 +2312,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2019876b9bd5f477261ec3e55b8c315f2bfcec466bd9efbe013b5a5425f5959a"
+    "provenance_sha256": "f1f8345a9e6bc2297fbf24232d8a1e2d10288e52abef5ab8bcc636d2244fcdee"
   },
   {
     "nct_id": "NCT04001010",
+    "study_group_id": "NCT04001010",
     "brief_title": "Safety and Efficacy of Inhaled Synthetic THC/CBD for Improving Physical Functioning and for Modulating Cachexia Progression in Patients With Advanced Cancer and Associated Cachexia",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cachexia_anorexia",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "SUSPENDED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use",
       "Cachexia; Cancer",
@@ -2162,8 +2352,7 @@
       "source_id": "NCT04001010",
       "paper_id": "NCT04001010",
       "source_type": "registry",
-      "target_text": "Safety and Efficacy of Inhaled Synthetic THC/CBD for Improving Physical Functioning and for Modulating Cachexia Progression in Patients With Advanced Cancer and Associated Cachexia | Primary outcomes: physical functioning related to advanced cancer will be measured using a patient self rating questionnaire. | Cachexia grade will be measured as per Weight Loss Grading System",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2171,18 +2360,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6551d49dc2c6a87c8a7f00d97bc0c1a9d43f93823ee917764b7382ae5790579a"
+    "provenance_sha256": "0515873a63bd27934ead20e16b7b828e4d41d3545a61e00b9de616c5c6c55c1e"
   },
   {
     "nct_id": "NCT04042545",
+    "study_group_id": "NCT04042545",
     "brief_title": "Safety and Efficacy of Inhaled Cannabis For the Uncontrolled Pain Relief in Patients With Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer Pain",
       "Quality of Life",
@@ -2207,8 +2400,7 @@
       "source_id": "NCT04042545",
       "paper_id": "NCT04042545",
       "source_type": "registry",
-      "target_text": "Safety and Efficacy of Inhaled Cannabis For the Uncontrolled Pain Relief in Patients With Advanced Cancer | Primary outcomes: Uncontrolled cancer pain will be measured using a patient self-administered questionnaire.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2216,18 +2408,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "36a1ad96d6e03e3a5c41fad348a9fe613074b75b7f609cfc836b0bb4940e1614"
+    "provenance_sha256": "8630a749b7d9bd04603ed6a7dde4f500ebe421b65adb3bbe93a23bfd0b110c81"
   },
   {
     "nct_id": "NCT04106336",
+    "study_group_id": "NCT04106336",
     "brief_title": "Cortical Excitability and Role of rTMS in Cannabis Use Disorder",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "UNKNOWN",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Moderate"
     ],
@@ -2248,8 +2444,7 @@
       "source_id": "NCT04106336",
       "paper_id": "NCT04106336",
       "source_type": "registry",
-      "target_text": "Cortical Excitability and Role of rTMS in Cannabis Use Disorder | Primary outcomes: Determination of role of rTMS for reducing cannabis craving",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2257,18 +2452,26 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3b8cac37119fe7f61e4fc685f3b46b36ddc798506bc21bcc4bf0a83dfafecd26"
+    "provenance_sha256": "4edafb2fb2b73df82a30a7a4ae7c35827ae15dc5692daf89e2fe1c0bac3fc3f8"
   },
   {
     "nct_id": "NCT04155008",
+    "study_group_id": "NCT04155008",
     "brief_title": "Nutrition and Pharmacological Algorithm for Oncology Patients Study",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cachexia_anorexia",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE4",
     "overall_status": "TERMINATED",
     "tumor_group": "pancreatic_cancer",
+    "attributed_cohorts": [
+      "TCGA-HNSC",
+      "TCGA-LUAD",
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 3,
     "conditions": [
       "Oncologic Complications",
       "Quality of Life",
@@ -2297,8 +2500,7 @@
       "source_id": "NCT04155008",
       "paper_id": "NCT04155008",
       "source_type": "registry",
-      "target_text": "Nutrition and Pharmacological Algorithm for Oncology Patients Study | Primary outcomes: Quality of Life Assessment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2306,18 +2508,27 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4fbf10ec1eb5bbb4a3e4601754ca61128867a18e01ea11b19e8be390909a6efb"
+    "provenance_sha256": "9e5ea3534d18b27436f01d8e551e1e01b9b4fe59dd5949f13ce2cdc4df029b2e"
   },
   {
     "nct_id": "NCT04398446",
+    "study_group_id": "NCT04398446",
     "brief_title": "Effect of Hemp-CBD on Patients With CIPN",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-COAD",
+      "TCGA-OV",
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 4,
     "conditions": [
       "Chemotherapy-induced Peripheral Neuropathy",
       "Colorectal Cancer Stage II",
@@ -2349,8 +2560,7 @@
       "source_id": "NCT04398446",
       "paper_id": "NCT04398446",
       "source_type": "registry",
-      "target_text": "Effect of Hemp-CBD on Patients With CIPN | Primary outcomes: Change in pressure/touch sensation during intervention and at follow-up | Change in pain sensation during intervention and at follow-up | Change in vibration sensation during intervention and at follow-up | Change in quality of life | Chang",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2358,18 +2568,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "21081c59a7f224d2d517447d59925f64aea2b560a321d993de4d3ab07a63e66a"
+    "provenance_sha256": "6c46f79e16a127ead58a6b5b74757e8c24daac9b261e52b8a920c0721f6aa58a"
   },
   {
     "nct_id": "NCT04428203",
+    "study_group_id": "NCT04428203",
     "brief_title": "Epidiolex (CBD) in Patients With Biochemically Recurrent Prostate Cancer",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "prostate_cancer",
+    "attributed_cohorts": [
+      "TCGA-PRAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Prostate Cancer Recurrent",
       "Prostate Cancer",
@@ -2394,8 +2610,7 @@
       "source_id": "NCT04428203",
       "paper_id": "NCT04428203",
       "source_type": "registry",
-      "target_text": "Epidiolex (CBD) in Patients With Biochemically Recurrent Prostate Cancer | Primary outcomes: Number of Participants With Dose-limiting Toxicities (Treatment-related Adverse Events) as Assessed by the CTCAE v5.0",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2403,18 +2618,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "faff55d06b5531ebd55966c3f401d765ddc31dd1aa8c25f089d1e91bb19b31cb"
+    "provenance_sha256": "31fa5033fc85aec85ee804a7a776bb951d5498e24048355022bb8b547ec5e2d3"
   },
   {
     "nct_id": "NCT04447846",
+    "study_group_id": "NCT04447846",
     "brief_title": "Novel Cognitive Treatment Targets for Epidiolex in Sturge- Weber Syndrome",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Sturge-Weber Syndrome"
     ],
@@ -2435,8 +2654,7 @@
       "source_id": "NCT04447846",
       "paper_id": "NCT04447846",
       "source_type": "registry",
-      "target_text": "Novel Cognitive Treatment Targets for Epidiolex in Sturge- Weber Syndrome | Primary outcomes: List Sorting Working Memory Test",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2444,18 +2662,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "1c3b4743a45775e39ca6fec52c87b2b79e123ea3058eac12ba3de1fcd29432cd"
+    "provenance_sha256": "8b5dc11b47ee269ffb633e916f48897e506a4a046f8cfd55c80b6b97ed7b31df"
   },
   {
     "nct_id": "NCT04482244",
+    "study_group_id": "NCT04482244",
     "brief_title": "RCT of CBD for Anxiety in Advanced Breast Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Advanced Breast Cancer",
       "Anxiety",
@@ -2479,8 +2703,7 @@
       "source_id": "NCT04482244",
       "paper_id": "NCT04482244",
       "source_type": "registry",
-      "target_text": "RCT of CBD for Anxiety in Advanced Breast Cancer | Primary outcomes: Change in Anxiety Score-Visual Analog Mood Scale (VAMs) Anxiety Subscale",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2488,18 +2711,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f2b8542e6d8de1e82ceb90f2cda4987eb540a6e79fcdb100d988e5284868523e"
+    "provenance_sha256": "e0107b03785619a38d395176994301c5e82ce0228f1197332215f25dd2479975"
   },
   {
     "nct_id": "NCT04485104",
+    "study_group_id": "NCT04485104",
     "brief_title": "Assessment of Adjunctive Cannabidiol Oral Solution (GWP42003-P) in Children With Tuberous Sclerosis Complex (TSC), Dravet Syndrome (DS), or Lennox-Gastaut Syndrome (LGS) Who Experience Inadequately-controlled Seizures",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cachexia_anorexia",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "TERMINATED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Seizure in Participants With Tuberous Sclerosis Complex",
       "Seizure in Participants With Dravet Syndrome",
@@ -2526,8 +2753,7 @@
       "source_id": "NCT04485104",
       "paper_id": "NCT04485104",
       "source_type": "registry",
-      "target_text": "Assessment of Adjunctive Cannabidiol Oral Solution (GWP42003-P) in Children With Tuberous Sclerosis Complex (TSC), Dravet Syndrome (DS), or Lennox-Gastaut Syndrome (LGS) Who Experience Inadequately-controlled Seizures | Primary outcomes: Number of Participants With Treatment-Emergent Adverse Events (TEAEs) | Mean Change From Baseline in Blood Pressure | Mean Change From Baseline in Pulse Rate | Mean Change From Baseline in Respiratory Rate | Mean Change From Baseline in Bod",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2535,18 +2761,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "7f67a7ede125a45092a128a6bb78912b2677d5a0eb4b2edda1c8b8287114af33"
+    "provenance_sha256": "66771b52ccce8f10e556e1ee9de65ab3df81dd78ca26479205fd33c70e863976"
   },
   {
     "nct_id": "NCT04567394",
+    "study_group_id": "NCT04567394",
     "brief_title": "Cannabis Use Disorder Treatment Study",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Mild",
       "Cannabis Use Disorder, Moderate",
@@ -2570,8 +2800,7 @@
       "source_id": "NCT04567394",
       "paper_id": "NCT04567394",
       "source_type": "registry",
-      "target_text": "Cannabis Use Disorder Treatment Study | Primary outcomes: Change from Baseline in Tetrahydrocannabinol (Delta-9-THC-COOH) levels | Change in Past 30-Day Cannabis Use",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2579,18 +2808,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b076998c4691e9188d36bb6508d8e1b711851cba19a97acd5ed786a86d85bec1"
+    "provenance_sha256": "9507a62b0f48a1afae81eb7be5b1a2e5a8e32db91a2df5c541ac8cb7f9c134d6"
   },
   {
     "nct_id": "NCT04585841",
+    "study_group_id": "NCT04585841",
     "brief_title": "The Effect of Cannabidiol on Lean Body Mass in Patients Receiving Chemotherapy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Lean Body Mass",
       "Cannabis",
@@ -2617,8 +2850,7 @@
       "source_id": "NCT04585841",
       "paper_id": "NCT04585841",
       "source_type": "registry",
-      "target_text": "The Effect of Cannabidiol on Lean Body Mass in Patients Receiving Chemotherapy | Primary outcomes: Number of patients with change in lean body mass from baseline.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2626,18 +2858,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "681b57d18e5f9958f2c903adac6a11c8c4f6c2a013af746a3f8505384d8da7b7"
+    "provenance_sha256": "772475962530a5604210a9e42f7c68952d65c095e1942f1a89f2169d14ebf5f4"
   },
   {
     "nct_id": "NCT04754399",
+    "study_group_id": "NCT04754399",
     "brief_title": "Cannabidiol (CBD) for Treatment of Aromatase Inhibitor-Associated Arthralgias",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Arthralgia",
       "Breast Cancer"
@@ -2659,8 +2897,7 @@
       "source_id": "NCT04754399",
       "paper_id": "NCT04754399",
       "source_type": "registry",
-      "target_text": "Cannabidiol (CBD) for Treatment of Aromatase Inhibitor-Associated Arthralgias | Primary outcomes: Absolute Change in Brief Pain Inventory (BPI) Worst Pain From Baseline to Week 15",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2668,18 +2905,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "283ca31ca97e7da9df93f2b4ad111864ef5008e0e2dbb49b5656617e07052050"
+    "provenance_sha256": "f69e2b0734555d3e7a6967ac132099bfe6294879b7d5cf86c3845906b0c42e81"
   },
   {
     "nct_id": "NCT04808531",
+    "study_group_id": "NCT04808531",
     "brief_title": "NanaBis\u2122 an Oro-buccal Administered delta9-Tetrahydrocannabinol (d9-THC) & Cannabidiol (CBD) Medicine for the Management of Bone Pain From Metastatic Cancers",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer Related Pain"
     ],
@@ -2704,8 +2945,7 @@
       "source_id": "NCT04808531",
       "paper_id": "NCT04808531",
       "source_type": "registry",
-      "target_text": "NanaBis\u2122 an Oro-buccal Administered delta9-Tetrahydrocannabinol (d9-THC) & Cannabidiol (CBD) Medicine for the Management of Bone Pain From Metastatic Cancers | Primary outcomes: Significant changes in responders with NanaBis\u2122 spray over placebo (p<0.05)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2713,18 +2953,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "06cbc00b73d87723cf5319a1b5bfee39dc818bb2e5042bd9facb464f8f75d9e9"
+    "provenance_sha256": "6d5913542937b5e840257d0574edee4b1e5efef7215a9fe4cfc721b800353f2f"
   },
   {
     "nct_id": "NCT04827992",
+    "study_group_id": "NCT04827992",
     "brief_title": "Evaluation of Medical Cannabis and Prescription Opioid Taper Support for Reduction of Pain and Opioid Dose in Patients With Chronic Non-Cancer Pain",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Opioid Use",
       "Pain",
@@ -2749,8 +2993,7 @@
       "source_id": "NCT04827992",
       "paper_id": "NCT04827992",
       "source_type": "registry",
-      "target_text": "Evaluation of Medical Cannabis and Prescription Opioid Taper Support for Reduction of Pain and Opioid Dose in Patients With Chronic Non-Cancer Pain | Primary outcomes: Mean Difference in Prescription Monitoring Program Verified Opioid Dose at Baseline and Week 24 | Mean Difference in Pain, Enjoyment, General Activity (PEG) Scale Summed Score Over Post-baseline to Week 24 Interval",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2758,18 +3001,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "42c50fac7c8eecee32776f12fa61d9d95d91c091575befc652d21cd5aefeea2e"
+    "provenance_sha256": "8ea01a7c60887c1cf7ba7fecc790c8d29b8ded8aa80eba5de0f44f53c68fa584"
   },
   {
     "nct_id": "NCT04875286",
+    "study_group_id": "NCT04875286",
     "brief_title": "Patient Reported Symptom Control With THC or CBD Use",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer-Associated Pain",
       "Hematopoietic and Lymphoid Cell Neoplasm",
@@ -2793,8 +3040,7 @@
       "source_id": "NCT04875286",
       "paper_id": "NCT04875286",
       "source_type": "registry",
-      "target_text": "Patient Reported Symptom Control With THC or CBD Use | Primary outcomes: Proportion of patients who prefer opioids with THC-marijuana and/or opioids with cannabidiol (CBD) to opioids alone for their cancer pain relief",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2802,18 +3048,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4662281c0909b6256fce77aff560a353b20611c71662522115d340bbe396214e"
+    "provenance_sha256": "34de655fb56fdac34f326846be3b0665aecf300852e7b9d61c0fa09ba6f2eb91"
   },
   {
     "nct_id": "NCT04923230",
+    "study_group_id": "NCT04923230",
     "brief_title": "Pilot Test of Parent-Focused Cannabis-Related Actions and Practices Intervention for Adolescent Marijuana Abuse",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Mild",
       "Cannabis Use Disorder, Moderate"
@@ -2836,8 +3086,7 @@
       "source_id": "NCT04923230",
       "paper_id": "NCT04923230",
       "source_type": "registry",
-      "target_text": "Pilot Test of Parent-Focused Cannabis-Related Actions and Practices Intervention for Adolescent Marijuana Abuse | Primary outcomes: Adolescent Marijuana Use-Adolescent Report | Perceptions of Harmfulness of Marijuana Use Adolescent Report (PMHU-A)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2845,18 +3094,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2f68a71b91b5b624cd2b1b5582082bfa54df299331c78b9b28aa59427b9d8b90"
+    "provenance_sha256": "25cbf52e0fd416e9c0ed576a8570ecfa206ecd7875cedf0aa32f505a92a60d5d"
   },
   {
     "nct_id": "NCT04964739",
+    "study_group_id": "NCT04964739",
     "brief_title": "Gender/Sex & CUD Remission",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Mild",
       "Cannabis Use Disorder, Moderate",
@@ -2883,8 +3136,7 @@
       "source_id": "NCT04964739",
       "paper_id": "NCT04964739",
       "source_type": "registry",
-      "target_text": "Gender/Sex & CUD Remission | Primary outcomes: Proportion of Participants in Remission | Proportion of Participants in Remission | Proportion of Participants in Remission | Proportion of Participants in Remission | Proportion of Participants in Remission | Reduction in Cannabis Use Days",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2892,18 +3144,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "080a5806afb8cf292b2cc8592b6f7cbaf8e2599feb20043e25c98cc3f1c00afa"
+    "provenance_sha256": "cfbbda7140148c739b9326f374b47900fbadaee920f1a2751b0a65c2620e516b"
   },
   {
     "nct_id": "NCT04988490",
+    "study_group_id": "NCT04988490",
     "brief_title": "Quantification of Cannabinoids and Comparison to Post-Surgical Pain Medication Requirements and Surgical Outcomes",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Post-Surgical Pain",
       "Post-Surgical Complication",
@@ -2927,8 +3183,7 @@
       "source_id": "NCT04988490",
       "paper_id": "NCT04988490",
       "source_type": "registry",
-      "target_text": "Quantification of Cannabinoids and Comparison to Post-Surgical Pain Medication Requirements and Surgical Outcomes | Primary outcomes: Postoperative opioid consumption | Correlation of postoperative opioid consumption | Correlation of postoperative complications",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2936,18 +3191,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "23882919791c93dedfc5d9739e938a89d79fa0f5fa76caf8ee1fb305355864dd"
+    "provenance_sha256": "fd6133cd9f87c073aca0f0b65cc67326e71bbe67f0b56f97cb716f1ff29ae57f"
   },
   {
     "nct_id": "NCT05016349",
+    "study_group_id": "NCT05016349",
     "brief_title": "Investigating the Potential Role of a Novel Quadrate Combination Therapy Mifepristone(Antiprogestrone), Tamoxifen, Retinoic Acid and Cannabidiol ( Selective Cyp 26 Inhibitor) for Treating Early Breast Cancer.",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "UNKNOWN",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Breast Cancer Female"
     ],
@@ -2975,8 +3236,7 @@
       "source_id": "NCT05016349",
       "paper_id": "NCT05016349",
       "source_type": "registry",
-      "target_text": "Investigating the Potential Role of a Novel Quadrate Combination Therapy Mifepristone(Antiprogestrone), Tamoxifen, Retinoic Acid and Cannabidiol ( Selective Cyp 26 Inhibitor) for Treating Early Breast Cancer. | Primary outcomes: Cytokeratin 5 (CK5)-expression | To evaluate and compare the pathological complete response (pCR) rates",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -2984,18 +3244,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "a6fdac5fd49a9cc48d8f836f00264be5ace3efd491011eb9104a9ccc35fc5167"
+    "provenance_sha256": "0163684f1f016ab6a593e9a08b89e3f17d53ddfd6ab22707bc5e9e2641a9ee3c"
   },
   {
     "nct_id": "NCT05044819",
+    "study_group_id": "NCT05044819",
     "brief_title": "Assessment of Potential for Chronic Liver Injury in Participants Treated With Epidiolex (Cannabidiol) Oral Solution",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE4",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Lennox Gastaut Syndrome",
       "Dravet Syndrome",
@@ -3018,8 +3282,7 @@
       "source_id": "NCT05044819",
       "paper_id": "NCT05044819",
       "source_type": "registry",
-      "target_text": "Assessment of Potential for Chronic Liver Injury in Participants Treated With Epidiolex (Cannabidiol) Oral Solution | Primary outcomes: Number of Participants With Liver Fibrosis and Evaluable Fibrotic Changes as Determined and Assessed by an Independent Adjudication Committee",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3027,18 +3290,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "54078e6d40d4d0e5a93ed3f5f4d679274a14fbf2ba7fc38692b2e282700b584d"
+    "provenance_sha256": "9b77930a4ab541be2e30a1ddb1e29ae558b11e1e43dfc95e80d249f30d8b6d82"
   },
   {
     "nct_id": "NCT05064319",
+    "study_group_id": "NCT05064319",
     "brief_title": "Gabapentin for Restoring GABA/Glutamate Homeostasis in Co-occurring Bipolar and Cannabis Use Disorders",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Bipolar Disorder",
       "Cannabis Use",
@@ -3067,8 +3334,7 @@
       "source_id": "NCT05064319",
       "paper_id": "NCT05064319",
       "source_type": "registry",
-      "target_text": "Gabapentin for Restoring GABA/Glutamate Homeostasis in Co-occurring Bipolar and Cannabis Use Disorders | Primary outcomes: Change in prefrontal GABA concentrations through Proton Magnetic Resonance Spectroscopy",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3076,18 +3342,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "5627f5d06a50f3668f2d4ea9709efc84858a2a9dda759231873b50d9b64ca166"
+    "provenance_sha256": "421ff44eea216d99b18c828abe93511fb155a8572b9098e16b97f5e37841fbb5"
   },
   {
     "nct_id": "NCT05119244",
+    "study_group_id": "NCT05119244",
     "brief_title": "Environment and Lung Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "epidemiology_or_exposure_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "lung_cancer",
+    "attributed_cohorts": [
+      "TCGA-LUAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Cannabis Use"
     ],
@@ -3108,8 +3380,7 @@
       "source_id": "NCT05119244",
       "paper_id": "NCT05119244",
       "source_type": "registry",
-      "target_text": "Environment and Lung Cancer | Primary outcomes: percentage of patients who are active or not active cannabis smokers (at least 10 joints per for at least one year).",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3117,18 +3388,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "76c62f1cd575dee9c704b149ac381ee33d0d8e5faae2f321b306ee54d9db2cf3"
+    "provenance_sha256": "96fc0c9be0f84c4c38b2ff5fe90280823dd4079e0cb788d8c2221416788f974e"
   },
   {
     "nct_id": "NCT05132842",
+    "study_group_id": "NCT05132842",
     "brief_title": "Cannabis Use Patterns Among Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Hematopoietic and Lymphoid Cell Neoplasm",
       "Malignant Solid Neoplasm"
@@ -3150,8 +3425,7 @@
       "source_id": "NCT05132842",
       "paper_id": "NCT05132842",
       "source_type": "registry",
-      "target_text": "Cannabis Use Patterns Among Cancer Patients | Primary outcomes: Survey data analysis",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3159,18 +3433,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "10565a09efa314be6f1e01ce5b09ab4bfb2cad046a9479f80e2dc01d7a99b3fe"
+    "provenance_sha256": "ed9a902aca0a8217c3c6911082ccfee181c7d61ae1ae06e94c1f37349a24356c"
   },
   {
     "nct_id": "NCT05210660",
+    "study_group_id": "NCT05210660",
     "brief_title": "Medical Cannabis Against Chronic Musculoskeletal Pain: a Mixed Methods Study.",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "UNKNOWN",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Musculoskeletal Pain",
       "Cannabis Use"
@@ -3191,8 +3469,7 @@
       "source_id": "NCT05210660",
       "paper_id": "NCT05210660",
       "source_type": "registry",
-      "target_text": "Medical Cannabis Against Chronic Musculoskeletal Pain: a Mixed Methods Study. | Primary outcomes: Use of any medical cannabis (MC) against chronic musculoskeletal pain (CMP) | Authorization of any MC against CMP by a physician",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3200,18 +3477,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "0db41b986e824475908c2625faaf6c70d79b1435f6f818a0f87e16e81af87526"
+    "provenance_sha256": "0b6c8a84f1637a026208ea1fa3ab75f210cc96f74744461f3d428f29b650700d"
   },
   {
     "nct_id": "NCT05272865",
+    "study_group_id": "NCT05272865",
     "brief_title": "Pharmacokinetic and Pharmacodynamic Evaluation of Formulations of \u03949-THC",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cinv_nausea_vomiting",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "UNKNOWN",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Nausea Post Chemotherapy",
       "Vomiting",
@@ -3239,8 +3520,7 @@
       "source_id": "NCT05272865",
       "paper_id": "NCT05272865",
       "source_type": "registry",
-      "target_text": "Pharmacokinetic and Pharmacodynamic Evaluation of Formulations of \u03949-THC | Primary outcomes: Pharmacokinetic assessment profile of THC formulations | Pharmacodynamic assessment profile of THC formulations: BPI | Pharmacodynamic assessment profile of THC formulations: DEQ | No significant nausea in terms of the proportion of subject",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3248,18 +3528,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "a5ceafd8abbe512161d39ad2141a8840c91f8e66de4a0aaa88fca85a859d18f8"
+    "provenance_sha256": "4723dae2d89a9265061131d9e74ebd1d742724b2421cb02d5767d1f8f719fb97"
   },
   {
     "nct_id": "NCT05388058",
+    "study_group_id": "NCT05388058",
     "brief_title": "Topical Cannabidiol for the Treatment of Chemotherapy-Induced Peripheral Neuropathy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Chemotherapy-Induced Peripheral Neuropathy",
       "Malignant Solid Neoplasm"
@@ -3284,8 +3568,7 @@
       "source_id": "NCT05388058",
       "paper_id": "NCT05388058",
       "source_type": "registry",
-      "target_text": "Topical Cannabidiol for the Treatment of Chemotherapy-Induced Peripheral Neuropathy | Primary outcomes: Change in Chemotherapy-induced Peripheral Neuropathy (CIPN) From Baseline",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3293,18 +3576,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c8c681c714ad4d218fd9acb83ff0f478315642dd368a0aeedd5d69f39d1b2f21"
+    "provenance_sha256": "327dc931207c2d431d26f9a2ab45f1892c2cc16dcbc3ab8ac7c544ce400aacc4"
   },
   {
     "nct_id": "NCT05407298",
+    "study_group_id": "NCT05407298",
     "brief_title": "The Use of Cannabidiol in Cancer Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cannabis_use_prevalence_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -3325,8 +3612,7 @@
       "source_id": "NCT05407298",
       "paper_id": "NCT05407298",
       "source_type": "registry",
-      "target_text": "The Use of Cannabidiol in Cancer Patients | Primary outcomes: Prevalence of CBD consummation among patients receiving anticancer treatment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3334,18 +3620,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f3e73705718266966604ec8f3705ce7c5c0b1892ee5c89fe4a41c47b1dc4f657"
+    "provenance_sha256": "f4834ec0315476ac7927c6a05258356a19fb9bedfb60cd6bd7358661fb718762"
   },
   {
     "nct_id": "NCT05485831",
+    "study_group_id": "NCT05485831",
     "brief_title": "Epidyolex\u00ae in Lennox Gastaut, Dravet Syndrome and Tuberous Sclerosis Complex: an Observational Study in ITALY",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Lennox Gastaut Syndrome",
       "Dravet Syndrome",
@@ -3368,8 +3658,7 @@
       "source_id": "NCT05485831",
       "paper_id": "NCT05485831",
       "source_type": "registry",
-      "target_text": "Epidyolex\u00ae in Lennox Gastaut, Dravet Syndrome and Tuberous Sclerosis Complex: an Observational Study in ITALY | Primary outcomes: Number of Participants Remaining on Therapy from Enrollment",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3377,18 +3666,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "1e4b958e69980e891bd208f536d72e5b687ba466ecd44c20aae7633ba890fdff"
+    "provenance_sha256": "89dad2d46e89fe063ce8126bcd5a1ef81e34f7be010e9f839d5f890c52f1e96b"
   },
   {
     "nct_id": "NCT05520294",
+    "study_group_id": "NCT05520294",
     "brief_title": "Evaluating the Effects of Cannabis Use and Circulating Cannabinoids on Tumor Infiltrating Lymphocytes in Malignant Melanoma",
     "trial_intent": "supportive_care",
     "intent_subcategory": "ici_interaction_observational_or_avoidance",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": true,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "UNKNOWN",
     "tumor_group": "melanoma",
+    "attributed_cohorts": [
+      "TCGA-SKCM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Melanoma"
     ],
@@ -3410,8 +3705,7 @@
       "source_id": "NCT05520294",
       "paper_id": "NCT05520294",
       "source_type": "registry",
-      "target_text": "Evaluating the Effects of Cannabis Use and Circulating Cannabinoids on Tumor Infiltrating Lymphocytes in Malignant Melanoma | Primary outcomes: Grade of TIL in melanoma biopsy | Composition of TILs within melanoma biopsy specimens",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3419,18 +3713,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "5866c496464e052cebd35e8809eff44dbc7e99bcc859706ff270d5264677e5d6"
+    "provenance_sha256": "cd34f7a09801f04f91a5603235f11de020ae0b98d1595062e7be7c4a782b28b2"
   },
   {
     "nct_id": "NCT05629702",
+    "study_group_id": "NCT05629702",
     "brief_title": "ARISTOCRAT: Blinded Trial of Temozolomide +/- Cannabinoids",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Glioblastoma",
       "Brain Tumor",
@@ -3456,8 +3756,7 @@
       "source_id": "NCT05629702",
       "paper_id": "NCT05629702",
       "source_type": "registry",
-      "target_text": "ARISTOCRAT: Blinded Trial of Temozolomide +/- Cannabinoids | Primary outcomes: Overall survival time (OS)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3465,18 +3764,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "115f9b48cb12d7bf5e449b732a00673486331141d9a84f756fb594b64afaf763"
+    "provenance_sha256": "11f9d853f0ba2b7d341182289e881edee78a122e989bb53ea03d2b31c80338d8"
   },
   {
     "nct_id": "NCT05663346",
+    "study_group_id": "NCT05663346",
     "brief_title": "Cannabis and Cancer, an Online Training for Oncology Nurses",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use",
       "Cannabis Use, Unspecified",
@@ -3502,8 +3805,7 @@
       "source_id": "NCT05663346",
       "paper_id": "NCT05663346",
       "source_type": "registry",
-      "target_text": "Cannabis and Cancer, an Online Training for Oncology Nurses | Primary outcomes: Change in self-efficacy",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3511,18 +3813,25 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "d9510a00940e3eeb7b90eb9b8fb69be86155c46e9d75316db84945da06a1819d"
+    "provenance_sha256": "6769993b0be34dfea29dfbfdbc393620ec3a2cead9de0fd97c18d537ba75186c"
   },
   {
     "nct_id": "NCT05672342",
+    "study_group_id": "NCT05672342",
     "brief_title": "Phytocannabinoids for the Treatment of Chronic Chemotherapy-Induced Peripheral Neuropathy in Breast and Colon Cancer Survivors",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "WITHDRAWN",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-COAD"
+    ],
+    "multi_tumor_cohort_count": 2,
     "conditions": [
       "Breast Carcinoma",
       "Chemotherapy-Induced Peripheral Neuropathy",
@@ -3548,8 +3857,7 @@
       "source_id": "NCT05672342",
       "paper_id": "NCT05672342",
       "source_type": "registry",
-      "target_text": "Phytocannabinoids for the Treatment of Chronic Chemotherapy-Induced Peripheral Neuropathy in Breast and Colon Cancer Survivors | Primary outcomes: Difference in Functional Assessment of Cancer Therapy/Gynecologic Oncology Group (FACT/GOG)-Neurotoxicity (Ntx) subscale scores",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3557,18 +3865,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8a89c8f1091d2ce345af142b7035f0a60f5e8188bb1eddd7fb806dfd30f21576"
+    "provenance_sha256": "ac9061ff64f16ad8f03ab942bf63472129d2ac1c421ba3b690246876715d6428"
   },
   {
     "nct_id": "NCT05753007",
+    "study_group_id": "NCT05753007",
     "brief_title": "A Clinical Trial of a Hemp-Derived, High Cannabidiol Product for Anxiety in Glioblastoma Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "TERMINATED",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Glioblastoma"
     ],
@@ -3591,8 +3905,7 @@
       "source_id": "NCT05753007",
       "paper_id": "NCT05753007",
       "source_type": "registry",
-      "target_text": "A Clinical Trial of a Hemp-Derived, High Cannabidiol Product for Anxiety in Glioblastoma Patients | Primary outcomes: Change From Baseline in Self-Reported Anxiety as Assessed by the Beck Anxiety Inventory (BAI) | Change From Baseline in Anxiety Assessed by the Overall Anxiety Severity and Impairment Scale (OASIS)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3600,18 +3913,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c2d211a7d48ec89524d3fe8379a7c6b566f4b29c35a9779f1fe19f6db7073b3a"
+    "provenance_sha256": "e7e7eea81d145fa4ee5cc0d6778e0a1e2f9b4d4c1f6e05b65fc84b01c3835232"
   },
   {
     "nct_id": "NCT05754840",
+    "study_group_id": "NCT05754840",
     "brief_title": "CANnabinoids in Pediatric ONCology",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Childhood Cancer",
       "Cancer"
@@ -3635,8 +3952,7 @@
       "source_id": "NCT05754840",
       "paper_id": "NCT05754840",
       "source_type": "registry",
-      "target_text": "CANnabinoids in Pediatric ONCology | Primary outcomes: Incidence of adverse events (Tolerability)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3644,18 +3960,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2132bb1f6a7a9f4981ed772b7b6ae3734a6c953f1ea594729d6e19d38550de62"
+    "provenance_sha256": "43e1599be46c9738b02ae7c8a4b3f8adcb80c3fccbdae39b1e9053f55e232c34"
   },
   {
     "nct_id": "NCT05836857",
+    "study_group_id": "NCT05836857",
     "brief_title": "The Use of Cannabis (Marijuana) and Cannabidiol (CBD) Among Cancer Patients: A Pilot Study",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -3677,8 +3997,7 @@
       "source_id": "NCT05836857",
       "paper_id": "NCT05836857",
       "source_type": "registry",
-      "target_text": "The Use of Cannabis (Marijuana) and Cannabidiol (CBD) Among Cancer Patients: A Pilot Study | Primary outcomes: Cannabis (Marijuana) and CBD (Cannabidiol for Cancer Pain Survey",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3686,18 +4005,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b651cd7d8f22f1b455b06a2dfff68807acde076611c6db4d2cdf01043a3da412"
+    "provenance_sha256": "dc914b9c4fd052f38db55bed19c7786cc821b335363ba454bf1b8ddf6b0a910d"
   },
   {
     "nct_id": "NCT05863910",
+    "study_group_id": "NCT05863910",
     "brief_title": "Real World Evidence on the Use of Medical Cannabis in Pediatrics",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Epilepsy",
@@ -3720,8 +4043,7 @@
       "source_id": "NCT05863910",
       "paper_id": "NCT05863910",
       "source_type": "registry",
-      "target_text": "Real World Evidence on the Use of Medical Cannabis in Pediatrics | Primary outcomes: Patterns of cannabis use (caregiver-reported)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3729,18 +4051,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "88e72d6b38befb6b74f5c4d844fafa4e5deafa8016251554c2a582d849a42396"
+    "provenance_sha256": "43aafead83304a9ac7aec64b98577c000061401a7b0e986e435b6248779a8a51"
   },
   {
     "nct_id": "NCT05864846",
+    "study_group_id": "NCT05864846",
     "brief_title": "A Study to Investigate Behavioral and Other Co-Occurring Outcomes With Epidiolex as Add-On Therapy in Participants Aged 1 to 65 Years of Age With Tuberous Sclerosis Complex",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE4",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Tuberous Sclerosis Complex Associated Neuropsychiatric Disease"
     ],
@@ -3765,8 +4091,7 @@
       "source_id": "NCT05864846",
       "paper_id": "NCT05864846",
       "source_type": "registry",
-      "target_text": "A Study to Investigate Behavioral and Other Co-Occurring Outcomes With Epidiolex as Add-On Therapy in Participants Aged 1 to 65 Years of Age With Tuberous Sclerosis Complex | Primary outcomes: Change in the most problematic behavior Numerical Rating Score (NRS) score within the TAND-SQ | Change in Tuberous Sclerosis Complex Associated Neuropsychiatric Disorders Self-report, Quantified Checklist (TAND-SQ) score | Change in Aberran",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3774,18 +4099,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6986fa5d09846843cf723f02d5a589dbeea4fc59dcb98d4059408ea42c5ab9b7"
+    "provenance_sha256": "dbd2b132e25a5727a836daf9dceebb5b66ab56d34b040a7878babf126f26cf43"
   },
   {
     "nct_id": "NCT05935891",
+    "study_group_id": "NCT05935891",
     "brief_title": "A Feasibility Study of Topical Cannabinoids for Treatment of Aromatase Inhibitor-Associated Musculoskeletal Syndrome (AIMSS) in Adults With Hormone Receptor-Positive Breast Cancer (CanAroma)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "COMPLETED",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Musculoskeletal Syndrome"
     ],
@@ -3808,8 +4139,7 @@
       "source_id": "NCT05935891",
       "paper_id": "NCT05935891",
       "source_type": "registry",
-      "target_text": "A Feasibility Study of Topical Cannabinoids for Treatment of Aromatase Inhibitor-Associated Musculoskeletal Syndrome (AIMSS) in Adults With Hormone Receptor-Positive Breast Cancer (CanAroma) | Primary outcomes: subject recruitment rate | subject retention rate",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3817,18 +4147,25 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "84a8cf9a6ea019a70cc29f6e61ccc15eb55b72609646b13c3259020320a5bb63"
+    "provenance_sha256": "272f43b1c8808997a07ae3ec2ad62e946f0145dc8607cab79d6478dab380ecd5"
   },
   {
     "nct_id": "NCT05969314",
+    "study_group_id": "NCT05969314",
     "brief_title": "To Check Safety of Ayurvedic Oral Cannabis in Breast and Head and Neck Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-HNSC"
+    ],
+    "multi_tumor_cohort_count": 2,
     "conditions": [
       "Breast Cancer",
       "Oral Cancer"
@@ -3850,8 +4187,7 @@
       "source_id": "NCT05969314",
       "paper_id": "NCT05969314",
       "source_type": "registry",
-      "target_text": "To Check Safety of Ayurvedic Oral Cannabis in Breast and Head and Neck Cancer | Primary outcomes: To establish safe dose of oral cannabis preparation",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3859,18 +4195,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "5406c7d9a530d89361a3ba5e173d43b7d81a6d9154501e03d3664b7aad51d211"
+    "provenance_sha256": "a05cf3f2dbe42cbad0743f9ea242a298f921592853066aee662f1aedc60826d5"
   },
   {
     "nct_id": "NCT06037681",
+    "study_group_id": "NCT06037681",
     "brief_title": "Cannabis Use and Outcomes in Black and White Patients With Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -3891,8 +4231,7 @@
       "source_id": "NCT06037681",
       "paper_id": "NCT06037681",
       "source_type": "registry",
-      "target_text": "Cannabis Use and Outcomes in Black and White Patients With Cancer | Primary outcomes: Change from baseline of Cannabis use | Cannabis use and patient reported outcomes and opioid use | Cannabis use moderate the associations between race and pain",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3900,18 +4239,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "fb24515de05288db4c6c54278ec1fbdf172b464094e8fd21ffa84d137f5a5fbc"
+    "provenance_sha256": "2fbbd13bd027bd6038cce4b62ba45a03129a4da130416299759c5266c3dfc4d8"
   },
   {
     "nct_id": "NCT06097533",
+    "study_group_id": "NCT06097533",
     "brief_title": "Improvement of Quality of Life by Cannabinoids in Oncologic Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "TERMINATED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Medical Oncology",
       "Palliative Care",
@@ -3935,8 +4278,7 @@
       "source_id": "NCT06097533",
       "paper_id": "NCT06097533",
       "source_type": "registry",
-      "target_text": "Improvement of Quality of Life by Cannabinoids in Oncologic Patients | Primary outcomes: ESAS-TSDS score",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3944,18 +4286,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f4de5218b55d03b4dbd92106d20d0f1acfbea6e55e492b37f9f7cb4e7296f5be"
+    "provenance_sha256": "aba861e27b4b6ecd0cf27de1265573c6f8e726dc578d70674e32cab062924477"
   },
   {
     "nct_id": "NCT06148038",
+    "study_group_id": "NCT06148038",
     "brief_title": "CBD for Breast Cancer Primary Tumors",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Breast Cancer"
     ],
@@ -3978,8 +4326,7 @@
       "source_id": "NCT06148038",
       "paper_id": "NCT06148038",
       "source_type": "registry",
-      "target_text": "CBD for Breast Cancer Primary Tumors | Primary outcomes: CBD and cell proliferation | CBD and apoptosis",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -3987,18 +4334,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "62cfa2decb135504d6527a150fca525b0ed78ae9a4432b0a9c46680463dfa9fb"
+    "provenance_sha256": "a1795e37243f0b270f5e7ea2c6b18cf097b8c29d2b6a577ce040df4e661f1134"
   },
   {
     "nct_id": "NCT06206941",
+    "study_group_id": "NCT06206941",
     "brief_title": "IMmunotherapy: Prospective Assessment of Cannabis Treatment in Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": true,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -4021,8 +4372,7 @@
       "source_id": "NCT06206941",
       "paper_id": "NCT06206941",
       "source_type": "registry",
-      "target_text": "IMmunotherapy: Prospective Assessment of Cannabis Treatment in Cancer | Primary outcomes: Patient Reported Outcomes Measurement Information System: Pain interference | Patient Reported Outcomes Measurement Information System: Sleep | Patient Reported Outcomes Measurement Information System:Anxiety | Adverse reaction of Cannabis ",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4030,18 +4380,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8fbcd094c0ddb961197a556e5fe100c09bd962ace943e4d41dbeeda6afbcd7e2"
+    "provenance_sha256": "820aca8eb66909771961c6d54919e72b3100803ecdf711ebd6795cbfa14dcb39"
   },
   {
     "nct_id": "NCT06225232",
+    "study_group_id": "NCT06225232",
     "brief_title": "Psilocybin in the Treatment of Cannabis Use Disorder: A-Proof-of-Concept Study",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Moderate",
       "Cannabis Use Disorder, Severe"
@@ -4064,8 +4418,7 @@
       "source_id": "NCT06225232",
       "paper_id": "NCT06225232",
       "source_type": "registry",
-      "target_text": "Psilocybin in the Treatment of Cannabis Use Disorder: A-Proof-of-Concept Study | Primary outcomes: Incidence of spontaneously reported adverse events and serious adverse events from baseline to the nine-week endpoint | Percent of recruited participants who discontinue or are lost to follow up before completing the 9-ween treatment protoc",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4073,18 +4426,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "1af9f956d0524423ed725ad79cd037a09f81e07a2bbcf82a64b4e0b4a708e028"
+    "provenance_sha256": "88c269142ad259876797fece15e6747e68c4fbb723da9c53f8956684ad652f81"
   },
   {
     "nct_id": "NCT06266611",
+    "study_group_id": "NCT06266611",
     "brief_title": "Cannabis for Palliative Care in Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Sleep",
       "Anxiety",
@@ -4114,8 +4471,7 @@
       "source_id": "NCT06266611",
       "paper_id": "NCT06266611",
       "source_type": "registry",
-      "target_text": "Cannabis for Palliative Care in Cancer | Primary outcomes: Pain Interference | Pain Intensity | Pain Inventory | Sleep Disturbance | Sleep-Related Impairment | Depression/Anxiety | Fatigue | Health Related Quality of Life | FACT-Cog Cognitive Function | Stroop Task Test of Cognitive Function | DSST",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4123,18 +4479,26 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "ae3d918563fb4d40a65e854d516b1e1839d8365f784f62d9ac3059ad003019d4"
+    "provenance_sha256": "1d760f27e491a009df1186880768caa8b07dbc7a6a46fa8550ceebf49205d10f"
   },
   {
     "nct_id": "NCT06418204",
+    "study_group_id": "NCT06418204",
     "brief_title": "Assessing Benefits and Harms of Cannabis/Cannabinoid Use Among Cancer Patients Treated in Community Oncology Clinics",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-COAD",
+      "TCGA-SKCM"
+    ],
+    "multi_tumor_cohort_count": 3,
     "conditions": [
       "Breast Carcinoma",
       "Colorectal Carcinoma",
@@ -4159,8 +4523,7 @@
       "source_id": "NCT06418204",
       "paper_id": "NCT06418204",
       "source_type": "registry",
-      "target_text": "Assessing Benefits and Harms of Cannabis/Cannabinoid Use Among Cancer Patients Treated in Community Oncology Clinics | Primary outcomes: Cancer-related symptoms",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4168,18 +4531,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "ee0d844007702356ba96152e16a921ab5208e636ca1033636c071b5977d03183"
+    "provenance_sha256": "65383d224898ab57e269885cb1240868ca45aae52fa368819e4eb1b95b54d660"
   },
   {
     "nct_id": "NCT06518434",
+    "study_group_id": "NCT06518434",
     "brief_title": "A Pilot Study on the Effect of Cannabis Oil in Untreatable Liver Cancer Patients",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "hepatocellular_carcinoma",
+    "attributed_cohorts": [
+      "TCGA-LIHC"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Hepatocellular Carcinoma",
       "Cannabis"
@@ -4201,8 +4570,7 @@
       "source_id": "NCT06518434",
       "paper_id": "NCT06518434",
       "source_type": "registry",
-      "target_text": "A Pilot Study on the Effect of Cannabis Oil in Untreatable Liver Cancer Patients | Primary outcomes: Tumor size",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4210,18 +4578,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4cf56d36f4825ec798ab2682362119a6b2d1d7c9992c733169394dec0eac3132"
+    "provenance_sha256": "ad8fba83896e73be5553586967190a937202102dc8d017d8bf85425f3db6a510"
   },
   {
     "nct_id": "NCT06533657",
+    "study_group_id": "NCT06533657",
     "brief_title": "Unique Treatment of Oncology Pain in Advanced Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "COMPLETED",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer Pain"
     ],
@@ -4246,8 +4618,7 @@
       "source_id": "NCT06533657",
       "paper_id": "NCT06533657",
       "source_type": "registry",
-      "target_text": "Unique Treatment of Oncology Pain in Advanced Cancer | Primary outcomes: Number of Participants That Reach the Stable Dose during Dose Titration | Change in Average Pain Scores from Baseline to Investigational Product Discontinuation | Proportion of Responders to Average Pain from Baseline to Investigational Pro",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4255,18 +4626,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3edfde6729b8f116acab8f09fa8bc0f465912b5ebc92a0bd199d124b6cbddee4"
+    "provenance_sha256": "de548963cf2cc02ce8b45da7319604d5bc14e6d1e6421036f6404b49982d25ea"
   },
   {
     "nct_id": "NCT06538389",
+    "study_group_id": "NCT06538389",
     "brief_title": "High Cannabidiol Plant Extract (BRC-001) to Improve Aromatase Inhibitor-Induced Arthralgia in Women With Breast Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "SUSPENDED",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Anatomic Stage 0 Breast Cancer AJCC v8",
       "Anatomic Stage I Breast Cancer AJCC v8",
@@ -4297,8 +4674,7 @@
       "source_id": "NCT06538389",
       "paper_id": "NCT06538389",
       "source_type": "registry",
-      "target_text": "High Cannabidiol Plant Extract (BRC-001) to Improve Aromatase Inhibitor-Induced Arthralgia in Women With Breast Cancer | Primary outcomes: Changes in Brief Pain Inventory-Short Form (BPI-SF) score",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4306,18 +4682,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "dea3caf72f8068a04c3dc387cc9be2fca9ac86f51b34e7ba1be6675f985e74a1"
+    "provenance_sha256": "e8d255ddbf4766c65dc2b7a42ad92a7208d89584b9d0e6b72bd52aef469c09ed"
   },
   {
     "nct_id": "NCT06601218",
+    "study_group_id": "NCT06601218",
     "brief_title": "Impact of Daily Oral Cannabis Doses in Patients With Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Cancers, Pain"
@@ -4342,8 +4722,7 @@
       "source_id": "NCT06601218",
       "paper_id": "NCT06601218",
       "source_type": "registry",
-      "target_text": "Impact of Daily Oral Cannabis Doses in Patients With Cancer | Primary outcomes: Percent of participants that withdraw from the study or are removed due to adverse events",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4351,18 +4730,25 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4b5893745dab27f3e41b55cade8c790bc609494f3c4efa6b2c0c1fd674e0beaa"
+    "provenance_sha256": "7eb46a9f163d26cfb97524b75c496da88786ad09fd5c3becf4531700ba94fa32"
   },
   {
     "nct_id": "NCT06605430",
+    "study_group_id": "NCT06605430",
     "brief_title": "Medical Cannabis in Patients With Advanced Pancreatic and Colorectal Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "colorectal_cancer",
+    "attributed_cohorts": [
+      "TCGA-COAD",
+      "TCGA-PAAD"
+    ],
+    "multi_tumor_cohort_count": 2,
     "conditions": [
       "Pancreatic Cancer Non-resectable",
       "Pancreatic Cancer Metastatic",
@@ -4385,8 +4771,7 @@
       "source_id": "NCT06605430",
       "paper_id": "NCT06605430",
       "source_type": "registry",
-      "target_text": "Medical Cannabis in Patients With Advanced Pancreatic and Colorectal Cancer | Primary outcomes: Assess feasibility for conducting a larger randomized trial by determining rate of recruitment, compliance with randomization group, and protocol adherence to this clinical trial.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4394,18 +4779,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "98808409b02fc742479d2968f623790252adf7d839c147019d18bfa7864d0cc0"
+    "provenance_sha256": "8a86eadf7f2374cb2686678866f4ae3293f944a90ec853ea5a668a567ae57dbf"
   },
   {
     "nct_id": "NCT06607835",
+    "study_group_id": "NCT06607835",
     "brief_title": "Cannabis Suppositories and Mindful Compassion Online Groups for Sexual Functioning",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "COMPLETED",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Sexual Pain Disorders"
     ],
@@ -4431,8 +4820,7 @@
       "source_id": "NCT06607835",
       "paper_id": "NCT06607835",
       "source_type": "registry",
-      "target_text": "Cannabis Suppositories and Mindful Compassion Online Groups for Sexual Functioning | Primary outcomes: The Short Warwick -Edinburgh Mental Well-being Scale | State Self-compassion Short Form | The Female Sexual Function Index | Sexual Self-Efficacy Scale for Female Sexual Functioning | Brief Quality of Life Scale",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4440,18 +4828,25 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2d2675ed0c174d3b9faf2a48fee6cdd508cf099b7143515cdf4adb16e141463d"
+    "provenance_sha256": "d2da069a2d97f86a85cf7388fcfbff261f18298841ef59ee63a33aed0312a499"
   },
   {
     "nct_id": "NCT06731894",
+    "study_group_id": "NCT06731894",
     "brief_title": "Phytocannabinoids for Reducing Chronic Chemotherapy-Induced Peripheral Neuropathy in Breast and Colon Cancer Survivors",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA",
+      "TCGA-COAD"
+    ],
+    "multi_tumor_cohort_count": 2,
     "conditions": [
       "Breast Carcinoma",
       "Chemotherapy-Induced Peripheral Neuropathy",
@@ -4478,8 +4873,7 @@
       "source_id": "NCT06731894",
       "paper_id": "NCT06731894",
       "source_type": "registry",
-      "target_text": "Phytocannabinoids for Reducing Chronic Chemotherapy-Induced Peripheral Neuropathy in Breast and Colon Cancer Survivors | Primary outcomes: Subjectively experienced symptoms of peripheral neuropathy",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4487,18 +4881,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "bc176dca5b5d3b5a46111f120af150a3daa67cfe6c7a9607cac945569e2a9fb9"
+    "provenance_sha256": "62d06fe84ceec2d689fa70dd7cae59301a8ef1784165e8d3078f32b125f1aadb"
   },
   {
     "nct_id": "NCT06787118",
+    "study_group_id": "NCT06787118",
     "brief_title": "Study Assessing the Efficacy and Safety of cANnabidiol Oral Solution for Joint Pain of Adjuvant enDOcrine theRApy in Patients With Early Breast Cancer",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "breast_cancer",
+    "attributed_cohorts": [
+      "TCGA-BRCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Breast Cancer Stage I",
       "Breast Cancer Stage II",
@@ -4524,8 +4924,7 @@
       "source_id": "NCT06787118",
       "paper_id": "NCT06787118",
       "source_type": "registry",
-      "target_text": "Study Assessing the Efficacy and Safety of cANnabidiol Oral Solution for Joint Pain of Adjuvant enDOcrine theRApy in Patients With Early Breast Cancer | Primary outcomes: Brief Pain Inventory - Short Form (BPI-SF) Interference score.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4533,18 +4932,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3bef8202a577bbd520484762e83bd828392ac6a2c3986b472573e0d5b90e3f9c"
+    "provenance_sha256": "7ed191dea86b504abac455f71762a55d287c13292cd0945ccde385c97bd1419f"
   },
   {
     "nct_id": "NCT07089225",
+    "study_group_id": "NCT07089225",
     "brief_title": "A Study in Patients Reporting Cannabis Use Followed With an Application-Based Cannabis Journal",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer"
     ],
@@ -4563,8 +4966,7 @@
       "source_id": "NCT07089225",
       "paper_id": "NCT07089225",
       "source_type": "registry",
-      "target_text": "A Study in Patients Reporting Cannabis Use Followed With an Application-Based Cannabis Journal | Primary outcomes: Cannabis Use",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4572,18 +4974,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "38f00074ac764c5380764317bb689310e971f2813e5786c1bf8da9e98298c086"
+    "provenance_sha256": "b43a629ee74bcb25f172f0b76698c510b8c7e6af2c2f46b90820bc57c3d94bfd"
   },
   {
     "nct_id": "NCT07107607",
+    "study_group_id": "NCT07107607",
     "brief_title": "Assessing Claims of Cannabis as an Anti-cancer Agent (CATA)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "cannabis_use_registry_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ACTIVE_NOT_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cancer",
       "Cancer (With or Without Metastasis)"
@@ -4603,8 +5009,7 @@
       "source_id": "NCT07107607",
       "paper_id": "NCT07107607",
       "source_type": "registry",
-      "target_text": "Assessing Claims of Cannabis as an Anti-cancer Agent (CATA) | Primary outcomes: To successfully complete Phase 2 by recruiting patients to consent with a simplified screening survey.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4612,18 +5017,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "07a235cc79c382f552aa43b8d5ee48281e9298deae2838d6ae8f52e09ead0555"
+    "provenance_sha256": "f884121dc65abffa7814dd46d3f77ec10e1ee59d6988285b679ee132b4fc19a8"
   },
   {
     "nct_id": "NCT07167446",
+    "study_group_id": "NCT07167446",
     "brief_title": "Neuroprotective Potential of Cannabidiol (CBD) in Preventing Oxaliplatin (Ox)-Induced Neuropathy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "RECRUITING",
     "tumor_group": "colorectal_cancer",
+    "attributed_cohorts": [
+      "TCGA-COAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Oxaliplatin Induced Peripheral Neuropathy in Cancer Patients",
       "Metastatic Colorectal Cancer (CRC)",
@@ -4648,8 +5059,7 @@
       "source_id": "NCT07167446",
       "paper_id": "NCT07167446",
       "source_type": "registry",
-      "target_text": "Neuroprotective Potential of Cannabidiol (CBD) in Preventing Oxaliplatin (Ox)-Induced Neuropathy | Primary outcomes: Proportion of participants adherent to the CBD supplementation protocol at Week 12, as determined by pill counts, patient self-report, and clinic compliance logs. | Acceptability of CBD supplementation as measured by the Feasibility of Inte",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4657,18 +5067,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "750d401f782dab3ca7ba70dc985234c7cfda8f5bab78262ceda7ac89db4a6115"
+    "provenance_sha256": "ca068dff390f3e75e9d5dc18a19fdd49f44e1567448676a8e592a4f5b5c4a55e"
   },
   {
     "nct_id": "NCT07225738",
+    "study_group_id": "NCT07225738",
     "brief_title": "A Multicenter Prospective Observational Cohort Study Evaluating the Impact of Cancer-Directed Treatment and Medication Use, Including Cannabis Use, in Multiple Myeloma Patients",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "hematologic_malignancy",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Multiple Myeloma"
     ],
@@ -4691,8 +5105,7 @@
       "source_id": "NCT07225738",
       "paper_id": "NCT07225738",
       "source_type": "registry",
-      "target_text": "A Multicenter Prospective Observational Cohort Study Evaluating the Impact of Cancer-Directed Treatment and Medication Use, Including Cannabis Use, in Multiple Myeloma Patients | Primary outcomes: Longitudinal patterns in quality of life | Potential therapeutic benefit and adverse effects associated with cannabis use | Potential therapeutic benefit and adverse effects associated with cannabis use",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4700,18 +5113,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "120c63e8b2978210176cbad4f31a69d8b254d434af3899b6bd0dc16076f44811"
+    "provenance_sha256": "ed543ae64153246e562d986f62c31ea72d5106cd3982c2db14be2b6fb72613ce"
   },
   {
     "nct_id": "NCT07227324",
+    "study_group_id": "NCT07227324",
     "brief_title": "Cannabis Use Registry to Improve Overall Understanding of Symptoms (CURIOUS)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use",
       "Cancer"
@@ -4731,8 +5148,7 @@
       "source_id": "NCT07227324",
       "paper_id": "NCT07227324",
       "source_type": "registry",
-      "target_text": "Cannabis Use Registry to Improve Overall Understanding of Symptoms (CURIOUS) | Primary outcomes: Adherence",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4740,18 +5156,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "251a7f18caceddedf0c5d8ca84ac2c195c995a0e3aac0e6ec232ea2e6cd60b59"
+    "provenance_sha256": "e64df995d0a1b39e9a5f9c4c889cd42809cd0dc9d83ef52f192c9e9c5b570580"
   },
   {
     "nct_id": "NCT07403266",
+    "study_group_id": "NCT07403266",
     "brief_title": "Treatment With Full-spectrum Cannabis Extract of Refractory Epilepsy Associated With Tuberous Sclerosis Complex (TSC)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Tuberous Sclerosis Complex (TSC)"
     ],
@@ -4773,8 +5193,7 @@
       "source_id": "NCT07403266",
       "paper_id": "NCT07403266",
       "source_type": "registry",
-      "target_text": "Treatment With Full-spectrum Cannabis Extract of Refractory Epilepsy Associated With Tuberous Sclerosis Complex (TSC) | Primary outcomes: changes in the number of epileptic seizures in patients",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4782,18 +5201,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "e0a2caa066e940cb7e6353bb62b36a19c6f737f3c6b08f34a608cbea59e6e5c9"
+    "provenance_sha256": "3ad67f3377b511010873cb18b11e8463cfeb5126908d6a094e9f27f97d76423d"
   },
   {
     "nct_id": "NCT07459920",
+    "study_group_id": "NCT07459920",
     "brief_title": "Cannabis extrAct in Oncology Patients for the Treatment of TUmor Related Symptom Burden",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Advanced Malignant Solid Tumor"
     ],
@@ -4815,8 +5238,7 @@
       "source_id": "NCT07459920",
       "paper_id": "NCT07459920",
       "source_type": "registry",
-      "target_text": "Cannabis extrAct in Oncology Patients for the Treatment of TUmor Related Symptom Burden | Primary outcomes: Multidimensional assessment of the state of health: Edmonton Symptom Assessment System questionnaire(ESAS)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4824,18 +5246,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "a969e006103dac0df089e7f8352e5e7b9fe211a7abb66305900a64cd76745e02"
+    "provenance_sha256": "bdba63513579d97e482c4794aafa56ea1245f89326ace34d6fb853a07d000a78"
   },
   {
     "nct_id": "NCT07516301",
+    "study_group_id": "NCT07516301",
     "brief_title": "Feasibility of Incorporating a Standardized Substance Use Measure With Linked-Brief Intervention Into Routine Psychosocial Care of Adult Childhood Cancer Survivors",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "NA",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Survivors of Childhood Cancer",
       "Substance Use"
@@ -4863,8 +5289,7 @@
       "source_id": "NCT07516301",
       "paper_id": "NCT07516301",
       "source_type": "registry",
-      "target_text": "Feasibility of Incorporating a Standardized Substance Use Measure With Linked-Brief Intervention Into Routine Psychosocial Care of Adult Childhood Cancer Survivors | Primary outcomes: Enrollment Feasibility | Screener Feasibility | Brief Intervention Feasibility | Care coordination Feasibility | Screener Acceptability- Acceptability of Intervention Measure | Intervention Acceptability - Acceptability of Intervention Meas",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4872,18 +5297,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c808aeb6e5201ddf785f316d5b0044ca9fd59dc87ef79b53b66fe1ffdbddc20f"
+    "provenance_sha256": "bb865be0a6c310ff80ef2db34ebdbd2bef25b15500ef7e6cfdbc75cb09f20247"
   },
   {
     "nct_id": "NCT07549256",
+    "study_group_id": "NCT07549256",
     "brief_title": "Cannabidiol for Pain Relief of Patients With End-stage mCRPC",
     "trial_intent": "supportive_care",
     "intent_subcategory": "pain_or_neuropathy",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "prostate_cancer",
+    "attributed_cohorts": [
+      "TCGA-PRAD"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Metastatic Castration Resistant Prostate Cancer (mCRPC)"
     ],
@@ -4905,8 +5336,7 @@
       "source_id": "NCT07549256",
       "paper_id": "NCT07549256",
       "source_type": "registry",
-      "target_text": "Cannabidiol for Pain Relief of Patients With End-stage mCRPC | Primary outcomes: Total daily dose of opioids (morphine milligram equivalents)",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4914,18 +5344,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "24c86274d131912f9060636c6aadfc4d216ee390b723451a02a1768afa53fa20"
+    "provenance_sha256": "e59d8b3600f410290b0dc3e5a986bb65eb2512e8532a2a89badd35b759113347"
   },
   {
     "nct_id": "NCT07565974",
+    "study_group_id": "NCT07565974",
     "brief_title": "THC Versus THC/CBD Versus Placebo to Improve Sleep Quality for Patients With Solid Organ Cancer and Insomnia",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Insomnia",
       "Malignant Solid Neoplasm"
@@ -4950,8 +5384,7 @@
       "source_id": "NCT07565974",
       "paper_id": "NCT07565974",
       "source_type": "registry",
-      "target_text": "THC Versus THC/CBD Versus Placebo to Improve Sleep Quality for Patients With Solid Organ Cancer and Insomnia | Primary outcomes: Change in Insomnia Sleep Index score",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -4959,18 +5392,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "faf4e5ad94186959f4ec53d6a70914b0a19bbdb2938a5274492638cf11127edf"
+    "provenance_sha256": "87218feff4bf808c3583544cd5a641ec490d226ea1d56baee694dd4ab20e388c"
   },
   {
     "nct_id": "NCT07577999",
+    "study_group_id": "NCT07577999",
     "brief_title": "The Effects of Cannabis on Post Operative Recovery After Radical Cystectomy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "EARLY_PHASE1",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "urothelial_bladder",
+    "attributed_cohorts": [
+      "TCGA-BLCA"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "Non-metastatic Bladder Cancer"
     ],
@@ -4991,8 +5430,7 @@
       "source_id": "NCT07577999",
       "paper_id": "NCT07577999",
       "source_type": "registry",
-      "target_text": "The Effects of Cannabis on Post Operative Recovery After Radical Cystectomy | Primary outcomes: Incidence of Grade \u22652 Adverse Events and Dose-Limiting Toxicities",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5000,18 +5438,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "5bba6eaaa0e47340ad2ca43c24e37c9276032dff7da01dd72a9a3cd6bf0994bc"
+    "provenance_sha256": "1f497cdbe23ee178264cadcc9e6fcd1a6a668f00e77dcffef81bf2be6462a03d"
   },
   {
     "nct_id": "NCT07594496",
+    "study_group_id": "NCT07594496",
     "brief_title": "Prevalence and Clinical Manifestations of Cannabis Withdrawal in Hospitalized Patients With Hematological Malignancies Undergoing Bone Marrow Transplant (BMT) or Chimeric Antigen Receptor T-Cell (CAR-T) Therapy",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "other_or_supportive",
     "ici_related": false,
     "study_type": "OBSERVATIONAL",
     "phase": "NA",
     "overall_status": "ENROLLING_BY_INVITATION",
     "tumor_group": "hematologic_malignancy",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Hematopoietic and Lymphatic System Neoplasm",
       "Malignant Solid Neoplasm"
@@ -5034,8 +5476,7 @@
       "source_id": "NCT07594496",
       "paper_id": "NCT07594496",
       "source_type": "registry",
-      "target_text": "Prevalence and Clinical Manifestations of Cannabis Withdrawal in Hospitalized Patients With Hematological Malignancies Undergoing Bone Marrow Transplant (BMT) or Chimeric Antigen Receptor T-Cell (CAR-T) Therapy | Primary outcomes: Prevalence of cannabis withdrawal | Severity of withdrawal symptoms",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5043,18 +5484,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "08883858ed8e8d5b0f140847968ccbc5f1b2b610d0eef9b893b05005ccfe936a"
+    "provenance_sha256": "02b2a30ac19c073527858eb3e122eb47ee6624bd52516e6a9061892c67ab0f59"
   },
   {
     "nct_id": "NCT07658677",
+    "study_group_id": "NCT07658677",
     "brief_title": "Cannabis Gummy for the Improvement of Sleep and Quality of Life in Patients With Cancer, Pillow Trial",
     "trial_intent": "supportive_care",
     "intent_subcategory": "symptom_qol_psychosocial",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1/PHASE2",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Hematopoietic and Lymphatic System Neoplasm",
       "Malignant Solid Neoplasm"
@@ -5083,8 +5528,7 @@
       "source_id": "NCT07658677",
       "paper_id": "NCT07658677",
       "source_type": "registry",
-      "target_text": "Cannabis Gummy for the Improvement of Sleep and Quality of Life in Patients With Cancer, Pillow Trial | Primary outcomes: Incidence of adverse events (AE) | Proportion of participants who adhere to the study protocol | Proportion of participants who complete all study assessments",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5092,18 +5536,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "d2d9b342edf25a8c74a3d261c749ba86c67152008b829973a9882a3566615c4e"
+    "provenance_sha256": "74b8be0241c646d5df0978ea4fbc926c2695d24037dada1b310fe89275874266"
   },
   {
     "nct_id": "NCT07661459",
+    "study_group_id": "NCT07661459",
     "brief_title": "Optimizing Ancillary Therapies With Immune Checkpoint Inhibitors for Solid Tumors (OAT ICI)",
     "trial_intent": "supportive_care",
     "intent_subcategory": "ici_ancillary_avoidance_interventional",
+    "primary_endpoint_category": "efficacy_or_biomarker",
     "ici_related": true,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE2",
     "overall_status": "RECRUITING",
     "tumor_group": "solid_tumors_mixed",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Solid Tumors"
     ],
@@ -5127,8 +5575,7 @@
       "source_id": "NCT07661459",
       "paper_id": "NCT07661459",
       "source_type": "registry",
-      "target_text": "Optimizing Ancillary Therapies With Immune Checkpoint Inhibitors for Solid Tumors (OAT ICI) | Primary outcomes: 18- Week Response Rate",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5136,18 +5583,22 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "21787c9fe4d1483ea7a462128a287a683bce0ab51e21c79d6280e5223b48bdd6"
+    "provenance_sha256": "084b124473fdae544f2deab600dd36dc2d55250cbd010818b352fe587362a819"
   },
   {
     "nct_id": "NCT07671248",
+    "study_group_id": "NCT07671248",
     "brief_title": "Tirzepatide in the Treatment of Cannabis Use Disorder",
     "trial_intent": "supportive_care",
     "intent_subcategory": "other_supportive_or_observational",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE3",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "other_oncology",
+    "attributed_cohorts": [],
+    "multi_tumor_cohort_count": 0,
     "conditions": [
       "Cannabis Use Disorder, Moderate",
       "Cannabis Use Disorder, Severe"
@@ -5170,8 +5621,7 @@
       "source_id": "NCT07671248",
       "paper_id": "NCT07671248",
       "source_type": "registry",
-      "target_text": "Tirzepatide in the Treatment of Cannabis Use Disorder | Primary outcomes: Tolerability of Tirzepatide-Assisted-Psychotherapy for Cannabis Use Disorder. | Feasibility of Tirzepatide-Assisted-Psychotherapy for Cannabis Use Disorder.",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5179,18 +5629,24 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "986aadf267e5982a5f81301c602a9cfbfb8630e87d087a6f4cce101891a63f4e"
+    "provenance_sha256": "bee9acf9ba73e88f07be6ae22bc6d5a35b4d0224b1d272a2726a2632c7121cf4"
   },
   {
     "nct_id": "NCT07909811",
+    "study_group_id": "NCT07909811",
     "brief_title": "Novel endOvascular Therapy With beVAcizumab and Cannabinoids for Glioblastoma",
-    "trial_intent": "antitumor_efficacy",
-    "intent_subcategory": "direct_antitumor_interventional",
+    "trial_intent": "antitumor_intent",
+    "intent_subcategory": "antitumor_intent_interventional",
+    "primary_endpoint_category": "safety_dlt_mtd",
     "ici_related": false,
     "study_type": "INTERVENTIONAL",
     "phase": "PHASE1",
     "overall_status": "NOT_YET_RECRUITING",
     "tumor_group": "glioblastoma_or_cns",
+    "attributed_cohorts": [
+      "TCGA-GBM"
+    ],
+    "multi_tumor_cohort_count": 1,
     "conditions": [
       "GBM"
     ],
@@ -5211,8 +5667,7 @@
       "source_id": "NCT07909811",
       "paper_id": "NCT07909811",
       "source_type": "registry",
-      "target_text": "Novel endOvascular Therapy With beVAcizumab and Cannabinoids for Glioblastoma | Primary outcomes: Regimen-Limiting Toxicity",
-      "retrieved_utc": "2026-12-04T07:44:59Z",
+      "retrieved_utc": "2026-12-04T21:00:23Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
     },
@@ -5220,6 +5675,6 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b1105a97fab898e9f3b0cbc41c575227f54e54fc13ff01369dda3cb21ea9cd64"
+    "provenance_sha256": "99a9d3b0a9a6b56cc1e162a036cf6030d7f3ac5ac1825d886d56571a12afa1b5"
   }
 ]

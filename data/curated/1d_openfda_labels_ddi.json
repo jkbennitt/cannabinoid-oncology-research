@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:47:12Z",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T20:57:22Z",
   "caveat": "openFDA label text reflects FDA-approved labeling for specific products (Epidiolex, Marinol, Syndros, Cesamet). FAERS counts are spontaneous reporting data and cannot establish incidence rates or causality.",
   "labels": [
     {
@@ -17,7 +17,7 @@
       ],
       "effective_time": "20260529",
       "set_id": "8bf27097-4870-43fb-94f0-f3d0871d1eec",
-      "approved_indications_excerpt": "1 INDICATIONS AND USAGE EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome (LGS), Dravet syndrome (DS), or tuberous sclerosis complex (TSC) in patients 1 year of age and older. EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome, Dravet syndrome, or tuberous sclerosis complex in patients 1 year of age and older ( 1 )",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome (LGS), Dravet syndrome (DS), or tuberous sclerosis complex (TSC) in patients 1 year of age and older. EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome, Dravet syndrome, or tuberous sclerosis complex in patients 1 year of age and older ( 1 ",
       "cyp_and_transporter_flags": [
         "BCRP",
         "BSEP",
@@ -31,28 +31,10 @@
         "UGT1A9",
         "UGT2B7"
       ],
-      "key_ddi_and_pk_excerpts": [
-        "7 DRUG INTERACTIONS \u2022 Strong inducer of CYP3A4 or CYP2C19: Consider dose increase of EPIDIOLEX.",
-        "( 7.1 ) \u2022 Consider a dose reduction of substrates of CYP1A2, CYP2C8, UGT1A9, and orally administered P-gp substrates.",
-        "( 7.2 ) \u2022 A lower starting dose of orally administered everolimus is recommended.",
-        "( 7.2 ) \u2022 Consider dose modification of CYP2B6 or CYP2C19 substrates.",
-        "( 7.2 ) 7.1 Effect of Other Drugs on EPIDIOLEX Strong CYP3A4 or CYP2C19 Inducers Concomitant use with a strong CYP3A4 and CYP2C19 inducer (rifampin 600 mg once daily) decreased cannabidiol and 7-hydroxy-cannabidiol (7-OH-CBD) plasma concentrations by approximately 32% and 63%.",
-        "Consider an increase in EPIDIOLEX dosage (based on clinical response and tolerability) up to 2-fold, when concomitantly used with a strong CYP3A4 and/or CYP2C19 inducer.",
-        "Orally Administered P-gp Substrates Concomitant use of EPIDIOLEX with orally administered everolimus results in an approximately 2.5\u2011fold increase in plasma exposures of everolimus [see Clinical Pharmacology ( 12.3 )] .",
-        "When initiating EPIDIOLEX in patients taking everolimus, monitor therapeutic drug levels of everolimus and adjust the dosage accordingly.",
-        "In patients on a stable dosage of EPIDIOLEX, it is recommended to initiate everolimus at a lower starting dosage and titrate the dose based on therapeutic drug monitoring.",
-        "Increases in exposure of other orally administered P\u2011gp substrates (e.g., sirolimus, tacrolimus, digoxin) may be observed when concomitantly used with EPIDIOLEX.",
-        "CYP1A2, CYP2B6, CYP2C8, CYP2C19, and UGT1A9 Substrates CYP1A2 Substrates Cannabidiol is a weak inhibitor of CYP1A2 [see Clinical Pharmacology ( 12.3 )] .",
-        "Increases in exposure of certain CYP1A2 substrates (e.g., theophylline, tizanidine) may be observed when concomitantly used with EPIDIOLEX."
-      ],
-      "warnings_excerpt": "5 WARNINGS AND PRECAUTIONS \u2022 Hepatic Injury: EPIDIOLEX can cause transaminase elevations. Concomitant use of valproate and higher doses of EPIDIOLEX increase the risk of transaminase elevations. See Full Prescribing Information for serum transaminase and bilirubin monitoring recommendations. ( 5.1 ) \u2022 Somnolence and Sedation: Monitor for somnolence and sedation and advise patients not to drive or operate machinery until they have gained sufficient experience on EPIDIOLEX. ( 5.2 ) \u2022 Suicidal Beha",
       "provenance": {
         "source_db": "openFDA_drug_label",
         "source_id": "SPL:8bf27097-4870-43fb-94f0-f3d0871d1eec",
-        "paper_id": "FDA_LABEL:EPIDIOLEX",
-        "source_type": "fda_label",
-        "target_text": "7 DRUG INTERACTIONS \u2022 Strong inducer of CYP3A4 or CYP2C19: Consider dose increase of EPIDIOLEX. ( 7.1 ) \u2022 Consider a dose reduction of substrates of CYP1A2, CYP2C8, UGT1A9, and orally administered P-gp substrates. ( 7.2 ) \u2022 A lower starting dose of orally administered everolimus is recommended.",
-        "retrieved_utc": "2026-12-04T07:47:12Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
       },
@@ -60,7 +42,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "49fd813b95a9dd407eb50a52cef7d40b11557c7004090bb420665469234ab5eb"
+      "provenance_sha256": "7bd51675f3f260127eb71249002fa6c4b74b7900fd59a8392e737750a22da7f2"
     },
     {
       "brand_name": "MARINOL",
@@ -76,31 +58,15 @@
       ],
       "effective_time": "20230214",
       "set_id": "d0efeeec-640d-43c3-8f0a-d31324a11c68",
-      "approved_indications_excerpt": "1 INDICATIONS AND USAGE MARINOL is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. MARINOL is a cannabinoid indicated in adults for the treatment of: Anorexia associated with weight loss in patients with AIDS. ( 1 ) Nausea and vomiting associated with cancer chem",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE MARINOL is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. MARINOL is a cannabinoid indicated in adults for the treatment of: Anorexia asso",
       "cyp_and_transporter_flags": [
         "CYP2C9",
         "CYP3A4"
       ],
-      "key_ddi_and_pk_excerpts": [
-        "7 DRUG INTERACTIONS Inhibitors and inducers of CYP2C9 and CYP3A4: May alter dronabinol systemic exposure; monitor for potential dronabinol-related adverse reactions or loss of efficacy.",
-        "( 7.3 ) Highly protein-bound drugs: Potential for displacement of other drugs from plasma proteins; monitor for adverse reactions to concomitant highly protein-bound drugs and narrow therapeutic index drugs (e.g., warfarin, cyclosporine, amphotericin B) when initiating or increasing the dosage of MARINOL.",
-        "7.3 Effect of Other Drugs on Dronabinol Dronabinol is primarily metabolized by CYP2C9 and CYP3A4 enzymes based on published in vitro studies.",
-        "Monitor for potentially increased dronabinol-related adverse reactions when MARINOL is co-administered with inhibitors of CYP2C9 (e.g., amiodarone, fluconazole) and inhibitors of CYP3A4 enzymes (e.g., ketoconazole, itraconazole, clarithromycin, ritonavir, erythromycin, grapefruit juice).",
-        "Although this displacement has not been confirmed in vivo , monitor patients for increased adverse reactions to narrow therapeutic index drugs that are highly protein-bound (e.g., warfarin, cyclosporine, amphotericin B) when initiating treatment or increasing the dosage of MARINOL.",
-        "Due to the combined effects of first pass hepatic metabolism and high lipid solubility, only 10 to 20% of the administered dose reaches the systemic circulation.",
-        "Metabolism Dronabinol undergoes extensive first-pass hepatic metabolism, primarily by hydroxylation, yielding both active and inactive metabolites.",
-        "Published in vitro data indicates that CYP2C9 and CYP3A4 are the primary enzymes in the metabolism of dronabinol.",
-        "CYP2C9 appears to be the enzyme responsible for the formation of the primary active metabolite [see Clinical Pharmacology ( 12.5 )].",
-        "12.5 Pharmacogenomics Published data indicate a potentially 2-to 3-fold higher dronabinol exposure in individuals carrying genetic variants associated with diminished CYP2C9 function."
-      ],
-      "warnings_excerpt": "5 WARNINGS AND PRECAUTIONS Neuropsychiatric Adverse Reactions: May cause psychiatric and cognitive effects and impair mental and/or physical abilities. Avoid use in patients with a psychiatric history. Monitor for symptoms and avoid concomitant use of drugs with similar effects. Inform patients not to operate motor vehicles or other dangerous machinery until they are reasonably certain that MARINOL \u00ae (dronabinol capsules, USP), does not affect them adversely. ( 5.1 ) Hemodynamic Instability: Pat",
       "provenance": {
         "source_db": "openFDA_drug_label",
         "source_id": "SPL:d0efeeec-640d-43c3-8f0a-d31324a11c68",
-        "paper_id": "FDA_LABEL:MARINOL",
-        "source_type": "fda_label",
-        "target_text": "7 DRUG INTERACTIONS Inhibitors and inducers of CYP2C9 and CYP3A4: May alter dronabinol systemic exposure; monitor for potential dronabinol-related adverse reactions or loss of efficacy. ( 7.3 ) Highly protein-bound drugs: Potential for displacement of other drugs from plasma proteins; monitor for adverse reactions to concomitant highly protein-boun",
-        "retrieved_utc": "2026-12-04T07:47:12Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
       },
@@ -108,7 +74,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": "supportive_care",
       "license_lane": "permissive_core",
-      "provenance_sha256": "4e3df90cac483d8c6e5c24b163a234077e49cb09a92e7d9426653fa6985b01d4"
+      "provenance_sha256": "8e0f80431bcb30916d3ca68d5d8daed9a64ca2254a831cc42150defa0d9b4d7d"
     },
     {
       "brand_name": "SYNDROS",
@@ -124,31 +90,15 @@
       ],
       "effective_time": "20260417",
       "set_id": "3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
-      "approved_indications_excerpt": "1 INDICATIONS AND USAGE SYNDROS is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. SYNDROS is a cannabinoid indicated in adults for the treatment of: anorexia associated with weight loss in patients with AIDS. ( 1 ) nausea and vomiting associated with cancer chem",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE SYNDROS is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. SYNDROS is a cannabinoid indicated in adults for the treatment of: anorexia asso",
       "cyp_and_transporter_flags": [
         "CYP2C9",
         "CYP3A4"
       ],
-      "key_ddi_and_pk_excerpts": [
-        "7 DRUG INTERACTIONS Inhibitors and Inducers of CYP2C9 and CYP3A4 : May alter dronabinol systemic exposure; monitor for dronabinol-related adverse reactions or loss of efficacy.",
-        "( 7.2 ) Highly Protein-Bound Drugs : Potential for displacement of other drugs from plasma proteins; monitor for adverse reactions to concomitant narrow therapeutic index drugs (e.g., warfarin, cyclosporine, or amphotericin B) when initiating or increasing the dosage of SYNDROS.",
-        "7.2 Effect of Other Drugs on Dronabinol Dronabinol is primarily metabolized by CYP2C9 and CYP3A4 enzymes.",
-        "Monitor for increased dronabinol-related adverse reactions when SYNDROS is co-administered with inhibitors of CYP2C9 (e.g., amiodarone, fluconazole) and inhibitors of CYP3A4 enzymes (e.g., ketoconazole, itraconazole, clarithromycin, ritonavir, erythromycin, grapefruit juice).",
-        "Although this displacement has not been confirmed in vivo, monitor patients for increased adverse reactions to narrow therapeutic index drugs (e.g., warfarin, cyclosporine, amphotericin B) when initiating treatment or increasing the dosage of SYNDROS.",
-        "Due to the combined effects of first pass hepatic metabolism and high lipid solubility, only 10 to 20% of the administered dose reaches the systemic circulation.",
-        "Metabolism Dronabinol undergoes extensive first-pass hepatic metabolism, primarily by hydroxylation, yielding both active and inactive metabolites.",
-        "Published in vitro data indicate that CYP2C9 and CYP3A4 are the primary enzymes in the metabolism of dronabinol.",
-        "CYP2C9 appears to be the enzyme responsible for the formation of the primary active metabolite [see Clinical Pharmacology ( 12.5 )] .",
-        "12.5 Pharmacogenomics Published data indicate a 2- to 3-fold higher dronabinol exposure in individuals carrying genetic variants associated with diminished CYP2C9 function."
-      ],
-      "warnings_excerpt": "5 WARNINGS AND PRECAUTIONS Neuropsychiatric Adverse Reactions : May cause psychiatric and cognitive effects and impair mental and/or physical abilities. Avoid use in patients with a psychiatric history. Monitor for symptoms and avoid concomitant use of drugs with similar effects. Inform patients not to operate motor vehicles or other dangerous machinery until they are reasonably certain that SYNDROS does not affect them adversely. ( 5.1 ) Hemodynamic Instability : Patients with cardiac disorders",
       "provenance": {
         "source_db": "openFDA_drug_label",
         "source_id": "SPL:3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
-        "paper_id": "FDA_LABEL:SYNDROS",
-        "source_type": "fda_label",
-        "target_text": "7 DRUG INTERACTIONS Inhibitors and Inducers of CYP2C9 and CYP3A4 : May alter dronabinol systemic exposure; monitor for dronabinol-related adverse reactions or loss of efficacy. ( 7.2 ) Highly Protein-Bound Drugs : Potential for displacement of other drugs from plasma proteins; monitor for adverse reactions to concomitant narrow therapeutic index dr",
-        "retrieved_utc": "2026-12-04T07:47:12Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
       },
@@ -156,7 +106,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": "supportive_care",
       "license_lane": "permissive_core",
-      "provenance_sha256": "1f04a096896ad42bf894d8e1f2dbb01da91c376d3432b011e5f4f7cf9791a9dd"
+      "provenance_sha256": "0fe6162ee3a26454f90cd6f2129990c1788dae89784b618ba9150afe62b9b885"
     },
     {
       "brand_name": "CESAMET",
@@ -170,31 +120,15 @@
       "application_number": [],
       "effective_time": "20210119",
       "set_id": "83c7ac15-ece9-47de-b83c-d575544fa449",
-      "approved_indications_excerpt": "INDICATIONS AND USAGE Cesamet capsules are indicated for the treatment of the nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. This restriction is required because a substantial proportion of any group of patients treated with Cesamet can be expected to experience disturbing psychotomimetic reactions not observed with other antiemetic agents. Because of its potential to alter the mental state, Cesamet",
+      "approved_indications_excerpt": "INDICATIONS AND USAGE Cesamet capsules are indicated for the treatment of the nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. This restriction is required because a substantial proportion of any group of patients treated with Cesamet can be expected to experience disturbing psychotomimetic reactions no",
       "cyp_and_transporter_flags": [
         "CYP1A2",
         "CYP2C8"
       ],
-      "key_ddi_and_pk_excerpts": [
-        "Drug Interactions Potential interactions between Cesamet 2 mg, and diazepam 5 mg; sodium secobarbital 100 mg; alcohol 45 mL (absolute laboratory alcohol); or codeine 65 mg, were evaluated in 15 subjects.",
-        "Psychomotor function was particularly impaired with concurrent use of diazepam.",
-        "Caution must thus be used when administering nabilone in combination with any CNS depressant.",
-        "CONCOMITANT DRUG CLINICAL EFFECT(S) Amphetamines, cocaine, other sympathomimetic agents Additive hypertension, tachycardia, possibly cardiotoxicity Atropine, scopolamine, antihistamines, other anticholinergic agents Additive or super-additive tachycardia, drowsiness Amitriptyline, amoxapine, desipramine, other tricyclic antidepressants Additive tachycardia, hypertension, drowsiness Barbiturates, benzodiazepines, ethanol, lithium, opioids, buspirone, antihistamines, muscle relaxants, other CNS depressants Additive drowsiness and CNS depression Disulfiram A reversible hypomanic reaction was reported in a 28 y/o man who smoked marijuana; confirmed by dechallenge and rechallenge Fluoxetine A 21 y/o female with depression and bulimia receiving 20 mg/day fluoxetine X 4 wks became hypomanic after smoking marijuana; symptoms resolved after 4 days Antipyrine, barbiturates Decreased clearance of these agents, presumably via competitive inhibition of metabolism Theophylline Increased theophylline metabolism reported with smoking of marijuana; effect similar to that following smoking tobacco Opioids Cross-tolerance and mutual potentiation Naltrexone Oral THC effects were enhanced by opioid receptor blockade.",
-        "Alcohol Increase in the positive subjective mood effects of smoked marijuana Animal Pharmacology and/or Toxicology Monkeys treated with Cesamet at doses as high as 2 mg/kg/day for a year experienced no significant adverse events.",
-        "CLINICAL PHARMACOLOGY Pharmacodynamics Cesamet (nabilone) is an orally active synthetic cannabinoid which, like other cannabinoids, has complex effects on the central nervous system (CNS).",
-        "The simultaneous use of Cesamet and alcohol or barbiturates may produce additive depressive effects on central nervous system function.",
-        "In addition, there is evidence of extensive metabolism of Cesamet by multiple P450 enzyme isoforms.",
-        "In vitro P450 inhibition studies using human liver microsomes showed that nabilone did not significantly inhibit CYP1A2, 2A6, 2C19, 2D6, and 3A4 (using midazolam and nifedipine as substrates).",
-        "Nabilone had a weak inhibitory effect on CYP 2E1 and 3A4 (testosterone; IC 50 > 50 \u00b5M) and had a moderate inhibitory effect on CYP2C8 and 2C9 (IC 50 > 10 \u00b5M)."
-      ],
-      "warnings_excerpt": "WARNINGS \u2022 The effects of Cesamet may persist for a variable and unpredictable period of time following its oral administration. Adverse psychiatric reactions can persist for 48 to 72 hours following cessation of treatment. \u2022 Cesamet has the potential to affect the CNS, which might manifest itself in dizziness, drowsiness, euphoria \u201chigh\u201d, ataxia, anxiety, disorientation, depression, hallucinations and psychosis. \u2022 Cesamet can cause tachycardia and orthostatic hypotension. \u2022 Because of individua",
       "provenance": {
         "source_db": "openFDA_drug_label",
         "source_id": "SPL:83c7ac15-ece9-47de-b83c-d575544fa449",
-        "paper_id": "FDA_LABEL:CESAMET",
-        "source_type": "fda_label",
-        "target_text": "Drug Interactions Potential interactions between Cesamet 2 mg, and diazepam 5 mg; sodium secobarbital 100 mg; alcohol 45 mL (absolute laboratory alcohol); or codeine 65 mg, were evaluated in 15 subjects. Psychomotor function was particularly impaired with concurrent use of diazepam. Caution must thus be used when administering nabilone in combinati",
-        "retrieved_utc": "2026-12-04T07:48:53Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
       },
@@ -202,7 +136,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": "supportive_care",
       "license_lane": "permissive_core",
-      "provenance_sha256": "66f2bd9488a42c23e40ce318923f7e02c7ea5c0a8273d9f65f64a34490ce2fe4"
+      "provenance_sha256": "350cfd28b726f40900e96b2a356653a7fc05a888c5431b569139d52fb4065e34"
     }
   ]
 }

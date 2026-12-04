@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-04T17:31:28Z",
+  "updated_utc": "2026-12-04T21:00:57Z",
   "steps": {
     "1a_ontologies": {
       "status": "done",
       "outputs": [
         {
           "path": "data/curated/1a_target_panel_standardized.json",
-          "sha256": "9203da4ee330402adc3f3b16b5897270c44dcb3cfe5cc296cd4cb899320ff83f"
+          "sha256": "19a9a9a2e5c5b2d94cea7be398499846e0981a1edf75f1cab20d4586ff34763a"
         },
         {
           "path": "data/curated/1a_tumor_tissue_ontologies.json",
-          "sha256": "4707f5d6479ec3fb9a020d7df42376303483f15233f2c6b93b95d38f7d98441b"
+          "sha256": "c3222b324d8c4057c5053fc12be827cee4b2e2b45928ce082655a0958f5b1ea1"
         }
       ]
     },
@@ -22,11 +22,11 @@
       "outputs": [
         {
           "path": "data/curated/1b_clinical_trials.json",
-          "sha256": "7120f878cdbe58c4f6f74aaaaae5be4c1105661ed2b51b12d11beac24db3d14f"
+          "sha256": "2527365b323443fd4965b0fce4f7f581f35172604db3280fdd15618742908c5c"
         },
         {
           "path": "data/curated/1b_clinical_trials_summary.json",
-          "sha256": "40fa69554f0cf080fcef4a6147875b8182c0d76f5b8d1704e6c9e7e2dbb8d58a"
+          "sha256": "5830e058d607b4a97561e1354b1c0b65b777a52ea0f07fa23803d1874dce6b66"
         }
       ]
     },
@@ -35,11 +35,11 @@
       "outputs": [
         {
           "path": "data/curated/1c_literature_mechanisms_ici.json",
-          "sha256": "095b95843a5e90263dd7748d6716dfccb518dbf12b13aa8c5047e8b5e4e9981c"
+          "sha256": "18549b00922816afeedc477de1a8c3489df8b7daec9b54935473e16478a8ca21"
         },
         {
           "path": "data/curated/1c_literature_summary.json",
-          "sha256": "7c8f27e767012b5911f75ec6d6804587d6871395987dea438fe45fb60f1aec15"
+          "sha256": "7f31c219ec95c720175df43ad809f6c8596a6423e61c6a3df27ffa16b9393331"
         }
       ]
     },
@@ -48,11 +48,11 @@
       "outputs": [
         {
           "path": "data/curated/1d_openfda_labels_ddi.json",
-          "sha256": "c16f4d562c04a3e00c5c3552377f526a9b2aab1456fda45f16259ebe1af7005e"
+          "sha256": "a96acfad47ea98e2ce30f4806a106c96867db3532214d8341e9724d5c93e8c1e"
         },
         {
           "path": "data/curated/1d_openfda_faers_signals.json",
-          "sha256": "c4baba41672dbbd81f6cd9c5967c39e8855511743e439789d8dbdc109d5959c3"
+          "sha256": "82cf644d018900f717fe7d546ad49dba19ec0194301c5a79d2fa415a0738f548"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "outputs": [
         {
           "path": "data/curated/1e_citation_audit_summary.json",
-          "sha256": "59873927df6a97ba2a84f0ecaacb6653506d4c09255ed0ea8b6575b62cb3ec02"
+          "sha256": "86e379d63913bb66a572681ed240aeafa59f887cf25a4f2b267248385e2d71ce"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "outputs": [
         {
           "path": "data/curated/2a_opentargets_pancancer.json",
-          "sha256": "c7b62ed3d7a2edfbf37d43a3c549eabb9e898412011762c06e5b71f61b842311"
+          "sha256": "d7ec89c5ae561400addf4b80a5da641c3f9764b75b9824c795025ff52db51d9b"
         }
       ]
     },
@@ -78,8 +78,12 @@
       "status": "done",
       "outputs": [
         {
-          "path": "data/curated/2b_gtex_hpa_expression.json",
-          "sha256": "2e925c5e653978dfcdf3ded20fde82ac5a8312519fc0eb827929defbd3f12963"
+          "path": "data/curated/2b_gtex_expression.json",
+          "sha256": "d393dff00e9c38f7cb56fcaf19f5c89f0d73f4fb6b274efed1bb9f85ad355560"
+        },
+        {
+          "path": "data/curated/2b_hpa_cc_by_sa.json",
+          "sha256": "f9f2bceb4b9efaaa9d38a983744e96bd1692a972e492bc8fe1fb1e5bf6817717"
         }
       ]
     },
@@ -88,7 +92,7 @@
       "outputs": [
         {
           "path": "data/curated/2c_pathways_ppi_go.json",
-          "sha256": "0c62849c0b6c0814babfa68ca68930265d710ed2df0f3892886de0ed46188f59"
+          "sha256": "7af51fad81ab8a4a12b2d043d18e130d4acdc373e691a669ec4852b585a3a985"
         }
       ]
     },
@@ -97,11 +101,11 @@
       "outputs": [
         {
           "path": "data/curated/2d_somatic_tcga_cbioportal.json",
-          "sha256": "6f1edca1b96054a948df3a9382d7c2f3be9bfd9f5d633b0e6aac9161c632fbfb"
+          "sha256": "8dc56798147f75f5d27c442671afeb0ed4c5210bc0415c67c40369b095dfc223"
         },
         {
           "path": "data/curated/2d_somatic_tcga_cbioportal.sha256",
-          "sha256": "118572546a45374be762d3bed84e612b438e7d164f414b2807bfb12719702aa2"
+          "sha256": "bdca90bc8a7b0b5b9ef2208cb86b0084b8acdf4e5577e291ade74836a0419ad0"
         }
       ]
     },
@@ -110,11 +114,11 @@
       "outputs": [
         {
           "path": "data/curated/2e_gate1_ranking_table.json",
-          "sha256": "20145699adfda4ece44b9db3a78f4245c85f652ebc2ca0626f780cd9a8a4cbd2"
+          "sha256": "f155f96009698739fd0d98d94ebc59a0cf370360396d61a1b77ea71fdb664606"
         },
         {
           "path": "dossiers/gate1_pancancer_ranking.md",
-          "sha256": "3936cc835cabdfa6612b1f48dfc2dff8f5255d16bfa1ea8e16e7458efd1b1dcc"
+          "sha256": "676286b3c6f82486b49fdc78c97fe5f56c5d6ce145f560a691a52b06a458c4b5"
         }
       ]
     }

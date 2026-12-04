@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:44:09Z",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T20:57:22Z",
   "species": "Homo sapiens (GRCh38)",
   "note_panel_count": "17 standardized human genes (10 receptors/channels, 2 endocannabinoid hydrolases, 2 ABC efflux transporters, 3 CYP450 enzymes)",
   "targets": [
@@ -26,7 +26,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000118432|P21554",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -34,7 +34,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1c8ebc4592caac52a5093cd28361834898b621dcae8cc94c7fe31d4b071430a5"
+      "provenance_sha256": "6b44fa772e174294cc450d06e048f7aea597ea811c0f354029e16907bcfd694c"
     },
     {
       "symbol": "CNR2",
@@ -58,7 +58,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000188822|P34972",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -66,7 +66,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "54faeaf73c5f20c3b0200d6390bd580dadd9d741a64a70d4184e7f214292eca7"
+      "provenance_sha256": "b4277e63f2c2dd14e5d0ca84282cf13b6ca962fd1573fa98f49f2485cb3c6b8e"
     },
     {
       "symbol": "GPR55",
@@ -90,7 +90,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000135898|Q9Y2T6",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -98,7 +98,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2fec17e0c30495411cb9b017e3c04cf40bdd252f8542d8232a2a1ea75266695e"
+      "provenance_sha256": "ce5701e6cab07dd329d859f6a5c47dcda6e79b57cee4259e7f6ba1658de30e94"
     },
     {
       "symbol": "GPR18",
@@ -122,7 +122,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000125245|Q14330",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -130,7 +130,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2a3d59d18daa892221e035a714f7b2c7f115daac1de024755d958d216c865fcf"
+      "provenance_sha256": "bd24dd2edef5bce5a6be6e8dc2ed7554fb94e32a412f7c1cdd7132771ed738f2"
     },
     {
       "symbol": "GPR119",
@@ -154,7 +154,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000147262|Q8TDV5",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -162,7 +162,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1d643105e09845a1015037ab38d392192226e83cb6cbe8807b635de561948225"
+      "provenance_sha256": "bafcf0bcd00b52afcae8eb95f32610be20eed20e5a785117fd0e1232ca4ed972"
     },
     {
       "symbol": "TRPV1",
@@ -186,7 +186,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000196689|Q8NER1",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -194,7 +194,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c097c321ba7b786e0037ba23761b53b5acfb7d85b2523708383c36083b48bcc9"
+      "provenance_sha256": "062a3ca5edd87c7cbcaf672c352c13db355f7c41b775616fd2ee7a5bf4ceb571"
     },
     {
       "symbol": "TRPV2",
@@ -218,7 +218,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000187688|Q9Y5S1",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -226,7 +226,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f911cd8ac19fbc2f7cc72e8f0ae4ed4b0c130c048c4c53f67d2945cb9d608687"
+      "provenance_sha256": "cbb6576054cb1732bbd6cd69dd38c8e26cf9e42150f1fce8eb7ff73d82705123"
     },
     {
       "symbol": "TRPA1",
@@ -250,7 +250,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000104321|O75762",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -258,7 +258,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f0c45ae58bbab332bceec0d252f61a40655d687c9f8693685feb100fe15d6c6d"
+      "provenance_sha256": "7a17586efd64aa3ac49a6bb426f82851731421631e58b91082b8dcc8138580b5"
     },
     {
       "symbol": "TRPM8",
@@ -282,7 +282,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000144481|Q7Z2W7",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -290,7 +290,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b30304501f8b6a9d404f3c1c4a00c1288d2212ede61722bc8999918f42d66eb2"
+      "provenance_sha256": "b7b8f1a93188d8b06e3c803d84770ac30dab6dda522de717fe7e2254b4ab23ac"
     },
     {
       "symbol": "PPARG",
@@ -314,7 +314,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000132170|P37231",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -322,7 +322,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ef8b6da4a77c583428ce5ac0685268d05a5448fe1285f10a2fb5f17bd47fdcf4"
+      "provenance_sha256": "bebc75ba3a497cf94c8182baf25e3695b5e85e8471ce33453849f01e09015fdb"
     },
     {
       "symbol": "FAAH",
@@ -346,7 +346,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000117480|O00519",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -354,7 +354,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "eaced4cf07cf4d3adc2af0564e85599258d572aa51b9f9e7354757c493596639"
+      "provenance_sha256": "8854c07821b43031617613f871b51210c7957d1eb02531adb31328bd0fe2ca31"
     },
     {
       "symbol": "MGLL",
@@ -378,7 +378,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000074416|Q99685",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -386,7 +386,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "94d4eda4d7a8f45c5269c51ef6c882fa080ac95ecf810401e39b06897a129f01"
+      "provenance_sha256": "d1b846f8701e2a5cd70c91a92f225b098f99361e85775d2153219de248d3e0a8"
     },
     {
       "symbol": "ABCB1",
@@ -410,7 +410,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000085563|P08183",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -418,7 +418,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fd9a1c08cacf915336d1c94a40e202829810cbb0d60f9a21c7f3d235560c8c5b"
+      "provenance_sha256": "d4fc835f55d3a2364525d4ba21ff3782c6f8bec777cfafa08a74c9d38fcf6eca"
     },
     {
       "symbol": "ABCG2",
@@ -442,7 +442,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000118777|Q9UNQ0",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -450,7 +450,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "475f6d287e5165f713708c9c8afe1090a8379d0efdbc0180ef28e7551b1a9be5"
+      "provenance_sha256": "4808b26b5df03e75f481e2b7cafa4615855cb748712c3e3c3adf84e44b46ae29"
     },
     {
       "symbol": "CYP2C9",
@@ -474,7 +474,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000138109|P11712",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -482,7 +482,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "405d1b7104cc05865c73fbfb47b97079510248c133a85b1fe91106f5a8cdf303"
+      "provenance_sha256": "38ba8d1790bd3f8ff4bbcf11bf6af98a5422e9130c3d0e195a3b091feacbdbf8"
     },
     {
       "symbol": "CYP2C19",
@@ -506,7 +506,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000165841|P33261",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -514,7 +514,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0004e946d814ebac043286ff32829adbf9d0d2741e7ced5b850c8bdac758fff4"
+      "provenance_sha256": "b6e267c3a7851f928e35e7b262c3d502aa0d30661fecd2d0d26a98b56e83b380"
     },
     {
       "symbol": "CYP3A4",
@@ -538,7 +538,7 @@
       "provenance": {
         "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
         "source_id": "ENSG00000160868|P08684",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
       },
@@ -546,7 +546,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "103c0f04ea62a1143415cd2108dc53103a59dfad5cb5ab6dfea644584ac281da"
+      "provenance_sha256": "a9dfba26e6abe5c981807ad30216c70645b5dfe80f19601d00b166cb2c5f153b"
     }
   ]
 }

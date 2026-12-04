@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:44:09Z",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T20:57:22Z",
   "attribution": "EMBL-EBI OLS4; Uberon (https://purl.obolibrary.org/obo/uberon.owl, Mungall et al. Genome Biology 2012, CC BY 3.0); CL (CC BY 4.0); MONDO (CC BY 4.0); EFO (Apache-2.0).",
   "tumors": [
     {
@@ -14,7 +14,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0018177|MONDO:0018177",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -22,7 +22,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bd1ad783a9d8895a72ca928099a64a13e89919ad054a614eacb534646afa681b"
+      "provenance_sha256": "ed4293f482991c248b207c47c269fc21d9bc8533c5da3644e6d6db766e528eac"
     },
     {
       "query_term": "astrocytoma",
@@ -35,7 +35,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0019781|MONDO:0019781",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -43,7 +43,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f5ba3b9192cfb1f5f7a4fbd1840fca015bf2073166a1a06e02402cb61153c8e8"
+      "provenance_sha256": "587f83ef86ed68fd8c680a2ab860a460c49a94cfe1df563b0bd4e14d505c3930"
     },
     {
       "query_term": "breast carcinoma",
@@ -56,7 +56,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0004989|MONDO:0004989",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -64,7 +64,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "97fb884d9df897a1476fc2378a01031014a3ec35a862222b4fe78e0f33415c6e"
+      "provenance_sha256": "6f6964493fd03192f1340633c21446265bdad10c2d4e843d0a0abfbdf388ce1f"
     },
     {
       "query_term": "triple-negative breast cancer",
@@ -77,7 +77,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005494|MONDO:0005494",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -85,7 +85,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cce4ecae7da508f1bb8a8e950943097384eef3087e914f6049dc843ec08c28cc"
+      "provenance_sha256": "6db854992019110da69a3477aedf90370243f27b2dfa1056c9e16cf229e087c7"
     },
     {
       "query_term": "colorectal carcinoma",
@@ -98,7 +98,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0024331|MONDO:0024331",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -106,7 +106,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "38fa6b085be6a7e9fdb99040e929dcb1ea28327c50c2edf3d1fed4c4f62f16c0"
+      "provenance_sha256": "44f71d84dd13adb5a1876649f628ed93f81675753feeb525c5a98a2c9e12ab68"
     },
     {
       "query_term": "pancreatic ductal adenocarcinoma",
@@ -119,7 +119,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005184|MONDO:0005184",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -127,7 +127,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6e596752d17f41440c924d9296a5a6bc1006848d4f1406e9dad84298eff63d66"
+      "provenance_sha256": "de778fc43c32bb5f0ed24028875fdb2a1baab3e47acb7e48df81d79c59183738"
     },
     {
       "query_term": "non-small cell lung carcinoma",
@@ -140,7 +140,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005233|MONDO:0005233",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -148,7 +148,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b58c9f2213bcebe8daa887123854a9bc40144bd770cf9a79ada420bee4ea5558"
+      "provenance_sha256": "564ccdbb73a7fa36c4a9731f922589c7eaa3eda43548608da9d791cf4f5b4c62"
     },
     {
       "query_term": "prostate carcinoma",
@@ -161,7 +161,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005159|MONDO:0005159",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -169,7 +169,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bd486e9e791cc1e2bbb87c9143ccbf859e302d408ff7090e8961b37e62b918c1"
+      "provenance_sha256": "da5a7fc67c1869b45aa26e4f2a787f37a55953ff50a45806e7ea67e161bbeca5"
     },
     {
       "query_term": "melanoma",
@@ -182,7 +182,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005105|MONDO:0005105",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -190,7 +190,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d2df82b71dda726491f3355f50eac1983819b451ea91989084598f13c1b60256"
+      "provenance_sha256": "59cfa32a54d39b9200e07ccd48882e5778f9988048ebb7f09d33337e3d649aab"
     },
     {
       "query_term": "hepatocellular carcinoma",
@@ -203,7 +203,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0007256|MONDO:0007256",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -211,7 +211,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d38b9c12b789dcea01753044546a9a07aa62f796dcef1760983f7d84c56db406"
+      "provenance_sha256": "e88f91720af2ed27747b66f5d762e51fa0844dd65cbc56295e57793bdbe31508"
     },
     {
       "query_term": "clear cell renal cell carcinoma",
@@ -224,7 +224,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005005|MONDO:0005005",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -232,7 +232,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "511ccb464b7503207c00cfc340d584fbf278734fff1e896892ebb3872ff4325e"
+      "provenance_sha256": "c8ea05a0c93c4afcf39a577c094ceb33e7728d97a4c07b8f189332c13b516821"
     },
     {
       "query_term": "ovarian carcinoma",
@@ -245,7 +245,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0005140|MONDO:0005140",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -253,7 +253,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "45c3bba4992509925893c02f669d60059ef4bf22790522be92597eaeff80273e"
+      "provenance_sha256": "bcd65269ec3fe273ec89ebd19adbc08f0623bf3bee9805a41766e075d803e1f6"
     },
     {
       "query_term": "acute myeloid leukemia",
@@ -266,7 +266,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0018874|MONDO:0018874",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -274,7 +274,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8de2e7dbcf47797766c4d64fecbca73e0e3ce2f42f6bf4d126f1f377ff45c1f3"
+      "provenance_sha256": "3931059e390d79a95325049a6d82c05d9141128d7714b71eee52e7bed074db5a"
     },
     {
       "query_term": "diffuse large B-cell lymphoma",
@@ -287,7 +287,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0018905|MONDO:0018905",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -295,7 +295,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "02eeb152c11d1b4a3ae7e1b589b9a5b88782844ff299c42a97e002c2056401b6"
+      "provenance_sha256": "a0b4398baac5430e59b5a42cc1517d4bbaa8d080041a12d494441f26fbd885d2"
     },
     {
       "query_term": "head and neck squamous cell carcinoma",
@@ -308,7 +308,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0010150|MONDO:0010150",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -316,7 +316,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e53f183daee24e24f38b69dfb6300fad00cab2b4c7f80e77ff155a771e34bab8"
+      "provenance_sha256": "2d0f77126a9c81ae8d6fc3788569ec33650488276ef7d4963d4ccdc85666470a"
     },
     {
       "query_term": "urothelial carcinoma",
@@ -329,7 +329,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "MONDO:0040679|MONDO:0040679",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-4.0"
       },
@@ -337,7 +337,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a6456be6d684facca9f1edd275c0ee69a2697b77d82a7fa49bc227a1dedc8020"
+      "provenance_sha256": "b00a4bebbddbc6d7baec88815452efed57a7875d19e835e36ec304a8d095c564"
     }
   ],
   "tissues_and_cells": [
@@ -351,7 +351,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000955",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -359,7 +359,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "be4ee2b921679ad8f3360d084418b305e7ff13631408e1270af21c50a5027fda"
+      "provenance_sha256": "0a784942658470767ed23b03a03b08794cca9714f543fce0a7e6f7698e752fb1"
     },
     {
       "query_term": "cerebral cortex",
@@ -371,7 +371,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000956",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -379,7 +379,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b7a9e5cd620d2515e9c73624fdd339ae7d02827f14f4ede03846419f8ae40689"
+      "provenance_sha256": "11a0728b4a38b236bac3c6e383650f5390ce63450e110433b302e857bbb34e24"
     },
     {
       "query_term": "hippocampal formation",
@@ -391,7 +391,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002421",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -399,7 +399,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "87e9d168392713d36bd12537face3d8b08fa0fb9bc3e72c8da0b563a5d715de0"
+      "provenance_sha256": "5ed6dfd37e781ca39f695546d7e1057a7925a069f797c9024e6be6470414afc5"
     },
     {
       "query_term": "cerebellum",
@@ -411,7 +411,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002037",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -419,7 +419,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "22b0fea7665a0f02e8bd60cb15e3e9a7df85ff8bac6f275f8898910f16e3e6bb"
+      "provenance_sha256": "2b170f7b25b067703354243c1586c47deba08cdd7ae370911427c6e0f00a6e99"
     },
     {
       "query_term": "striatum",
@@ -431,7 +431,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002435",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -439,7 +439,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5d1641edabb8c60c7570aac88be8795f9e97a3c4947442a49fe79592f35dddd3"
+      "provenance_sha256": "78a757ea0c75ff8315bbf114a312b69ea8fbd74738071085151a586be185e0b9"
     },
     {
       "query_term": "spleen",
@@ -451,7 +451,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002106",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -459,7 +459,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5bea4ea23d725f599c12cf1d53510c5a7f8a08906fb9e96bea33204e92dbcb0f"
+      "provenance_sha256": "26a0c4b7adbccc6e7e8e1471733cb73c26033f87ca0332e2cf0efb6a7a55c69c"
     },
     {
       "query_term": "lymph node",
@@ -471,7 +471,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000029",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -479,7 +479,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ff2fe78654e2c798e7af9f0e9fcc8e3a618f52abd0f84e4f120b31be81c90e0b"
+      "provenance_sha256": "f5f284b3b0d1f5ae9b6d773f78499fd94d56325dfacfc61e9a7a8e21309598d2"
     },
     {
       "query_term": "blood",
@@ -491,7 +491,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000178",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -499,7 +499,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "93e983e5c7ba6383af203deceddb8eb67599c8eb63994b2ec36d26a8fe4ec47e"
+      "provenance_sha256": "2b8735cc1397bb9d8b509fc72e256ec9fd469cc8bc1936e35767a858813f82ee"
     },
     {
       "query_term": "bone marrow",
@@ -511,7 +511,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002371",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -519,7 +519,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ac406e05c26e29341474e316816bcbe638e03bdfd06ca140f8bba056d5bf2d05"
+      "provenance_sha256": "3c944a52650b734791e8bd9667c4215931b167faeff983108800a2ca3d13277f"
     },
     {
       "query_term": "thymus",
@@ -531,7 +531,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002370",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -539,7 +539,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "14f2127d35f905e9d7692decfcc941b1a017581dacd76680c8f006a9c4226031"
+      "provenance_sha256": "21d682548e8207f80bc3aa36132143e85317fd789631cf4acf5f4bbfc5b1f72e"
     },
     {
       "query_term": "palatine tonsil",
@@ -551,7 +551,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002373",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -559,7 +559,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e6af686568ab8999778390b252a6a47973d2a64ffda2ccf6a478741cf65553e1"
+      "provenance_sha256": "245f9da4dfba2dc3a7359dbbd02ea77321b3aeb629eceaa40f07f8140bc90f68"
     },
     {
       "query_term": "liver",
@@ -571,7 +571,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002107",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -579,7 +579,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "139d42c5c6b391223c4c1940571889116a9ce75a4b7bf844d52c574f241aada9"
+      "provenance_sha256": "e3e785102835f5ae14263ddfb857e75bcb04a0482e234a9dbf8fa5fb6210f0c8"
     },
     {
       "query_term": "small intestine",
@@ -591,7 +591,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002108",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -599,7 +599,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3918bd6c593244e7f6e5502644420ea1dcf60004eedc8f0fab2be3470ca1446a"
+      "provenance_sha256": "0940df80390dd9513dbcb1e2302d0ed9e7218e081169ba8af0b57a6491eea0d8"
     },
     {
       "query_term": "colon",
@@ -611,7 +611,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0001155",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -619,7 +619,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "888ecbf649b71a3d4d634e96c15f909d1d9ec153da96fa0d193632d31d1c1326"
+      "provenance_sha256": "db30d6b229f82669f9b4e0e6db99b7c12e2ecd9bb9d9378ce49fcfa75964b9b6"
     },
     {
       "query_term": "lung",
@@ -631,7 +631,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002048",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -639,7 +639,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7f212a580c62ae3c0d164a401e679ef6a4b853bdbe3c931bbbe17c4bddf4c0e3"
+      "provenance_sha256": "87f8c90b1ade36e71f172536b4c2ec324e5013247c057bed7aabef8d3b22bd11"
     },
     {
       "query_term": "mammary gland",
@@ -651,7 +651,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0001911",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -659,7 +659,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f7579e50fb7de25fd58d0154186c6e3de91a6c05ec5e9cf088c92601dedff30f"
+      "provenance_sha256": "2cbd0a8fe6c4fc9bc7d1c53045cc821271b6b19b8a7d44e533b7ae5da3b8f380"
     },
     {
       "query_term": "pancreas",
@@ -671,7 +671,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0001264",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -679,7 +679,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1e39f614a1f91ea485e78d717862f75d60018f0163fc08173766dcb19a8b605c"
+      "provenance_sha256": "d0f8ad2ef1c9bf256b3a8c7869473eb2ca3a00a30420317dbd72cef2bbffc942"
     },
     {
       "query_term": "prostate gland",
@@ -691,7 +691,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002367",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -699,7 +699,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "41d1236a6d432152b0451dc42ada732630f5ddb784923376ddcb9f019ce2beba"
+      "provenance_sha256": "26ce613d01c2a29677dda352a5c1b3762e188519fc738ca25137fdea865e3f94"
     },
     {
       "query_term": "kidney",
@@ -711,7 +711,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002113",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -719,7 +719,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "552a77537a515441372dfd34e3a5bd5b95df111c2692889d715e8d68606a875a"
+      "provenance_sha256": "41dab4e88be534ae8ece02ce417f1df2f5a4a8695d226e705d222053388c5c2a"
     },
     {
       "query_term": "skin of body",
@@ -731,7 +731,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0002097",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -739,7 +739,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "63fdc685b5414253476440b3fee9ac3a5b17bc252d4124939823f2179580a291"
+      "provenance_sha256": "de7ce0cbfcc5a878f9da651916845cf86cfd50c4e74988f54138c7541b70a520"
     },
     {
       "query_term": "ovary",
@@ -751,7 +751,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000992",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -759,7 +759,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8bde78928e08a2020d11ad3cc29b9a221b131af405c794420a940124c6697f12"
+      "provenance_sha256": "00bf84f426ff73fd4602fc84a99f1d2f0e47836ce1014a509943f07d2870ab6a"
     },
     {
       "query_term": "heart",
@@ -771,7 +771,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000948",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -779,7 +779,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "56b21e0a6d81f7c2f6c77d36cf5457ca1c0d30865f19e0941b83713df014f796"
+      "provenance_sha256": "aae5862a4c5ca37238df4a28746a84307ed9ddfcdb4fb06f3bad0f9eb49fc075"
     },
     {
       "query_term": "testis",
@@ -791,7 +791,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "UBERON:0000473",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -799,7 +799,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ce29c0078593f3ec45153dfbae79cb33058266af59eea777cba565798204dac0"
+      "provenance_sha256": "147a8b13c659dcadc449e147f68f0728ad33db26aaab3236a8f7e64e46f0d071"
     },
     {
       "query_term": "B cell",
@@ -811,7 +811,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000236",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -819,7 +819,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "00d49304becec805bd1fa08de0273426c18d58008c20b8d4acc49c886797a232"
+      "provenance_sha256": "4d2842b814844177e8ad04e96be77103538200c843e31ac2a19848c5f2283fd6"
     },
     {
       "query_term": "T cell",
@@ -831,7 +831,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000084",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -839,7 +839,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8d4d858e9c71668c5a7ac564e74c325b3ce6f72e5f812b72be7f157814f0ce3b"
+      "provenance_sha256": "9657c8e7be6b85ff77ffa6f73a73509b2027e84532247146deaed60858d743ba"
     },
     {
       "query_term": "macrophage",
@@ -851,7 +851,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000235",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -859,7 +859,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c7065925ce4d89cdf5e86bdb0e341eb32312d3ac24b3433cf926775bf558ef66"
+      "provenance_sha256": "3c804107c29d78a7627dfd06271861da3343dc077d9840756f89828a41858d7d"
     },
     {
       "query_term": "microglial cell",
@@ -871,7 +871,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000129",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -879,7 +879,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "50d81af4de144d7472b429366e9154cd094114c8d0a861ab310d434f66024574"
+      "provenance_sha256": "ac84fdccf18d1fa258ae3be6c77d493ebe28aed54a434e4c6bee19e383fce7f3"
     },
     {
       "query_term": "astrocyte",
@@ -891,7 +891,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000127",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -899,7 +899,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "196ede24e5b4931f9d7da30ee41e24a877ae0080d7f58cbc13a30c6eda49968f"
+      "provenance_sha256": "a507baa9943fe39da6c41f179af85eb71d41092a668d4b9810b46b4be1246775"
     },
     {
       "query_term": "neuron",
@@ -911,7 +911,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000540",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -919,7 +919,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ec7bc799ec8eefd925ef033b8d41d8231f5c6cf0445ad895ee1517d21f9e8304"
+      "provenance_sha256": "1e7810114639b08bd3dd9cb06bbd3e2171ff4c544f469b1512068a2fada7bc1f"
     },
     {
       "query_term": "natural killer cell",
@@ -931,7 +931,7 @@
       "provenance": {
         "source_db": "EMBL-EBI_OLS4",
         "source_id": "CL:0000623",
-        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
         "license_lane": "permissive_core",
         "upstream_license": "CC-BY-3.0/CC-BY-4.0"
       },
@@ -939,7 +939,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7ff73357eda020e3147c1ac50d89050e7cd44b749d9688d805a25f5d01242cf1"
+      "provenance_sha256": "809d82db7fa65c27edd2705c6d15749e5ba7a72cc9a52b778768addaa249083a"
     }
   ]
 }

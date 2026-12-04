@@ -387,6 +387,15 @@ pub fn sha256_bytes(bytes: &[u8]) -> String {
     hex::encode(hasher.finalize())
 }
 
+pub fn content_sha256_json<T: Serialize>(value: &T) -> Result<String> {
+    let mut obj = serde_json::to_value(value)?;
+    if let Some(map) = obj.as_object_mut() {
+        map.remove("provenance_sha256");
+    }
+    let canonical = serde_json::to_string(&obj)?;
+    Ok(sha256_bytes(canonical.as_bytes()))
+}
+
 fn build_client() -> Result<Client> {
     Client::builder()
         .timeout(Duration::from_secs(45))
@@ -509,8 +518,6 @@ async fn fetch_sample_list_count(client: &Client, sample_list_id: &str) -> Resul
 async fn fetch_ccle_signals(
     client: &Client,
     genes: &[ResolvedGeneId],
-    source_db: &str,
-    retrieved_utc: &str,
 ) -> Result<Vec<CcleGeneLineageSummary>> {
     let entrez_ids: Vec<i64> = genes.iter().map(|g| g.entrez_gene_id).collect();
     let clin_url = format!(
@@ -583,8 +590,7 @@ async fn fetch_ccle_signals(
         ranked.sort_by(|a, b| b.expression_value.total_cmp(&a.expression_value));
         ranked.truncate(10);
         let source_id = format!("ccle_broad_2019:{}", g.symbol);
-        let provenance_sha256 = sha256_bytes(format!("{source_db}|{source_id}|{retrieved_utc}").as_bytes());
-        out.push(CcleGeneLineageSummary {
+        let mut entry = CcleGeneLineageSummary {
             symbol: g.symbol.clone(),
             total_cell_lines: total,
             median_expr_by_cancer_type: median_map,
@@ -593,8 +599,10 @@ async fn fetch_ccle_signals(
             evidence_tier: "in_vitro".to_string(),
             endpoint_class: None,
             license_lane: LicenseLane::PermissiveCore,
-            provenance_sha256,
-        });
+            provenance_sha256: String::new(),
+        };
+        entry.provenance_sha256 = content_sha256_json(&entry)?;
+        out.push(entry);
     }
     Ok(out)
 }
@@ -697,9 +705,7 @@ pub async fn run_somatic_bridge(output_path: &Path) -> Result<(PathBuf, String, 
             };
 
             let source_id = format!("{}:{}", cohort.study_id, g.symbol);
-            let provenance_sha256 =
-                sha256_bytes(format!("{source_db}|{source_id}|{now_utc}").as_bytes());
-            cohort_signals.push(CohortGeneSignal {
+            let mut signal = CohortGeneSignal {
                 study_id: cohort.study_id.to_string(),
                 gdc_project: cohort.gdc_project.to_string(),
                 tumor_label: cohort.tumor_label.to_string(),
@@ -724,12 +730,14 @@ pub async fn run_somatic_bridge(output_path: &Path) -> Result<(PathBuf, String, 
                 evidence_tier: "clinical".to_string(),
                 endpoint_class: None,
                 license_lane: LicenseLane::PermissiveCore,
-                provenance_sha256,
-            });
+                provenance_sha256: String::new(),
+            };
+            signal.provenance_sha256 = content_sha256_json(&signal)?;
+            cohort_signals.push(signal);
         }
     }
 
-    let ccle_signals = fetch_ccle_signals(&client, &genes, source_db, &now_utc).await?;
+    let ccle_signals = fetch_ccle_signals(&client, &genes).await?;
     let provenance = Provenance {
         source_db: source_db.to_string(),
         source_id: format!("15_TCGA_cohorts+CCLE|GDC_{}", gdc_status.tag),

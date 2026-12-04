@@ -103,7 +103,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e4242a31bb3209d3259075fe0a9bf3cadbe00bdadc3975553d7b736cdfe168de"
+      "provenance_sha256": "b9bb7f940462cfd87485ced75e9727c368c840da9846bd69dfb7031ff17040b3"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -130,7 +130,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "678bca08a38e7efc30ef37498058e85b1d146428310b0e459daff8c7364e4b96"
+      "provenance_sha256": "78051ff5d2546f8b6e4cfc5b592392ca02986c85d913de6346910017afb80d02"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -157,7 +157,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "724f29df7b9d1cea62a69051593e8b7dbd834611483832ab939934c84c641d85"
+      "provenance_sha256": "c90455023258668c19af5a55e2656228e80fa3ae062a383d0bc0e1bc2684683e"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -184,7 +184,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "938eafaece93f7b59993e56be5c473e9a3b145e64683f5ac95b8d85eece8f2bf"
+      "provenance_sha256": "de1d02683a5c6468db9450c4dd0428da84f87422d4bf39852585507e564d1267"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -211,7 +211,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e3004f70de1f95b2cc1f250f0bbc894521861c193817c72b25e7b79b7cf257ad"
+      "provenance_sha256": "0475d448df210ba29bb4b0a71cccc0bc1f9f58528b4f7745fa2a3b41d1b770f2"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -238,7 +238,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "954ea6670e0570f8914dbd35235e865b285bf3d02ed20098a4c160c699390aa0"
+      "provenance_sha256": "9a2ec1c523c0752d03d5dfe810258bae754ec8c10dbef2501b572b32525d19c2"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -265,7 +265,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "46ea97a6f9015f623afe92dd0801f22df652f33db0f7067bb6256b26ad0e8fb1"
+      "provenance_sha256": "bafcea4172aa358914efb6ccfc1f5510423a2d9ce6bdb03d8456f91b41129e45"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -292,7 +292,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a853dd99285d3c01000c251b1a777c33ea8009aaba18b14a671067eda2025fbb"
+      "provenance_sha256": "44cf57c358cc7c0ede7228def1ae9be1c977af5a8f2af6aba423c34cc5e04dc0"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -319,7 +319,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "eacd18eb1e597261c925192103ddb72afbc0615ec64f77fbd4bea3d14b575ca3"
+      "provenance_sha256": "ed471e42a5981b96bb1d2a68dc0758ec5e41b1f3fbb44d63881950990152f09c"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -346,7 +346,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e347aa8142eb7b33f4460bb3781dfe7149d3d985e5d52631faa65576cb80ef8d"
+      "provenance_sha256": "aa9f93aa8e113239eb856c8d9552a197584aecd7125757e4a5928bf989a82a29"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -373,7 +373,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6e9e779069512bef088ecda3ed72521f9ec1a1434ea5b15da629f14e30ac686d"
+      "provenance_sha256": "8c499ede474c787131b698d0dde0b9becd11e3a1678962fc9b8d8dee9b0e2f66"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -400,7 +400,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f371fec7e2e6c1dc7d1e15890c68ca1568b10e856c5074ce5eea1796476ce070"
+      "provenance_sha256": "a227fd154bfa0cfbc03f0877876d13660efa1f253767e4cc3923f72ae880c65a"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -427,7 +427,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "51a3bf8d505864800d30ff77d0d3ce355ac88a957a4baf650e13dfb61247fd07"
+      "provenance_sha256": "269ad331983fa5cdcfbb005224e3a7e82eaef835b8c91d7bf8d6a17e1f59e1cb"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -454,7 +454,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "834b999ff81ff615cf2d3a175074b65e5360f3f4893564409e291eb0099f9d83"
+      "provenance_sha256": "308574a3232efeb66f53db9d8c997e502535be7a8d12851d0d34bab9137aedd6"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -481,7 +481,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5ba8fb4dde5854d821a9af8fbc96cc10a6c8f270d1a09310b4dd6128a7d37378"
+      "provenance_sha256": "7eac2f60b0393c5b527dbe6c27a69d27bb830b80ae2732367e55a109666e3c45"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -508,7 +508,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4ededcd63e967a735a046c2c545fc1c16f4e8ebd1c0e4fdcd61d0e8cd2fa7d0c"
+      "provenance_sha256": "b641aa03c1a1714cae821c380fac879d66b8a68e13dddc6d605e0353a23b9005"
     },
     {
       "study_id": "gbm_tcga_pan_can_atlas_2018",
@@ -535,7 +535,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8587ef1ed889751582292b8d1008d70d4526d2eb7e887a7e813aabc39bd82e13"
+      "provenance_sha256": "7c5c007bb7c745485074af3c9c96351ef24d44cb36d13b19faae54a57bd6eeb9"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -562,7 +562,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c78057573fe7fc37749fc8050b07526516d837ecf04eea70ec94498fbbdc9818"
+      "provenance_sha256": "264a36614070a408ed82818d2fe24af3fc34e23cdc24f69350555222c2f97530"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -589,7 +589,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "43bf2c2ab2d91c10279ee8cb55c14edb4f26125752fccd458d33e105482e266d"
+      "provenance_sha256": "b4c2fc66032ce8ba97bc1517a028035d1614f8ddca040d39ff7a57c5552f4ba8"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -616,7 +616,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "db9e5f229f89c63ced5aef1568d7a0111c8737b6d4045965273faf41ed34aac6"
+      "provenance_sha256": "c0c46c6fe349e319bb6bf99117ae9a158bfa2310c263481f6f4f82c5896bc197"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -643,7 +643,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "128b0d923529a16729c2edfeffe7f75449dbb7362c1a611f3661db014de70be2"
+      "provenance_sha256": "af96d65ed7da3776ee79c5fece7c2cf631925fa1b21f9451b800f6e77298f504"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -670,7 +670,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ebdf94475fd74f75d6026014aab8c6f2736b4e1d749d37cc01050a66a1b2439a"
+      "provenance_sha256": "0dc169b338d5edb822373a010eae7b19f0332bf1618f14a095471ffe6754b30c"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -697,7 +697,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fb6e7ba09506927aff6a682d8bb0bea96f3ee0aaca275afd8ad94efa0931237d"
+      "provenance_sha256": "339367fb4b97cb2d9c4045564970590364becf51b6960e77b0162cb64350125e"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -724,7 +724,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b5f64d12b308c39249afc6484419bf95a6a01a33ee88dfd0a38522bad66e124c"
+      "provenance_sha256": "239a0aae42605ca14fe061c79d6c5436b523c7c1315bec1da4a3145f11e5d849"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -751,7 +751,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f3853c6d7fa51d16daa4e29b29f86d740f8608aa8e5e24382d4fc220b111c56d"
+      "provenance_sha256": "3d39fe25d7cc21e41f00cd683d0981c18a4317f70c03825aea2456502158f7a5"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -778,7 +778,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4608193afbe5ab0156d0ab30c60ce81c4001271343527c8319425c28f93fdb26"
+      "provenance_sha256": "272c1d5f544c49fd4ea867998bad79a6446a050f3584116d945af6b3510a0f52"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -805,7 +805,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b9b2cf7bd47e12562e223aaa1fd8d733dab0d5abd22c8f2e6cea7bb3893f7600"
+      "provenance_sha256": "d0bada59449fde1e61a6fbf60f2c02dd414ac15443af4b882336c544e296fa3d"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -832,7 +832,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cfa755cb184ef3e8e8b2096f4349e4334531d07452708c9eac1278f09c285d01"
+      "provenance_sha256": "a40dff5df4fb5e70dea6dc891a3c90a5bd283dc44e16bcb4d5af7d3578986810"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -859,7 +859,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4cc08da3fef11cde54111abb2771b72550e4aa716ba845a934336f5c49f48928"
+      "provenance_sha256": "062787f54bce9b8b135c8ca54fde8e0b1d660afbef71d87a7dc139e13876c35e"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -886,7 +886,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "14b2fbe5c51f37d59cadcee97e2ad36fe6938788e5c7cc0e6d886e9d2ee67945"
+      "provenance_sha256": "6ac475d9e9fc6b8cedb4a3f2c6ddbdb781399bd0d728d70117f77da937f73886"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -913,7 +913,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "614c14397d30a9c017298834ae09926a1c97dcbdcccb0e9f6448795d7d8580a1"
+      "provenance_sha256": "fa6e8865872081aa8d84272e45df482012c8e142e295b5fd2c8ef1ed6c264bcd"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -940,7 +940,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f17b2512076cbb221bcdfbacc3a106bf8b8b9c87b67e857d7bee9038b314a067"
+      "provenance_sha256": "e714af08e0194bac60b847b305c9a5f1a3fc6c0e14f839fa00768bd125617a67"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -967,7 +967,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0b5e9686fe6860a1e2e8d9b03c15737e05e69e28a8ec168097de812db4eff070"
+      "provenance_sha256": "5ecc326edb43c3d6aa30445334cdb2562cbd1c5f1d5d0126cc6dec04cd993f97"
     },
     {
       "study_id": "lgg_tcga_pan_can_atlas_2018",
@@ -994,7 +994,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e9810af46ae2ec059e60fd012d38396e8c73be26c8c7f90a7334a2a7acfd14a4"
+      "provenance_sha256": "eb52b10266c100cbd20a32452743adb96f60946d2461381a8a34513e8566aa68"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1021,7 +1021,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3bf513956b30142a22abe53c12e17092abde69cfc7ae36308b791e076663c235"
+      "provenance_sha256": "4fb062b8d2d480c623495f0c10f7a89a0caf25317d84a189e1e70f543025fb75"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1048,7 +1048,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "03836eba96841569493858d26de06cf52f3bf1a09e11f2a68cc0af9ea1185ed2"
+      "provenance_sha256": "58d4c0040e5bac8003499c8f50b1df492cbd3c23712f1f2562305543fb6997c1"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1075,7 +1075,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f88a189f314de6155ba5e43d0b160071614458bb71600dfd47e5ffbf8d56c601"
+      "provenance_sha256": "536df9e47ce2539beb27a225b5cbfced8cad88876132c2ac3ab5085ddca4ab10"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1102,7 +1102,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8f0612901275bd78f0d83d0b8eb7d23bc05447f44e1f3064cb202787b16fdc2c"
+      "provenance_sha256": "2762b10b002070f676a5d43c018686b5a136833a94d6bd3626b94ab26fe48d9b"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1129,7 +1129,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e50ee9c35c69e9990fe6cdfe2af963cf8a7cfff5b0fdd099515343c60eddb11a"
+      "provenance_sha256": "16a7278b7c22b67301ccbb558ea8bdf6b94698bb4274041d93a0dc3ffc72e7ff"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1156,7 +1156,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "75201b58d6d80457ec6bdc1ed7eba0637ea702282cc8895b5233aeb835b9f8bd"
+      "provenance_sha256": "04bdaf43b3ec093e17e5566110fcdeb1e9722b2179dafca040afc30bce2aa67f"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1183,7 +1183,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "30548f67af23177dd5057564ad1b9b8c85d5f4c7fa8b8d92ba1c7cec31540c2e"
+      "provenance_sha256": "60839e52196ad53c0568abcc909f4cef0c19a49c3011bd0dfbf18cf0084f220e"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1210,7 +1210,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "282d5c2f684a022f316a4cf41aab03e1a8d3540b74d547f99a12245d73c51cd7"
+      "provenance_sha256": "0a8a30f25d8215c79f34e63be8b53b29461a1bb449fc64e4fbab1d1981ea4afc"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1237,7 +1237,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7417f790138cd07ce52781b33da3fbb2cd92c54e29e6347a2dcb2baaa46c0ec3"
+      "provenance_sha256": "9bede0843827f1ef6a5cb5a3968b1d0afe7a305259c18fa98c240bdb126c3cd1"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1264,7 +1264,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ef542c06e00e5f889846592b9d581967237a1dc8660108af890f8a37c6b24581"
+      "provenance_sha256": "7a460e13b1ddecd73c2c571754dbfc884c0616e7f50abc49209ffb2649db591a"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1291,7 +1291,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "00284e5d4b990c4f620f58fa852ee56df244f613f462c2c8c6cbe69a376d7bc1"
+      "provenance_sha256": "f536df3b66c923c2a554f9ceca97ad5472474c6962f116e125f3cd8b3fd28259"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1318,7 +1318,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a8eac72809d829c06b214a9156d35d7071642f323e015938d0749566409553a7"
+      "provenance_sha256": "1678df9ae790dbd35c652c1f237eb44f0d24a91c30b04dc647b077a2138a77a8"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1345,7 +1345,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c230546c9657f9dcdf757c08b9763d7ed5f79b57e7144ac497ffd940794a6b5f"
+      "provenance_sha256": "e630897ac60c51f6ba0a9afc89a5ae9b9ab268a0e3f2e4ca200e2574e71ffe64"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1372,7 +1372,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fd5fae58d59d6473ad22b531a437a9f2dc74d2b568acb25c3288e0cb915cc63f"
+      "provenance_sha256": "9a7a814b059923098248d4c787277b49f63220cc3ffbc866d331d8aca105ad23"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1399,7 +1399,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "482ae3a4e6e91556cba88d08f4597d51effe9b771e5f310b2630e461e1b46829"
+      "provenance_sha256": "0d5a5f968ccbb9aead00ab4dce99951713c8b173397531533f544ab7c1df3d84"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1426,7 +1426,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "895b93f7b34a00f1441e1db9e61a3faaf9f0d9ae448e11601192a11dfc00a846"
+      "provenance_sha256": "5bd7f0787c9f5a41b773e96d2c877302b5ac712148b4db8d29f47ab8e935f019"
     },
     {
       "study_id": "brca_tcga_pan_can_atlas_2018",
@@ -1453,7 +1453,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ee53f30a6dfb80d75b72a5444c317f94d3bd802c4d91e802c87ca91482069f4b"
+      "provenance_sha256": "5c9ad5c6762bfe9467ba8cb4ff9b091b50d70e69ef49113857aa5f899f28a751"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1480,7 +1480,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e64c0327361198eb91f69381177d0fb2085378ac5b187fed8af73f9e9e40c77f"
+      "provenance_sha256": "6058d67998abaab17fc209f31e4786ec497b47a9c522876465fb5ef6688a0fcd"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1507,7 +1507,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f6adc74738efb6c0dd3adc54f40958010ec4335b26571cd341cb34129b3e7289"
+      "provenance_sha256": "971d3294d9cabf8fd4f14450cd0ca7e1b2884c375589f443f38d0fd099a92a1d"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1534,7 +1534,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5a131c7f284f6f2e55c25a483fcb010434da05507bcf186e094e2d4c749fb937"
+      "provenance_sha256": "18049d871adbb96d21818800f1fce38c3a67fd5b418f140c9a039f4a7f26a02d"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1561,7 +1561,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "91a3791df0f0f7a0e42986aae3eb9ed49e7f6baef5d92010bb0e39044c56d7ff"
+      "provenance_sha256": "8fe3209249968d0784ded2bef29155b4f719c299f6ab5fa767214c3307df7d0f"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1588,7 +1588,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4f530d84f3340377f0fdd2e02782249d01ca497932e1ebe99deb80d6889d98aa"
+      "provenance_sha256": "777fb5aebff6d7f9bc5749229056bee85e45d4eaf9835f45510ccb2179fea96a"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1615,7 +1615,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "20e75e331b0ac55df516ac0c030d2c4de7e6fa33e4c9a8f220fda2178b1209b8"
+      "provenance_sha256": "25dd97dc4473b754bf1e3038fe01a5aa0fd4d50620bc9c36b4fd4e36cab2ebb1"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1642,7 +1642,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4dbbba1520c8d7d57791be7e0ee4a615e6fd2b4eda9d07bf964fba252a437ec4"
+      "provenance_sha256": "3fbf516d3b828cd2d1fe9dc9b094a054123f93d45ad47aced1e40623db431874"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1669,7 +1669,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4f32238deabf3187d79aea2d5aa5b69cbef7aaf699244b7871ccfa790c2101ab"
+      "provenance_sha256": "4df1494f9b2708e311a6e3e5a1803ce8a216ee6c0672c9f1343489cd95c11086"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1696,7 +1696,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fcd43db62396fcf88a9bd7f6a4733c7b4145d52df3541dbba7131e1ce6dbba5e"
+      "provenance_sha256": "2a2545a117a83c991fc9211a3f55e12456b5096ae899bf5ab71b0acb320133e2"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1723,7 +1723,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8a9a84ab4c2f282151dc8b516e1ebc608d5f1297f9783b54ecddf70279c98a5a"
+      "provenance_sha256": "645fed52c0f2bd2c3c4959573fb4bc05dd0f4a9901f1113bf65b592fd0087746"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1750,7 +1750,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5b7c39b06c1e7be0672915e08a317ce18530c94f3e947aaede21e1e1e5b2deb2"
+      "provenance_sha256": "90f5b9eb16424104bb352d9be7e90fa80a984037c81350c4d5a36ed85cbd6acd"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1777,7 +1777,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d10e255fd060e16b905dc21fe81732afdea292aaa10b4cc7fc00a27ade973880"
+      "provenance_sha256": "1132d2a496a70adf2f01bf732e4a79169019a6191e169537f262f6eca280ffd0"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1804,7 +1804,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3d9c456f590b3ab359f400126db971e71ad13667b331c07c5b01e675b47c4933"
+      "provenance_sha256": "12fec38b9a88ccbfdf2f430a0dd97f2059b7cba2916fe677135d4f6cf4e70bc6"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1831,7 +1831,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9d2bea66da3d8b4071ba240aa7b1e74064cf750c0c97adf78e3e0d380e6578fc"
+      "provenance_sha256": "9dd12d993a8b0554c3f00e7dd315d4d1de2753d7dec73ab9886c3191667cfcb0"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1858,7 +1858,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ed446107820f8fe0b4ff00ea3a7e99ed11105db3f889b195797a44206675eb25"
+      "provenance_sha256": "d4ea0673456b32214d43389a7df2ab25016903da96cd6318ffdb24e3cca09e48"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1885,7 +1885,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c61b087629138f5330c7c40bb911cdf4050048c0823b1e33024353d0112ad579"
+      "provenance_sha256": "adcdb530911188f08bf467bb50252f90bb76c989ced9fe72ab22ea7588f093cf"
     },
     {
       "study_id": "paad_tcga_pan_can_atlas_2018",
@@ -1912,7 +1912,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "55906fb38f6f2da01f10c3a8cf7cf77a54d70754ace8f1357052ab85a74fa534"
+      "provenance_sha256": "8ab7113ab87de4b1622ba94ff7d4f576797e1d7f6eabd8d4310ec82676a206a8"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -1939,7 +1939,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "369ba7b768cb27542c30f67fee4eaba7a1134dbec08e138e87e950d68c0e259b"
+      "provenance_sha256": "7d0c32ad6d177ea8a348fd52a65c2e501b4f59262b38874773695fa819518363"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -1966,7 +1966,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7691464e8410015142344d32178ab29157cd161f139ead618ada8a130736ceef"
+      "provenance_sha256": "b1e085c3d62886d22dc51e81c5a3b2e7fdeb71473dc75896a8a1cc74f9ee8ecc"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -1993,7 +1993,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c2119e6366f79c7d41b0f05ba33c95ee5edd957389bcc2b482b19ac01ef469c2"
+      "provenance_sha256": "b4a883e9767571cec8c8fc6f42753f3bd77e27c332586baaf96cc0be609c0cfa"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2020,7 +2020,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d3d44fb613ce5a822a65aec8ed4a536588a52db49bc8b4a52d9be1f6a3993fcf"
+      "provenance_sha256": "9e12f42ac40b0932979d0ebdfc7a5952234539b0bef95145ce695322ccbbb720"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2047,7 +2047,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "89d1542f1b9f204ad2ce7599737799b8b887da131d9f8afaaead1e5b50aaa7e4"
+      "provenance_sha256": "4f52a33f06e62420d5075cb8513c7f1fb29d128e93ad1f07b5e1fa52ada0fe80"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2074,7 +2074,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6d1ab196b9be550f6a4627dd5f018d9fc847628d291d96e421ff9e2631b67da8"
+      "provenance_sha256": "4bcb715fcebe6ff1f69662372d68a004e61e58c344ce42fdaa156106ff695983"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2101,7 +2101,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e55f41b9533cb4ddf0b76803c9a68d62e294eb624741fe6394bebe36ea69feef"
+      "provenance_sha256": "20da70b3cfac5824b982148a32d918b85be90bc7292a03282bff23c1ec30353b"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2128,7 +2128,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6eb4801c81c3e59f73adb3448f2cbcef8fb0e17ce1bc6bd780d44ea7a9f42267"
+      "provenance_sha256": "b9fe81ca8c5d71be18542d9bb40ff45ae89967ac35fa5024ae78d5ca2c232dc2"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2155,7 +2155,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "68558e758cfb21a3b18153bd7dcfc7fa4864ceef10aa8856c7ec0d6585f39879"
+      "provenance_sha256": "13b39dc2c82ba51da5602747fca6086066b881bac20b635b41da91f17460ff4a"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2182,7 +2182,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "aac9c3bed67e051e7f0f538ec0cc0ad560991a01e09ed650dcc1cff5bb93a12f"
+      "provenance_sha256": "396fa057e0c9b1bbc276e4db2baaab269713a19e97f016aea3bfa956e2d8bca8"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2209,7 +2209,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "facde0241bb240286f2f5445830811ac6dbb30c2a008189a8dd534b69aa83c80"
+      "provenance_sha256": "2d9573efeabcaa82fdfb9fcaf0fb9718552715b39392676c74a695d2038e8484"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2236,7 +2236,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e5b7ef73fe183e8de37d4fee9556861db8f9dd61386dddb999f5c7084c00c133"
+      "provenance_sha256": "66962e9cc649dc047ab41a0eaf616aa552cb3e95ef5736f9a610c8e6c73f5cb4"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2263,7 +2263,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d5fa95cc1b40ecf1e57ecc25007e4cb316be481bc31b22149993d9ce941a495e"
+      "provenance_sha256": "0ed77958441135b0e2fdfc371f90a0ccccd7c9c7fb937600caaa756b34dd4fdd"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2290,7 +2290,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a6b9115c32b9cbe7d7b4cf065013a4f293bf8b34b016e04cfb73a80f886f338d"
+      "provenance_sha256": "ecb11544f2240a10456a525b6f2d895f9f9c3c9eca43f1f9bec535fd197de817"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2317,7 +2317,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "40545b3075561b1c711406f747790fe56ef6399af147457a7e433357a23e3420"
+      "provenance_sha256": "a627a0d9225bb528af55b63aab9b2e42341ec093893c5a187501dc63abb3a8d7"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2344,7 +2344,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6d343be66f532e4335a55e9eac45fe2df3dd79c01ebef700f92d44c0b3c93e2c"
+      "provenance_sha256": "ff65e2396c1cb1bfc124e26db61bb1560cd9e687ab3d88313fe64bd373c5e74e"
     },
     {
       "study_id": "coadread_tcga_pan_can_atlas_2018",
@@ -2371,7 +2371,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e830ffb99ffba5934198bc33b259f652da4d8451aa7d846eb0e9382bec76b938"
+      "provenance_sha256": "fd5a42c5870d40c00ec17819edeb19e299949f92f7e9a1ee5b12562ade054518"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2398,7 +2398,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2c3a9f20a868f09dd1c21c20134897a322c9d64f7618e990f3efadada36f26d1"
+      "provenance_sha256": "1e1694d9e186b3ff3746d96b48ea12794054a8d873fc5002e81d6a930d0083cd"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2425,7 +2425,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ca06c991e8396b65c142ca8c59c3ae617ce7c2adb62e15b874c9f20322bb5033"
+      "provenance_sha256": "d96603a937993fee1070155c81f602ede005e76d3ed695a9b29d04d70dd0485b"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2452,7 +2452,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ccff144906f578713aa701eef8e0b18d34522d0670841c923d971ec275c9db09"
+      "provenance_sha256": "82296bfe52e156fc509fb81de7f2d608f5ac05e4330d6469924bbda60034ccbb"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2479,7 +2479,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7b2a1bd6726be2b20b1ef68d064acf0e59ea20d507bb2d8b297a17e2aec355d4"
+      "provenance_sha256": "dddb379b782fc2689565d624deaba8e849a5049db323a7aa8d8a89046cea99cb"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2506,7 +2506,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1d63451f77cb46cf65a94cd3bb6b2543871c95781db1ef3c9b44584722444161"
+      "provenance_sha256": "5d0f5615e0f8eaf209f4f910709893ea45c3db66f92cb43eebc5f9e1b0f8083b"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2533,7 +2533,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "aef5b0b1287261e05b0b0e04f1dde94103df60d96792081638f0b73e5609e1e0"
+      "provenance_sha256": "8b4274c40bedd5f0ea8030b26474637549bd187c1383aef4f6678e650208a46c"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2560,7 +2560,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f96245eab651f3746e8cc961b874ca81e14223d5443d51b76e290daf369cab5e"
+      "provenance_sha256": "29ea8a27cbda725ee14dd920dff2a18d52bbb868ff670250709c97c28f86b826"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2587,7 +2587,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3fee01be00f86afd340915829f6bb9f210734e6c3e9699ab5e6944f76204db10"
+      "provenance_sha256": "c23d4de2fbccde45f617b6fc825c3741772d0c2e1e80fb26edd39ef34838a447"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2614,7 +2614,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "44ab9b1718f43d8dfc559626b8c40a7fe928b94b602f6443f80403144138deb3"
+      "provenance_sha256": "0d79ba98f2e872b0d72ff389bc61c2199479919b604d467ca0a3da1e9fc5ded7"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2641,7 +2641,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5505c08d1998540077de09f64c72de98a566e66c069818b559c940b793e6795b"
+      "provenance_sha256": "45b5785783c887c406a8c5c653aa0b09eea7a0e0117bb33c58bd136be34acdc8"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2668,7 +2668,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fb4e364b337a155f60694deb3dffc9947a8afb10e1c439d2b14fee8eef99d4d3"
+      "provenance_sha256": "83ca09fea73703f11ac7f9fdf66d9aefb7b02075d1bde6555cdb280e2ae45f23"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2695,7 +2695,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "633ad9834ae43bf865cc34d807a2082a6e82d849e5035f782f1668780aec111d"
+      "provenance_sha256": "64abf1941e84e54da937bdbaee03c81acbf628c7c45955a86add7b836092eaf4"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2722,7 +2722,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5045ed40481e37fa3607ccd7582727c41df830638e4d578537e7ca043abea9f6"
+      "provenance_sha256": "b8d414faae14ff565238c1c6021f221be0dbdde277dcabe368280896bf54f3b6"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2749,7 +2749,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4bdbf63f3e1e7c795bae97959682e23e1b1b00cf389f0ac14db1f5cf908b04da"
+      "provenance_sha256": "bd81d375a5d26d77d2dce91b19b3d6bab81aceab29598edc2b96c8e7abd271cc"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2776,7 +2776,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b1768975923e577597576749a5427210811a6c32e2041939231bed83e8800cae"
+      "provenance_sha256": "111a540d91bfbe603a0be5c7acff951d170e0b7d02f7de3acb0cceccc3a04878"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2803,7 +2803,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0061fcd2268b1ecf867973fe4707c56deac64974748d08a1a5d450c1fb7c0b05"
+      "provenance_sha256": "2e5583df2f90e95df329dee8da8d5f0d96f5f3592e62579a5c9e28bebd9aa253"
     },
     {
       "study_id": "luad_tcga_pan_can_atlas_2018",
@@ -2830,7 +2830,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e27fe30eeb19c65a7bf12bb6c601b9e2e3acd7708b1a710b89587f1b7e2c8256"
+      "provenance_sha256": "b384d269cb723ca1d82f062b9b50d7e20a3d212a347ebd993ba6877017748f04"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2857,7 +2857,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "12aebc7bc4b15b8a64a439d7fc6e2f679661f9b07e801c118108863a85c0849f"
+      "provenance_sha256": "4f1a15ab7c0d67a0cadd1710a5401c0244bd503236a5251e95640151eb3c38ea"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2884,7 +2884,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "52a471ccd3c32e0ee8bde747c46efeb4116413027c7c3528c676d495ec55460c"
+      "provenance_sha256": "85dc6959773e1ed715b7ce29d9ed703dbf825bb42e7b342ebf337d29bdd9042d"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2911,7 +2911,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2d80e5f91b468fdd3132c8d7ef07c251b1ee9f490c93b8b6a7693ccdd9b4802e"
+      "provenance_sha256": "f2588f101919b1d361ad3a2cf67b6e399db875ff217d1ffd0de976e114d7ec73"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2938,7 +2938,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8e1006ce8f5ef5cfaa5b9931ea330a3d7556b2de7a9b32511e6896c45b28b455"
+      "provenance_sha256": "9af316dc7d3fe1435a2052b8321b82153809365ba775c774aefdfd6c478d4340"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2965,7 +2965,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9dc01db2ea792c498eaf13cd49e6b63d778a7e064f94bcd06f465f6aceaa5bce"
+      "provenance_sha256": "307686b07860db3bac233b4d0c938e647969f00c85181aeaaf514a2c8711aac3"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -2992,7 +2992,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6d81b742023c5807fe4a03371217ebe5accbab09082ddbcb3778b9109ff5a93f"
+      "provenance_sha256": "50b96c279920cb416b372684626f85978b6a49e45f8ee20005f42e03d4b7cb2f"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3019,7 +3019,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ea2b46d7fe74a7e2911a081d14f63d4f4a3c3a284c46bb4565e8338badcfc508"
+      "provenance_sha256": "d7e8acb3be3a2c6c4159ba80ba0063a340d5db3a17a846a53dc3edfb796fb616"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3046,7 +3046,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f3a33d9ccf0fb5fb904a91978dd9d6d7a36b43a5c3d7276f96f16089af20f9ba"
+      "provenance_sha256": "22012677e3fec79b08f904c62f78e684e0fd989025865c5ad7721e5babbb7eb7"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3073,7 +3073,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2012317845fa076ed5b25ab5b66599009586fcb529ed42f9607c5c41f4a609ed"
+      "provenance_sha256": "c5de2ecdaa7c5694d27e9394b392ea2e08e5abace52e2920bcbf1926eab0efa7"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3100,7 +3100,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "464dd651da27cd5822811ad3b100812811c22c5fceea6f85d3d0101c9e1171b1"
+      "provenance_sha256": "9653227a0a005a1ae48d1c6588b33a440e47de957cb8754afa6f319f57ca385d"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3127,7 +3127,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d5245bb223fbdb7de031dd5257bce0787a0dd7b75d4f27808c92938de96a198b"
+      "provenance_sha256": "d10fe10506dfc0f1cb693d6ee5091ac8516efbf342720b9c41c00354a1bccd7e"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3154,7 +3154,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3fe0eecdd7458f477a5666898b489534723e2eb85c2216514e0fe4abc2c8678e"
+      "provenance_sha256": "720073ed64c7ac8c577d2c5395d8251a39c8bee15975a515d5731a24670b743c"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3181,7 +3181,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a60f62e8e26db07dd7c92a33cd7be8c5e58e116e80a766137892fe5980049a06"
+      "provenance_sha256": "b3e55915e75983f915631f16036d8bc83cf118cde6ae7ccd268853e280ad9e36"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3208,7 +3208,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a3b37edacef10051a8397d41b3d0dc4917990f768ec54957a683275d5932daf4"
+      "provenance_sha256": "10569485df4a92bcfb9f72e5732fe3cfa941287fad5f373f3835a73d9884aa2b"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3235,7 +3235,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5c015b69ddefbf462eaf00989edf341e21bbd036d2aa93170ecadd77b7322903"
+      "provenance_sha256": "0f4c3c7b9e50dab25dc747b0f36d299326789020c7bbde6c8898080c7af763fc"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3262,7 +3262,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "51e7157520d60f8b407c297526675465eb47889f9fd1a579eff94fb09d4d3a2a"
+      "provenance_sha256": "c985948f27f4da59268859c896be0520de8784293ecfa55d503828cec8f932eb"
     },
     {
       "study_id": "skcm_tcga_pan_can_atlas_2018",
@@ -3289,7 +3289,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "92b10c59d255fa7ef5952bed0ee9e30d2314106bbed41458db3a3c9ab2423791"
+      "provenance_sha256": "245fc12fcf3dc2a76b565da3faf03bcd85ed71e6c5a00377102034b521192a7c"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3316,7 +3316,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5ad2ebd4d96a67401a87420cba80809a2e5eacf2b52665fa565ccec2f3a20149"
+      "provenance_sha256": "5eb23e0893651b9a36d509989002980b3c7b31024f71a08dc4e8984afca5e2f5"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3343,7 +3343,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1f2699137102c9c071a2a9ae1fb581a2caef17e05980b00aef6f3c901b7d38d2"
+      "provenance_sha256": "39a88dd6d911ce10811b486c4c60807fc00479c1225fab65dc72c36ce8721d2b"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3370,7 +3370,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "745a7b607f174907f341f21dac8c76f8927d81c56d30692f97fa94277ea30c8c"
+      "provenance_sha256": "1b9a791c9df0e40a5df30f41506c91c9b8ade1fd939cfc0648866683b447b75d"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3397,7 +3397,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1db931897735e01f1e82fb2f7d240f425991d4c742e37cebba38689f531dc19b"
+      "provenance_sha256": "07ce6075882cd93cc2a4384a0e05008bbe58a6674c2d9e17b46e400a16e8ade0"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3424,7 +3424,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f956436e111bc345a96c920a27e498c439ab0f6fc60945aceb21945ff92b85e9"
+      "provenance_sha256": "dbd438eca73661086ee084bfbf313f7a20e510f54e3360374731bda7c3de8bbb"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3451,7 +3451,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "12cfdceed9617f1271e662d9481cf2629518be92c21d28222129fc46be4a7e5b"
+      "provenance_sha256": "f8600d9150a6cda992291c0fbef1c55d249091b271ff3c2048fd021e7cc20eae"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3478,7 +3478,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "39b5d6f3691dbf164eedc77883d7feef523e92d0f45f69e1616260523b32b6d4"
+      "provenance_sha256": "9bd704ab917ccffce0513e9134c6f84507fced152d0e77a9389119e67f2048b6"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3505,7 +3505,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a81fbad20571147c7159c4dd79b4e2d7a2c4e40304d2b7149fc2cdf3e972475f"
+      "provenance_sha256": "92f2e925f53951f8f3208da34a3d04edab2314e643f78058a6ab83eb892342d7"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3532,7 +3532,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "13ff32fbf2193735a8599189f62bb4b9caf11f819613041074e5ce96338dfa14"
+      "provenance_sha256": "1af318ecc51f1a10ce508c1865fbc94de41ace127b1c756d8e9b9ae3465b1ef9"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3559,7 +3559,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0bbaccde340375f64355c33243efa03474b728d02f26860e45bdbe1d8f3a5b89"
+      "provenance_sha256": "e71ee9d0ee5a9ac24338dca0dedba457c00f45c444c2443645bbb9ed52ed8ac0"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3586,7 +3586,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c1faadd1bbb2df10319acad2743aa6509af6aaf4c6ca279505943d856003cfe5"
+      "provenance_sha256": "6061fb878f9faccae995970524b5dbc0178d5a8bf39260fe9f2ec351c5601f45"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3613,7 +3613,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "35d79c70c490b84fe52e2e2925d02f0da88ed314743317b29b64ef3b2a10a7e6"
+      "provenance_sha256": "5881a78a4febf779b03ea0804b36f17e5cd32b089342293cc3d53094058a10da"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3640,7 +3640,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3c47dc5be99420c443e706a3842ccdba56bd61839ff788bcb290f4f525b4ede2"
+      "provenance_sha256": "738fe75e5bda25e7e72b7da6e2ac57a43c97bd94f4f3dc53addf2617376171d3"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3667,7 +3667,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c86afc111990b8bbcd5d19e578268ff8b9aaa3e2ed5c4c16ddbae05d5d75589a"
+      "provenance_sha256": "7ade3c2fe0af680cf317e708eeef065a83fa43c79e6e691c98992acbdf644f44"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3694,7 +3694,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4ebcce59a66c226631343bdf5dc0457aabfe530a5b627ee6e1e034f6dc9a18ac"
+      "provenance_sha256": "8a1cc9d02abc29779bd06b64564938aa28022a0f3fc592b200bdabb956a05afd"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3721,7 +3721,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "302006c532f979b33b35932a6a110fbbce8da220f796e6fdce45ca307823f39a"
+      "provenance_sha256": "eb1fc242eace040997159218ed9d7d17f60f4c75d1786e0c1e48ab279cacb6cb"
     },
     {
       "study_id": "prad_tcga_pan_can_atlas_2018",
@@ -3748,7 +3748,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "90ce7c3bd55dcf980c0731d7dbb195f2c9085df0e5a70d585b4d290b75aa983e"
+      "provenance_sha256": "06f7373f30349df7f348abcba4f5a3942b32c6c123bd3588e38a2c76f6c843b2"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3775,7 +3775,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "91354d9c46329180734d44e100cb04fec2904b629a03567c156daa924aedaff5"
+      "provenance_sha256": "88b4b5c78c0ea6bbc4b91965160ed0d835afc5689c463c2459c8153e3c168cda"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3802,7 +3802,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c1305e26665de3d5f47b2fb9289c7ece8ddc61e217d5ada66be4b2230bf5bbf8"
+      "provenance_sha256": "abdaeac72292ab9a2d2a2d246b85b3ee7a17ea82b6352c7da355569b9197356f"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3829,7 +3829,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bdeb905fc1429d1436618152825c8a571a861c7a02b59d86aeb4aab868e198b1"
+      "provenance_sha256": "6449ecaf74ee5f6a383efd862489e842c5a93a706c888bd6c196d89cb808a714"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3856,7 +3856,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "37205b0411f6d0faeb97af8e46a65828d21c221571a32d19b738f6086077a2aa"
+      "provenance_sha256": "a80168234b2c245c43f06f0ea02b9532e60b3e3638804a50fdcd9436cdf370f3"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3883,7 +3883,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f9a98d05542912697d2c0544c0506bac035ad2b4f68347c6f816c2b6d849691f"
+      "provenance_sha256": "5e7665a2ba39768b04f836a343df0f3e5a50beb46d70e2af381d78236e270ad9"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3910,7 +3910,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "64a4b675f30c3966488e3d0517711c6cb8e725d5b502dd014e4a487e2de9bf5e"
+      "provenance_sha256": "448d7c4939aaf21541d068876dbc065707e2dfd748a766d906a613b982b718cd"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3937,7 +3937,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0d431e58779fed3cbd6b952ac807cb018e3f8a5d5499408363ad8fbab53dea96"
+      "provenance_sha256": "f6ffac53edcae4ab80ae1bc2fc7497e1bd1db93efd2f7ed4b2638c7af03a587a"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3964,7 +3964,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c91ea5595069fde1d30a9c1e179d56cd6ab4d0c8e4cef5e29ffdf980fb5ffa69"
+      "provenance_sha256": "82a0e49c537ff3b965c40a0664673f81f47b55133f2bcee2ed1dd52fb053cad7"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -3991,7 +3991,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3c485359820c30a3247a935bab44e7150766f9666a47e943ea57a607aef10b9f"
+      "provenance_sha256": "f28945e50c10194cc29e0437b33259c08f7155f4f3066ccaaab125cd4580430d"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4018,7 +4018,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6f9e31abb31153f9265f155b591cd4a661b194c418a46788aa557d4655f66bff"
+      "provenance_sha256": "438e0650f4321940107103d795aa27be268fff308f756372d447b5770d099d37"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4045,7 +4045,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e9142eaf78ea6946980f6aff198acb08baab2d68735969865f0c24092fc62ab7"
+      "provenance_sha256": "9c2c039849aa4f23385541ea1b44897fc2a4acaa7deb64be9b7e9ac1f5153751"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4072,7 +4072,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f8173fbe355c2a8df078afbfb5c709ccfb7de820dec0757595267bf70df294be"
+      "provenance_sha256": "93ce5adb989e6fca15dc533b06b649fc364f470f0bcb7d41e73f3cacfaea2537"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4099,7 +4099,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "92e287b6cde1548e81249c1b21f01e2a2c821765c52a9d3aa1bbae71510a49f7"
+      "provenance_sha256": "a1e6f7e598253702c3beade78d28398f5289bbb7090f134640b4b146acbf5ecb"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4126,7 +4126,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "641d9151eb2db8a22ee9137eedb27fbcac232d0a678d1f8ee7ebde03701617b9"
+      "provenance_sha256": "e39c4fe2a5a1d09508a6aad105004269f338c3c2bb30009ff81f51397dc03c4c"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4153,7 +4153,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fcf29eecbc6be4f51dd5b2f96fa4c0c0bf6f980eca487f4da839ba26c2747d2e"
+      "provenance_sha256": "cb069f368c875686fbcf96f0ab9496e9e50c53d7170b3b1ec3673e1bb9c75d47"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4180,7 +4180,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8d927e69645f90627d838aa1e370e649e89fa38d7d97ab26c855de350c3fbc23"
+      "provenance_sha256": "627a9671a19f7b1ad3cfb73c1c26542bf8f863b5a95c22688b03d76480da89f2"
     },
     {
       "study_id": "lihc_tcga_pan_can_atlas_2018",
@@ -4207,7 +4207,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a38ed79a763d2ff492335cab4a683e8a30786f04f9ee67aeb2ab545e394aee37"
+      "provenance_sha256": "af8faa7caaeb5684b890d68e5e63caf099340758de19bdb9e85b79b6fadbc06e"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4234,7 +4234,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ef80361fdf01d03583393618358d8255ce0c8b6e522dbda5a8215507c84f2fae"
+      "provenance_sha256": "de2e8d75248271869737d0f5e6ba1a9979ee47910cdfd53f2d0526a028a7e197"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4261,7 +4261,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "eef378c75be99e194d21c6499f05503bb5e7f0fadac061a0b36838b99893e909"
+      "provenance_sha256": "29c388dee7212eb6478419d3547e65c98b1b9f9a617e654e070b5d4d665cc01e"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4288,7 +4288,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bb3c3206cd46b630e24149960385c1fd1a5c1b11f912e3dde021734f6bd546a0"
+      "provenance_sha256": "20c64c5c9ba9e988131e5657e450711506dd36990b1267ec413ceb3dc648196b"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4315,7 +4315,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "618bd056673ff0c389303360f0a530ab4c0fa6da7477adebfdfef68ef8f5532f"
+      "provenance_sha256": "73c44820d6d1f9825ae017a2306f62fbf8b55cfd75c9daa44a5734c3f766843a"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4342,7 +4342,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "50b23ec96b8dbe9dbe89c55a577d7bc0eb81b8947689cd084282ea8c7572ba05"
+      "provenance_sha256": "b66b1578f90b26ab5ac030807ab21431a38ca03bb673276f61e89ab882768fb8"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4369,7 +4369,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "864523dc10351121a2e335aa5eb37c8e8d029ff70e1c127a12150b05b56adfe9"
+      "provenance_sha256": "82e7325164d50c275dbdd363539d10ea6b2a5ebb8be28c3e8ec2d45cbda76bb5"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4396,7 +4396,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "068c32b02a1e0b4ce76bd08259da090bd5ba4c1dce9451a47a4528118d4b785f"
+      "provenance_sha256": "780ce1123f967d1b5fa3c7b5fc0294750b3317a3048ae21536245c361a1a5897"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4423,7 +4423,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "38b93e1432cf84c4be6e6334f77f5f2e3dabd489c618ad9c48b92bdf138632d6"
+      "provenance_sha256": "800be3a00b4a042455fa389dee3fe8149f92449470a4af92f3db615ab8c2c0cf"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4450,7 +4450,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9848f6ceebcc661d7058a0310000c66172c48f36d0431d42cc231313a677e432"
+      "provenance_sha256": "343e9ac5a93896e79aafd87be9e1a8878c60272e2bdb7198538ce51f82cf9302"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4477,7 +4477,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3916a27fdd22c0a47639f9f421646a48ad5a88a532bdd3e6915ae437f1ef054b"
+      "provenance_sha256": "fe7c197ff1b144d361e1ce40520bb89267363ba8dc85bfba35471aeb7d9ea25d"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4504,7 +4504,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9e6f4c99b0f62baa91f7282d5d1f1a6dd8ca8ca793456b92e52310724b986b30"
+      "provenance_sha256": "424c807db0dc78abea0e4c7001d518af2fcaf2c4487565b4ad02c56814ef2b4f"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4531,7 +4531,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f342c5bdb4d63db0ca8dac817a138d5e3ed31e3093d2c0c10bda96cea2eb7c90"
+      "provenance_sha256": "b6c16ca8f58dc137e6a3ccd84bc85769a1c8587536bec01cbd04b060f6d3cc52"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4558,7 +4558,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "00c03194feea8b4f9c8cae8fd9354b855c28e4999c659f27ced4178ceac71882"
+      "provenance_sha256": "6254041f118ec7214cf8e90ddbd3d54a856f6fdc0b831996bdacec6cc7632cc5"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4585,7 +4585,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f90bcc923bf5a3f5d64a6ae9dd1b6f9f17e25d6bccedb30816df179634624012"
+      "provenance_sha256": "8b334d4196e91b8006f591172cd172fd95953471492b49fd5480b9b172238e6f"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4612,7 +4612,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1f806116974acbcdb2f9d00a3791af7f1063f7a577fdca498e7d36a4cd9d1aa6"
+      "provenance_sha256": "be95978e99429876eb03a514399364558cc696071712092e4829b097e1f04672"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4639,7 +4639,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "efbaacddb212380ec0dd5bc79087220bac1d8a2ba7ac23e121406629be2bfea6"
+      "provenance_sha256": "27147f063ea60d81cc364dcba4c72f6fbfd2281b508222be69552a8b4dbc3619"
     },
     {
       "study_id": "kirc_tcga_pan_can_atlas_2018",
@@ -4666,7 +4666,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9471e47fc13d177ae6dc1a97b42b21e9cce18c9c0eb6d72a746e460a9eb8ba63"
+      "provenance_sha256": "2acd5d78cfb028946c8b050eaec72fad0e40747616dc3b14e8c58772771c35b1"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4693,7 +4693,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b2f61d2c49d8d8afe542f2da8fdb643e3d08b0d6a9492caf7888ffb932c2e089"
+      "provenance_sha256": "57ed2bee5aa255bccce6db3e970bb6b7b3cde4961f6611d922344e2b2f25251c"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4720,7 +4720,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e8e403846d77d125be3e95078cf019fdc750f689ad9eb3a58c2857f6de9d82f7"
+      "provenance_sha256": "5bb391987f033cba17e321d736c661d24fd52d13cc9de22cad6dd367955663b3"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4747,7 +4747,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4a948e4a4a8f6b8749d8263939e4f946bd3b5e56fc61cacd894d1a95bfce6d7f"
+      "provenance_sha256": "659ad92f8e2afbc0b81e7746f723619e45e30b8b3a3a877953bbe2869074afcb"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4774,7 +4774,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c414f0d52ebc9c0d623b6c1d5190888e07c5315d22075b0149ba4866fb9ef357"
+      "provenance_sha256": "f223907ced0bfda0743137c47f261376d49c491992924cd90ce0ba13d396190d"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4801,7 +4801,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "882b55216a992490472fb1d80b9be485c9ed236f8a69efdeef5b09661cdf30b4"
+      "provenance_sha256": "30d98046e9bd8ec30c6e54dd90f5768ee08d6362e26119ab17b98ef0e4569568"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4828,7 +4828,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0ad5f224089438d361a324561b37fa463d0c9c4977e4c070ae80c119688f1f37"
+      "provenance_sha256": "785f347f2ed87157fccbec479d8ea518e6f093d91a8ce5a277f2dd54d2e38cba"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4855,7 +4855,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "284474bd073a5a2b296742269e43e5b21d8a7b31082d1f42137f2c38b5285a87"
+      "provenance_sha256": "9f52ca360b109610190936d4eb691875a7d898153cefe3ddb1301092429f8d5d"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4882,7 +4882,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f0796c61e5dfe05e6a90cf9e28fcdee361b3d467e5843b9bc0244f484ed431be"
+      "provenance_sha256": "daaa000af7a1f28eaa0589471e721ff84b2a11c762543dc74afbee0c9fc74374"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4909,7 +4909,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "18f7806accc7f91841ad7a1704d84a7b41814ffb28051706a0b23209744c6e1a"
+      "provenance_sha256": "0a8d152c157b7b53803d6e6332c0ee966bd3ae4ac25bf0c1f75f62e3fb7d929a"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4936,7 +4936,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ed393c9db2fda2131476be096dae7c2965aac74399bc2c2e2c52de96a9c959ea"
+      "provenance_sha256": "394db09a37e7401fc508d5ce7b34f754cb140a7f756685986f73fcee4183c82c"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4963,7 +4963,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "627ebd879b246fe5e91135d6d78d3679ad139376ec533f07f36a85991c57b85d"
+      "provenance_sha256": "eacb9f71fd714d8da9e3c5a87737be1dfb326f7a2e1304e2b98d89e241977cc8"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -4990,7 +4990,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "73241d1ee699e468a4e02daeef49621c3a6db4fdd7375409457a129460319ea7"
+      "provenance_sha256": "95552bced7a7f0b10723b09e4598232f1e6f31ec53b26b747274c8675c03e831"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -5017,7 +5017,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "84f6c050812f12295448ba2471c804bd55e3eea71c7a535214747bcf40b79c3c"
+      "provenance_sha256": "10e868ab23fef798f7e30aa5a6f899df3fa821a88acf278bf1a43c847150249e"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -5044,7 +5044,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fc4f396b9a4d24071aefaaeaae5f45342ff9ad693fa973ed3d6fef3440b24f02"
+      "provenance_sha256": "cd3155b1850469488646ac35a37e459097829aa5630e572ea351cb9f283f80c2"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -5071,7 +5071,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a309f349de8cbbb70152ac8f8e481f4d0006b1bb39f68d73336f59c44915ee8e"
+      "provenance_sha256": "da447024b3ad314ca20fc7c184d29a67e4509ddbd07be8cdeec4515dfeb5c744"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -5098,7 +5098,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f7bf23f2ce8296822bcd591cc3f9afd5938c591ddd06395291d11c8d7e5fa89a"
+      "provenance_sha256": "f3523d853a66a37f2df31830a4d65a5c8b857bd2a7651acc30d2bafdf1000616"
     },
     {
       "study_id": "ov_tcga_pan_can_atlas_2018",
@@ -5125,7 +5125,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1586fea6f92733782b994ce48e58022014baa4eae3517c7f4204a277e2849a55"
+      "provenance_sha256": "7676309f0c38414ae968c55ee4b159866bf8650fa0c4fab9e5257f2688ff595e"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5152,7 +5152,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ee174691d9e39b7244ace5f478396b760dcfec2f878a8812f4b6f00cb0417017"
+      "provenance_sha256": "1ced526d4278fffb3f4212f8c46ab58658ec48785d3e6c63cf90487cc7437f1e"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5179,7 +5179,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7332eb59fccfe6536d1f445fa350c8daea5217c07b90f74bd9649f72d052ae40"
+      "provenance_sha256": "0c01c4625711fb454b25960e55826dd713cada07b0613476be752e9699bb37c2"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5206,7 +5206,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b2ec3ab2ed9865440f984e877e0d4d4d5370e13f40a9ea958b22d9922c22e346"
+      "provenance_sha256": "926b88fb3413e5e1af88838bd86947fdf39966b5fdffcddd2bfbc6ee8f0a361b"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5233,7 +5233,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "610025351719ec7532d789d9798d52c9edb9dca7b9125ebf89d2617106bec63a"
+      "provenance_sha256": "a4d749f95933d72fd7217b095add9d63b26e7fbeacd1cf05ba7b1541fb85dc96"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5260,7 +5260,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c58e9509557bd99ea0df02bc947ac33691f7c8c2156c6cd2594902802691f11d"
+      "provenance_sha256": "ce2b08fb479f710217b96e0ae49d41e2a7b6fb26025909e859798a2efa46c3ba"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5287,7 +5287,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3f676d30c90e5f0d4ee88c2eeaf894b659298297fc9206fb8c067149581dc29f"
+      "provenance_sha256": "ba5efdefb9150a7d173ff058c04d3a149e0d0be7e9840018a79a8eac9b559b0d"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5314,7 +5314,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "11d6d1d968da4444662d9c9ba19a1a72dc90d60fecb1d1b80dcf78eb18f7a2b0"
+      "provenance_sha256": "b21c5f3d39674d260ab1eded50a6363d0a9f01b24c7aefe87ae2b87872b7d701"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5341,7 +5341,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0bb9c3da9471f98b50b684673d143eafe6f830d660e53c0cacb55c96e0804457"
+      "provenance_sha256": "ffc96af5ff768b2eb85be519c33fc45de638e412cdcf935d667f9a86d2073d40"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5368,7 +5368,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3f88f51a0f2ef959326b74fd27d762da8deb0450632ccc99836f4c57e4bd4e23"
+      "provenance_sha256": "6e6766d753a22e7dc7aaa5ad29ce0499b80b43912805b602057cbca1522f5720"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5395,7 +5395,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e1c5fac65f75b70993a1b9e29082c7e2357823e80fc8098437ae4cd60b8b45b7"
+      "provenance_sha256": "2d2679a825f2e25433d46ed1097c84fc7ea2dd35366fe35e0591427953899a63"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5422,7 +5422,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "52a14b2ca0fcb01ab2dc18b834cd364010f4439f7da8cb4f4b8812d6d4c729ea"
+      "provenance_sha256": "c63e39a697e1d17f083768ae9660c5edd8b44d007c8ef82a57d99845ba931b28"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5449,7 +5449,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "09d9ab141e7bdac01ea03ebb6f6b96a885f7b641f505558e7874aafa726176de"
+      "provenance_sha256": "f42ead35af9c725ecc3aab2e2a547552e27484a1e4ed294bcbd9633066132d16"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5476,7 +5476,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0b87afb79964c3d9b6d76d02810c299ec91b7087ca2e911df1ee384dca32da72"
+      "provenance_sha256": "5bd63bb6b1f539632b3b9ff686620c256fed1a142806291e5ae12e8116b89d38"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5503,7 +5503,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a038ad58ab92d832c1d8353228fc664e5e8be04f0f8eb52fec3084a457db061b"
+      "provenance_sha256": "1a8c0a949c50c1be1680e21fbbe4b7808e01e194cc519cd2853f637769551a2a"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5530,7 +5530,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e25eb547fd6669f060ad76d0229101c41084ab60f4191580618f91e1ce709637"
+      "provenance_sha256": "859b155596daf5e9a7da02531260d362b07ddbe34c003b4c8c22a4f37ad50ae4"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5557,7 +5557,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "57c762b8657bdbc68333548606deef7fe7ea5157b478b552d690c862e546204e"
+      "provenance_sha256": "88971b074e89c9ed685e9a468260ac58689123500c7b7df78ef9bb4c7270bf4f"
     },
     {
       "study_id": "laml_tcga_pan_can_atlas_2018",
@@ -5584,7 +5584,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3c847641fc3d124a90e39bb858856bfd46920c94ed040d79369781e77fdfa6df"
+      "provenance_sha256": "0552b06d1ec9a668fe14f6030948a26234eb0ccdb90fe15eba4bd702f6ad8211"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5611,7 +5611,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0551609f0230b9b4f3aba6e08c4d06808ec40f19173de1316a4a6011ebe1c98c"
+      "provenance_sha256": "c33504991e1552fd9e952e10e336113a914442d2fd88eb1987440613a3075dcd"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5638,7 +5638,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "dcf60cd667a4669693b29b23b05a7c5171450497db945dcf037db1b8dad86482"
+      "provenance_sha256": "ca8808106260557f9f384388fdd1cb7d4957b2dc189962e5c46bcf34c67ecb34"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5665,7 +5665,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "426f9f5b27bf7c711f6ce57b5894dcd89ef6e0914061bd5ccd356d9f6b797a13"
+      "provenance_sha256": "12d8c2e1f50559a8bf5f7e4cbc95eb396b7a0f0176f840bfd2feab0abccd5b79"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5692,7 +5692,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a9fa10658b12b5f01e1ad975fc46b16bc28762b1d59d4ff357a0245fd252cc7f"
+      "provenance_sha256": "f74bc397bf9a8146877a1f75328ed58b562e88b22a58bbcd9788baffd07bf43f"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5719,7 +5719,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3b12befaae2194a0f3d203f5f9e19fa4aff400398d35015991b7f5d505cb5947"
+      "provenance_sha256": "08c066880878cce0e7d9844edcc34180b3fa16fac1c7d5b76ea28e3867f89555"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5746,7 +5746,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bd98455d21c2b680a875e58f6a83ed871d27347c8f69ae0b6eb44e9b12e4d252"
+      "provenance_sha256": "405a0929757bf5f81a086a1e2a527f53781039c8b2c3aab1bd100fb155138575"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5773,7 +5773,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5cdb955f6accae41ad38f243b4e2c4f371220fee6a3cb30a9a51081e54839a6e"
+      "provenance_sha256": "d6ac84abf827cf1f477ba7a4a9e64690833d25ecee2211f94bbcb0cd5c860689"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5800,7 +5800,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ad72a884f3667fb86d5516b019125b461dce400ef8117d62e8b72683ad203775"
+      "provenance_sha256": "d9d1af31b8582e95f3a1345a55346542d08484c8c85cc658e60490eb9fdd2519"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5827,7 +5827,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7d263e4c9340f9e88784e4aff1f1f523039ffb9a35af5236ea5054f2373e2f54"
+      "provenance_sha256": "d0dc682b006530795eed441046ef373b5e3866e9b4db7f7638bc785af8cddaa9"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5854,7 +5854,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a34f2fc1465b34c41f4e27f29af5aed759a18c6d0fd5c560b7d0d0f40d351dfd"
+      "provenance_sha256": "a123bd6b23c32ba49fe54200931e481c253d7f6478d446afd7ccf63d0a41b538"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5881,7 +5881,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ce3754a2f40b26b63bc31ef9977956c1248bdf04a84e242e25d94a4772105bd8"
+      "provenance_sha256": "a2af612264a170945d10b45bbfa11b102d6827a446fc23dd62877665298d6538"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5908,7 +5908,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "385e6e8cbc0fe6e178bf5993640d75db8db4ec9eb6e50a1fff65985b0c1feef5"
+      "provenance_sha256": "1b478c3972a6432776bfd1b16bbbddb430a281eb4bede2ff7be60fbf146d5e1e"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5935,7 +5935,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "248d962675a0b1fcd385f7b8d36ca830dfbc6e3a077c8f1bf562afd42dcfe402"
+      "provenance_sha256": "56937e88dd2a774c8a095168a7f983153394916bb6f465acc695a9f438fddb7b"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5962,7 +5962,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "97789fc848b0be4731ca3f6512a76828c805a05e2b75e915aeec08d944c2a749"
+      "provenance_sha256": "77f5ae183fad985ffe69afef5310ee9787bf993b5cc3247bf1f2b8258129e89d"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -5989,7 +5989,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9f0decf2c39195d3f8de91aa384d59d642dcb9cc2389c7826bdf665106759565"
+      "provenance_sha256": "f103dc270158a0619c12ab3f9cc88013ff153c791b7ad2cf30ca0bc7b5d5d2fa"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -6016,7 +6016,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c14689c5077b61130f70f4931e8a6c424e3fe1c35b1278d0e0747fb6f5847e55"
+      "provenance_sha256": "60dd851aef12327b120765fbc4a49dcdf75ef5034c63261f8a958304815fd73d"
     },
     {
       "study_id": "dlbc_tcga_pan_can_atlas_2018",
@@ -6043,7 +6043,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8aecd857613bdda1bd6c7013af97b66f86fd7f5c8db81089b4e1fb21983c0bef"
+      "provenance_sha256": "6fb043c6e4cf8c27ea9a212697a3c75ffebdc202543be12646e8566675e41fef"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6070,7 +6070,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "641dab24c6131db24cb101936a57528f393f77a312cf63a9c6c3f7702111fa41"
+      "provenance_sha256": "29d9aca83bc84e9c0bf294808d8ffb9039d3b04ae47dca6db5826e82efea8b74"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6097,7 +6097,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f94624d35bc76e87cc7045af189a4cfcd12591333946c382bec3f2a60a472c0f"
+      "provenance_sha256": "71758db7f0cf09e6fc8f5be60dda25982df58fa22319185768ed0ccdf3338c32"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6124,7 +6124,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fcf10fdc5838943121a192ebb47fb273ead5eab7f165d2a7d79b0d1e58441b47"
+      "provenance_sha256": "3fcbd93c55c95d234e6af576a85c9344c389c3b8b06a58e43c7090ee68ee5a95"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6151,7 +6151,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cb2e928afaa560b60d8a1020dcb44bc538725ef3efbca0fee5ecea5059687807"
+      "provenance_sha256": "7535cb87aac368d8c6d79ea108e5a6a869fb87fa4cf44c75c23793f39b3b20cf"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6178,7 +6178,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f0a7372bcb6c01d50d0e6ea730cc4d68dbcdf149ca421776a5cf67311e2f559d"
+      "provenance_sha256": "c9279544fc19d5db292b94ee16e3d0c9440e9c3ca35e79b2ddd317f37018c67b"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6205,7 +6205,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2df6f79c0a44be8ef11d66790f04a66668212b5e7933457c21f6e83479bd4146"
+      "provenance_sha256": "14436b2bea5161793aac9db20936d36d538804bfbc935b72bf9ef7a359b75dfb"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6232,7 +6232,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5272a08c612faf20fd26d00d507c11196c46a079c132a3aedfef0de2b55956fb"
+      "provenance_sha256": "aa3152250af0b2f322edfc97216b68a8c6fb177ff00bdef74d26d6f3367da73a"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6259,7 +6259,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f822f0ea5bfc7a9daa299ebe2ca19ce81686c6b9655446681a7e691b4dd96d15"
+      "provenance_sha256": "15bf736fd32df761d5d5e8bca9bd5186126065f89b6208af1ebfb7f9ece916dd"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6286,7 +6286,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d702fb9915221eb2f14cd8fc9c6e11561496cbeff58c430ee26cbb2fb9938a7d"
+      "provenance_sha256": "3ab48589f23f856e263e42b728882a4cbdb29f46e6834d08e8354b274c00655f"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6313,7 +6313,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "363c1df6b9d42421dd8a6e19c04cca435781a51c3341c2db4d47162e17b48655"
+      "provenance_sha256": "c2a287ed810ea9501f9770388c97180fce1457729348d403e82abe35e266e59b"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6340,7 +6340,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b5c2585dbc89bc5c9883c5c054b1d1b17d33ca5f21d8dea919e640242b4f3f17"
+      "provenance_sha256": "9212ef939bfe22239ccf70c9e9758c1fbeefdfe1e21477f2a072832cfba377d4"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6367,7 +6367,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "24991e176150a1e6606800136c44e0ecf7e3616d549b535643e798ca2a5352e0"
+      "provenance_sha256": "7ad0759bb4cc4f9cffa6ebf98e9eb2c401bdad91c9bb2140b60e406d70ab1518"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6394,7 +6394,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "83ab749f3e8965d438450bfc669d074f10333fc3196bf13fec563d99a5b0639a"
+      "provenance_sha256": "958eb976c83b006614ea2054b553bc018ec26ddcb43829e86eb0f5169331c66e"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6421,7 +6421,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "036977fdd47e58e6958f33f87714e6bdc0b8362750e0e183d9106bc5d8d794bf"
+      "provenance_sha256": "cdf3cc3b3738d4738518310bcd0577f2d2f738cca9fe30ccb14b1fba9d370385"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6448,7 +6448,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "04ed4cbdc460f98819593de5ea0796a8c26b00f960d45bf3b4f8277c7d7ee059"
+      "provenance_sha256": "aa3d04dde6aff5cd3ab66d83cf73117e1664013487cd133484e050ad91146d0d"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6475,7 +6475,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a4166dc50bae2c032f55f8f37f3d9e7c6a6e2315c4d83d55ed7b2610aff58b49"
+      "provenance_sha256": "60d2b8a64d3ed90bf042f2ea2d044f1b4e90995c0c2dab7399d4b1a202a02505"
     },
     {
       "study_id": "hnsc_tcga_pan_can_atlas_2018",
@@ -6502,7 +6502,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "752b57f0767b02a547c4573b537ea5feffa9a76577bf1ebf40712f811e08f8c6"
+      "provenance_sha256": "522af9617b027c76c6b140c9b763ba4a4e7e3d457604d52c832f67b7f49c9a49"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6529,7 +6529,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7db025b3e97db4d532536f14b6bcbb9d930aa1efc2e0b3e78c20c0ee73b1ca53"
+      "provenance_sha256": "1691bd3849be5ed834437038114b8274f4a0186555b480997121819d51503816"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6556,7 +6556,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fae949d775f3f7900a562ae1ddecb349d034d339d17279bc190bc541559550d4"
+      "provenance_sha256": "44c1a27b49b6ff1dd345b79c744f44121b2bd206817faee3204f9dbfe0344c93"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6583,7 +6583,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2eebca20fabcd9815b26e70b53db40a5780c7c345f0610fefb1213092d15e6ab"
+      "provenance_sha256": "87578869d5d7025ce0bcdd28219154102e34ebc2a596a967d2bfff74151790c3"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6610,7 +6610,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "27a4159da41ffc914afb407ed053de006b9da7ed592232ed250edbb9b95142d2"
+      "provenance_sha256": "8dc139267947ca17cd6701c50d9dfa3b5f75e58e3a66fb69fba1461d38d7c779"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6637,7 +6637,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f9093ba94e95f7049031ee6fdee216b92324593c5d84f941b89fe97669eed41a"
+      "provenance_sha256": "6ba3949a09de4649b3f4732ccd1b5254b7fee15cd9cca6df6f517119a42683f2"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6664,7 +6664,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "505b68cbc0bab390ab0ef869c40e58e7846f30236d6046f9b601073729060fbc"
+      "provenance_sha256": "a5fc979bcd4e5a2376baa06f211581097c2f399e827ef5fb010c4f1ff4c46dcc"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6691,7 +6691,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1fda8c05697dc7c0701fa080169621fb2789389f7a8ebb05ea9607977ed9aa6e"
+      "provenance_sha256": "aaf9a40b1fd8c24995e54425c5afbea6196482752c7901425695c5d94a594122"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6718,7 +6718,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8193468dfe90118d0de017f99a4a97197a5acc9e862a84ccecb9c158e241175f"
+      "provenance_sha256": "6d1f146e654a32305ef25e23f46aee4cb2f96261c3d2fd97cc94ff96f6e5e866"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6745,7 +6745,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c7662e0d31603dac80c71006a0bf270838ec2e3515b456a24544656ab1725b9a"
+      "provenance_sha256": "e7941124a698db45313dcf3bb8c2e76d037dc20f6ea6a7410549a72ea165bc56"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6772,7 +6772,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "007f640f9a5c7ea6fc631803e335a80c06bc5b39bddd5a818877f5ae51369fb9"
+      "provenance_sha256": "dadc46c98fc4a64d9d0ed59a16e4e293b0c7342500168db9d37736c754540c54"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6799,7 +6799,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "bbd7dda3b57efe7ee474a3c5cbf11280757dcddae5aff45e9f5c263b561e1e63"
+      "provenance_sha256": "2c7fca0e5f68ab03611742946396258a7ef48d3b1f27b99c2bcf3872daca7695"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6826,7 +6826,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "67c6bb53d9d090bf70f49c4a3e86c2ad64a0e5ae3deeb9929ddcf5e6daf115d2"
+      "provenance_sha256": "60564d21159f77be6247809f84d23211e40bf3e0ba01b77e8a9f2f2fac89ee3a"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6853,7 +6853,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1995c1e27188fdaa813d7b577203d984830647cf1297498044be9ea45ca6b99e"
+      "provenance_sha256": "c6314ec32af00aa463a8c2c66b12ff4466c4a005f66160874028c11dfc8821ce"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6880,7 +6880,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2f24199ae734d661cc8b4a7222896d908c424bd238d2b51a15ae4e9caafbfa59"
+      "provenance_sha256": "2a437b22aea01bc6172db4150e1350e55c39ba945a2092ba072b50222d50f327"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6907,7 +6907,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1b3ec2e8859728ffa77f6361e6e1891852cf167892f4ec0bdfc028976c7c0217"
+      "provenance_sha256": "135ea311d30744b3afd2604faf8e426c5e2531e205599e210e98463f6598182b"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6934,7 +6934,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "24ec2960f4c5d4a9522164a6351e33acd1166f0cfc3d6621c4a4571f3a3bd318"
+      "provenance_sha256": "9df0c43be9beba392a6c5f889bd9d6f79b2ab923033f6380df6794122fb02c07"
     },
     {
       "study_id": "blca_tcga_pan_can_atlas_2018",
@@ -6961,7 +6961,7 @@
       "evidence_tier": "clinical",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ad8240d9686f0cc3b03c93db3150d3a12dc43fb74b0ac0274f85b5b266f95958"
+      "provenance_sha256": "c450364b4ff316e2e65c7664beceb359e32ca9034a67834bb0d38ad128176492"
     }
   ],
   "ccle_cell_line_signals": [
@@ -7059,7 +7059,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1176a5216692e6cca739d8ff7dd63f798b8df3f5fc5144d64db788e3fdf7a39f"
+      "provenance_sha256": "aaef916ebba4d21465bc62b356decbb8545855fd2241363edb8c83240a9e8038"
     },
     {
       "symbol": "CNR2",
@@ -7155,7 +7155,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2d76b9ff13e774242ec8b3d4fba0351c80e786db94aaea3fc6e7b6c69e8573ef"
+      "provenance_sha256": "afe7528bf9f0e7d468a263c27da5c643f6c9d762ef9324cd6fccb1a48779c286"
     },
     {
       "symbol": "GPR55",
@@ -7251,7 +7251,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "76afe3720f2ca5970f22ae39d218b13d23fb9f88362d49943b525c6a64f03889"
+      "provenance_sha256": "553c311eddef6d091a9b28636a1836fff4ce5b95ffe7aa39a1fcbdca58a3f442"
     },
     {
       "symbol": "GPR18",
@@ -7347,7 +7347,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e84edf6eda6337f13a2ad32c60d196998e5e884e7dbe7550730a3a64f1f0c659"
+      "provenance_sha256": "6bb6fc649e4a77819dc54def060db89fcc810d8212a50da9f0bccdaa5162e14f"
     },
     {
       "symbol": "GPR119",
@@ -7443,7 +7443,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "aad693d3e1ad29afaf51bd8a529682c3f016f3485e85422ab6de7778f4d88a47"
+      "provenance_sha256": "c8b0d16d93d7e3cbfbeb354e2cbb59877ca2b0258be9d5159e0f41130b84df8f"
     },
     {
       "symbol": "TRPV1",
@@ -7539,7 +7539,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a1018447568bfd1a73e0f0ec2cdfb43c6ba08b5848e44cc6ac2ac03468954e7b"
+      "provenance_sha256": "0c8555c3ec240f31ef6c65c6e909f1dadde81d5e90bb61ded74f0ae0dd75ee8a"
     },
     {
       "symbol": "TRPV2",
@@ -7635,7 +7635,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f324bcbf6dcd87342846ba7b0a1f67d12a5919d9064a3c52566a78333f33181b"
+      "provenance_sha256": "d8c7f4e208522d5e4d90c1ecb98766e6c593a0dc706532815d851abd9346fdef"
     },
     {
       "symbol": "TRPA1",
@@ -7731,7 +7731,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ced1a361648d6de29790aea84c7e8a5eb755c7cffbb337ade0487a9ed8d2b75e"
+      "provenance_sha256": "1a38c23f077919c032834793b9081f9c07fd0d30896f1798a6b2dcb8026942aa"
     },
     {
       "symbol": "TRPM8",
@@ -7827,7 +7827,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "13c141345672b239383c001010067802818f2aef525625c754907f8afbd2dd34"
+      "provenance_sha256": "236a7b44f446b90c241babf5dd6a6f4597e5126fc1b6ffed697ad277a662a687"
     },
     {
       "symbol": "PPARG",
@@ -7923,7 +7923,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "def4aae30beb7506d2ce6510a7aa75c2399fdde2c3bd2cb010a6dd0eca3a23fd"
+      "provenance_sha256": "bc2ef520f047d8345a5b3c5cb55cf8dd9ceba6a543871cf9f3b33d5cca256d67"
     },
     {
       "symbol": "FAAH",
@@ -8019,7 +8019,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c54fc3e4f394cf351eb2aee159c319af6b89b0f5679d93655b29988aaf978677"
+      "provenance_sha256": "8b5290be739bb0be63562a542b3b71cd0ffe1660d3b1205cfb9cadb2f25555b9"
     },
     {
       "symbol": "MGLL",
@@ -8115,7 +8115,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "22c0f2e1f144fc56e37f8d5e18967389b49b3463a559c1592cbff53366b5e219"
+      "provenance_sha256": "6c5b8e9e22f336844e34cf4631bc2d3ac113f5c3720f106a81b453afe8dc4004"
     },
     {
       "symbol": "ABCB1",
@@ -8211,7 +8211,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5f3650c614162e821cbcea4b7b9861993a02cdc9a428f157bd269b8f093b0c66"
+      "provenance_sha256": "e72afabaa765857afef4b09f004c41317b007e0d3e60964b3fd0c771e7f67850"
     },
     {
       "symbol": "ABCG2",
@@ -8307,7 +8307,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4a385a9b38c1e939c4f61eb81d2d01450bd1d8a2f78b7f64e9bafb0d6883553d"
+      "provenance_sha256": "21f57c2c20410909a131c80ff377d9d4a49befc5bb689d11b2d98f3a84c3cb8d"
     },
     {
       "symbol": "CYP2C9",
@@ -8403,7 +8403,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2e054f27d17fa237c16ca2263716a03794c6069dac1bde5fe0ccb0a70c008531"
+      "provenance_sha256": "eefcc92168daccb107d7ebb2a7d04987cc5dab7d9cf219df80b646d8e728d3da"
     },
     {
       "symbol": "CYP2C19",
@@ -8499,7 +8499,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e757586704d70ef04abe1f2bc0872313cc673e61ed8f8b761af05415706bd062"
+      "provenance_sha256": "2919e418355758e6358fd584d83119cc6984c2522cbc99fed098851d075821a0"
     },
     {
       "symbol": "CYP3A4",
@@ -8595,7 +8595,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a7cf77e19a9688ab38680ddeb145ac6432defc25eb8f017d4a4eeb4c4282e619"
+      "provenance_sha256": "d3be0a74293dc588f5d26cabd323945a593b22da7665f886d6f77b8fdb40de07"
     }
   ],
   "provenance": {

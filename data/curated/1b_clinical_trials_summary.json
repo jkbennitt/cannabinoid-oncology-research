@@ -1,64 +1,33 @@
 {
-  "schema_version": "1.0",
-  "generated_utc": "2026-12-04T07:45:28Z",
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T21:00:23Z",
   "source": "ClinicalTrials.gov API v2 (via clinical-trials-database skill wrapper)",
   "total_trials": 118,
   "excluded_false_positives_and_non_oncology": 29,
   "counts_by_intent": {
     "supportive_care": 103,
-    "antitumor_efficacy": 15
+    "antitumor_intent": 15
   },
-  "counts_by_intent_and_phase": {
-    "antitumor_efficacy__PHASE1": 7,
-    "antitumor_efficacy__PHASE1/PHASE2": 4,
-    "antitumor_efficacy__PHASE2": 3,
-    "antitumor_efficacy__PHASE3": 1,
-    "supportive_care__EARLY_PHASE1": 6,
-    "supportive_care__NA": 34,
-    "supportive_care__PHASE1": 7,
-    "supportive_care__PHASE1/PHASE2": 5,
-    "supportive_care__PHASE2": 29,
-    "supportive_care__PHASE2/PHASE3": 1,
-    "supportive_care__PHASE3": 17,
-    "supportive_care__PHASE4": 4
+  "distinct_antitumor_study_groups_count": 14,
+  "collapsed_study_groups": {
+    "GWCA1208": [
+      "NCT01812603",
+      "NCT01812616"
+    ]
   },
-  "counts_by_intent_and_status": {
-    "antitumor_efficacy__ACTIVE_NOT_RECRUITING": 1,
-    "antitumor_efficacy__COMPLETED": 6,
-    "antitumor_efficacy__NOT_YET_RECRUITING": 1,
-    "antitumor_efficacy__RECRUITING": 2,
-    "antitumor_efficacy__TERMINATED": 1,
-    "antitumor_efficacy__UNKNOWN": 4,
-    "supportive_care__ACTIVE_NOT_RECRUITING": 10,
-    "supportive_care__COMPLETED": 41,
-    "supportive_care__ENROLLING_BY_INVITATION": 1,
-    "supportive_care__NOT_YET_RECRUITING": 5,
-    "supportive_care__RECRUITING": 18,
-    "supportive_care__SUSPENDED": 2,
-    "supportive_care__TERMINATED": 10,
-    "supportive_care__UNKNOWN": 12,
-    "supportive_care__WITHDRAWN": 4
-  },
-  "counts_by_intent_and_tumor": {
-    "antitumor_efficacy__breast_cancer": 2,
-    "antitumor_efficacy__glioblastoma_or_cns": 8,
-    "antitumor_efficacy__hepatocellular_carcinoma": 1,
-    "antitumor_efficacy__pancreatic_cancer": 1,
-    "antitumor_efficacy__prostate_cancer": 1,
-    "antitumor_efficacy__solid_tumors_mixed": 2,
-    "supportive_care__breast_cancer": 12,
-    "supportive_care__colorectal_cancer": 3,
-    "supportive_care__glioblastoma_or_cns": 3,
-    "supportive_care__head_and_neck": 2,
-    "supportive_care__hematologic_malignancy": 2,
-    "supportive_care__lung_cancer": 3,
-    "supportive_care__melanoma": 1,
-    "supportive_care__other_oncology": 19,
-    "supportive_care__pancreatic_cancer": 3,
-    "supportive_care__prostate_cancer": 1,
-    "supportive_care__solid_tumors_mixed": 53,
-    "supportive_care__urothelial_bladder": 1
-  },
+  "multi_tumor_attribution_rule": "Every antitumor-intent trial is credited equally (1 distinct study_group_id) to every surveyed TCGA cohort explicitly matched in its conditionsModule.conditions or briefTitle; NCT01812603 and NCT01812616 collapse to one study (GWCA1208).",
+  "antitumor_safety_dlt_mtd_primary_ncts": [
+    "NCT01489826",
+    "NCT01654497",
+    "NCT01812603",
+    "NCT01812616",
+    "NCT02423239",
+    "NCT03246113",
+    "NCT03529448",
+    "NCT04428203",
+    "NCT07909811"
+  ],
+  "antitumor_safety_dlt_mtd_primary_count": 9,
   "antitumor_nct_ids": [
     "NCT01489826",
     "NCT01654497",
