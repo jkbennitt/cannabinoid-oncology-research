@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-04T16:07:09Z",
+  "updated_utc": "2026-12-04T16:09:59Z",
   "steps": {
     "1a_ontologies": {
       "status": "done",
@@ -106,8 +106,17 @@
       ]
     },
     "2e_gate1_dossier": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2e_gate1_ranking_table.json",
+          "sha256": "4b5cb51386d2d2134ee43f747af00a29fddaac4855508a4345f82db1c9cb2865"
+        },
+        {
+          "path": "dossiers/gate1_pancancer_ranking.md",
+          "sha256": "7eb1dd9e7053e16fa6d1c5b5db44dbb8e27c25c986060fea7da09d58c65df0e3"
+        }
+      ]
     }
   }
 }
