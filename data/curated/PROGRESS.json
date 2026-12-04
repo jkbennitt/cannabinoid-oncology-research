@@ -75,8 +75,13 @@
       ]
     },
     "2b_gtex_hpa": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2b_gtex_hpa_expression.json",
+          "sha256": "535416aef4247f000a44499bb1d5b765c12920fb8503d5119be219819d68f0d8"
+        }
+      ]
     },
     "2c_pathways_ppi": {
       "status": "pending",
