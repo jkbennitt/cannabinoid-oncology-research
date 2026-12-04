@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-04T16:06:08Z",
+  "tool": "citation-checker + paper-finder + citation-check-viewer",
+  "total_references_audited": 10,
+  "reference_metadata_verdicts": {
+    "CORRECT": 9,
+    "MINOR_INCONSISTENCY": 1
+  },
+  "fulltext_pdfs_verified_in_artifact_dir": 7,
+  "claim_verdicts_summary": {
+    "SUPPORTED": 31,
+    "INCONCLUSIVE": 6,
+    "NO_FULLTEXT": 14
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "CORRECT",
+      "doi": "10.1172/jci37948",
+      "openalex_id": "W2134197723",
+      "fulltext_source": "publisher",
+      "fulltext_url": "http://www.jci.org/articles/view/37948/files/pdf"
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "doi": "10.1038/s41416-021-01259-3",
+      "openalex_id": "W3130739618",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039032/"
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "MINOR_INCONSISTENCY",
+      "doi": "10.1038/s44276-024-00088-0",
+      "openalex_id": "W4402357762",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524125/"
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "doi": "10.1158/1535-7163.mct-10-1100",
+      "openalex_id": "W2109890960",
+      "fulltext_source": null,
+      "fulltext_url": null
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "CORRECT",
+      "doi": "10.1038/s41388-018-0390-1",
+      "openalex_id": "W2884803754",
+      "fulltext_source": null,
+      "fulltext_url": null
+    },
+    {
+      "ref_id": "ref-6",
+      "status": "CORRECT",
+      "doi": "10.1002/iub.70042",
+      "openalex_id": "W4413023935",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12326517/"
+    },
+    {
+      "ref_id": "ref-7",
+      "status": "CORRECT",
+      "doi": "10.1634/theoncologist.2018-0383",
+      "openalex_id": "W2913738642",
+      "fulltext_source": null,
+      "fulltext_url": null
+    },
+    {
+      "ref_id": "ref-8",
+      "status": "CORRECT",
+      "doi": "10.3390/cancers12092447",
+      "openalex_id": "W3082953460",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563978/"
+    },
+    {
+      "ref_id": "ref-9",
+      "status": "CORRECT",
+      "doi": "10.1038/s41392-022-00918-y",
+      "openalex_id": "W4224046478",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8983672/"
+    },
+    {
+      "ref_id": "ref-10",
+      "status": "CORRECT",
+      "doi": "10.3389/fimmu.2025.1497829",
+      "openalex_id": "W4408158893",
+      "fulltext_source": "pmc",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11919899/"
+    }
+  ],
+  "provenance": {
+    "source_db": "CrossRef+OpenAlex+PMC_OpenAccess",
+    "source_id": "Phase1_10_landmark_refs",
+    "retrieved_utc": "2026-12-04T16:06:08Z",
+    "license_lane": "permissive_core",
+    "upstream_license": "Metadata_Only_No_Copyrighted_PDFs"
+  }
+}
