@@ -1,0 +1,1105 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T20:57:22Z",
+  "caveat": "FAERS is a spontaneous adverse event reporting system subject to reporting bias and confounding; co-reported counts identify pharmacovigilance hypotheses for CYP/transporter/ICI DDI screening, not causal risk ratios.",
+  "drug_summaries": [
+    {
+      "generic_name": "CANNABIDIOL",
+      "total_faers_reports": 24103,
+      "ddi_or_hepatotoxicity_reports": 724,
+      "top_meddra_reactions": [
+        {
+          "term": "SEIZURE",
+          "count": 6169
+        },
+        {
+          "term": "HOSPITALISATION",
+          "count": 2670
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 2520
+        },
+        {
+          "term": "PRODUCT USE IN UNAPPROVED INDICATION",
+          "count": 1809
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 1776
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 1445
+        },
+        {
+          "term": "DEATH",
+          "count": 1374
+        },
+        {
+          "term": "SOMNOLENCE",
+          "count": 1340
+        },
+        {
+          "term": "FATIGUE",
+          "count": 1231
+        },
+        {
+          "term": "PRODUCT DOSE OMISSION ISSUE",
+          "count": 1191
+        },
+        {
+          "term": "WEIGHT DECREASED",
+          "count": 890
+        },
+        {
+          "term": "WEIGHT INCREASED",
+          "count": 845
+        },
+        {
+          "term": "VOMITING",
+          "count": 753
+        },
+        {
+          "term": "DECREASED APPETITE",
+          "count": 735
+        },
+        {
+          "term": "NAUSEA",
+          "count": 678
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS:CANNABIDIOL",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS:CANNABIDIOL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3eab65c4d8e52727e45c73e6a2b7580166ed1a99fe6ad28004ea8d38fe6517ee"
+    },
+    {
+      "generic_name": "DRONABINOL",
+      "total_faers_reports": 8108,
+      "ddi_or_hepatotoxicity_reports": 209,
+      "top_meddra_reactions": [
+        {
+          "term": "NAUSEA",
+          "count": 901
+        },
+        {
+          "term": "FATIGUE",
+          "count": 717
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 621
+        },
+        {
+          "term": "DEATH",
+          "count": 604
+        },
+        {
+          "term": "VOMITING",
+          "count": 593
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 523
+        },
+        {
+          "term": "DECREASED APPETITE",
+          "count": 455
+        },
+        {
+          "term": "PAIN",
+          "count": 443
+        },
+        {
+          "term": "WEIGHT DECREASED",
+          "count": 422
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 387
+        },
+        {
+          "term": "ASTHENIA",
+          "count": 384
+        },
+        {
+          "term": "TOXICITY TO VARIOUS AGENTS",
+          "count": 353
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 329
+        },
+        {
+          "term": "HEADACHE",
+          "count": 321
+        },
+        {
+          "term": "DRUG ABUSE",
+          "count": 313
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS:DRONABINOL",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS:DRONABINOL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2e2c582f89d91b4130a7e635575af324c8fd4a8203944d3f1b1f611e7b800ad0"
+    },
+    {
+      "generic_name": "NABILONE",
+      "total_faers_reports": 2055,
+      "ddi_or_hepatotoxicity_reports": 41,
+      "top_meddra_reactions": [
+        {
+          "term": "PAIN",
+          "count": 486
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 375
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 359
+        },
+        {
+          "term": "MUSCULOSKELETAL STIFFNESS",
+          "count": 286
+        },
+        {
+          "term": "INSOMNIA",
+          "count": 268
+        },
+        {
+          "term": "RHEUMATOID ARTHRITIS",
+          "count": 266
+        },
+        {
+          "term": "DRUG HYPERSENSITIVITY",
+          "count": 257
+        },
+        {
+          "term": "GAIT DISTURBANCE",
+          "count": 249
+        },
+        {
+          "term": "NAUSEA",
+          "count": 242
+        },
+        {
+          "term": "FATIGUE",
+          "count": 236
+        },
+        {
+          "term": "ARTHRALGIA",
+          "count": 228
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 205
+        },
+        {
+          "term": "WHITE BLOOD CELL COUNT ABNORMAL",
+          "count": 193
+        },
+        {
+          "term": "HEADACHE",
+          "count": 188
+        },
+        {
+          "term": "MALAISE",
+          "count": 188
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS:NABILONE",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS:NABILONE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3625800233778d7a6d33685776e31c03fb82dee26046b2604dcf8248b98c3981"
+    },
+    {
+      "generic_name": "NABIXIMOLS",
+      "total_faers_reports": 897,
+      "ddi_or_hepatotoxicity_reports": 38,
+      "top_meddra_reactions": [
+        {
+          "term": "FATIGUE",
+          "count": 175
+        },
+        {
+          "term": "COVID-19",
+          "count": 172
+        },
+        {
+          "term": "HEADACHE",
+          "count": 110
+        },
+        {
+          "term": "NASOPHARYNGITIS",
+          "count": 108
+        },
+        {
+          "term": "MUSCLE SPASTICITY",
+          "count": 102
+        },
+        {
+          "term": "ASTHENIA",
+          "count": 94
+        },
+        {
+          "term": "GAIT DISTURBANCE",
+          "count": 94
+        },
+        {
+          "term": "FALL",
+          "count": 87
+        },
+        {
+          "term": "MULTIPLE SCLEROSIS RELAPSE",
+          "count": 86
+        },
+        {
+          "term": "PAIN IN EXTREMITY",
+          "count": 80
+        },
+        {
+          "term": "PAIN",
+          "count": 77
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 75
+        },
+        {
+          "term": "URINARY TRACT INFECTION",
+          "count": 75
+        },
+        {
+          "term": "MUSCULAR WEAKNESS",
+          "count": 68
+        },
+        {
+          "term": "PYREXIA",
+          "count": 66
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS:NABIXIMOLS",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS:NABIXIMOLS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d40b106c71ac6763353485b3506403d9952ef6eacbe0fc8494c1b81e79a03e29"
+    }
+  ],
+  "oncology_and_control_co_exposure_probes": [
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "EVEROLIMUS",
+      "ddi_mechanism_pathway": "CYP3A4+P-gp_substrate_mTORi",
+      "co_reported_faers_cases": 72,
+      "top_co_reported_reactions": [
+        {
+          "term": "DRUG INTERACTION",
+          "count": 32
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 23
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 20
+        },
+        {
+          "term": "DRUG LEVEL INCREASED",
+          "count": 19
+        },
+        {
+          "term": "TONIC CONVULSION",
+          "count": 15
+        },
+        {
+          "term": "EPILEPSY",
+          "count": 14
+        },
+        {
+          "term": "SEIZURE",
+          "count": 12
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 9
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+EVEROLIMUS",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+EVEROLIMUS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c9c196ae20d4c77b6b89d5a845ea90a23de7a53a284cf2a860ae23e9b1631688"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "TACROLIMUS",
+      "ddi_mechanism_pathway": "CYP3A4+P-gp_calcineurin_inhibitor",
+      "co_reported_faers_cases": 67,
+      "top_co_reported_reactions": [
+        {
+          "term": "DRUG INTERACTION",
+          "count": 29
+        },
+        {
+          "term": "TOXICITY TO VARIOUS AGENTS",
+          "count": 16
+        },
+        {
+          "term": "IMMUNOSUPPRESSANT DRUG LEVEL INCREASED",
+          "count": 10
+        },
+        {
+          "term": "MICROSPORIDIA INFECTION",
+          "count": 9
+        },
+        {
+          "term": "ARTHRALGIA",
+          "count": 8
+        },
+        {
+          "term": "HYPERTENSION",
+          "count": 8
+        },
+        {
+          "term": "DENTAL CARIES",
+          "count": 7
+        },
+        {
+          "term": "DEPRESSION",
+          "count": 7
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+TACROLIMUS",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TACROLIMUS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1a6b71516fa4efced19aabd438c1cd759c4960c1f5dfece6e8dbee2899a9d107"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "TEMOZOLOMIDE",
+      "ddi_mechanism_pathway": "GBM_SOC_alkylator",
+      "co_reported_faers_cases": 19,
+      "top_co_reported_reactions": [
+        {
+          "term": "ANAEMIA",
+          "count": 17
+        },
+        {
+          "term": "FATIGUE",
+          "count": 17
+        },
+        {
+          "term": "LEUKOCYTOSIS",
+          "count": 17
+        },
+        {
+          "term": "MALIGNANT CRANIAL NERVE NEOPLASM",
+          "count": 17
+        },
+        {
+          "term": "METASTASES TO SPINE",
+          "count": 17
+        },
+        {
+          "term": "NERVE COMPRESSION",
+          "count": 17
+        },
+        {
+          "term": "PALLOR",
+          "count": 17
+        },
+        {
+          "term": "RETRO-ORBITAL NEOPLASM",
+          "count": 17
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+TEMOZOLOMIDE",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TEMOZOLOMIDE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1562e9e4870273c6fd46e66aa31a30772a98482f7c3be4b47c5e6b32684eba2b"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "PACLITAXEL",
+      "ddi_mechanism_pathway": "CYP2C8+CYP3A4+P-gp_taxane",
+      "co_reported_faers_cases": 53,
+      "top_co_reported_reactions": [
+        {
+          "term": "NEUROPATHY PERIPHERAL",
+          "count": 31
+        },
+        {
+          "term": "ASTHMA",
+          "count": 30
+        },
+        {
+          "term": "CHEST PAIN",
+          "count": 30
+        },
+        {
+          "term": "DEVICE RELATED THROMBOSIS",
+          "count": 30
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 30
+        },
+        {
+          "term": "DRUG HYPERSENSITIVITY",
+          "count": 30
+        },
+        {
+          "term": "HEART RATE IRREGULAR",
+          "count": 30
+        },
+        {
+          "term": "NAIL DISORDER",
+          "count": 30
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+PACLITAXEL",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+PACLITAXEL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5f0c50029b8302d4de5be82cff595fda19a78a40b2652e0fbf906aa5d5281223"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "TAMOXIFEN",
+      "ddi_mechanism_pathway": "CYP2D6+CYP3A4+CYP2C9_endocrine",
+      "co_reported_faers_cases": 48,
+      "top_co_reported_reactions": [
+        {
+          "term": "NAUSEA",
+          "count": 40
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 35
+        },
+        {
+          "term": "NEUROPATHY PERIPHERAL",
+          "count": 33
+        },
+        {
+          "term": "ASTHMA",
+          "count": 32
+        },
+        {
+          "term": "CHEST PAIN",
+          "count": 32
+        },
+        {
+          "term": "DEVICE RELATED THROMBOSIS",
+          "count": 32
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 32
+        },
+        {
+          "term": "DRUG HYPERSENSITIVITY",
+          "count": 32
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+TAMOXIFEN",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TAMOXIFEN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6ebf1449c91037694ac23831e34f893cff8451bcecdc2bdce67ac8cea3c39ece"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "PEMBROLIZUMAB",
+      "ddi_mechanism_pathway": "PD-1_checkpoint_inhibitor",
+      "co_reported_faers_cases": 6,
+      "top_co_reported_reactions": [
+        {
+          "term": "ABDOMINAL PAIN UPPER",
+          "count": 1
+        },
+        {
+          "term": "AUTOIMMUNE HEPATITIS",
+          "count": 1
+        },
+        {
+          "term": "DECREASED APPETITE",
+          "count": 1
+        },
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 1
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 1
+        },
+        {
+          "term": "FATIGUE",
+          "count": 1
+        },
+        {
+          "term": "GASTROINTESTINAL MOTILITY DISORDER",
+          "count": 1
+        },
+        {
+          "term": "HYPOAESTHESIA",
+          "count": 1
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+PEMBROLIZUMAB",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+PEMBROLIZUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e085421df2a8cd26e8940f9ed20042ced158e6f42ae9f7f85cace57711591f9a"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "NIVOLUMAB",
+      "ddi_mechanism_pathway": "PD-1_checkpoint_inhibitor",
+      "co_reported_faers_cases": 22,
+      "top_co_reported_reactions": [
+        {
+          "term": "ANAEMIA",
+          "count": 5
+        },
+        {
+          "term": "FATIGUE",
+          "count": 4
+        },
+        {
+          "term": "ATRIAL FIBRILLATION",
+          "count": 2
+        },
+        {
+          "term": "BLOOD CREATINE PHOSPHOKINASE INCREASED",
+          "count": 2
+        },
+        {
+          "term": "CHOLESTASIS",
+          "count": 2
+        },
+        {
+          "term": "CONSTIPATION",
+          "count": 2
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 2
+        },
+        {
+          "term": "HEPATITIS",
+          "count": 2
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+NIVOLUMAB",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+NIVOLUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e4ff6e7e8f3d908dacc56d39666dc84569a00b0fa4dcc869c40967ca015bab34"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "WARFARIN",
+      "ddi_mechanism_pathway": "CYP2C9_narrow_TI_control",
+      "co_reported_faers_cases": 27,
+      "top_co_reported_reactions": [
+        {
+          "term": "DRUG INTERACTION",
+          "count": 8
+        },
+        {
+          "term": "ANTICOAGULATION DRUG LEVEL ABOVE THERAPEUTIC",
+          "count": 4
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 4
+        },
+        {
+          "term": "INTERNATIONAL NORMALISED RATIO INCREASED",
+          "count": 4
+        },
+        {
+          "term": "NAUSEA",
+          "count": 4
+        },
+        {
+          "term": "ASTHENIA",
+          "count": 3
+        },
+        {
+          "term": "DRY MOUTH",
+          "count": 3
+        },
+        {
+          "term": "HEADACHE",
+          "count": 3
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+WARFARIN",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+WARFARIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7ac576b349767233c40fb614d1c9d1be125bd2e6651c43d6a124e1573af32ec5"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "oncology_or_control_partner": "CLOBAZAM",
+      "ddi_mechanism_pathway": "CYP2C19_positive_control",
+      "co_reported_faers_cases": 903,
+      "top_co_reported_reactions": [
+        {
+          "term": "DRUG INEFFECTIVE",
+          "count": 209
+        },
+        {
+          "term": "SEIZURE",
+          "count": 191
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 181
+        },
+        {
+          "term": "DRUG INTERACTION",
+          "count": 137
+        },
+        {
+          "term": "SOMNOLENCE",
+          "count": 113
+        },
+        {
+          "term": "DRUG RESISTANCE",
+          "count": 79
+        },
+        {
+          "term": "MULTIPLE-DRUG RESISTANCE",
+          "count": 75
+        },
+        {
+          "term": "EPILEPSY",
+          "count": 64
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:CANNABIDIOL+CLOBAZAM",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+CLOBAZAM",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a19c1d436e0fa5aa41ac49982f210e422ebae2c332de835d2f604d43e92d9a64"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "oncology_or_control_partner": "PACLITAXEL",
+      "ddi_mechanism_pathway": "CYP2C8+CYP3A4_taxane",
+      "co_reported_faers_cases": 67,
+      "top_co_reported_reactions": [
+        {
+          "term": "COVID-19",
+          "count": 17
+        },
+        {
+          "term": "GAMMA-GLUTAMYLTRANSFERASE INCREASED",
+          "count": 16
+        },
+        {
+          "term": "INSOMNIA",
+          "count": 16
+        },
+        {
+          "term": "INTRACRANIAL PRESSURE INCREASED",
+          "count": 16
+        },
+        {
+          "term": "IRON DEFICIENCY ANAEMIA",
+          "count": 16
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 14
+        },
+        {
+          "term": "VASCULAR DEVICE INFECTION",
+          "count": 14
+        },
+        {
+          "term": "THROMBOCYTOPENIA",
+          "count": 12
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:DRONABINOL+PACLITAXEL",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+PACLITAXEL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "26e25c62cba9adb21bb726a298680806e2f9f88ac212fd3efe03281b1cd1c07b"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "oncology_or_control_partner": "PEMBROLIZUMAB",
+      "ddi_mechanism_pathway": "PD-1_checkpoint_inhibitor",
+      "co_reported_faers_cases": 24,
+      "top_co_reported_reactions": [
+        {
+          "term": "DIARRHOEA",
+          "count": 5
+        },
+        {
+          "term": "NAUSEA",
+          "count": 5
+        },
+        {
+          "term": "DEHYDRATION",
+          "count": 4
+        },
+        {
+          "term": "VOMITING",
+          "count": 4
+        },
+        {
+          "term": "DECREASED APPETITE",
+          "count": 3
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 3
+        },
+        {
+          "term": "GENERAL PHYSICAL HEALTH DETERIORATION",
+          "count": 3
+        },
+        {
+          "term": "ASTHENIA",
+          "count": 2
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:DRONABINOL+PEMBROLIZUMAB",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+PEMBROLIZUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "89478546f9c1819938302a061b45959d21c0a39b87f21b287df9b87cd5a30f90"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "oncology_or_control_partner": "NIVOLUMAB",
+      "ddi_mechanism_pathway": "PD-1_checkpoint_inhibitor",
+      "co_reported_faers_cases": 73,
+      "top_co_reported_reactions": [
+        {
+          "term": "MALIGNANT NEOPLASM PROGRESSION",
+          "count": 9
+        },
+        {
+          "term": "ACUTE KIDNEY INJURY",
+          "count": 7
+        },
+        {
+          "term": "NAUSEA",
+          "count": 7
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 6
+        },
+        {
+          "term": "DEATH",
+          "count": 5
+        },
+        {
+          "term": "DEHYDRATION",
+          "count": 5
+        },
+        {
+          "term": "DYSPNOEA",
+          "count": 5
+        },
+        {
+          "term": "VOMITING",
+          "count": 5
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:DRONABINOL+NIVOLUMAB",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+NIVOLUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "65ed1e471a67b2fa89b575b6fe610540361fd88c87e56e95ea31a3f3adb6773e"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "oncology_or_control_partner": "WARFARIN",
+      "ddi_mechanism_pathway": "CYP2C9_narrow_TI_control",
+      "co_reported_faers_cases": 114,
+      "top_co_reported_reactions": [
+        {
+          "term": "DYSPNOEA",
+          "count": 18
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 16
+        },
+        {
+          "term": "NAUSEA",
+          "count": 14
+        },
+        {
+          "term": "PAIN",
+          "count": 14
+        },
+        {
+          "term": "DIZZINESS",
+          "count": 10
+        },
+        {
+          "term": "FATIGUE",
+          "count": 10
+        },
+        {
+          "term": "ARTERIOSCLEROSIS",
+          "count": 9
+        },
+        {
+          "term": "GASTRIC INFECTION",
+          "count": 9
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:DRONABINOL+WARFARIN",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+WARFARIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "984d53d8c376908b019166a97abc4df61dc6b693044ca3564e07a3a274f2c9d9"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "oncology_or_control_partner": "TEMOZOLOMIDE",
+      "ddi_mechanism_pathway": "GBM_SOC_alkylator",
+      "co_reported_faers_cases": 7,
+      "top_co_reported_reactions": [
+        {
+          "term": "DEATH",
+          "count": 3
+        },
+        {
+          "term": "ANAL FISSURE",
+          "count": 1
+        },
+        {
+          "term": "CONSTIPATION",
+          "count": 1
+        },
+        {
+          "term": "DYSPHAGIA",
+          "count": 1
+        },
+        {
+          "term": "HAEMORRHOIDS",
+          "count": 1
+        },
+        {
+          "term": "HOSPICE CARE",
+          "count": 1
+        },
+        {
+          "term": "RECTAL HAEMORRHAGE",
+          "count": 1
+        },
+        {
+          "term": "STOMATITIS",
+          "count": 1
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:DRONABINOL+TEMOZOLOMIDE",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+TEMOZOLOMIDE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "98f868b9a469a6ba362cd7d86febce53b80c424de4e595ab26fc68e22213a337"
+    },
+    {
+      "cannabinoid": "NABILONE",
+      "oncology_or_control_partner": "CISPLATIN",
+      "ddi_mechanism_pathway": "Oncology_CINV_coexposure",
+      "co_reported_faers_cases": 30,
+      "top_co_reported_reactions": [
+        {
+          "term": "DECREASED APPETITE",
+          "count": 10
+        },
+        {
+          "term": "DRUG INTERACTION",
+          "count": 10
+        },
+        {
+          "term": "CANNABINOID HYPEREMESIS SYNDROME",
+          "count": 9
+        },
+        {
+          "term": "OFF LABEL USE",
+          "count": 9
+        },
+        {
+          "term": "FEBRILE NEUTROPENIA",
+          "count": 8
+        },
+        {
+          "term": "ALOPECIA",
+          "count": 7
+        },
+        {
+          "term": "COGNITIVE DISORDER",
+          "count": 7
+        },
+        {
+          "term": "DIARRHOEA",
+          "count": 7
+        }
+      ],
+      "provenance": {
+        "source_db": "openFDA_FAERS",
+        "source_id": "FAERS_PAIR:NABILONE+CISPLATIN",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "FAERS_PAIR:NABILONE+CISPLATIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "170d09b0be8f0b45680c9f917a83058f0579ac23b384bafd9dd48d1fd61d6b66"
+    }
+  ]
+}

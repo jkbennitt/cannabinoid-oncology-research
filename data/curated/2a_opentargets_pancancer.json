@@ -1,0 +1,4317 @@
+{
+  "schema_version": "2.0",
+  "generated_utc": "2026-12-04T20:57:22Z",
+  "query_method": "Direct Open Targets GraphQL disease(efoId).associatedTargets(Bs: [17 Ensembl IDs]) returning official overall association score and datatypeScores without top-N truncation.",
+  "targets": [
+    {
+      "symbol": "CNR1",
+      "ensembl_gene_id": "ENSG00000118432",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "Advanced Clinical",
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM",
+        "Human Protein Atlas loc"
+      ],
+      "safety_liability_count": 29,
+      "safety_liabilities_sample": [
+        {
+          "event": "analgesia",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "central nervous system"
+          ]
+        },
+        {
+          "event": "anxiety",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "central nervous system"
+          ]
+        },
+        {
+          "event": "catalepsy",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        },
+        {
+          "event": "decreased blood pressure",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        },
+        {
+          "event": "decreased body temperature",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        },
+        {
+          "event": "decreased convulsions",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        },
+        {
+          "event": "decreased eating",
+          "effects": [
+            "Inhibition/Decrease/Downregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        },
+        {
+          "event": "decreased heart rate",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "cardiovascular"
+          ]
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0778,
+          "datatype_scores": {
+            "literature": 0.6398
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0773,
+          "datatype_scores": {
+            "literature": 0.636
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.081,
+          "datatype_scores": {
+            "literature": 0.6666
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.1936,
+          "datatype_scores": {
+            "literature": 0.289,
+            "clinical": 0.304
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.114,
+          "datatype_scores": {
+            "literature": 0.7109,
+            "clinical": 0.152
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.098,
+          "datatype_scores": {
+            "literature": 0.6508,
+            "clinical": 0.1241
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0225,
+          "datatype_scores": {
+            "literature": 0.1317,
+            "clinical": 0.0304
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0089,
+          "datatype_scores": {
+            "literature": 0.073
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.052,
+          "datatype_scores": {
+            "literature": 0.1915,
+            "clinical": 0.076
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0149,
+          "datatype_scores": {
+            "literature": 0.1226
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.005,
+          "datatype_scores": {
+            "literature": 0.0414
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0615,
+          "datatype_scores": {
+            "literature": 0.5054
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0053,
+          "datatype_scores": {
+            "literature": 0.0437
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0595,
+          "datatype_scores": {
+            "literature": 0.4718,
+            "rna_expression": 0.0714
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.012,
+          "datatype_scores": {
+            "literature": 0.0987
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000118432",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000118432",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f675569779b932dd9f31bd681cfc9c74132f403dc180be72effa0334ea9518c3"
+    },
+    {
+      "symbol": "CNR2",
+      "ensembl_gene_id": "ENSG00000188822",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Advanced Clinical",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "GO CC high conf",
+        "UniProt loc med conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 5,
+      "safety_liabilities_sample": [
+        {
+          "event": "decreased bone mass",
+          "effects": [
+            "Inhibition/Decrease/Downregulation"
+          ],
+          "biosamples": [
+            "Immune"
+          ]
+        },
+        {
+          "event": "decreased inflammation",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "Immune"
+          ]
+        },
+        {
+          "event": "decreased pain",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "Immune"
+          ]
+        },
+        {
+          "event": "increased inflammation",
+          "effects": [
+            "Inhibition/Decrease/Downregulation"
+          ],
+          "biosamples": [
+            "Immune"
+          ]
+        },
+        {
+          "event": "increased inflammation",
+          "effects": [
+            "Inhibition/Decrease/Downregulation"
+          ],
+          "biosamples": [
+            "nervous system",
+            "Immune"
+          ]
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0462,
+          "datatype_scores": {
+            "literature": 0.3797
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0953,
+          "datatype_scores": {
+            "literature": 0.7839
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0252,
+          "datatype_scores": {
+            "literature": 0.2073
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0623,
+          "datatype_scores": {
+            "literature": 0.512
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0794,
+          "datatype_scores": {
+            "literature": 0.6528
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0394,
+          "datatype_scores": {
+            "literature": 0.3243
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0255,
+          "datatype_scores": {
+            "literature": 0.21
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0211,
+          "datatype_scores": {
+            "literature": 0.1739
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0094,
+          "datatype_scores": {
+            "literature": 0.0771
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0111,
+          "datatype_scores": {
+            "literature": 0.0912
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0116,
+          "datatype_scores": {
+            "literature": 0.095
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0138,
+          "datatype_scores": {
+            "literature": 0.1136
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0097,
+          "datatype_scores": {
+            "literature": 0.0796
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0159,
+          "datatype_scores": {
+            "literature": 0.131
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0081,
+          "datatype_scores": {
+            "literature": 0.0664
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000188822",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000188822",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "17d32624c362a2c08554233976a22414fb1580f6073bf62d0cc14ed3814ae9a0"
+    },
+    {
+      "symbol": "GPR55",
+      "ensembl_gene_id": "ENSG00000135898",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.1138,
+          "datatype_scores": {
+            "literature": 0.0979,
+            "somatic_mutation": 0.1824
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0531,
+          "datatype_scores": {
+            "literature": 0.4367
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0053,
+          "datatype_scores": {
+            "literature": 0.0433
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0751,
+          "datatype_scores": {
+            "literature": 0.6176
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0774,
+          "datatype_scores": {
+            "literature": 0.637
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0931,
+          "datatype_scores": {
+            "literature": 0.7659
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0245,
+          "datatype_scores": {
+            "literature": 0.2013
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0111,
+          "datatype_scores": {
+            "literature": 0.0912
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0033,
+          "datatype_scores": {
+            "literature": 0.0274
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0388,
+          "datatype_scores": {
+            "literature": 0.3191
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0395,
+          "datatype_scores": {
+            "literature": 0.3251
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0307,
+          "datatype_scores": {
+            "literature": 0.2523
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0022,
+          "datatype_scores": {
+            "literature": 0.0182
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0037,
+          "datatype_scores": {
+            "literature": 0.0304
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0043,
+          "datatype_scores": {
+            "literature": 0.035
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000135898",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000135898",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "244bda531c176c9706c371deba411c9f63307b7252ad0e5db4211f5ccc9dcdb3"
+    },
+    {
+      "symbol": "GPR18",
+      "ensembl_gene_id": "ENSG00000125245",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0429,
+          "datatype_scores": {
+            "literature": 0.0762,
+            "rna_expression": 0.3336
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0161,
+          "datatype_scores": {
+            "literature": 0.1323
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.02,
+          "datatype_scores": {
+            "literature": 0.1641
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0084,
+          "datatype_scores": {
+            "literature": 0.0695
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0173,
+          "datatype_scores": {
+            "literature": 0.1425
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.027,
+          "datatype_scores": {
+            "literature": 0.2217
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0022,
+          "datatype_scores": {
+            "literature": 0.0182
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0037,
+          "datatype_scores": {
+            "literature": 0.0304
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0074,
+          "datatype_scores": {
+            "literature": 0.0608
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000125245",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000125245",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d92a8d9e82ad2f11a5fc85c083dc5a7e77464d64aa6c6b7c69b7d5fea0798709"
+    },
+    {
+      "symbol": "GPR119",
+      "ensembl_gene_id": "ENSG00000147262",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Advanced Clinical",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc med conf",
+        "UniProt SigP or TMHMM",
+        "GO CC med conf"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0711,
+          "datatype_scores": {
+            "literature": 0.5851
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0028,
+          "datatype_scores": {
+            "literature": 0.0226
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0092,
+          "datatype_scores": {
+            "literature": 0.076
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0037,
+          "datatype_scores": {
+            "literature": 0.0304
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000147262",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000147262",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b3127df05ad0e69a24f61c7215c6d6552f3b9507302e5ee14b121ee62e23e198"
+    },
+    {
+      "symbol": "TRPV1",
+      "ensembl_gene_id": "ENSG00000196689",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt loc med conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 1,
+      "safety_liabilities_sample": [
+        {
+          "event": "neurotoxicity",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0225,
+          "datatype_scores": {
+            "literature": 0.1851
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.1049,
+          "datatype_scores": {
+            "literature": 0.8628
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0805,
+          "datatype_scores": {
+            "literature": 0.2158,
+            "clinical": 0.1216
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.099,
+          "datatype_scores": {
+            "literature": 0.8142
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0846,
+          "datatype_scores": {
+            "literature": 0.6958
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0917,
+          "datatype_scores": {
+            "literature": 0.7543
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0911,
+          "datatype_scores": {
+            "literature": 0.7497
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.2596,
+          "datatype_scores": {
+            "literature": 0.0304,
+            "clinical": 0.4256
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0444,
+          "datatype_scores": {
+            "literature": 0.365
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0373,
+          "datatype_scores": {
+            "literature": 0.3071
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0399,
+          "datatype_scores": {
+            "literature": 0.328
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0852,
+          "datatype_scores": {
+            "literature": 0.7004
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.012,
+          "datatype_scores": {
+            "literature": 0.099
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0098,
+          "datatype_scores": {
+            "literature": 0.0805
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0762,
+          "datatype_scores": {
+            "literature": 0.6264
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.013,
+          "datatype_scores": {
+            "literature": 0.1069
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000196689",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000196689",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0d5ab5bb6b22b31bb0d11942c0d89344672e5aee067b8d5b0d10ac859a73353f"
+    },
+    {
+      "symbol": "TRPV2",
+      "ensembl_gene_id": "ENSG00000187688",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "GO CC high conf",
+        "UniProt loc med conf",
+        "UniProt SigP or TMHMM",
+        "Human Protein Atlas loc"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.017,
+          "datatype_scores": {
+            "literature": 0.1401
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.1018,
+          "datatype_scores": {
+            "literature": 0.8374
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.094,
+          "datatype_scores": {
+            "literature": 0.7733
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0398,
+          "datatype_scores": {
+            "literature": 0.303,
+            "rna_expression": 0.0982
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0315,
+          "datatype_scores": {
+            "literature": 0.2594
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0638,
+          "datatype_scores": {
+            "literature": 0.525
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0026,
+          "datatype_scores": {
+            "literature": 0.0213
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.039,
+          "datatype_scores": {
+            "literature": 0.3205
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0505,
+          "datatype_scores": {
+            "literature": 0.4155
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0044,
+          "datatype_scores": {
+            "literature": 0.0363
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0358,
+          "datatype_scores": {
+            "literature": 0.2947
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0787,
+          "datatype_scores": {
+            "literature": 0.6472
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0115,
+          "datatype_scores": {
+            "literature": 0.0942
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0127,
+          "datatype_scores": {
+            "literature": 0.1041
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0,
+          "datatype_scores": {}
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000187688",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000187688",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "681562691cc835a99691617cc9835c008763c64757133e3d9dc74b97d19a549f"
+    },
+    {
+      "symbol": "TRPA1",
+      "ensembl_gene_id": "ENSG00000104321",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0221,
+          "datatype_scores": {
+            "literature": 0.1819
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0345,
+          "datatype_scores": {
+            "literature": 0.2303,
+            "rna_expression": 0.2141
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.2571,
+          "datatype_scores": {
+            "literature": 0.7691,
+            "animal_model": 0.3122,
+            "genetic_association": 0.302
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0759,
+          "datatype_scores": {
+            "literature": 0.6244
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0753,
+          "datatype_scores": {
+            "literature": 0.6195
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.058,
+          "datatype_scores": {
+            "literature": 0.4766
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0517,
+          "datatype_scores": {
+            "literature": 0.4252
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0,
+          "datatype_scores": {}
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0376,
+          "datatype_scores": {
+            "literature": 0.3095
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0092,
+          "datatype_scores": {
+            "literature": 0.0758
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0476,
+          "datatype_scores": {
+            "literature": 0.3915
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0074,
+          "datatype_scores": {
+            "literature": 0.0608
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0028,
+          "datatype_scores": {
+            "literature": 0.0228
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0124,
+          "datatype_scores": {
+            "literature": 0.1022
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0061,
+          "datatype_scores": {
+            "literature": 0.0501
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0094,
+          "datatype_scores": {
+            "literature": 0.0644,
+            "rna_expression": 0.0512
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000104321",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000104321",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c11c38a38c4f9ff8fb9fd697223b5117742f191cba64aad3f40897365abe2043"
+    },
+    {
+      "symbol": "TRPM8",
+      "ensembl_gene_id": "ENSG00000144481",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.1114,
+          "datatype_scores": {
+            "literature": 0.9165
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0825,
+          "datatype_scores": {
+            "literature": 0.6239,
+            "rna_expression": 0.2196
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0344,
+          "datatype_scores": {
+            "literature": 0.2832
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0479,
+          "datatype_scores": {
+            "literature": 0.1082,
+            "rna_expression": 0.3671
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0399,
+          "datatype_scores": {
+            "literature": 0.3076,
+            "rna_expression": 0.081
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0843,
+          "datatype_scores": {
+            "literature": 0.693
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0874,
+          "datatype_scores": {
+            "literature": 0.7184
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0246,
+          "datatype_scores": {
+            "literature": 0.202
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0515,
+          "datatype_scores": {
+            "literature": 0.4236
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0026,
+          "datatype_scores": {
+            "literature": 0.0213
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0443,
+          "datatype_scores": {
+            "literature": 0.3505,
+            "rna_expression": 0.0546
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0225,
+          "datatype_scores": {
+            "literature": 0.1853
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0135,
+          "datatype_scores": {
+            "literature": 0.1114
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0373,
+          "datatype_scores": {
+            "literature": 0.0304,
+            "rna_expression": 0.2994
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0,
+          "datatype_scores": {}
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000144481",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000144481",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "db570d0dd6e337c968c9dace7c13b581b8d91c280c2e967d6a0351aa65369cd4"
+    },
+    {
+      "symbol": "PPARG",
+      "ensembl_gene_id": "ENSG00000132170",
+      "panel_category": "receptor_channel",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "High-Quality Pocket",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [],
+      "safety_liability_count": 20,
+      "safety_liabilities_sample": [
+        {
+          "event": "protein stabilization",
+          "effects": [],
+          "biosamples": [
+            "HEK293T"
+          ]
+        },
+        {
+          "event": "receptor binding",
+          "effects": [],
+          "biosamples": [
+            null
+          ]
+        },
+        {
+          "event": "regulation of transcription factor activity",
+          "effects": [],
+          "biosamples": [
+            "HEK293",
+            "HEK293T",
+            "HepG2"
+          ]
+        },
+        {
+          "event": "Increased, Liver Steatosis",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "Increased, Liver Steatosis",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "N/A, Liver Steatosis",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "aspirin hypersensitivity",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "decreased blood glucose",
+          "effects": [
+            "Activation/Increase/Upregulation"
+          ],
+          "biosamples": [
+            "renal",
+            "immune",
+            "cardiovascular"
+          ]
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.4437,
+          "datatype_scores": {
+            "literature": 0.9312,
+            "genetic_association": 0.099,
+            "somatic_mutation": 0.5699,
+            "clinical": 0.5319
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.4563,
+          "datatype_scores": {
+            "literature": 0.9742,
+            "rna_expression": 0.0881,
+            "somatic_mutation": 0.6941,
+            "clinical": 0.0608
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.4444,
+          "datatype_scores": {
+            "literature": 0.6616,
+            "somatic_mutation": 0.6758,
+            "clinical": 0.1621
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.3868,
+          "datatype_scores": {
+            "literature": 0.7736,
+            "rna_expression": 0.1605,
+            "somatic_mutation": 0.5699,
+            "clinical": 0.1883
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.3151,
+          "datatype_scores": {
+            "literature": 0.9768,
+            "somatic_mutation": 0.4559,
+            "clinical": 0.1216
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.3499,
+          "datatype_scores": {
+            "literature": 0.8731,
+            "somatic_mutation": 0.5319
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.583,
+          "datatype_scores": {
+            "literature": 0.9591,
+            "somatic_mutation": 0.7501
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.2867,
+          "datatype_scores": {
+            "literature": 0.3144,
+            "somatic_mutation": 0.4559
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.3799,
+          "datatype_scores": {
+            "literature": 0.9137,
+            "somatic_mutation": 0.5657,
+            "clinical": 0.1216
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.4986,
+          "datatype_scores": {
+            "literature": 0.5719,
+            "somatic_mutation": 0.7916
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.299,
+          "datatype_scores": {
+            "literature": 0.7185,
+            "somatic_mutation": 0.4559
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.1015,
+          "datatype_scores": {
+            "literature": 0.8344
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.3133,
+          "datatype_scores": {
+            "literature": 0.8858,
+            "somatic_mutation": 0.4559,
+            "clinical": 0.1368
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.3302,
+          "datatype_scores": {
+            "literature": 0.2231,
+            "somatic_mutation": 0.5319
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.1861,
+          "datatype_scores": {
+            "literature": 0.0439,
+            "somatic_mutation": 0.304
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.2832,
+          "datatype_scores": {
+            "literature": 0.197,
+            "somatic_mutation": 0.4559
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000132170",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000132170",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "41cfbee2fd2dbf7b6c4df6b0499f683fab60cca4c0d67f95ec25c98a49434042"
+    },
+    {
+      "symbol": "FAAH",
+      "ensembl_gene_id": "ENSG00000117480",
+      "panel_category": "endocannabinoid_enzyme",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 8,
+      "safety_liabilities_sample": [
+        {
+          "event": "adverse events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "be THC dependent",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "be tetrahydrocannabinol (THC) dependent",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "post-operative nausea and vomiting",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "post-operative nausea and vomiting (PONV)",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "respiratory depression",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "weight gain",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "weight gain of more than 7% of baseline body weight",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0959,
+          "datatype_scores": {
+            "literature": 0.7339,
+            "genetic_association": 0.0439
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0611,
+          "datatype_scores": {
+            "literature": 0.5029
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0795,
+          "datatype_scores": {
+            "literature": 0.1828,
+            "clinical": 0.1216
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0391,
+          "datatype_scores": {
+            "literature": 0.3219
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0041,
+          "datatype_scores": {
+            "literature": 0.0334
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0067,
+          "datatype_scores": {
+            "literature": 0.0553
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0236,
+          "datatype_scores": {
+            "literature": 0.1939
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0111,
+          "datatype_scores": {
+            "literature": 0.0912
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0048,
+          "datatype_scores": {
+            "literature": 0.0396
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0128,
+          "datatype_scores": {
+            "literature": 0.1055
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0022,
+          "datatype_scores": {
+            "literature": 0.0182
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0022,
+          "datatype_scores": {
+            "literature": 0.0182
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0065,
+          "datatype_scores": {
+            "literature": 0.0533
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0074,
+          "datatype_scores": {
+            "literature": 0.0608
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.008,
+          "datatype_scores": {
+            "literature": 0.0659
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0096,
+          "datatype_scores": {
+            "literature": 0.0786
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000117480",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000117480",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5540ec40f40d9ed3df1c4a868657f0ca5da8c684c3e9391502f5d19b077db192"
+    },
+    {
+      "symbol": "MGLL",
+      "ensembl_gene_id": "ENSG00000074416",
+      "panel_category": "endocannabinoid_enzyme",
+      "small_molecule_tractability": [
+        "Advanced Clinical",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "High-Quality Pocket",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "GO CC high conf",
+        "UniProt loc med conf"
+      ],
+      "safety_liability_count": 0,
+      "safety_liabilities_sample": [],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.3449,
+          "datatype_scores": {
+            "literature": 0.2202,
+            "genetic_association": 0.5563
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0406,
+          "datatype_scores": {
+            "literature": 0.3156,
+            "rna_expression": 0.074
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0467,
+          "datatype_scores": {
+            "literature": 0.3843
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0905,
+          "datatype_scores": {
+            "literature": 0.7447
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.1021,
+          "datatype_scores": {
+            "literature": 0.8365,
+            "rna_expression": 0.0143
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0334,
+          "datatype_scores": {
+            "literature": 0.275
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0131,
+          "datatype_scores": {
+            "literature": 0.1074
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0127,
+          "datatype_scores": {
+            "literature": 0.1041
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0131,
+          "datatype_scores": {
+            "literature": 0.0988,
+            "rna_expression": 0.0369
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0104,
+          "datatype_scores": {
+            "literature": 0.0859
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0277,
+          "datatype_scores": {
+            "literature": 0.2093,
+            "rna_expression": 0.0735
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0333,
+          "datatype_scores": {
+            "literature": 0.2741
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0223,
+          "datatype_scores": {
+            "literature": 0.1831
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0078,
+          "datatype_scores": {
+            "literature": 0.0608,
+            "rna_expression": 0.012
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0074,
+          "datatype_scores": {
+            "literature": 0.0608
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000074416",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000074416",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "de3405ff86fbffafac25ff2c69c8c6d9f94e97affb4ce8f1cdea8b39ca6484a5"
+    },
+    {
+      "symbol": "ABCB1",
+      "ensembl_gene_id": "ENSG00000085563",
+      "panel_category": "efflux_transporter",
+      "small_molecule_tractability": [
+        "Advanced Clinical",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM",
+        "Human Protein Atlas loc"
+      ],
+      "safety_liability_count": 72,
+      "safety_liabilities_sample": [
+        {
+          "event": "CD4-cell count",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "CNS depression",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "CNS depression in breast-feeding infants",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "Lymphopenia",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "Mucositis",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "Osteonecrosis",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "Thromboembolism",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "adverse drug reaction scores",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0475,
+          "datatype_scores": {
+            "literature": 0.3908
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.1476,
+          "datatype_scores": {
+            "literature": 0.9637,
+            "genetic_association": 0.1945
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0727,
+          "datatype_scores": {
+            "literature": 0.5981
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.3443,
+          "datatype_scores": {
+            "literature": 0.6383,
+            "rna_expression": 0.1157,
+            "clinical": 0.5319
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.112,
+          "datatype_scores": {
+            "literature": 0.9215
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.1028,
+          "datatype_scores": {
+            "literature": 0.8451
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.1137,
+          "datatype_scores": {
+            "literature": 0.9353
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0513,
+          "datatype_scores": {
+            "literature": 0.4216
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.078,
+          "datatype_scores": {
+            "literature": 0.6415
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.1126,
+          "datatype_scores": {
+            "literature": 0.9262
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0881,
+          "datatype_scores": {
+            "literature": 0.7249
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0557,
+          "datatype_scores": {
+            "literature": 0.4585
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.4039,
+          "datatype_scores": {
+            "literature": 0.9317,
+            "rna_expression": 0.0232,
+            "clinical": 0.6173
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0105,
+          "datatype_scores": {
+            "literature": 0.0866
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0164,
+          "datatype_scores": {
+            "literature": 0.1348
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0374,
+          "datatype_scores": {
+            "literature": 0.276,
+            "rna_expression": 0.1252
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000085563",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000085563",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "11b06c13c6ae2f774235ea4c7d9ee7bf0c587a98c7b97e66ddd6f731d26d0e7b"
+    },
+    {
+      "symbol": "ABCG2",
+      "ensembl_gene_id": "ENSG00000118777",
+      "panel_category": "efflux_transporter",
+      "small_molecule_tractability": [
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt loc high conf",
+        "GO CC high conf",
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 14,
+      "safety_liabilities_sample": [
+        {
+          "event": "abnormal dreams",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "adverse events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "anemia",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "diarrhea",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "drug toxicity",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "grade 3-4 nonhematological toxicity",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "longer progression-free survival",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "mucositis",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.1011,
+          "datatype_scores": {
+            "literature": 0.8316
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.1472,
+          "datatype_scores": {
+            "literature": 0.9138,
+            "rna_expression": 0.0866,
+            "genetic_association": 0.1945
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.1141,
+          "datatype_scores": {
+            "literature": 0.8476,
+            "animal_model": 0.3644
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0885,
+          "datatype_scores": {
+            "literature": 0.6964,
+            "rna_expression": 0.126
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.1118,
+          "datatype_scores": {
+            "literature": 0.9191
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0996,
+          "datatype_scores": {
+            "literature": 0.8194
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.1134,
+          "datatype_scores": {
+            "literature": 0.9323
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0968,
+          "datatype_scores": {
+            "literature": 0.7959
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0938,
+          "datatype_scores": {
+            "literature": 0.7719
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0631,
+          "datatype_scores": {
+            "literature": 0.5191
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0986,
+          "datatype_scores": {
+            "literature": 0.8109
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0774,
+          "datatype_scores": {
+            "literature": 0.6364
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.1108,
+          "datatype_scores": {
+            "literature": 0.9115
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0153,
+          "datatype_scores": {
+            "literature": 0.1197,
+            "rna_expression": 0.0248
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0085,
+          "datatype_scores": {
+            "literature": 0.0703
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0326,
+          "datatype_scores": {
+            "literature": 0.2678
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000118777",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000118777",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3c1171041a84da1ec1814c15b455766ffcf0c38c7ed12c5d2ffc07b20732d61d"
+    },
+    {
+      "symbol": "CYP2C9",
+      "ensembl_gene_id": "ENSG00000138109",
+      "panel_category": "cyp450_enzyme",
+      "small_molecule_tractability": [
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "High-Quality Pocket",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "GO CC high conf",
+        "UniProt loc med conf"
+      ],
+      "safety_liability_count": 14,
+      "safety_liabilities_sample": [
+        {
+          "event": "Stevens-Johnson Syndrome",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "adverse events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "bleeding",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "drug toxicity",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "dyspepsia",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "gastrointestinal bleeding",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "hypoglycemia",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "hypotension",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0096,
+          "datatype_scores": {
+            "literature": 0.0786
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0415,
+          "datatype_scores": {
+            "literature": 0.3412
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.009,
+          "datatype_scores": {
+            "literature": 0.074
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.0399,
+          "datatype_scores": {
+            "literature": 0.3282
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0859,
+          "datatype_scores": {
+            "literature": 0.621,
+            "rna_expression": 0.3424
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0192,
+          "datatype_scores": {
+            "literature": 0.1581
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0834,
+          "datatype_scores": {
+            "literature": 0.6858
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0037,
+          "datatype_scores": {
+            "literature": 0.0304
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.09,
+          "datatype_scores": {
+            "literature": 0.7406
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0033,
+          "datatype_scores": {
+            "literature": 0.0274
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0078,
+          "datatype_scores": {
+            "literature": 0.0638
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0227,
+          "datatype_scores": {
+            "literature": 0.1869
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0037,
+          "datatype_scores": {
+            "literature": 0.0304
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0074,
+          "datatype_scores": {
+            "literature": 0.0608
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000138109",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000138109",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a62bd80384e09b6ddcb0a2376dd4e9f41cca22c150c14f82ee7a33ad048b9be1"
+    },
+    {
+      "symbol": "CYP2C19",
+      "ensembl_gene_id": "ENSG00000165841",
+      "panel_category": "cyp450_enzyme",
+      "small_molecule_tractability": [
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "GO CC high conf",
+        "UniProt loc med conf"
+      ],
+      "safety_liability_count": 17,
+      "safety_liabilities_sample": [
+        {
+          "event": "adverse cardiac and cerebrovascular events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "agitation and dysphoria",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "becoming overweight",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "bleeding",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "bleeding events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "drug reaction with eosinophilia and systemic symptoms (DRESS)",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "drug toxicity",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "hemorrhage",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0168,
+          "datatype_scores": {
+            "literature": 0.138
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.0953,
+          "datatype_scores": {
+            "literature": 0.7837
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0213,
+          "datatype_scores": {
+            "literature": 0.175
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.019,
+          "datatype_scores": {
+            "literature": 0.1559
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.0549,
+          "datatype_scores": {
+            "literature": 0.4333,
+            "rna_expression": 0.0735
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0018,
+          "datatype_scores": {
+            "literature": 0.0152
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.025,
+          "datatype_scores": {
+            "literature": 0.2057
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0533,
+          "datatype_scores": {
+            "literature": 0.4386
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0022,
+          "datatype_scores": {
+            "literature": 0.0182
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0133,
+          "datatype_scores": {
+            "literature": 0.1094
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0861,
+          "datatype_scores": {
+            "literature": 0.7083
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.0269,
+          "datatype_scores": {
+            "literature": 0.2212
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0,
+          "datatype_scores": {}
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000165841",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000165841",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e7965e6f3463fab69f5914ac5f9a3ab899e6505bf5f2aeb2660965e79a3ce371"
+    },
+    {
+      "symbol": "CYP3A4",
+      "ensembl_gene_id": "ENSG00000160868",
+      "panel_category": "cyp450_enzyme",
+      "small_molecule_tractability": [
+        "Approved Drug",
+        "Structure with Ligand",
+        "High-Quality Ligand",
+        "High-Quality Pocket",
+        "Druggable Family"
+      ],
+      "antibody_tractability": [
+        "UniProt SigP or TMHMM"
+      ],
+      "safety_liability_count": 18,
+      "safety_liabilities_sample": [
+        {
+          "event": "acute cellular rejection",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "adverse events",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "alopecia",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "clearance of docetaxel",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "endometrial cancer following tamoxifen treatment",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "infusion-related reaction",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "longer period before chemotherapy-induced ovarian failure",
+          "effects": [],
+          "biosamples": []
+        },
+        {
+          "event": "neurotoxicity",
+          "effects": [],
+          "biosamples": []
+        }
+      ],
+      "official_panel_tumor_scores": {
+        "prostate carcinoma": {
+          "disease_id": "MONDO_0005159",
+          "official_overall_score": 0.0675,
+          "datatype_scores": {
+            "literature": 0.555
+          }
+        },
+        "breast carcinoma": {
+          "disease_id": "MONDO_0004989",
+          "official_overall_score": 0.092,
+          "datatype_scores": {
+            "literature": 0.7564
+          }
+        },
+        "melanoma": {
+          "disease_id": "MONDO_0005105",
+          "official_overall_score": 0.0258,
+          "datatype_scores": {
+            "literature": 0.2125
+          }
+        },
+        "non-small cell lung carcinoma": {
+          "disease_id": "MONDO_0005233",
+          "official_overall_score": 0.054,
+          "datatype_scores": {
+            "literature": 0.4061,
+            "clinical": 0.0304
+          }
+        },
+        "hepatocellular carcinoma": {
+          "disease_id": "MONDO_0007256",
+          "official_overall_score": 0.2909,
+          "datatype_scores": {
+            "literature": 0.8018,
+            "rna_expression": 0.5774,
+            "clinical": 0.4256
+          }
+        },
+        "glioblastoma": {
+          "disease_id": "MONDO_0018177",
+          "official_overall_score": 0.0579,
+          "datatype_scores": {
+            "literature": 0.0825,
+            "clinical": 0.0912
+          }
+        },
+        "colorectal carcinoma": {
+          "disease_id": "MONDO_0024331",
+          "official_overall_score": 0.0389,
+          "datatype_scores": {
+            "literature": 0.3201
+          }
+        },
+        "diffuse large B-cell lymphoma": {
+          "disease_id": "MONDO_0018905",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        },
+        "head and neck squamous cell carcinoma": {
+          "disease_id": "MONDO_0010150",
+          "official_overall_score": 0.0098,
+          "datatype_scores": {
+            "literature": 0.0804
+          }
+        },
+        "ovarian carcinoma": {
+          "disease_id": "MONDO_0005140",
+          "official_overall_score": 0.0337,
+          "datatype_scores": {
+            "literature": 0.277
+          }
+        },
+        "pancreatic ductal adenocarcinoma": {
+          "disease_id": "MONDO_0005184",
+          "official_overall_score": 0.0333,
+          "datatype_scores": {
+            "literature": 0.2355,
+            "clinical": 0.0304
+          }
+        },
+        "triple-negative breast cancer": {
+          "disease_id": "MONDO_0005494",
+          "official_overall_score": 0.0162,
+          "datatype_scores": {
+            "literature": 0.1333
+          }
+        },
+        "acute myeloid leukemia": {
+          "disease_id": "MONDO_0018874",
+          "official_overall_score": 0.115,
+          "datatype_scores": {
+            "literature": 0.6927,
+            "clinical": 0.1545
+          }
+        },
+        "urothelial carcinoma": {
+          "disease_id": "MONDO_0040679",
+          "official_overall_score": 0.0015,
+          "datatype_scores": {
+            "literature": 0.0122
+          }
+        },
+        "astrocytoma": {
+          "disease_id": "MONDO_0019781",
+          "official_overall_score": 0.0039,
+          "datatype_scores": {
+            "literature": 0.0324
+          }
+        },
+        "clear cell renal cell carcinoma": {
+          "disease_id": "MONDO_0005005",
+          "official_overall_score": 0.0048,
+          "datatype_scores": {
+            "literature": 0.0396
+          }
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official",
+        "source_id": "ENSG00000160868",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "ENSG00000160868",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "506bd6ca3eb32b24663e2f6f1a1dce768de1267a1c83a3b068015359d6653e4f"
+    }
+  ],
+  "pan_cancer_tumor_matrix": [
+    {
+      "tumor_name": "prostate carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005159",
+      "opentargets_disease_name": "prostate carcinoma",
+      "panel_targets_associated": 15,
+      "therapeutic_targets_associated": 10,
+      "sum_official_therapeutic_ot_score": 1.2953,
+      "max_official_therapeutic_ot_score": 0.4437,
+      "therapeutic_datatype_sums": {
+        "literature": 4.4263,
+        "genetic_plus_somatic": 1.4515,
+        "clinical": 0.5319
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.4437,
+        "MGLL": 0.3449,
+        "GPR55": 0.1138,
+        "TRPM8": 0.1114,
+        "ABCG2": 0.1011,
+        "FAAH": 0.0959,
+        "CNR1": 0.0778,
+        "CYP3A4": 0.0675,
+        "ABCB1": 0.0475,
+        "CNR2": 0.0462,
+        "TRPV1": 0.0225,
+        "TRPA1": 0.0221,
+        "TRPV2": 0.017,
+        "CYP2C19": 0.0168,
+        "CYP2C9": 0.0096
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.9312,
+          "genetic_association": 0.099,
+          "somatic_mutation": 0.5699,
+          "clinical": 0.5319
+        },
+        "MGLL": {
+          "literature": 0.2202,
+          "genetic_association": 0.5563
+        },
+        "GPR55": {
+          "literature": 0.0979,
+          "somatic_mutation": 0.1824
+        },
+        "TRPM8": {
+          "literature": 0.9165
+        },
+        "ABCG2": {
+          "literature": 0.8316
+        },
+        "FAAH": {
+          "literature": 0.7339,
+          "genetic_association": 0.0439
+        },
+        "CNR1": {
+          "literature": 0.6398
+        },
+        "CYP3A4": {
+          "literature": 0.555
+        },
+        "ABCB1": {
+          "literature": 0.3908
+        },
+        "CNR2": {
+          "literature": 0.3797
+        },
+        "TRPV1": {
+          "literature": 0.1851
+        },
+        "TRPA1": {
+          "literature": 0.1819
+        },
+        "TRPV2": {
+          "literature": 0.1401
+        },
+        "CYP2C19": {
+          "literature": 0.138
+        },
+        "CYP2C9": {
+          "literature": 0.0786
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005159",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005159",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c3bd926b16e184efc98a9298fddd006b020722c9c1f736f1d390d84bc7f5de01"
+    },
+    {
+      "tumor_name": "breast carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0004989",
+      "opentargets_disease_name": "breast carcinoma",
+      "panel_targets_associated": 17,
+      "therapeutic_targets_associated": 12,
+      "sum_official_therapeutic_ot_score": 1.2214,
+      "max_official_therapeutic_ot_score": 0.4563,
+      "therapeutic_datatype_sums": {
+        "literature": 6.865,
+        "genetic_plus_somatic": 0.6941,
+        "clinical": 0.0608
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.4563,
+        "ABCB1": 0.1476,
+        "ABCG2": 0.1472,
+        "TRPV1": 0.1049,
+        "TRPV2": 0.1018,
+        "CNR2": 0.0953,
+        "CYP2C19": 0.0953,
+        "CYP3A4": 0.092,
+        "TRPM8": 0.0825,
+        "CNR1": 0.0773,
+        "GPR119": 0.0711,
+        "FAAH": 0.0611,
+        "GPR55": 0.0531,
+        "GPR18": 0.0429,
+        "CYP2C9": 0.0415,
+        "MGLL": 0.0406,
+        "TRPA1": 0.0345
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.9742,
+          "rna_expression": 0.0881,
+          "somatic_mutation": 0.6941,
+          "clinical": 0.0608
+        },
+        "ABCB1": {
+          "literature": 0.9637,
+          "genetic_association": 0.1945
+        },
+        "ABCG2": {
+          "literature": 0.9138,
+          "rna_expression": 0.0866,
+          "genetic_association": 0.1945
+        },
+        "TRPV1": {
+          "literature": 0.8628
+        },
+        "TRPV2": {
+          "literature": 0.8374
+        },
+        "CNR2": {
+          "literature": 0.7839
+        },
+        "CYP2C19": {
+          "literature": 0.7837
+        },
+        "CYP3A4": {
+          "literature": 0.7564
+        },
+        "TRPM8": {
+          "literature": 0.6239,
+          "rna_expression": 0.2196
+        },
+        "CNR1": {
+          "literature": 0.636
+        },
+        "GPR119": {
+          "literature": 0.5851
+        },
+        "FAAH": {
+          "literature": 0.5029
+        },
+        "GPR55": {
+          "literature": 0.4367
+        },
+        "GPR18": {
+          "literature": 0.0762,
+          "rna_expression": 0.3336
+        },
+        "CYP2C9": {
+          "literature": 0.3412
+        },
+        "MGLL": {
+          "literature": 0.3156,
+          "rna_expression": 0.074
+        },
+        "TRPA1": {
+          "literature": 0.2303,
+          "rna_expression": 0.2141
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0004989",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0004989",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "93fa987c16aaca532680ff4979a128786f39f4f967adc5dbda0ff6810fbeba2e"
+    },
+    {
+      "tumor_name": "melanoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005105",
+      "opentargets_disease_name": "melanoma",
+      "panel_targets_associated": 17,
+      "therapeutic_targets_associated": 12,
+      "sum_official_therapeutic_ot_score": 1.167,
+      "max_official_therapeutic_ot_score": 0.4444,
+      "therapeutic_datatype_sums": {
+        "literature": 4.3422,
+        "genetic_plus_somatic": 0.9778,
+        "clinical": 0.4053
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.4444,
+        "TRPA1": 0.2571,
+        "ABCG2": 0.1141,
+        "TRPV2": 0.094,
+        "CNR1": 0.081,
+        "TRPV1": 0.0805,
+        "FAAH": 0.0795,
+        "ABCB1": 0.0727,
+        "MGLL": 0.0467,
+        "TRPM8": 0.0344,
+        "CYP3A4": 0.0258,
+        "CNR2": 0.0252,
+        "CYP2C19": 0.0213,
+        "GPR18": 0.0161,
+        "CYP2C9": 0.009,
+        "GPR55": 0.0053,
+        "GPR119": 0.0028
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.6616,
+          "somatic_mutation": 0.6758,
+          "clinical": 0.1621
+        },
+        "TRPA1": {
+          "literature": 0.7691,
+          "animal_model": 0.3122,
+          "genetic_association": 0.302
+        },
+        "ABCG2": {
+          "literature": 0.8476,
+          "animal_model": 0.3644
+        },
+        "TRPV2": {
+          "literature": 0.7733
+        },
+        "CNR1": {
+          "literature": 0.6666
+        },
+        "TRPV1": {
+          "literature": 0.2158,
+          "clinical": 0.1216
+        },
+        "FAAH": {
+          "literature": 0.1828,
+          "clinical": 0.1216
+        },
+        "ABCB1": {
+          "literature": 0.5981
+        },
+        "MGLL": {
+          "literature": 0.3843
+        },
+        "TRPM8": {
+          "literature": 0.2832
+        },
+        "CYP3A4": {
+          "literature": 0.2125
+        },
+        "CNR2": {
+          "literature": 0.2073
+        },
+        "CYP2C19": {
+          "literature": 0.175
+        },
+        "GPR18": {
+          "literature": 0.1323
+        },
+        "CYP2C9": {
+          "literature": 0.074
+        },
+        "GPR55": {
+          "literature": 0.0433
+        },
+        "GPR119": {
+          "literature": 0.0226
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005105",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005105",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4da8a7f2ef77720af1431383a0ae7c0d6736f4f809800623a1143b19a0d2a07c"
+    },
+    {
+      "tumor_name": "non-small cell lung carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005233",
+      "opentargets_disease_name": "non-small cell lung carcinoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 1.13,
+      "max_official_therapeutic_ot_score": 0.3868,
+      "therapeutic_datatype_sums": {
+        "literature": 5.2727,
+        "genetic_plus_somatic": 0.5699,
+        "clinical": 0.4923
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.3868,
+        "ABCB1": 0.3443,
+        "CNR1": 0.1936,
+        "TRPV1": 0.099,
+        "MGLL": 0.0905,
+        "ABCG2": 0.0885,
+        "TRPA1": 0.0759,
+        "GPR55": 0.0751,
+        "CNR2": 0.0623,
+        "CYP3A4": 0.054,
+        "TRPM8": 0.0479,
+        "CYP2C9": 0.0399,
+        "TRPV2": 0.0398,
+        "FAAH": 0.0391,
+        "GPR18": 0.02,
+        "CYP2C19": 0.019
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.7736,
+          "rna_expression": 0.1605,
+          "somatic_mutation": 0.5699,
+          "clinical": 0.1883
+        },
+        "ABCB1": {
+          "literature": 0.6383,
+          "rna_expression": 0.1157,
+          "clinical": 0.5319
+        },
+        "CNR1": {
+          "literature": 0.289,
+          "clinical": 0.304
+        },
+        "TRPV1": {
+          "literature": 0.8142
+        },
+        "MGLL": {
+          "literature": 0.7447
+        },
+        "ABCG2": {
+          "literature": 0.6964,
+          "rna_expression": 0.126
+        },
+        "TRPA1": {
+          "literature": 0.6244
+        },
+        "GPR55": {
+          "literature": 0.6176
+        },
+        "CNR2": {
+          "literature": 0.512
+        },
+        "CYP3A4": {
+          "literature": 0.4061,
+          "clinical": 0.0304
+        },
+        "TRPM8": {
+          "literature": 0.1082,
+          "rna_expression": 0.3671
+        },
+        "CYP2C9": {
+          "literature": 0.3282
+        },
+        "TRPV2": {
+          "literature": 0.303,
+          "rna_expression": 0.0982
+        },
+        "FAAH": {
+          "literature": 0.3219
+        },
+        "GPR18": {
+          "literature": 0.1641
+        },
+        "CYP2C19": {
+          "literature": 0.1559
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005233",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005233",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "475279317d87ff55ceae0380405ab6c6ae7ba2f303ade9c6ab82866535baf8b4"
+    },
+    {
+      "tumor_name": "hepatocellular carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0007256",
+      "opentargets_disease_name": "hepatocellular carcinoma",
+      "panel_targets_associated": 17,
+      "therapeutic_targets_associated": 12,
+      "sum_official_therapeutic_ot_score": 0.941,
+      "max_official_therapeutic_ot_score": 0.3151,
+      "therapeutic_datatype_sums": {
+        "literature": 5.8752,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.2736
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.3151,
+        "CYP3A4": 0.2909,
+        "CNR1": 0.114,
+        "ABCB1": 0.112,
+        "ABCG2": 0.1118,
+        "MGLL": 0.1021,
+        "CYP2C9": 0.0859,
+        "TRPV1": 0.0846,
+        "CNR2": 0.0794,
+        "GPR55": 0.0774,
+        "TRPA1": 0.0753,
+        "CYP2C19": 0.0549,
+        "TRPM8": 0.0399,
+        "TRPV2": 0.0315,
+        "GPR119": 0.0092,
+        "GPR18": 0.0084,
+        "FAAH": 0.0041
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.9768,
+          "somatic_mutation": 0.4559,
+          "clinical": 0.1216
+        },
+        "CYP3A4": {
+          "literature": 0.8018,
+          "rna_expression": 0.5774,
+          "clinical": 0.4256
+        },
+        "CNR1": {
+          "literature": 0.7109,
+          "clinical": 0.152
+        },
+        "ABCB1": {
+          "literature": 0.9215
+        },
+        "ABCG2": {
+          "literature": 0.9191
+        },
+        "MGLL": {
+          "literature": 0.8365,
+          "rna_expression": 0.0143
+        },
+        "CYP2C9": {
+          "literature": 0.621,
+          "rna_expression": 0.3424
+        },
+        "TRPV1": {
+          "literature": 0.6958
+        },
+        "CNR2": {
+          "literature": 0.6528
+        },
+        "GPR55": {
+          "literature": 0.637
+        },
+        "TRPA1": {
+          "literature": 0.6195
+        },
+        "CYP2C19": {
+          "literature": 0.4333,
+          "rna_expression": 0.0735
+        },
+        "TRPM8": {
+          "literature": 0.3076,
+          "rna_expression": 0.081
+        },
+        "TRPV2": {
+          "literature": 0.2594
+        },
+        "GPR119": {
+          "literature": 0.076
+        },
+        "GPR18": {
+          "literature": 0.0695
+        },
+        "FAAH": {
+          "literature": 0.0334
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0007256",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0007256",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "51480e060670c9eae80b88f2a4c60109aec991ad22fe84563c097a28c7ed8fbb"
+    },
+    {
+      "tumor_name": "glioblastoma",
+      "compartment": "cns",
+      "disease_id": "MONDO_0018177",
+      "opentargets_disease_name": "glioblastoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.9356,
+      "max_official_therapeutic_ot_score": 0.3499,
+      "therapeutic_datatype_sums": {
+        "literature": 5.5358,
+        "genetic_plus_somatic": 0.5319,
+        "clinical": 0.1241
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.3499,
+        "ABCB1": 0.1028,
+        "ABCG2": 0.0996,
+        "CNR1": 0.098,
+        "GPR55": 0.0931,
+        "TRPV1": 0.0917,
+        "TRPM8": 0.0843,
+        "TRPV2": 0.0638,
+        "TRPA1": 0.058,
+        "CYP3A4": 0.0579,
+        "CNR2": 0.0394,
+        "MGLL": 0.0334,
+        "CYP2C9": 0.0192,
+        "GPR18": 0.0173,
+        "FAAH": 0.0067,
+        "CYP2C19": 0.0018
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.8731,
+          "somatic_mutation": 0.5319
+        },
+        "ABCB1": {
+          "literature": 0.8451
+        },
+        "ABCG2": {
+          "literature": 0.8194
+        },
+        "CNR1": {
+          "literature": 0.6508,
+          "clinical": 0.1241
+        },
+        "GPR55": {
+          "literature": 0.7659
+        },
+        "TRPV1": {
+          "literature": 0.7543
+        },
+        "TRPM8": {
+          "literature": 0.693
+        },
+        "TRPV2": {
+          "literature": 0.525
+        },
+        "TRPA1": {
+          "literature": 0.4766
+        },
+        "CYP3A4": {
+          "literature": 0.0825,
+          "clinical": 0.0912
+        },
+        "CNR2": {
+          "literature": 0.3243
+        },
+        "MGLL": {
+          "literature": 0.275
+        },
+        "CYP2C9": {
+          "literature": 0.1581
+        },
+        "GPR18": {
+          "literature": 0.1425
+        },
+        "FAAH": {
+          "literature": 0.0553
+        },
+        "CYP2C19": {
+          "literature": 0.0152
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0018177",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0018177",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "88bc1fbc4af07e1e0ea83582db9a783b5a7f3602a256f404731fc251049eab9c"
+    },
+    {
+      "tumor_name": "colorectal carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0024331",
+      "opentargets_disease_name": "colorectal carcinoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.9265,
+      "max_official_therapeutic_ot_score": 0.583,
+      "therapeutic_datatype_sums": {
+        "literature": 3.7302,
+        "genetic_plus_somatic": 0.7501,
+        "clinical": 0.0304
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.583,
+        "ABCB1": 0.1137,
+        "ABCG2": 0.1134,
+        "TRPV1": 0.0911,
+        "TRPM8": 0.0874,
+        "CYP2C9": 0.0834,
+        "TRPA1": 0.0517,
+        "CYP3A4": 0.0389,
+        "CNR2": 0.0255,
+        "CYP2C19": 0.025,
+        "GPR55": 0.0245,
+        "FAAH": 0.0236,
+        "CNR1": 0.0225,
+        "MGLL": 0.0131,
+        "TRPV2": 0.0026,
+        "GPR119": 0.0015
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.9591,
+          "somatic_mutation": 0.7501
+        },
+        "ABCB1": {
+          "literature": 0.9353
+        },
+        "ABCG2": {
+          "literature": 0.9323
+        },
+        "TRPV1": {
+          "literature": 0.7497
+        },
+        "TRPM8": {
+          "literature": 0.7184
+        },
+        "CYP2C9": {
+          "literature": 0.6858
+        },
+        "TRPA1": {
+          "literature": 0.4252
+        },
+        "CYP3A4": {
+          "literature": 0.3201
+        },
+        "CNR2": {
+          "literature": 0.21
+        },
+        "CYP2C19": {
+          "literature": 0.2057
+        },
+        "GPR55": {
+          "literature": 0.2013
+        },
+        "FAAH": {
+          "literature": 0.1939
+        },
+        "CNR1": {
+          "literature": 0.1317,
+          "clinical": 0.0304
+        },
+        "MGLL": {
+          "literature": 0.1074
+        },
+        "TRPV2": {
+          "literature": 0.0213
+        },
+        "GPR119": {
+          "literature": 0.0122
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0024331",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0024331",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1c9e2c94e2720e7ad6018dd1fa0bae7bba9b68aeed1ef2575b532e65debba861"
+    },
+    {
+      "tumor_name": "diffuse large B-cell lymphoma",
+      "compartment": "hematologic_immune",
+      "disease_id": "MONDO_0018905",
+      "opentargets_disease_name": "diffuse large B-cell lymphoma",
+      "panel_targets_associated": 14,
+      "therapeutic_targets_associated": 10,
+      "sum_official_therapeutic_ot_score": 0.6748,
+      "max_official_therapeutic_ot_score": 0.2867,
+      "therapeutic_datatype_sums": {
+        "literature": 1.4007,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.4256
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.2867,
+        "TRPV1": 0.2596,
+        "ABCG2": 0.0968,
+        "ABCB1": 0.0513,
+        "TRPV2": 0.039,
+        "TRPM8": 0.0246,
+        "CNR2": 0.0211,
+        "MGLL": 0.0127,
+        "GPR55": 0.0111,
+        "FAAH": 0.0111,
+        "CNR1": 0.0089,
+        "CYP2C9": 0.0037,
+        "CYP3A4": 0.0015,
+        "TRPA1": 0.0
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.3144,
+          "somatic_mutation": 0.4559
+        },
+        "TRPV1": {
+          "literature": 0.0304,
+          "clinical": 0.4256
+        },
+        "ABCG2": {
+          "literature": 0.7959
+        },
+        "ABCB1": {
+          "literature": 0.4216
+        },
+        "TRPV2": {
+          "literature": 0.3205
+        },
+        "TRPM8": {
+          "literature": 0.202
+        },
+        "CNR2": {
+          "literature": 0.1739
+        },
+        "MGLL": {
+          "literature": 0.1041
+        },
+        "GPR55": {
+          "literature": 0.0912
+        },
+        "FAAH": {
+          "literature": 0.0912
+        },
+        "CNR1": {
+          "literature": 0.073
+        },
+        "CYP2C9": {
+          "literature": 0.0304
+        },
+        "CYP3A4": {
+          "literature": 0.0122
+        },
+        "TRPA1": {}
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0018905",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0018905",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b8ac098b25a8fed062701581c64503917238dd6d4f6139a75de39937f10059a7"
+    },
+    {
+      "tumor_name": "head and neck squamous cell carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0010150",
+      "opentargets_disease_name": "head and neck squamous cell carcinoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.6735,
+      "max_official_therapeutic_ot_score": 0.3799,
+      "therapeutic_datatype_sums": {
+        "literature": 3.0834,
+        "genetic_plus_somatic": 0.5657,
+        "clinical": 0.1976
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.3799,
+        "ABCG2": 0.0938,
+        "CYP2C9": 0.09,
+        "ABCB1": 0.078,
+        "CYP2C19": 0.0533,
+        "CNR1": 0.052,
+        "TRPM8": 0.0515,
+        "TRPV2": 0.0505,
+        "TRPV1": 0.0444,
+        "TRPA1": 0.0376,
+        "GPR18": 0.027,
+        "MGLL": 0.0131,
+        "CYP3A4": 0.0098,
+        "CNR2": 0.0094,
+        "FAAH": 0.0048,
+        "GPR55": 0.0033
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.9137,
+          "somatic_mutation": 0.5657,
+          "clinical": 0.1216
+        },
+        "ABCG2": {
+          "literature": 0.7719
+        },
+        "CYP2C9": {
+          "literature": 0.7406
+        },
+        "ABCB1": {
+          "literature": 0.6415
+        },
+        "CYP2C19": {
+          "literature": 0.4386
+        },
+        "CNR1": {
+          "literature": 0.1915,
+          "clinical": 0.076
+        },
+        "TRPM8": {
+          "literature": 0.4236
+        },
+        "TRPV2": {
+          "literature": 0.4155
+        },
+        "TRPV1": {
+          "literature": 0.365
+        },
+        "TRPA1": {
+          "literature": 0.3095
+        },
+        "GPR18": {
+          "literature": 0.2217
+        },
+        "MGLL": {
+          "literature": 0.0988,
+          "rna_expression": 0.0369
+        },
+        "CYP3A4": {
+          "literature": 0.0804
+        },
+        "CNR2": {
+          "literature": 0.0771
+        },
+        "FAAH": {
+          "literature": 0.0396
+        },
+        "GPR55": {
+          "literature": 0.0274
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0010150",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0010150",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4d7575b1b398cd2e196df8de83f45e758ff41125fc4839b7552689253472bade"
+    },
+    {
+      "tumor_name": "ovarian carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005140",
+      "opentargets_disease_name": "ovarian carcinoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.6423,
+      "max_official_therapeutic_ot_score": 0.4986,
+      "therapeutic_datatype_sums": {
+        "literature": 1.7549,
+        "genetic_plus_somatic": 0.7916,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.4986,
+        "ABCB1": 0.1126,
+        "ABCG2": 0.0631,
+        "GPR55": 0.0388,
+        "TRPV1": 0.0373,
+        "CYP3A4": 0.0337,
+        "CNR1": 0.0149,
+        "FAAH": 0.0128,
+        "CNR2": 0.0111,
+        "MGLL": 0.0104,
+        "TRPA1": 0.0092,
+        "TRPV2": 0.0044,
+        "CYP2C9": 0.0033,
+        "TRPM8": 0.0026,
+        "CYP2C19": 0.0022,
+        "GPR18": 0.0022
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.5719,
+          "somatic_mutation": 0.7916
+        },
+        "ABCB1": {
+          "literature": 0.9262
+        },
+        "ABCG2": {
+          "literature": 0.5191
+        },
+        "GPR55": {
+          "literature": 0.3191
+        },
+        "TRPV1": {
+          "literature": 0.3071
+        },
+        "CYP3A4": {
+          "literature": 0.277
+        },
+        "CNR1": {
+          "literature": 0.1226
+        },
+        "FAAH": {
+          "literature": 0.1055
+        },
+        "CNR2": {
+          "literature": 0.0912
+        },
+        "MGLL": {
+          "literature": 0.0859
+        },
+        "TRPA1": {
+          "literature": 0.0758
+        },
+        "TRPV2": {
+          "literature": 0.0363
+        },
+        "CYP2C9": {
+          "literature": 0.0274
+        },
+        "TRPM8": {
+          "literature": 0.0213
+        },
+        "CYP2C19": {
+          "literature": 0.0182
+        },
+        "GPR18": {
+          "literature": 0.0182
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005140",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005140",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e4f229e8532baae1745d19f363d185242e9f74ff1e0ddc164f0d0b5e79736ad2"
+    },
+    {
+      "tumor_name": "pancreatic ductal adenocarcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005184",
+      "opentargets_disease_name": "pancreatic ductal adenocarcinoma",
+      "panel_targets_associated": 15,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.5541,
+      "max_official_therapeutic_ot_score": 0.299,
+      "therapeutic_datatype_sums": {
+        "literature": 2.7844,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.299,
+        "ABCG2": 0.0986,
+        "ABCB1": 0.0881,
+        "TRPA1": 0.0476,
+        "TRPM8": 0.0443,
+        "TRPV1": 0.0399,
+        "GPR55": 0.0395,
+        "TRPV2": 0.0358,
+        "CYP3A4": 0.0333,
+        "MGLL": 0.0277,
+        "CYP2C19": 0.0133,
+        "CNR2": 0.0116,
+        "CNR1": 0.005,
+        "FAAH": 0.0022,
+        "GPR18": 0.0015
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.7185,
+          "somatic_mutation": 0.4559
+        },
+        "ABCG2": {
+          "literature": 0.8109
+        },
+        "ABCB1": {
+          "literature": 0.7249
+        },
+        "TRPA1": {
+          "literature": 0.3915
+        },
+        "TRPM8": {
+          "literature": 0.3505,
+          "rna_expression": 0.0546
+        },
+        "TRPV1": {
+          "literature": 0.328
+        },
+        "GPR55": {
+          "literature": 0.3251
+        },
+        "TRPV2": {
+          "literature": 0.2947
+        },
+        "CYP3A4": {
+          "literature": 0.2355,
+          "clinical": 0.0304
+        },
+        "MGLL": {
+          "literature": 0.2093,
+          "rna_expression": 0.0735
+        },
+        "CYP2C19": {
+          "literature": 0.1094
+        },
+        "CNR2": {
+          "literature": 0.095
+        },
+        "CNR1": {
+          "literature": 0.0414
+        },
+        "FAAH": {
+          "literature": 0.0182
+        },
+        "GPR18": {
+          "literature": 0.0122
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005184",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005184",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a6f4347bf704a23d3b254116c9012e3a9c33d7d302e617067ad70032f82f70f4"
+    },
+    {
+      "tumor_name": "triple-negative breast cancer",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005494",
+      "opentargets_disease_name": "triple-negative breast carcinoma",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.4217,
+      "max_official_therapeutic_ot_score": 0.1015,
+      "therapeutic_datatype_sums": {
+        "literature": 3.4672,
+        "genetic_plus_somatic": 0.0,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.1015,
+        "CYP2C19": 0.0861,
+        "TRPV1": 0.0852,
+        "TRPV2": 0.0787,
+        "ABCG2": 0.0774,
+        "CNR1": 0.0615,
+        "ABCB1": 0.0557,
+        "MGLL": 0.0333,
+        "GPR55": 0.0307,
+        "CYP3A4": 0.0162,
+        "CNR2": 0.0138,
+        "CYP2C9": 0.0078,
+        "TRPA1": 0.0074,
+        "GPR119": 0.0037,
+        "GPR18": 0.0037,
+        "FAAH": 0.0022
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.8344
+        },
+        "CYP2C19": {
+          "literature": 0.7083
+        },
+        "TRPV1": {
+          "literature": 0.7004
+        },
+        "TRPV2": {
+          "literature": 0.6472
+        },
+        "ABCG2": {
+          "literature": 0.6364
+        },
+        "CNR1": {
+          "literature": 0.5054
+        },
+        "ABCB1": {
+          "literature": 0.4585
+        },
+        "MGLL": {
+          "literature": 0.2741
+        },
+        "GPR55": {
+          "literature": 0.2523
+        },
+        "CYP3A4": {
+          "literature": 0.1333
+        },
+        "CNR2": {
+          "literature": 0.1136
+        },
+        "CYP2C9": {
+          "literature": 0.0638
+        },
+        "TRPA1": {
+          "literature": 0.0608
+        },
+        "GPR119": {
+          "literature": 0.0304
+        },
+        "GPR18": {
+          "literature": 0.0304
+        },
+        "FAAH": {
+          "literature": 0.0182
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005494",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005494",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c73a71a9a38d6ea168b7b0598f37bd29411283b581b5b81c7d8acb778d142651"
+    },
+    {
+      "tumor_name": "acute myeloid leukemia",
+      "compartment": "hematologic_immune",
+      "disease_id": "MONDO_0018874",
+      "opentargets_disease_name": "acute myeloid leukemia",
+      "panel_targets_associated": 16,
+      "therapeutic_targets_associated": 11,
+      "sum_official_therapeutic_ot_score": 0.4096,
+      "max_official_therapeutic_ot_score": 0.3133,
+      "therapeutic_datatype_sums": {
+        "literature": 1.6772,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.1368
+      },
+      "official_scores_by_gene": {
+        "ABCB1": 0.4039,
+        "PPARG": 0.3133,
+        "CYP3A4": 0.115,
+        "ABCG2": 0.1108,
+        "CYP2C19": 0.0269,
+        "CYP2C9": 0.0227,
+        "TRPM8": 0.0225,
+        "MGLL": 0.0223,
+        "TRPV1": 0.012,
+        "TRPV2": 0.0115,
+        "CNR2": 0.0097,
+        "FAAH": 0.0065,
+        "CNR1": 0.0053,
+        "TRPA1": 0.0028,
+        "GPR55": 0.0022,
+        "GPR119": 0.0015
+      },
+      "datatype_scores_by_gene": {
+        "ABCB1": {
+          "literature": 0.9317,
+          "rna_expression": 0.0232,
+          "clinical": 0.6173
+        },
+        "PPARG": {
+          "literature": 0.8858,
+          "somatic_mutation": 0.4559,
+          "clinical": 0.1368
+        },
+        "CYP3A4": {
+          "literature": 0.6927,
+          "clinical": 0.1545
+        },
+        "ABCG2": {
+          "literature": 0.9115
+        },
+        "CYP2C19": {
+          "literature": 0.2212
+        },
+        "CYP2C9": {
+          "literature": 0.1869
+        },
+        "TRPM8": {
+          "literature": 0.1853
+        },
+        "MGLL": {
+          "literature": 0.1831
+        },
+        "TRPV1": {
+          "literature": 0.099
+        },
+        "TRPV2": {
+          "literature": 0.0942
+        },
+        "CNR2": {
+          "literature": 0.0796
+        },
+        "FAAH": {
+          "literature": 0.0533
+        },
+        "CNR1": {
+          "literature": 0.0437
+        },
+        "TRPA1": {
+          "literature": 0.0228
+        },
+        "GPR55": {
+          "literature": 0.0182
+        },
+        "GPR119": {
+          "literature": 0.0122
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0018874",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0018874",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "944adea1f7962c45eb31015a0c7f7941dcf7485ea45a5aa21c701bd1541f5070"
+    },
+    {
+      "tumor_name": "urothelial carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0040679",
+      "opentargets_disease_name": "urothelial carcinoma",
+      "panel_targets_associated": 14,
+      "therapeutic_targets_associated": 10,
+      "sum_official_therapeutic_ot_score": 0.4064,
+      "max_official_therapeutic_ot_score": 0.3302,
+      "therapeutic_datatype_sums": {
+        "literature": 0.8463,
+        "genetic_plus_somatic": 0.5319,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.3302,
+        "ABCG2": 0.0153,
+        "TRPM8": 0.0135,
+        "TRPV2": 0.0127,
+        "TRPA1": 0.0124,
+        "ABCB1": 0.0105,
+        "TRPV1": 0.0098,
+        "MGLL": 0.0078,
+        "FAAH": 0.0074,
+        "GPR18": 0.0074,
+        "CYP2C9": 0.0037,
+        "GPR55": 0.0037,
+        "CNR2": 0.0015,
+        "CYP3A4": 0.0015
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.2231,
+          "somatic_mutation": 0.5319
+        },
+        "ABCG2": {
+          "literature": 0.1197,
+          "rna_expression": 0.0248
+        },
+        "TRPM8": {
+          "literature": 0.1114
+        },
+        "TRPV2": {
+          "literature": 0.1041
+        },
+        "TRPA1": {
+          "literature": 0.1022
+        },
+        "ABCB1": {
+          "literature": 0.0866
+        },
+        "TRPV1": {
+          "literature": 0.0805
+        },
+        "MGLL": {
+          "literature": 0.0608,
+          "rna_expression": 0.012
+        },
+        "FAAH": {
+          "literature": 0.0608
+        },
+        "GPR18": {
+          "literature": 0.0608
+        },
+        "CYP2C9": {
+          "literature": 0.0304
+        },
+        "GPR55": {
+          "literature": 0.0304
+        },
+        "CNR2": {
+          "literature": 0.0122
+        },
+        "CYP3A4": {
+          "literature": 0.0122
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0040679",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0040679",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d1104fb025d667d5064cf8a92d013872c994e149c6201b682f465ae830363c61"
+    },
+    {
+      "tumor_name": "astrocytoma",
+      "compartment": "cns",
+      "disease_id": "MONDO_0019781",
+      "opentargets_disease_name": "astrocytoma (excluding glioblastoma)",
+      "panel_targets_associated": 12,
+      "therapeutic_targets_associated": 8,
+      "sum_official_therapeutic_ot_score": 0.3934,
+      "max_official_therapeutic_ot_score": 0.1861,
+      "therapeutic_datatype_sums": {
+        "literature": 1.4545,
+        "genetic_plus_somatic": 0.304,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.1861,
+        "TRPV1": 0.0762,
+        "CNR1": 0.0595,
+        "TRPM8": 0.0373,
+        "ABCB1": 0.0164,
+        "CNR2": 0.0159,
+        "ABCG2": 0.0085,
+        "FAAH": 0.008,
+        "CYP2C9": 0.0074,
+        "TRPA1": 0.0061,
+        "GPR55": 0.0043,
+        "CYP3A4": 0.0039
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.0439,
+          "somatic_mutation": 0.304
+        },
+        "TRPV1": {
+          "literature": 0.6264
+        },
+        "CNR1": {
+          "literature": 0.4718,
+          "rna_expression": 0.0714
+        },
+        "TRPM8": {
+          "literature": 0.0304,
+          "rna_expression": 0.2994
+        },
+        "ABCB1": {
+          "literature": 0.1348
+        },
+        "CNR2": {
+          "literature": 0.131
+        },
+        "ABCG2": {
+          "literature": 0.0703
+        },
+        "FAAH": {
+          "literature": 0.0659
+        },
+        "CYP2C9": {
+          "literature": 0.0608
+        },
+        "TRPA1": {
+          "literature": 0.0501
+        },
+        "GPR55": {
+          "literature": 0.035
+        },
+        "CYP3A4": {
+          "literature": 0.0324
+        }
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0019781",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0019781",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "66323428e35b171b39f4879ef35ec4d78365995b9f2ffd259bef2f5bb5aabcb0"
+    },
+    {
+      "tumor_name": "clear cell renal cell carcinoma",
+      "compartment": "peripheral",
+      "disease_id": "MONDO_0005005",
+      "opentargets_disease_name": "clear cell renal carcinoma",
+      "panel_targets_associated": 14,
+      "therapeutic_targets_associated": 9,
+      "sum_official_therapeutic_ot_score": 0.3427,
+      "max_official_therapeutic_ot_score": 0.2832,
+      "therapeutic_datatype_sums": {
+        "literature": 0.6728,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.0
+      },
+      "official_scores_by_gene": {
+        "PPARG": 0.2832,
+        "ABCB1": 0.0374,
+        "ABCG2": 0.0326,
+        "TRPV1": 0.013,
+        "CNR1": 0.012,
+        "FAAH": 0.0096,
+        "TRPA1": 0.0094,
+        "CNR2": 0.0081,
+        "MGLL": 0.0074,
+        "CYP3A4": 0.0048,
+        "CYP2C9": 0.0015,
+        "TRPV2": 0.0,
+        "CYP2C19": 0.0,
+        "TRPM8": 0.0
+      },
+      "datatype_scores_by_gene": {
+        "PPARG": {
+          "literature": 0.197,
+          "somatic_mutation": 0.4559
+        },
+        "ABCB1": {
+          "literature": 0.276,
+          "rna_expression": 0.1252
+        },
+        "ABCG2": {
+          "literature": 0.2678
+        },
+        "TRPV1": {
+          "literature": 0.1069
+        },
+        "CNR1": {
+          "literature": 0.0987
+        },
+        "FAAH": {
+          "literature": 0.0786
+        },
+        "TRPA1": {
+          "literature": 0.0644,
+          "rna_expression": 0.0512
+        },
+        "CNR2": {
+          "literature": 0.0664
+        },
+        "MGLL": {
+          "literature": 0.0608
+        },
+        "CYP3A4": {
+          "literature": 0.0396
+        },
+        "CYP2C9": {
+          "literature": 0.0122
+        },
+        "TRPV2": {},
+        "CYP2C19": {},
+        "TRPM8": {}
+      },
+      "provenance": {
+        "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
+        "source_id": "MONDO_0005005",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "OpenTargets_Open_Access"
+      },
+      "source_id": "MONDO_0005005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1b313589ec3988f84292025de7a858ccce3b2ae39a1c4fff2497001b7117b7c4"
+    }
+  ]
+}

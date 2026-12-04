@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "repository": "cannabinoid-oncology-research",
+  "license_lane": "permissive_core",
+  "updated_utc": "2026-12-04T21:34:53Z",
+  "steps": {
+    "1a_ontologies": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1a_target_panel_standardized.json",
+          "sha256": "19a9a9a2e5c5b2d94cea7be398499846e0981a1edf75f1cab20d4586ff34763a"
+        },
+        {
+          "path": "data/curated/1a_tumor_tissue_ontologies.json",
+          "sha256": "c3222b324d8c4057c5053fc12be827cee4b2e2b45928ce082655a0958f5b1ea1"
+        }
+      ]
+    },
+    "1b_clinical_trials": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1b_clinical_trials.json",
+          "sha256": "2527365b323443fd4965b0fce4f7f581f35172604db3280fdd15618742908c5c"
+        },
+        {
+          "path": "data/curated/1b_clinical_trials_summary.json",
+          "sha256": "5830e058d607b4a97561e1354b1c0b65b777a52ea0f07fa23803d1874dce6b66"
+        }
+      ]
+    },
+    "1c_literature": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1c_literature_mechanisms_ici.json",
+          "sha256": "c9736bc25d176f4b59ec0b7fafbef86564755fe871badca5854fe9b89de22fa2"
+        },
+        {
+          "path": "data/curated/1c_literature_summary.json",
+          "sha256": "711290b0cac4f924634c4a5f718db51971c719b3213a5f8148a0747477d786c2"
+        }
+      ]
+    },
+    "1d_openfda": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1d_openfda_labels_ddi.json",
+          "sha256": "a96acfad47ea98e2ce30f4806a106c96867db3532214d8341e9724d5c93e8c1e"
+        },
+        {
+          "path": "data/curated/1d_openfda_faers_signals.json",
+          "sha256": "82cf644d018900f717fe7d546ad49dba19ec0194301c5a79d2fa415a0738f548"
+        }
+      ]
+    },
+    "1e_citation_audit": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1e_citation_audit_summary.json",
+          "sha256": "86e379d63913bb66a572681ed240aeafa59f887cf25a4f2b267248385e2d71ce"
+        }
+      ]
+    },
+    "2a_opentargets": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2a_opentargets_pancancer.json",
+          "sha256": "d7ec89c5ae561400addf4b80a5da641c3f9764b75b9824c795025ff52db51d9b"
+        }
+      ]
+    },
+    "2b_gtex_hpa": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2b_gtex_expression.json",
+          "sha256": "d393dff00e9c38f7cb56fcaf19f5c89f0d73f4fb6b274efed1bb9f85ad355560"
+        },
+        {
+          "path": "data/curated/2b_hpa_cc_by_sa.json",
+          "sha256": "f9f2bceb4b9efaaa9d38a983744e96bd1692a972e492bc8fe1fb1e5bf6817717"
+        }
+      ]
+    },
+    "2c_pathways_ppi": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2c_pathways_ppi_go.json",
+          "sha256": "7af51fad81ab8a4a12b2d043d18e130d4acdc373e691a669ec4852b585a3a985"
+        }
+      ]
+    },
+    "2d_rust_somatic_bridge": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2d_somatic_tcga_cbioportal.json",
+          "sha256": "8dc56798147f75f5d27c442671afeb0ed4c5210bc0415c67c40369b095dfc223"
+        },
+        {
+          "path": "data/curated/2d_somatic_tcga_cbioportal.sha256",
+          "sha256": "bdca90bc8a7b0b5b9ef2208cb86b0084b8acdf4e5577e291ade74836a0419ad0"
+        }
+      ]
+    },
+    "2e_gate1_dossier": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2e_gate1_ranking_table.json",
+          "sha256": "882d419e09e69fc034346a3aff985342e6eb3563ea3b1f560564f5f444721381"
+        },
+        {
+          "path": "dossiers/gate1_pancancer_ranking.md",
+          "sha256": "1b2f1d8e81c639355b09d1076eca03edba917f640f6a46062e501ffe48426e1b"
+        }
+      ]
+    }
+  }
+}

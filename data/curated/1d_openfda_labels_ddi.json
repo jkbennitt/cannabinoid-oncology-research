@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T20:57:22Z",
+  "caveat": "openFDA label text reflects FDA-approved labeling for specific products (Epidiolex, Marinol, Syndros, Cesamet). FAERS counts are spontaneous reporting data and cannot establish incidence rates or causality.",
+  "labels": [
+    {
+      "brand_name": "EPIDIOLEX",
+      "generic_name": "CANNABIDIOL",
+      "openfda_brand_names": [
+        "Epidiolex"
+      ],
+      "openfda_generic_names": [
+        "CANNABIDIOL"
+      ],
+      "application_number": [
+        "NDA210365"
+      ],
+      "effective_time": "20260529",
+      "set_id": "8bf27097-4870-43fb-94f0-f3d0871d1eec",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome (LGS), Dravet syndrome (DS), or tuberous sclerosis complex (TSC) in patients 1 year of age and older. EPIDIOLEX is indicated for the treatment of seizures associated with Lennox-Gastaut syndrome, Dravet syndrome, or tuberous sclerosis complex in patients 1 year of age and older ( 1 ",
+      "cyp_and_transporter_flags": [
+        "BCRP",
+        "BSEP",
+        "CYP1A2",
+        "CYP2B6",
+        "CYP2C19",
+        "CYP2C8",
+        "CYP2C9",
+        "CYP3A4",
+        "P-gp",
+        "UGT1A9",
+        "UGT2B7"
+      ],
+      "provenance": {
+        "source_db": "openFDA_drug_label",
+        "source_id": "SPL:8bf27097-4870-43fb-94f0-f3d0871d1eec",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "SPL:8bf27097-4870-43fb-94f0-f3d0871d1eec",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7bd51675f3f260127eb71249002fa6c4b74b7900fd59a8392e737750a22da7f2"
+    },
+    {
+      "brand_name": "MARINOL",
+      "generic_name": "DRONABINOL",
+      "openfda_brand_names": [
+        "MARINOL"
+      ],
+      "openfda_generic_names": [
+        "DRONABINOL"
+      ],
+      "application_number": [
+        "NDA018651"
+      ],
+      "effective_time": "20230214",
+      "set_id": "d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE MARINOL is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. MARINOL is a cannabinoid indicated in adults for the treatment of: Anorexia asso",
+      "cyp_and_transporter_flags": [
+        "CYP2C9",
+        "CYP3A4"
+      ],
+      "provenance": {
+        "source_db": "openFDA_drug_label",
+        "source_id": "SPL:d0efeeec-640d-43c3-8f0a-d31324a11c68",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "SPL:d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8e0f80431bcb30916d3ca68d5d8daed9a64ca2254a831cc42150defa0d9b4d7d"
+    },
+    {
+      "brand_name": "SYNDROS",
+      "generic_name": "DRONABINOL",
+      "openfda_brand_names": [
+        "SYNDROS"
+      ],
+      "openfda_generic_names": [
+        "DRONABINOL"
+      ],
+      "application_number": [
+        "NDA205525"
+      ],
+      "effective_time": "20260417",
+      "set_id": "3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
+      "approved_indications_excerpt": "1 INDICATIONS AND USAGE SYNDROS is indicated in adults for the treatment of: anorexia associated with weight loss in patients with Acquired Immune Deficiency Syndrome (AIDS). nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. SYNDROS is a cannabinoid indicated in adults for the treatment of: anorexia asso",
+      "cyp_and_transporter_flags": [
+        "CYP2C9",
+        "CYP3A4"
+      ],
+      "provenance": {
+        "source_db": "openFDA_drug_label",
+        "source_id": "SPL:3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "SPL:3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0fe6162ee3a26454f90cd6f2129990c1788dae89784b618ba9150afe62b9b885"
+    },
+    {
+      "brand_name": "CESAMET",
+      "generic_name": "NABILONE",
+      "openfda_brand_names": [
+        "CESAMET"
+      ],
+      "openfda_generic_names": [
+        "NABILONE"
+      ],
+      "application_number": [],
+      "effective_time": "20210119",
+      "set_id": "83c7ac15-ece9-47de-b83c-d575544fa449",
+      "approved_indications_excerpt": "INDICATIONS AND USAGE Cesamet capsules are indicated for the treatment of the nausea and vomiting associated with cancer chemotherapy in patients who have failed to respond adequately to conventional antiemetic treatments. This restriction is required because a substantial proportion of any group of patients treated with Cesamet can be expected to experience disturbing psychotomimetic reactions no",
+      "cyp_and_transporter_flags": [
+        "CYP1A2",
+        "CYP2C8"
+      ],
+      "provenance": {
+        "source_db": "openFDA_drug_label",
+        "source_id": "SPL:83c7ac15-ece9-47de-b83c-d575544fa449",
+        "retrieved_utc": "2026-12-04T20:57:22Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Public_Domain_CC0"
+      },
+      "source_id": "SPL:83c7ac15-ece9-47de-b83c-d575544fa449",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "350cfd28b726f40900e96b2a356653a7fc05a888c5431b569139d52fb4065e34"
+    }
+  ]
+}

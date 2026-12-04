@@ -1,0 +1,2 @@
+Users are responsible for complying with the terms of use and rate limits of any external services queried by these skills, and with the licenses and terms that apply to any data or other materials retrieved.
+Date: 2026-12-04
