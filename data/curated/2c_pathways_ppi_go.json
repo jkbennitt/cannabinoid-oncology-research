@@ -1,0 +1,4209 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-04T07:52:04Z",
+  "species_taxon_id": 9606,
+  "reactome_all17_fdr05": [
+    {
+      "stId": "R-HSA-3295583",
+      "name": "TRP channels",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 32,
+      "p_value": 3.957275419497197e-05,
+      "fdr": 0.0036802661401323933
+    },
+    {
+      "stId": "R-BTA-3295583",
+      "name": "TRP channels",
+      "species": "Bos taurus",
+      "found_entities": 4,
+      "total_entities": 29,
+      "p_value": 0.0001317136594142232,
+      "fdr": 0.004741691738912035
+    },
+    {
+      "stId": "R-SSC-3295583",
+      "name": "TRP channels",
+      "species": "Sus scrofa",
+      "found_entities": 4,
+      "total_entities": 31,
+      "p_value": 0.00019565623753825534,
+      "fdr": 0.005282718413532894
+    },
+    {
+      "stId": "R-CFA-3295583",
+      "name": "TRP channels",
+      "species": "Canis familiaris",
+      "found_entities": 4,
+      "total_entities": 30,
+      "p_value": 0.00019677339840007413,
+      "fdr": 0.00806770933440304
+    },
+    {
+      "stId": "R-GGA-3295583",
+      "name": "TRP channels",
+      "species": "Gallus gallus",
+      "found_entities": 4,
+      "total_entities": 27,
+      "p_value": 0.00020812344463316812,
+      "fdr": 0.007076197117527716
+    },
+    {
+      "stId": "R-HSA-2161517",
+      "name": "Abacavir transmembrane transport",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 9,
+      "p_value": 0.0012921772881665516,
+      "fdr": 0.02383956461932013
+    },
+    {
+      "stId": "R-HSA-9841922",
+      "name": "MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0013288990524126243,
+      "fdr": 0.02383956461932013
+    },
+    {
+      "stId": "R-HSA-9851695",
+      "name": "Epigenetic regulation of adipogenesis genes by MLL3 and MLL4 complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0013288990524126243,
+      "fdr": 0.02383956461932013
+    },
+    {
+      "stId": "R-HSA-9818564",
+      "name": "Epigenetic regulation of gene expression by MLL3 and MLL4 complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0013288990524126243,
+      "fdr": 0.02383956461932013
+    },
+    {
+      "stId": "R-HSA-9022707",
+      "name": "MECP2 regulates transcription factors",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 10,
+      "p_value": 0.0015893043079546754,
+      "fdr": 0.02383956461932013
+    },
+    {
+      "stId": "R-XTR-3295583",
+      "name": "TRP channels",
+      "species": "Xenopus tropicalis",
+      "found_entities": 3,
+      "total_entities": 19,
+      "p_value": 0.001975155354897895,
+      "fdr": 0.04345341780775369
+    },
+    {
+      "stId": "R-HSA-9818032",
+      "name": "NFE2L2 regulating MDR associated enzymes",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 12,
+      "p_value": 0.002271494106745986,
+      "fdr": 0.026537113374245358
+    },
+    {
+      "stId": "R-HSA-9843743",
+      "name": "Transcriptional regulation of brown and beige adipocyte differentiation",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 47,
+      "p_value": 0.002653711337424536,
+      "fdr": 0.026537113374245358
+    },
+    {
+      "stId": "R-HSA-9844594",
+      "name": "Transcriptional regulation of brown and beige adipocyte differentiation by EBF2",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 47,
+      "p_value": 0.002653711337424536,
+      "fdr": 0.026537113374245358
+    },
+    {
+      "stId": "R-HSA-9917777",
+      "name": "Epigenetic regulation by WDR5-containing histone modifying complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 171,
+      "p_value": 0.0032430073342086807,
+      "fdr": 0.029187066007878126
+    },
+    {
+      "stId": "R-HSA-2672351",
+      "name": "Stimuli-sensing channels",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 120,
+      "p_value": 0.005324499087713486,
+      "fdr": 0.04035647218987992
+    },
+    {
+      "stId": "R-HSA-9754706",
+      "name": "Atorvastatin ADME",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 20,
+      "p_value": 0.006123582836956132,
+      "fdr": 0.04035647218987992
+    },
+    {
+      "stId": "R-HSA-2142816",
+      "name": "Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE)",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 20,
+      "p_value": 0.006123582836956132,
+      "fdr": 0.04035647218987992
+    },
+    {
+      "stId": "R-HSA-9027307",
+      "name": "Biosynthesis of maresin-like SPMs",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 21,
+      "p_value": 0.00672607869831332,
+      "fdr": 0.04035647218987992
+    },
+    {
+      "stId": "R-HSA-2142670",
+      "name": "Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET)",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 23,
+      "p_value": 0.00800823223944691,
+      "fdr": 0.04301774837939254
+    },
+    {
+      "stId": "R-HSA-211981",
+      "name": "Xenobiotics",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 72,
+      "p_value": 0.008603549675878508,
+      "fdr": 0.04301774837939254
+    },
+    {
+      "stId": "R-HSA-9843745",
+      "name": "Adipogenesis",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 147,
+      "p_value": 0.010665343208300926,
+      "fdr": 0.048574036706625634
+    },
+    {
+      "stId": "R-HSA-9749641",
+      "name": "Aspirin ADME",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 79,
+      "p_value": 0.01104196831927351,
+      "fdr": 0.048574036706625634
+    },
+    {
+      "stId": "R-HSA-9748784",
+      "name": "Drug ADME",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 236,
+      "p_value": 0.012143509176656408,
+      "fdr": 0.048574036706625634
+    },
+    {
+      "stId": "R-HSA-9018682",
+      "name": "Biosynthesis of maresins",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 29,
+      "p_value": 0.012449932676753428,
+      "fdr": 0.04979973070701371
+    }
+  ],
+  "reactome_therapeutic12_fdr05": [
+    {
+      "stId": "R-HSA-3295583",
+      "name": "TRP channels",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 32,
+      "p_value": 2.9203198279592613e-05,
+      "fdr": 0.0017229886984959641
+    },
+    {
+      "stId": "R-BTA-3295583",
+      "name": "TRP channels",
+      "species": "Bos taurus",
+      "found_entities": 4,
+      "total_entities": 29,
+      "p_value": 9.75899962060156e-05,
+      "fdr": 0.003513239863416562
+    },
+    {
+      "stId": "R-SSC-3295583",
+      "name": "TRP channels",
+      "species": "Sus scrofa",
+      "found_entities": 4,
+      "total_entities": 31,
+      "p_value": 0.00014520326904587932,
+      "fdr": 0.003920488264238742
+    },
+    {
+      "stId": "R-CFA-3295583",
+      "name": "TRP channels",
+      "species": "Canis familiaris",
+      "found_entities": 4,
+      "total_entities": 30,
+      "p_value": 0.00014603597078788333,
+      "fdr": 0.0059874748023032165
+    },
+    {
+      "stId": "R-GGA-3295583",
+      "name": "TRP channels",
+      "species": "Gallus gallus",
+      "found_entities": 4,
+      "total_entities": 27,
+      "p_value": 0.0001544974590893533,
+      "fdr": 0.005252913609038012
+    },
+    {
+      "stId": "R-HSA-9841922",
+      "name": "MLL4 and MLL3 complexes regulate expression of PPARG target genes in adipogenesis and hepatic steatosis",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0009395390136027748,
+      "fdr": 0.013153546190438847
+    },
+    {
+      "stId": "R-HSA-9851695",
+      "name": "Epigenetic regulation of adipogenesis genes by MLL3 and MLL4 complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0009395390136027748,
+      "fdr": 0.013153546190438847
+    },
+    {
+      "stId": "R-HSA-9818564",
+      "name": "Epigenetic regulation of gene expression by MLL3 and MLL4 complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 139,
+      "p_value": 0.0009395390136027748,
+      "fdr": 0.013153546190438847
+    },
+    {
+      "stId": "R-HSA-9022707",
+      "name": "MECP2 regulates transcription factors",
+      "species": "Homo sapiens",
+      "found_entities": 2,
+      "total_entities": 10,
+      "p_value": 0.0013641240651871556,
+      "fdr": 0.015005364717058711
+    },
+    {
+      "stId": "R-XTR-3295583",
+      "name": "TRP channels",
+      "species": "Xenopus tropicalis",
+      "found_entities": 3,
+      "total_entities": 19,
+      "p_value": 0.0015830883453528122,
+      "fdr": 0.03482794359776187
+    },
+    {
+      "stId": "R-HSA-9843743",
+      "name": "Transcriptional regulation of brown and beige adipocyte differentiation",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 47,
+      "p_value": 0.0021300926224362415,
+      "fdr": 0.016228274237718332
+    },
+    {
+      "stId": "R-HSA-9844594",
+      "name": "Transcriptional regulation of brown and beige adipocyte differentiation by EBF2",
+      "species": "Homo sapiens",
+      "found_entities": 3,
+      "total_entities": 47,
+      "p_value": 0.0021300926224362415,
+      "fdr": 0.016228274237718332
+    },
+    {
+      "stId": "R-HSA-9917777",
+      "name": "Epigenetic regulation by WDR5-containing histone modifying complexes",
+      "species": "Homo sapiens",
+      "found_entities": 5,
+      "total_entities": 171,
+      "p_value": 0.002318324891102619,
+      "fdr": 0.016228274237718332
+    },
+    {
+      "stId": "R-HSA-2672351",
+      "name": "Stimuli-sensing channels",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 120,
+      "p_value": 0.004047019325023382,
+      "fdr": 0.024282115950140293
+    },
+    {
+      "stId": "R-HSA-9843745",
+      "name": "Adipogenesis",
+      "species": "Homo sapiens",
+      "found_entities": 4,
+      "total_entities": 147,
+      "p_value": 0.008178642744273268,
+      "fdr": 0.04089321372136634
+    }
+  ],
+  "string_mapped_proteins": [
+    {
+      "queryItem": "CNR1",
+      "queryIndex": "0",
+      "stringId": "9606.ENSP00000358513",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "CNR1",
+      "annotation": "Cannabinoid receptor 1; G-protein coupled receptor for endogenous cannabinoids (eCBs), including N-arachidonoylethanolamide (also called anandamide or AEA) and 2-arachidonoylglycerol (2-AG), as well as phytocannabinoids, such as delta(9)-tetrahydrocannabinol (THC). Mediates many cannabinoid-induced effects, acting, among others, on food intake, memory loss, gastrointestinal motility, catalepsy, ambulatory activity, anxiety, chronic pain. Signaling typically involves reduction in cyclic AMP. In the hypothalamus, may have a dual effect on mitochondrial respiration depending upon the agon [...] "
+    },
+    {
+      "queryItem": "CNR2",
+      "queryIndex": "1",
+      "stringId": "9606.ENSP00000363596",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "CNR2",
+      "annotation": "Cannabinoid receptor 2; Heterotrimeric G protein-coupled receptor for endocannabinoid 2-arachidonoylglycerol mediating inhibition of adenylate cyclase. May function in inflammatory response, nociceptive transmission and bone homeostasis."
+    },
+    {
+      "queryItem": "GPR55",
+      "queryIndex": "2",
+      "stringId": "9606.ENSP00000498258",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "GPR55",
+      "annotation": "G-protein coupled receptor 55; May be involved in hyperalgesia associated with inflammatory and neuropathic pain (By similarity). Receptor for L-alpha- lysophosphatidylinositol (LPI). LPI induces Ca(2+) release from intracellular stores via the heterotrimeric G protein GNA13 and RHOA. Putative cannabinoid receptor. May play a role in bone physiology by regulating osteoclast number and function."
+    },
+    {
+      "queryItem": "GPR18",
+      "queryIndex": "3",
+      "stringId": "9606.ENSP00000343428",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "GPR18",
+      "annotation": "N-arachidonyl glycine receptor; Receptor for endocannabinoid N-arachidonyl glycine (NAGly). However, conflicting results about the role of NAGly as an agonist are reported. Can also be activated by plant-derived and synthetic cannabinoid agonists. The activity of this receptor is mediated by G proteins which inhibit adenylyl cyclase. May contribute to regulation of the immune system. Is required for normal homeostasis of CD8+ subsets of intraepithelial lymphocytes (IELs) (CD8alphaalpha and CD8alphabeta IELs)in small intstine by supporting preferential migration of CD8alphaalpha T-cells [...] "
+    },
+    {
+      "queryItem": "GPR119",
+      "queryIndex": "4",
+      "stringId": "9606.ENSP00000276218",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "GPR119",
+      "annotation": "Glucose-dependent insulinotropic receptor; Receptor for the endogenous fatty-acid ethanolamide oleoylethanolamide (OEA) and lysophosphatidylcholine (LPC). Functions as a glucose-dependent insulinotropic receptor. The activity of this receptor is mediated by G proteins which activate adenylate cyclase. Seems to act through a G(s) mediated pathway."
+    },
+    {
+      "queryItem": "TRPV1",
+      "queryIndex": "5",
+      "stringId": "9606.ENSP00000459962",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "TRPV1",
+      "annotation": "Transient receptor potential cation channel subfamily V member 1; Ligand-activated non-selective calcium permeant cation channel involved in detection of noxious chemical and thermal stimuli. Seems to mediate proton influx and may be involved in intracellular acidosis in nociceptive neurons. Involved in mediation of inflammatory pain and hyperalgesia. Sensitized by a phosphatidylinositol second messenger system activated by receptor tyrosine kinases, which involves PKC isozymes and PCL. Activation by vanilloids, like capsaicin, and temperatures higher than 42 degrees Celsius, exhibits  [...] "
+    },
+    {
+      "queryItem": "TRPV2",
+      "queryIndex": "6",
+      "stringId": "9606.ENSP00000342222",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "TRPV2",
+      "annotation": "Transient receptor potential cation channel subfamily V member 2; Calcium-permeable, non-selective cation channel with an outward rectification. Seems to be regulated, at least in part, by IGF- I, PDGF and neuropeptide head activator. May transduce physical stimuli in mast cells. Activated by temperatures higher than 52 degrees Celsius; is not activated by vanilloids and acidic pH."
+    },
+    {
+      "queryItem": "TRPA1",
+      "queryIndex": "7",
+      "stringId": "9606.ENSP00000262209",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "TRPA1",
+      "annotation": "Transient receptor potential cation channel subfamily A member 1; Receptor-activated non-selective cation channel involved in pain detection and possibly also in cold perception, oxygen concentration perception, cough, itch, and inner ear function. Shows 8-fold preference for divalent over monovalent cations. Has a central role in the pain response to endogenous inflammatory mediators and to a diverse array of irritants, such as allylthiocyanate (AITC) from mustard oil or wasabi, cinnamaldehyde, diallyl disulfide (DADS) from garlic, and acrolein, an irritant from tears gas and vehicule [...] "
+    },
+    {
+      "queryItem": "TRPM8",
+      "queryIndex": "8",
+      "stringId": "9606.ENSP00000323926",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "TRPM8",
+      "annotation": "Transient receptor potential cation channel subfamily M member 8; Receptor-activated non-selective cation channel involved in detection of sensations such as coolness, by being activated by cold temperature below 25 degrees Celsius. Activated by icilin, eucalyptol, menthol, cold and modulation of intracellular pH. Involved in menthol sensation. Permeable for monovalent cations sodium, potassium, and cesium and divalent cation calcium. Temperature sensing is tightly linked to voltage-dependent gating. Activated upon depolarization, changes in temperature resulting in graded shifts of it [...] "
+    },
+    {
+      "queryItem": "PPARG",
+      "queryIndex": "9",
+      "stringId": "9606.ENSP00000287820",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "PPARG",
+      "annotation": "Peroxisome proliferator-activated receptor gamma; Nuclear receptor that binds peroxisome proliferators such as hypolipidemic drugs and fatty acids. Once activated by a ligand, the nuclear receptor binds to DNA specific PPAR response elements (PPRE) and modulates the transcription of its target genes, such as acyl-CoA oxidase. It therefore controls the peroxisomal beta-oxidation pathway of fatty acids. Key regulator of adipocyte differentiation and glucose homeostasis. ARF6 acts as a key regulator of the tissue-specific adipocyte P2 (aP2) enhancer. Acts as a critical regulator of gut ho [...] "
+    },
+    {
+      "queryItem": "FAAH",
+      "queryIndex": "10",
+      "stringId": "9606.ENSP00000243167",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "FAAH",
+      "annotation": "Fatty-acid amide hydrolase 1; Degrades bioactive fatty acid amides like oleamide, the endogenous cannabinoid, anandamide and myristic amide to their corresponding acids, thereby serving to terminate the signaling functions of these molecules. Hydrolyzes polyunsaturated substrate anandamide preferentially as compared to monounsaturated substrates. Belongs to the amidase family."
+    },
+    {
+      "queryItem": "MGLL",
+      "queryIndex": "11",
+      "stringId": "9606.ENSP00000265052",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "MGLL",
+      "annotation": "Monoglyceride lipase; Converts monoacylglycerides to free fatty acids and glycerol. Hydrolyzes the endocannabinoid 2- arachidonoylglycerol, and thereby contributes to the regulation of endocannabinoid signaling, nociperception and perception of pain. Regulates the levels of fatty acids that serve as signaling molecules and promote cancer cell migration, invasion and tumor growth. Belongs to the AB hydrolase superfamily. Monoacylglycerol lipase family."
+    },
+    {
+      "queryItem": "ABCB1",
+      "queryIndex": "12",
+      "stringId": "9606.ENSP00000478255",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "ABCB1",
+      "annotation": "ATP-dependent translocase ABCB1; Translocates drugs and phospholipids across the membrane. Catalyzes the flop of phospholipids from the cytoplasmic to the exoplasmic leaflet of the apical membrane. Participates mainly to the flop of phosphatidylcholine, phosphatidylethanolamine, beta-D-glucosylceramides and sphingomyelins. Energy-dependent efflux pump responsible for decreased drug accumulation in multidrug-resistant cells."
+    },
+    {
+      "queryItem": "ABCG2",
+      "queryIndex": "13",
+      "stringId": "9606.ENSP00000498246",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "ABCG2",
+      "annotation": "Broad substrate specificity ATP-binding cassette transporter ABCG2; Broad substrate specificity ATP-dependent transporter of the ATP-binding cassette (ABC) family that actively extrudes a wide variety of physiological compounds, dietary toxins and xenobiotics from cells. Involved in porphyrin homeostasis, mediating the export of protoporphyrin IX (PPIX) from both mitochondria to cytosol and cytosol to extracellular space, it also functions in the cellular export of heme. Also mediates the efflux of sphingosine-1-P from cells. Acts as a urate exporter functioning in both renal and extra [...] "
+    },
+    {
+      "queryItem": "CYP2C9",
+      "queryIndex": "14",
+      "stringId": "9606.ENSP00000260682",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "CYP2C9",
+      "annotation": "Cytochrome P450 2C9; A cytochrome P450 monooxygenase involved in the metabolism of various endogenous substrates, including fatty acids and steroids. Mechanistically, uses molecular oxygen inserting one oxygen atom into a substrate, and reducing the second into a water molecule, with two electrons provided by NADPH via cytochrome P450 reductase (NADPH--hemoprotein reductase). Catalyzes the epoxidation of double bonds of polyunsaturated fatty acids (PUFA). Catalyzes the hydroxylation of carbon-hydrogen bonds. Metabolizes cholesterol toward 25-hydroxycholesterol, a physiological regulato [...] "
+    },
+    {
+      "queryItem": "CYP2C19",
+      "queryIndex": "15",
+      "stringId": "9606.ENSP00000360372",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "CYP2C19",
+      "annotation": "Cytochrome P450 2C19; A cytochrome P450 monooxygenase involved in the metabolism of polyunsaturated fatty acids (PUFA). Mechanistically, uses molecular oxygen inserting one oxygen atom into a substrate, and reducing the second into a water molecule, with two electrons provided by NADPH via cytochrome P450 reductase (NADPH--hemoprotein reductase). Catalyzes the hydroxylation of carbon-hydrogen bonds. Hydroxylates PUFA specifically at the omega-1 position. Catalyzes the epoxidation of double bonds of PUFA. Also metabolizes plant monoterpenes such as limonene. Oxygenates (R)- and (S)-limo [...] "
+    },
+    {
+      "queryItem": "CYP3A4",
+      "queryIndex": "16",
+      "stringId": "9606.ENSP00000498939",
+      "ncbiTaxonId": "9606",
+      "taxonName": "Homo sapiens",
+      "preferredName": "CYP3A4",
+      "annotation": "Cytochrome P450 3A4; A cytochrome P450 monooxygenase involved in the metabolism of sterols, steroid hormones, retinoids and fatty acids. Mechanistically, uses molecular oxygen inserting one oxygen atom into a substrate, and reducing the second into a water molecule, with two electrons provided by NADPH via cytochrome P450 reductase (NADPH--hemoprotein reductase). Catalyzes the hydroxylation of carbon-hydrogen bonds. Exhibits high catalytic activity for the formation of hydroxyestrogens from estrone (E1) and 17beta- estradiol (E2), namely 2-hydroxy E1 and E2, as well as D-ring hydroxyla [...] "
+    }
+  ],
+  "string_intrapanel_edges_ge400": [
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000323926",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "TRPM8",
+      "ncbiTaxonId": "9606",
+      "score": "0.505",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.505"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000287820",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "PPARG",
+      "ncbiTaxonId": "9606",
+      "score": "0.514",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.512"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.523",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.523"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000262209",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "TRPA1",
+      "ncbiTaxonId": "9606",
+      "score": "0.612",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.064",
+      "dscore": "0.103",
+      "tscore": "0.575"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000276218",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "GPR119",
+      "ncbiTaxonId": "9606",
+      "score": "0.682",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.682"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.736",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.736"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.848",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.848"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.855",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.047",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.854"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.886",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.044",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.886"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.972",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.972"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000265052",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "MGLL",
+      "ncbiTaxonId": "9606",
+      "score": "0.974",
+      "nscore": "0.081",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.042",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.973"
+    },
+    {
+      "stringId_A": "9606.ENSP00000260682",
+      "stringId_B": "9606.ENSP00000498246",
+      "preferredName_A": "CYP2C9",
+      "preferredName_B": "ABCG2",
+      "ncbiTaxonId": "9606",
+      "score": "0.67",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0.066",
+      "dscore": "0",
+      "tscore": "0.652"
+    },
+    {
+      "stringId_A": "9606.ENSP00000260682",
+      "stringId_B": "9606.ENSP00000478255",
+      "preferredName_A": "CYP2C9",
+      "preferredName_B": "ABCB1",
+      "ncbiTaxonId": "9606",
+      "score": "0.742",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0.069",
+      "dscore": "0",
+      "tscore": "0.727"
+    },
+    {
+      "stringId_A": "9606.ENSP00000260682",
+      "stringId_B": "9606.ENSP00000498939",
+      "preferredName_A": "CYP2C9",
+      "preferredName_B": "CYP3A4",
+      "ncbiTaxonId": "9606",
+      "score": "0.98",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.216",
+      "ascore": "0.446",
+      "escore": "0.317",
+      "dscore": "0.906",
+      "tscore": "0.401"
+    },
+    {
+      "stringId_A": "9606.ENSP00000260682",
+      "stringId_B": "9606.ENSP00000360372",
+      "preferredName_A": "CYP2C9",
+      "preferredName_B": "CYP2C19",
+      "ncbiTaxonId": "9606",
+      "score": "0.988",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.048",
+      "ascore": "0.514",
+      "escore": "0.661",
+      "dscore": "0.9",
+      "tscore": "0.37"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000265052",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "MGLL",
+      "ncbiTaxonId": "9606",
+      "score": "0.462",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.134",
+      "dscore": "0",
+      "tscore": "0.405"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.483",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.099",
+      "dscore": "0",
+      "tscore": "0.45"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.501",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.501"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.605",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.073",
+      "dscore": "0",
+      "tscore": "0.592"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.898",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.895"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000323926",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPM8",
+      "ncbiTaxonId": "9606",
+      "score": "0.984",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.048",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.984"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.991",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.991"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.434",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.059",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.423"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.593",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.593"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000276218",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "GPR119",
+      "ncbiTaxonId": "9606",
+      "score": "0.597",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.597"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000287820",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "PPARG",
+      "ncbiTaxonId": "9606",
+      "score": "0.599",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.145",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.55"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.605",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.605"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.728",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.728"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.776",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.776"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.941",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.941"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.453",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.451"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000287820",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "PPARG",
+      "ncbiTaxonId": "9606",
+      "score": "0.536",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.536"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.676",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.675"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.868",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.058",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.866"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.922",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.922"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000498246",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "ABCG2",
+      "ncbiTaxonId": "9606",
+      "score": "0.408",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.094",
+      "escore": "0.053",
+      "dscore": "0",
+      "tscore": "0.365"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.408",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.408"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000498939",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "CYP3A4",
+      "ncbiTaxonId": "9606",
+      "score": "0.459",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.063",
+      "escore": "0.071",
+      "dscore": "0",
+      "tscore": "0.428"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.513",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.068",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.499"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.594",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.594"
+    },
+    {
+      "stringId_A": "9606.ENSP00000287820",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "PPARG",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.649",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.649"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.409",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.062",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.396"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.67",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.67"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.747",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.747"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.929",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.928"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.994",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.994"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.464",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.068",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.449"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.469",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.055",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.458"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.606",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.094",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.583"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.687",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.086",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.67"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.767",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.063",
+      "escore": "0",
+      "dscore": "0.5",
+      "tscore": "0.543"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.796",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.086",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.786"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.816",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.049",
+      "escore": "0.045",
+      "dscore": "0.5",
+      "tscore": "0.644"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.823",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.109",
+      "escore": "0.324",
+      "dscore": "0.5",
+      "tscore": "0.481"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.781",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.055",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.777"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.981",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.063",
+      "ascore": "0.05",
+      "escore": "0.573",
+      "dscore": "0.9",
+      "tscore": "0.585"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.983",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0.4",
+      "tscore": "0.974"
+    },
+    {
+      "stringId_A": "9606.ENSP00000360372",
+      "stringId_B": "9606.ENSP00000498246",
+      "preferredName_A": "CYP2C19",
+      "preferredName_B": "ABCG2",
+      "ncbiTaxonId": "9606",
+      "score": "0.651",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0.066",
+      "dscore": "0",
+      "tscore": "0.631"
+    },
+    {
+      "stringId_A": "9606.ENSP00000360372",
+      "stringId_B": "9606.ENSP00000478255",
+      "preferredName_A": "CYP2C19",
+      "preferredName_B": "ABCB1",
+      "ncbiTaxonId": "9606",
+      "score": "0.858",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0.069",
+      "dscore": "0",
+      "tscore": "0.85"
+    },
+    {
+      "stringId_A": "9606.ENSP00000360372",
+      "stringId_B": "9606.ENSP00000498939",
+      "preferredName_A": "CYP2C19",
+      "preferredName_B": "CYP3A4",
+      "ncbiTaxonId": "9606",
+      "score": "0.968",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.221",
+      "ascore": "0.326",
+      "escore": "0.076",
+      "dscore": "0.906",
+      "tscore": "0.408"
+    },
+    {
+      "stringId_A": "9606.ENSP00000363596",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "CNR2",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.599",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.055",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.591"
+    },
+    {
+      "stringId_A": "9606.ENSP00000363596",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "CNR2",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.793",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.049",
+      "escore": "0",
+      "dscore": "0.4",
+      "tscore": "0.667"
+    },
+    {
+      "stringId_A": "9606.ENSP00000459962",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPV1",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.922",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.922"
+    },
+    {
+      "stringId_A": "9606.ENSP00000478255",
+      "stringId_B": "9606.ENSP00000498246",
+      "preferredName_A": "ABCB1",
+      "preferredName_B": "ABCG2",
+      "ncbiTaxonId": "9606",
+      "score": "0.549",
+      "nscore": "0",
+      "fscore": "0.001",
+      "pscore": "0",
+      "ascore": "0.093",
+      "escore": "0.1",
+      "dscore": "0",
+      "tscore": "0.492"
+    },
+    {
+      "stringId_A": "9606.ENSP00000478255",
+      "stringId_B": "9606.ENSP00000498939",
+      "preferredName_A": "ABCB1",
+      "preferredName_B": "CYP3A4",
+      "ncbiTaxonId": "9606",
+      "score": "0.886",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.11",
+      "escore": "0.05",
+      "dscore": "0",
+      "tscore": "0.876"
+    },
+    {
+      "stringId_A": "9606.ENSP00000498246",
+      "stringId_B": "9606.ENSP00000498939",
+      "preferredName_A": "ABCG2",
+      "preferredName_B": "CYP3A4",
+      "ncbiTaxonId": "9606",
+      "score": "0.793",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.081",
+      "escore": "0.066",
+      "dscore": "0",
+      "tscore": "0.778"
+    }
+  ],
+  "string_therapeutic_extended_edges_ge700": [
+    {
+      "stringId_A": "9606.ENSP00000155858",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM5",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.702",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.697"
+    },
+    {
+      "stringId_A": "9606.ENSP00000155858",
+      "stringId_B": "9606.ENSP00000262209",
+      "preferredName_A": "TRPM5",
+      "preferredName_B": "TRPA1",
+      "ncbiTaxonId": "9606",
+      "score": "0.724",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.724"
+    },
+    {
+      "stringId_A": "9606.ENSP00000155858",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPM5",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.79",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.787"
+    },
+    {
+      "stringId_A": "9606.ENSP00000155858",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPM5",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.819",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.071",
+      "dscore": "0",
+      "tscore": "0.813"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.736",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.736"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.848",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.848"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000297056",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "DAGLB",
+      "ncbiTaxonId": "9606",
+      "score": "0.848",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.848"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.855",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.047",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.854"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000295962",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "ABHD6",
+      "ncbiTaxonId": "9606",
+      "score": "0.881",
+      "nscore": "0.042",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.881"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.886",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.044",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.886"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000257215",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "DAGLA",
+      "ncbiTaxonId": "9606",
+      "score": "0.898",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.074",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.894"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.931",
+      "nscore": "0.114",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.925"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.972",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.972"
+    },
+    {
+      "stringId_A": "9606.ENSP00000243167",
+      "stringId_B": "9606.ENSP00000265052",
+      "preferredName_A": "FAAH",
+      "preferredName_B": "MGLL",
+      "ncbiTaxonId": "9606",
+      "score": "0.974",
+      "nscore": "0.081",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.042",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.973"
+    },
+    {
+      "stringId_A": "9606.ENSP00000252826",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM4",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.747",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.743"
+    },
+    {
+      "stringId_A": "9606.ENSP00000252826",
+      "stringId_B": "9606.ENSP00000262209",
+      "preferredName_A": "TRPM4",
+      "preferredName_B": "TRPA1",
+      "ncbiTaxonId": "9606",
+      "score": "0.766",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.766"
+    },
+    {
+      "stringId_A": "9606.ENSP00000252826",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPM4",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.848",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.845"
+    },
+    {
+      "stringId_A": "9606.ENSP00000252826",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPM4",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.852",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.071",
+      "dscore": "0",
+      "tscore": "0.848"
+    },
+    {
+      "stringId_A": "9606.ENSP00000252826",
+      "stringId_B": "9606.ENSP00000368966",
+      "preferredName_A": "TRPM4",
+      "preferredName_B": "TRPC3",
+      "ncbiTaxonId": "9606",
+      "score": "0.943",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.071",
+      "dscore": "0",
+      "tscore": "0.941"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.7",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.7"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.817",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.817"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000295962",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "ABHD6",
+      "ncbiTaxonId": "9606",
+      "score": "0.831",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.064",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.827"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000265052",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "MGLL",
+      "ncbiTaxonId": "9606",
+      "score": "0.887",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.062",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.884"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.894",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.894"
+    },
+    {
+      "stringId_A": "9606.ENSP00000257215",
+      "stringId_B": "9606.ENSP00000297056",
+      "preferredName_A": "DAGLA",
+      "preferredName_B": "DAGLB",
+      "ncbiTaxonId": "9606",
+      "score": "0.915",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.044",
+      "escore": "0",
+      "dscore": "0.9",
+      "tscore": "0.187"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000368966",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPC3",
+      "ncbiTaxonId": "9606",
+      "score": "0.772",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.056",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.768"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.775",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.06",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.771"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000366314",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPM3",
+      "ncbiTaxonId": "9606",
+      "score": "0.813",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.044",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.812"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.898",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.067",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.895"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000323926",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPM8",
+      "ncbiTaxonId": "9606",
+      "score": "0.984",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.048",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.984"
+    },
+    {
+      "stringId_A": "9606.ENSP00000262209",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPA1",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.991",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.991"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.728",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.728"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.776",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.776"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000297056",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "DAGLB",
+      "ncbiTaxonId": "9606",
+      "score": "0.829",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.829"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000295962",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "ABHD6",
+      "ncbiTaxonId": "9606",
+      "score": "0.904",
+      "nscore": "0.051",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.042",
+      "escore": "0",
+      "dscore": "0.116",
+      "tscore": "0.895"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.92",
+      "nscore": "0.043",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.92"
+    },
+    {
+      "stringId_A": "9606.ENSP00000265052",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "MGLL",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.941",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.941"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000343428",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "GPR18",
+      "ncbiTaxonId": "9606",
+      "score": "0.868",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.058",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.866"
+    },
+    {
+      "stringId_A": "9606.ENSP00000276218",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "GPR119",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.922",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.922"
+    },
+    {
+      "stringId_A": "9606.ENSP00000295962",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "ABHD6",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.717",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.717"
+    },
+    {
+      "stringId_A": "9606.ENSP00000295962",
+      "stringId_B": "9606.ENSP00000297056",
+      "preferredName_A": "ABHD6",
+      "preferredName_B": "DAGLB",
+      "ncbiTaxonId": "9606",
+      "score": "0.812",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.049",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.81"
+    },
+    {
+      "stringId_A": "9606.ENSP00000295962",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "ABHD6",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.821",
+      "nscore": "0.042",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.085",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.812"
+    },
+    {
+      "stringId_A": "9606.ENSP00000297056",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "DAGLB",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.705",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.705"
+    },
+    {
+      "stringId_A": "9606.ENSP00000297056",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "DAGLB",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.89",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.043",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.89"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.747",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.747"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000342222",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "TRPV2",
+      "ncbiTaxonId": "9606",
+      "score": "0.929",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.928"
+    },
+    {
+      "stringId_A": "9606.ENSP00000323926",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM8",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.994",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.057",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.994"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000368966",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "TRPC3",
+      "ncbiTaxonId": "9606",
+      "score": "0.745",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.745"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000366314",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "TRPM3",
+      "ncbiTaxonId": "9606",
+      "score": "0.825",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.061",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.822"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.844",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.844"
+    },
+    {
+      "stringId_A": "9606.ENSP00000342222",
+      "stringId_B": "9606.ENSP00000381026",
+      "preferredName_A": "TRPV2",
+      "preferredName_B": "TRPM2",
+      "ncbiTaxonId": "9606",
+      "score": "0.963",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.074",
+      "escore": "0",
+      "dscore": "0.9",
+      "tscore": "0.639"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.767",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.063",
+      "escore": "0",
+      "dscore": "0.5",
+      "tscore": "0.543"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.796",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.086",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.786"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000358513",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "CNR1",
+      "ncbiTaxonId": "9606",
+      "score": "0.816",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.049",
+      "escore": "0.045",
+      "dscore": "0.5",
+      "tscore": "0.644"
+    },
+    {
+      "stringId_A": "9606.ENSP00000343428",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "GPR18",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.823",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.109",
+      "escore": "0.324",
+      "dscore": "0.5",
+      "tscore": "0.481"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.781",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.055",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.777"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000407112",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "NAPEPLD",
+      "ncbiTaxonId": "9606",
+      "score": "0.8",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.8"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000363596",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "CNR2",
+      "ncbiTaxonId": "9606",
+      "score": "0.981",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.063",
+      "ascore": "0.05",
+      "escore": "0.573",
+      "dscore": "0.9",
+      "tscore": "0.585"
+    },
+    {
+      "stringId_A": "9606.ENSP00000358513",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "CNR1",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.983",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0.4",
+      "tscore": "0.974"
+    },
+    {
+      "stringId_A": "9606.ENSP00000363596",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "CNR2",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.793",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.049",
+      "escore": "0",
+      "dscore": "0.4",
+      "tscore": "0.667"
+    },
+    {
+      "stringId_A": "9606.ENSP00000366314",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPM3",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.724",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.071",
+      "dscore": "0",
+      "tscore": "0.715"
+    },
+    {
+      "stringId_A": "9606.ENSP00000366314",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM3",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.799",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.074",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.791"
+    },
+    {
+      "stringId_A": "9606.ENSP00000368966",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPC3",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.741",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.042",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.741"
+    },
+    {
+      "stringId_A": "9606.ENSP00000368966",
+      "stringId_B": "9606.ENSP00000419313",
+      "preferredName_A": "TRPC3",
+      "preferredName_B": "TRPC1",
+      "ncbiTaxonId": "9606",
+      "score": "0.981",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0.093",
+      "ascore": "0.076",
+      "escore": "0.631",
+      "dscore": "0.5",
+      "tscore": "0.898"
+    },
+    {
+      "stringId_A": "9606.ENSP00000381026",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPM2",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.782",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.782"
+    },
+    {
+      "stringId_A": "9606.ENSP00000407112",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "NAPEPLD",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.771",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0.06",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.767"
+    },
+    {
+      "stringId_A": "9606.ENSP00000407112",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "NAPEPLD",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.801",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.801"
+    },
+    {
+      "stringId_A": "9606.ENSP00000419313",
+      "stringId_B": "9606.ENSP00000459962",
+      "preferredName_A": "TRPC1",
+      "preferredName_B": "TRPV1",
+      "ncbiTaxonId": "9606",
+      "score": "0.892",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0",
+      "dscore": "0",
+      "tscore": "0.892"
+    },
+    {
+      "stringId_A": "9606.ENSP00000459962",
+      "stringId_B": "9606.ENSP00000498258",
+      "preferredName_A": "TRPV1",
+      "preferredName_B": "GPR55",
+      "ncbiTaxonId": "9606",
+      "score": "0.922",
+      "nscore": "0",
+      "fscore": "0",
+      "pscore": "0",
+      "ascore": "0",
+      "escore": "0.045",
+      "dscore": "0",
+      "tscore": "0.922"
+    }
+  ],
+  "quickgo_experimental_annotations": [
+    {
+      "symbol": "CNR1",
+      "uniprot_accession": "P21554",
+      "experimental_go_term_count": 7,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004949",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18761332",
+          "eco_id": "IDA",
+          "go_name": "cannabinoid receptor activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:17356572",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0042802",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20590567",
+          "eco_id": "IPI",
+          "go_name": "identical protein binding"
+        },
+        {
+          "go_id": "GO:0007188",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18761332",
+          "eco_id": "IDA",
+          "go_name": "adenylate cyclase-modulating G protein-coupled receptor signaling pathway"
+        },
+        {
+          "go_id": "GO:0038171",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:17895407",
+          "eco_id": "IDA",
+          "go_name": "cannabinoid signaling pathway"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "GO_REF:0000052",
+          "eco_id": "IDA",
+          "go_name": "plasma membrane"
+        },
+        {
+          "go_id": "GO:0045121",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:21895628",
+          "eco_id": "EXP",
+          "go_name": "membrane raft"
+        }
+      ]
+    },
+    {
+      "symbol": "CNR2",
+      "uniprot_accession": "P34972",
+      "experimental_go_term_count": 6,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004949",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:32917725",
+          "eco_id": "IMP",
+          "go_name": "cannabinoid receptor activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:31616248",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0038171",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:32917725",
+          "eco_id": "IMP",
+          "go_name": "cannabinoid signaling pathway"
+        },
+        {
+          "go_id": "GO:0045669",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:29250156",
+          "eco_id": "IMP",
+          "go_name": "positive regulation of osteoblast differentiation"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "is_active_in",
+          "reference": "PMID:32917725",
+          "eco_id": "IDA",
+          "go_name": "plasma membrane"
+        },
+        {
+          "go_id": "GO:0005783",
+          "aspect": "cellular_component",
+          "qualifier": "part_of",
+          "reference": "PMID:28364261",
+          "eco_id": "IDA",
+          "go_name": "endoplasmic reticulum"
+        }
+      ]
+    },
+    {
+      "symbol": "GPR55",
+      "uniprot_accession": "Q9Y2T6",
+      "experimental_go_term_count": 10,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004930",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:32917725",
+          "eco_id": "IMP",
+          "go_name": "G protein-coupled receptor activity"
+        },
+        {
+          "go_id": "GO:0004949",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19723626",
+          "eco_id": "IDA",
+          "go_name": "cannabinoid receptor activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:39083597",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0007186",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:32917725",
+          "eco_id": "IMP",
+          "go_name": "G protein-coupled receptor signaling pathway"
+        },
+        {
+          "go_id": "GO:0007200",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18757503",
+          "eco_id": "IDA",
+          "go_name": "phospholipase C-activating G protein-coupled receptor signaling pathway"
+        },
+        {
+          "go_id": "GO:0035025",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19805329",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of Rho protein signal transduction"
+        },
+        {
+          "go_id": "GO:0045453",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19805329",
+          "eco_id": "IDA",
+          "go_name": "bone resorption"
+        },
+        {
+          "go_id": "GO:0045671",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19805329",
+          "eco_id": "IDA",
+          "go_name": "negative regulation of osteoclast differentiation"
+        },
+        {
+          "go_id": "GO:0070374",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19805329",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of ERK1 and ERK2 cascade"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "is_active_in",
+          "reference": "PMID:12933806",
+          "eco_id": "IDA",
+          "go_name": "plasma membrane"
+        }
+      ]
+    },
+    {
+      "symbol": "GPR18",
+      "uniprot_accession": "Q14330",
+      "experimental_go_term_count": 2,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004930",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:27994074",
+          "eco_id": "IDA",
+          "go_name": "G protein-coupled receptor activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:39083597",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        }
+      ]
+    },
+    {
+      "symbol": "GPR119",
+      "uniprot_accession": "Q8TDV5",
+      "experimental_go_term_count": 2,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:32296183",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0043235",
+          "aspect": "cellular_component",
+          "qualifier": "part_of",
+          "reference": "PMID:23382219",
+          "eco_id": "IDA",
+          "go_name": "signaling receptor complex"
+        }
+      ]
+    },
+    {
+      "symbol": "TRPV1",
+      "uniprot_accession": "Q8NER1",
+      "experimental_go_term_count": 10,
+      "go_annotations": [
+        {
+          "go_id": "GO:0050955",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:10201375",
+          "eco_id": "IDA",
+          "go_name": "thermoception"
+        },
+        {
+          "go_id": "GO:0005230",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11226139",
+          "eco_id": "IDA",
+          "go_name": "extracellular ligand-gated monoatomic ion channel activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:29656858",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0051219",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19801576",
+          "eco_id": "IPI",
+          "go_name": "phosphoprotein binding"
+        },
+        {
+          "go_id": "GO:0034605",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:11226139",
+          "eco_id": "IDA",
+          "go_name": "cellular response to heat"
+        },
+        {
+          "go_id": "GO:0071468",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:11226139",
+          "eco_id": "IDA",
+          "go_name": "cellular response to acidic pH"
+        },
+        {
+          "go_id": "GO:0098703",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:11226139",
+          "eco_id": "IDA",
+          "go_name": "calcium ion import across plasma membrane"
+        },
+        {
+          "go_id": "GO:1901594",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:11226139",
+          "eco_id": "IMP",
+          "go_name": "response to capsazepine"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:11050376",
+          "eco_id": "EXP",
+          "go_name": "plasma membrane"
+        },
+        {
+          "go_id": "GO:0016020",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:10201375",
+          "eco_id": "IDA",
+          "go_name": "membrane"
+        }
+      ]
+    },
+    {
+      "symbol": "TRPV2",
+      "uniprot_accession": "Q9Y5S1",
+      "experimental_go_term_count": 4,
+      "go_annotations": [
+        {
+          "go_id": "GO:0009266",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:10201375",
+          "eco_id": "IDA",
+          "go_name": "response to temperature stimulus"
+        },
+        {
+          "go_id": "GO:0005261",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:10201375",
+          "eco_id": "IDA",
+          "go_name": "monoatomic cation channel activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:34158856",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "GO_REF:0000052",
+          "eco_id": "IDA",
+          "go_name": "plasma membrane"
+        }
+      ]
+    },
+    {
+      "symbol": "TRPA1",
+      "uniprot_accession": "O75762",
+      "experimental_go_term_count": 10,
+      "go_annotations": [
+        {
+          "go_id": "GO:0015278",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20547126",
+          "eco_id": "IDA",
+          "go_name": "intracellularly gated calcium channel activity"
+        },
+        {
+          "go_id": "GO:0042802",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25855297",
+          "eco_id": "IPI",
+          "go_name": "identical protein binding"
+        },
+        {
+          "go_id": "GO:0097604",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20547126",
+          "eco_id": "IDA",
+          "go_name": "temperature-gated cation channel activity"
+        },
+        {
+          "go_id": "GO:0006874",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:30990108",
+          "eco_id": "IDA",
+          "go_name": "intracellular calcium ion homeostasis"
+        },
+        {
+          "go_id": "GO:0009409",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:20547126",
+          "eco_id": "IMP",
+          "go_name": "response to cold"
+        },
+        {
+          "go_id": "GO:0019233",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:20547126",
+          "eco_id": "IMP",
+          "go_name": "sensory perception of pain"
+        },
+        {
+          "go_id": "GO:0051289",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:25855297",
+          "eco_id": "IDA",
+          "go_name": "protein homotetramerization"
+        },
+        {
+          "go_id": "GO:0070301",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:30990108",
+          "eco_id": "IDA",
+          "go_name": "cellular response to hydrogen peroxide"
+        },
+        {
+          "go_id": "GO:0070588",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:20547126",
+          "eco_id": "IMP",
+          "go_name": "calcium ion transmembrane transport"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:20547126",
+          "eco_id": "IMP",
+          "go_name": "plasma membrane"
+        }
+      ]
+    },
+    {
+      "symbol": "TRPM8",
+      "uniprot_accession": "Q7Z2W7",
+      "experimental_go_term_count": 3,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25559186",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0005789",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:11325849",
+          "eco_id": "EXP",
+          "go_name": "endoplasmic reticulum membrane"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:16174775",
+          "eco_id": "EXP",
+          "go_name": "plasma membrane"
+        }
+      ]
+    },
+    {
+      "symbol": "PPARG",
+      "uniprot_accession": "P37231",
+      "experimental_go_term_count": 20,
+      "go_annotations": [
+        {
+          "go_id": "GO:0010875",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:24751522",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of cholesterol efflux"
+        },
+        {
+          "go_id": "GO:0032376",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:17611579",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of cholesterol transport"
+        },
+        {
+          "go_id": "GO:0045668",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:21042576",
+          "eco_id": "IMP",
+          "go_name": "negative regulation of osteoblast differentiation"
+        },
+        {
+          "go_id": "GO:0045944",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:9568716",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of transcription by RNA polymerase II"
+        },
+        {
+          "go_id": "GO:0048662",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:18382765",
+          "eco_id": "IDA",
+          "go_name": "negative regulation of smooth muscle cell proliferation"
+        },
+        {
+          "go_id": "GO:1904893",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of",
+          "reference": "PMID:28467929",
+          "eco_id": "IDA",
+          "go_name": "negative regulation of receptor signaling pathway via STAT"
+        },
+        {
+          "go_id": "GO:0010628",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:18382765",
+          "eco_id": "IDA",
+          "go_name": "positive regulation of gene expression"
+        },
+        {
+          "go_id": "GO:0030512",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:28467929",
+          "eco_id": "IGI",
+          "go_name": "negative regulation of transforming growth factor beta receptor signaling pathway"
+        },
+        {
+          "go_id": "GO:0030514",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:21743293",
+          "eco_id": "IMP",
+          "go_name": "negative regulation of BMP signaling pathway"
+        },
+        {
+          "go_id": "GO:1902894",
+          "aspect": "biological_process",
+          "qualifier": "acts_upstream_of_or_within",
+          "reference": "PMID:24751522",
+          "eco_id": "IDA",
+          "go_name": "negative regulation of miRNA transcription"
+        },
+        {
+          "go_id": "GO:0000976",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18293083",
+          "eco_id": "IDA",
+          "go_name": "transcription cis-regulatory region binding"
+        },
+        {
+          "go_id": "GO:0000978",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25704091",
+          "eco_id": "IDA",
+          "go_name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding"
+        },
+        {
+          "go_id": "GO:0001221",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:14701856",
+          "eco_id": "IPI",
+          "go_name": "transcription coregulator binding"
+        },
+        {
+          "go_id": "GO:0001228",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25704091",
+          "eco_id": "IDA",
+          "go_name": "DNA-binding transcription activator activity, RNA polymerase II-specific"
+        },
+        {
+          "go_id": "GO:0003676",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19043829",
+          "eco_id": "EXP",
+          "go_name": "nucleic acid binding"
+        },
+        {
+          "go_id": "GO:0003677",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18382765",
+          "eco_id": "IDA",
+          "go_name": "DNA binding"
+        },
+        {
+          "go_id": "GO:0003690",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19043829",
+          "eco_id": "IMP",
+          "go_name": "double-stranded DNA binding"
+        },
+        {
+          "go_id": "GO:0003700",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:21035761",
+          "eco_id": "IDA",
+          "go_name": "DNA-binding transcription factor activity"
+        },
+        {
+          "go_id": "GO:0004879",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:10622252",
+          "eco_id": "IDA",
+          "go_name": "nuclear receptor activity"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:10428834",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        }
+      ]
+    },
+    {
+      "symbol": "FAAH",
+      "uniprot_accession": "O00519",
+      "experimental_go_term_count": 3,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25416956",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0017064",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:17015445",
+          "eco_id": "EXP",
+          "go_name": "fatty acid amide hydrolase activity"
+        },
+        {
+          "go_id": "GO:0009062",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:9122178",
+          "eco_id": "IDA",
+          "go_name": "fatty acid catabolic process"
+        }
+      ]
+    },
+    {
+      "symbol": "MGLL",
+      "uniprot_accession": "Q99685",
+      "experimental_go_term_count": 4,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:28298427",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0042803",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19957260",
+          "eco_id": "IPI",
+          "go_name": "protein homodimerization activity"
+        },
+        {
+          "go_id": "GO:0047372",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:22969151",
+          "eco_id": "IDA",
+          "go_name": "monoacylglycerol lipase activity"
+        },
+        {
+          "go_id": "GO:0046464",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:22969151",
+          "eco_id": "IDA",
+          "go_name": "acylglycerol catabolic process"
+        }
+      ]
+    },
+    {
+      "symbol": "ABCB1",
+      "uniprot_accession": "P08183",
+      "experimental_go_term_count": 26,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:17088979",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0005524",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:28757552",
+          "eco_id": "IDA",
+          "go_name": "ATP binding"
+        },
+        {
+          "go_id": "GO:0008559",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:23893241",
+          "eco_id": "IGI",
+          "go_name": "ABC-type xenobiotic transporter activity"
+        },
+        {
+          "go_id": "GO:0015562",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:23893241",
+          "eco_id": "IGI",
+          "go_name": "efflux transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0031625",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:26006083",
+          "eco_id": "IPI",
+          "go_name": "ubiquitin protein ligase binding"
+        },
+        {
+          "go_id": "GO:0042626",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:28757552",
+          "eco_id": "IDA",
+          "go_name": "ATPase-coupled transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0042910",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "xenobiotic transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0046943",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "carboxylic acid transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0090554",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "phosphatidylcholine floppase activity"
+        },
+        {
+          "go_id": "GO:0090555",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "phosphatidylethanolamine flippase activity"
+        },
+        {
+          "go_id": "GO:0099038",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "ceramide floppase activity"
+        },
+        {
+          "go_id": "GO:0140326",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "EXP",
+          "go_name": "ATPase-coupled intramembrane lipid carrier activity"
+        },
+        {
+          "go_id": "GO:0140328",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "IMP",
+          "go_name": "floppase activity"
+        },
+        {
+          "go_id": "GO:0140341",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "phosphatidylethanolamine floppase activity"
+        },
+        {
+          "go_id": "GO:0000086",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19384922",
+          "eco_id": "IDA",
+          "go_name": "G2/M transition of mitotic cell cycle"
+        },
+        {
+          "go_id": "GO:0045332",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "phospholipid translocation"
+        },
+        {
+          "go_id": "GO:0070633",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "transepithelial transport"
+        },
+        {
+          "go_id": "GO:0072089",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19384922",
+          "eco_id": "IMP",
+          "go_name": "stem cell proliferation"
+        },
+        {
+          "go_id": "GO:0099040",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:8898203",
+          "eco_id": "IDA",
+          "go_name": "ceramide translocation"
+        },
+        {
+          "go_id": "GO:0140115",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "export across plasma membrane"
+        },
+        {
+          "go_id": "GO:1905039",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "carboxylic acid transmembrane transport"
+        },
+        {
+          "go_id": "GO:1990961",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:23893241",
+          "eco_id": "IGI",
+          "go_name": "xenobiotic detoxification by transmembrane export across the plasma membrane"
+        },
+        {
+          "go_id": "GO:1990962",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:25986174",
+          "eco_id": "IMP",
+          "go_name": "xenobiotic transport across blood-brain barrier"
+        },
+        {
+          "go_id": "GO:2001225",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:7828597",
+          "eco_id": "IMP",
+          "go_name": "regulation of chloride transport"
+        },
+        {
+          "go_id": "GO:0005737",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:35970996",
+          "eco_id": "IDA",
+          "go_name": "cytoplasm"
+        }
+      ]
+    },
+    {
+      "symbol": "ABCG2",
+      "uniprot_accession": "Q9UNQ0",
+      "experimental_go_term_count": 21,
+      "go_annotations": [
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18056989",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0008559",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11306452",
+          "eco_id": "EXP",
+          "go_name": "ABC-type xenobiotic transporter activity"
+        },
+        {
+          "go_id": "GO:0015143",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19506252",
+          "eco_id": "IMP",
+          "go_name": "urate transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0015562",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:17145775",
+          "eco_id": "IMP",
+          "go_name": "efflux transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0032217",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:17145775",
+          "eco_id": "IDA",
+          "go_name": "riboflavin transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0042626",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:28554189",
+          "eco_id": "IMP",
+          "go_name": "ATPase-coupled transmembrane transporter activity"
+        },
+        {
+          "go_id": "GO:0042802",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:16870176",
+          "eco_id": "IPI",
+          "go_name": "identical protein binding"
+        },
+        {
+          "go_id": "GO:0042803",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:16870176",
+          "eco_id": "IDA",
+          "go_name": "protein homodimerization activity"
+        },
+        {
+          "go_id": "GO:0032218",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:17145775",
+          "eco_id": "IDA",
+          "go_name": "riboflavin transport"
+        },
+        {
+          "go_id": "GO:0046415",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18834626",
+          "eco_id": "IMP",
+          "go_name": "urate metabolic process"
+        },
+        {
+          "go_id": "GO:0055085",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:28554189",
+          "eco_id": "IMP",
+          "go_name": "transmembrane transport"
+        },
+        {
+          "go_id": "GO:0070633",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:12958161",
+          "eco_id": "IDA",
+          "go_name": "transepithelial transport"
+        },
+        {
+          "go_id": "GO:0097744",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19506252",
+          "eco_id": "IMP",
+          "go_name": "renal urate salt excretion"
+        },
+        {
+          "go_id": "GO:1990748",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:9861027",
+          "eco_id": "IDA",
+          "go_name": "cellular detoxification"
+        },
+        {
+          "go_id": "GO:1990961",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18056989",
+          "eco_id": "IMP",
+          "go_name": "xenobiotic detoxification by transmembrane export across the plasma membrane"
+        },
+        {
+          "go_id": "GO:1990962",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:12958161",
+          "eco_id": "IDA",
+          "go_name": "xenobiotic transport across blood-brain barrier"
+        },
+        {
+          "go_id": "GO:0005886",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "GO_REF:0000052",
+          "eco_id": "IDA",
+          "go_name": "plasma membrane"
+        },
+        {
+          "go_id": "GO:0016324",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:19506252",
+          "eco_id": "EXP",
+          "go_name": "apical plasma membrane"
+        },
+        {
+          "go_id": "GO:0031526",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:19506252",
+          "eco_id": "IDA",
+          "go_name": "brush border membrane"
+        },
+        {
+          "go_id": "GO:0031966",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:23189181",
+          "eco_id": "EXP",
+          "go_name": "mitochondrial membrane"
+        },
+        {
+          "go_id": "GO:0045121",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:28623970",
+          "eco_id": "IDA",
+          "go_name": "membrane raft"
+        }
+      ]
+    },
+    {
+      "symbol": "CYP2C9",
+      "uniprot_accession": "P11712",
+      "experimental_go_term_count": 24,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004497",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15766564",
+          "eco_id": "IDA",
+          "go_name": "monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0008392",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:7574697",
+          "eco_id": "IDA",
+          "go_name": "arachidonate epoxygenase activity"
+        },
+        {
+          "go_id": "GO:0008395",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0008404",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:9866708",
+          "eco_id": "EXP",
+          "go_name": "arachidonate 14,15-epoxygenase activity"
+        },
+        {
+          "go_id": "GO:0008405",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:9866708",
+          "eco_id": "EXP",
+          "go_name": "arachidonate 11,12-epoxygenase activity"
+        },
+        {
+          "go_id": "GO:0016491",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:16401082",
+          "eco_id": "IDA",
+          "go_name": "oxidoreductase activity"
+        },
+        {
+          "go_id": "GO:0016712",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:12865317",
+          "eco_id": "EXP",
+          "go_name": "oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen, reduced flavin or flavoprotein as one donor, and incorporation of one atom of oxygen"
+        },
+        {
+          "go_id": "GO:0018675",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(S)-limonene 6-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0018676",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(S)-limonene 7-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0034875",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18619574",
+          "eco_id": "IDA",
+          "go_name": "caffeine oxidase activity"
+        },
+        {
+          "go_id": "GO:0052741",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(R)-limonene 6-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0101021",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:12865317",
+          "eco_id": "EXP",
+          "go_name": "estrogen 2-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0006805",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19219744",
+          "eco_id": "IDA",
+          "go_name": "xenobiotic metabolic process"
+        },
+        {
+          "go_id": "GO:0008202",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid metabolic process"
+        },
+        {
+          "go_id": "GO:0008210",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:12865317",
+          "eco_id": "IDA",
+          "go_name": "estrogen metabolic process"
+        },
+        {
+          "go_id": "GO:0016098",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:16401082",
+          "eco_id": "IDA",
+          "go_name": "monoterpenoid metabolic process"
+        },
+        {
+          "go_id": "GO:0019373",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:7574697",
+          "eco_id": "IDA",
+          "go_name": "epoxygenase P450 pathway"
+        },
+        {
+          "go_id": "GO:0019627",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19029318",
+          "eco_id": "IDA",
+          "go_name": "urea metabolic process"
+        },
+        {
+          "go_id": "GO:0032787",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19651758",
+          "eco_id": "IDA",
+          "go_name": "monocarboxylic acid metabolic process"
+        },
+        {
+          "go_id": "GO:0042178",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "xenobiotic catabolic process"
+        },
+        {
+          "go_id": "GO:0046456",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:15766564",
+          "eco_id": "IDA",
+          "go_name": "icosanoid biosynthetic process"
+        },
+        {
+          "go_id": "GO:0070989",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18619574",
+          "eco_id": "IDA",
+          "go_name": "oxidative demethylation"
+        },
+        {
+          "go_id": "GO:0090346",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19448135",
+          "eco_id": "IDA",
+          "go_name": "organofluorine metabolic process"
+        },
+        {
+          "go_id": "GO:0043231",
+          "aspect": "cellular_component",
+          "qualifier": "located_in",
+          "reference": "PMID:9618440",
+          "eco_id": "IDA",
+          "go_name": "intracellular membrane-bounded organelle"
+        }
+      ]
+    },
+    {
+      "symbol": "CYP2C19",
+      "uniprot_accession": "P33261",
+      "experimental_go_term_count": 15,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004497",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:19651758",
+          "eco_id": "IDA",
+          "go_name": "monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0008395",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0016491",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:16401082",
+          "eco_id": "IDA",
+          "go_name": "oxidoreductase activity"
+        },
+        {
+          "go_id": "GO:0016712",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18577768",
+          "eco_id": "EXP",
+          "go_name": "oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen, reduced flavin or flavoprotein as one donor, and incorporation of one atom of oxygen"
+        },
+        {
+          "go_id": "GO:0018675",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(S)-limonene 6-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0018676",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(S)-limonene 7-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0019899",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15680923",
+          "eco_id": "IPI",
+          "go_name": "enzyme binding"
+        },
+        {
+          "go_id": "GO:0020037",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:23118231",
+          "eco_id": "IDA",
+          "go_name": "heme binding"
+        },
+        {
+          "go_id": "GO:0052741",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11950794",
+          "eco_id": "EXP",
+          "go_name": "(R)-limonene 6-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0120319",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18577768",
+          "eco_id": "IDA",
+          "go_name": "long-chain fatty acid omega-1 hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0001676",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18577768",
+          "eco_id": "IDA",
+          "go_name": "long-chain fatty acid metabolic process"
+        },
+        {
+          "go_id": "GO:0006805",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19219744",
+          "eco_id": "IDA",
+          "go_name": "xenobiotic metabolic process"
+        },
+        {
+          "go_id": "GO:0008202",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid metabolic process"
+        },
+        {
+          "go_id": "GO:0016098",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:16401082",
+          "eco_id": "IDA",
+          "go_name": "monoterpenoid metabolic process"
+        },
+        {
+          "go_id": "GO:0042178",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19029318",
+          "eco_id": "IDA",
+          "go_name": "xenobiotic catabolic process"
+        }
+      ]
+    },
+    {
+      "symbol": "CYP3A4",
+      "uniprot_accession": "P08684",
+      "experimental_go_term_count": 29,
+      "go_annotations": [
+        {
+          "go_id": "GO:0004497",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15327587",
+          "eco_id": "IDA",
+          "go_name": "monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0005496",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15256616",
+          "eco_id": "IDA",
+          "go_name": "steroid binding"
+        },
+        {
+          "go_id": "GO:0005506",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15256616",
+          "eco_id": "IDA",
+          "go_name": "iron ion binding"
+        },
+        {
+          "go_id": "GO:0005515",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:26988023",
+          "eco_id": "IPI",
+          "go_name": "protein binding"
+        },
+        {
+          "go_id": "GO:0008395",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0008401",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11093772",
+          "eco_id": "IDA",
+          "go_name": "retinoic acid 4-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0016491",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15039299",
+          "eco_id": "IDA",
+          "go_name": "oxidoreductase activity"
+        },
+        {
+          "go_id": "GO:0016712",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11555828",
+          "eco_id": "EXP",
+          "go_name": "oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen, reduced flavin or flavoprotein as one donor, and incorporation of one atom of oxygen"
+        },
+        {
+          "go_id": "GO:0019899",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15680923",
+          "eco_id": "IPI",
+          "go_name": "enzyme binding"
+        },
+        {
+          "go_id": "GO:0030343",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15546903",
+          "eco_id": "IDA",
+          "go_name": "vitamin D 25-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0034875",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:18619574",
+          "eco_id": "IDA",
+          "go_name": "caffeine oxidase activity"
+        },
+        {
+          "go_id": "GO:0050591",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:8968357",
+          "eco_id": "EXP",
+          "go_name": "quinine 3-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0050649",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15764715",
+          "eco_id": "EXP",
+          "go_name": "testosterone 6-beta-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0062181",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:29461981",
+          "eco_id": "IDA",
+          "go_name": "1-alpha,25-dihydroxyvitamin D3 23-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0062187",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20702771",
+          "eco_id": "EXP",
+          "go_name": "anandamide 8,9 epoxidase activity"
+        },
+        {
+          "go_id": "GO:0062188",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20702771",
+          "eco_id": "EXP",
+          "go_name": "anandamide 11,12 epoxidase activity"
+        },
+        {
+          "go_id": "GO:0062189",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:20702771",
+          "eco_id": "EXP",
+          "go_name": "anandamide 14,15 epoxidase activity"
+        },
+        {
+          "go_id": "GO:0070576",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:15546903",
+          "eco_id": "IDA",
+          "go_name": "vitamin D 24-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0101020",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11555828",
+          "eco_id": "IDA",
+          "go_name": "estrogen 16-alpha-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0101021",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11555828",
+          "eco_id": "EXP",
+          "go_name": "estrogen 2-hydroxylase activity"
+        },
+        {
+          "go_id": "GO:0102320",
+          "aspect": "molecular_function",
+          "qualifier": "enables",
+          "reference": "PMID:11159812",
+          "eco_id": "EXP",
+          "go_name": "1,8-cineole 2-exo-monooxygenase activity"
+        },
+        {
+          "go_id": "GO:0002933",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:14559847",
+          "eco_id": "IDA",
+          "go_name": "lipid hydroxylation"
+        },
+        {
+          "go_id": "GO:0006706",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:18356043",
+          "eco_id": "IMP",
+          "go_name": "steroid catabolic process"
+        },
+        {
+          "go_id": "GO:0006805",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:19219744",
+          "eco_id": "IDA",
+          "go_name": "xenobiotic metabolic process"
+        },
+        {
+          "go_id": "GO:0008202",
+          "aspect": "biological_process",
+          "qualifier": "involved_in",
+          "reference": "PMID:14559847",
+          "eco_id": "IDA",
+          "go_name": "steroid metabolic process"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "source_db": "Reactome+STRING_9606+QuickGO_ECO0000269",
+    "source_id": "17-gene-panel-human",
+    "retrieved_utc": "2026-12-04T07:52:04Z",
+    "license_lane": "permissive_core",
+    "upstream_license": "CC0/CC-BY-4.0"
+  }
+}

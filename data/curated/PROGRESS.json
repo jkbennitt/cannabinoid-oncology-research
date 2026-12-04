@@ -84,8 +84,13 @@
       ]
     },
     "2c_pathways_ppi": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2c_pathways_ppi_go.json",
+          "sha256": "67b4f3dc037badc31dba140079eb6a5ac085344a4c00ace6edfc3cea8702e009"
+        }
+      ]
     },
     "2d_rust_somatic_bridge": {
       "status": "pending",
