@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "repository": "cannabinoid-oncology-research",
+  "license_lane": "permissive_core",
+  "updated_utc": "2026-12-04T07:44:09Z",
+  "steps": {
+    "1a_ontologies": {
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1a_target_panel_standardized.json",
+          "sha256": "5af5c24434a4e6a1f71351fe8d5d90946573d2958b30a6182cb238301d4cdc82"
+        },
+        {
+          "path": "data/curated/1a_tumor_tissue_ontologies.json",
+          "sha256": "b331be88549f5d0396483fa9afcf8f05586a122ef9850480a972d3338c25890d"
+        }
+      ]
+    },
+    "1b_clinical_trials": {
+      "status": "pending",
+      "outputs": []
+    },
+    "1c_literature": {
+      "status": "pending",
+      "outputs": []
+    },
+    "1d_openfda": {
+      "status": "pending",
+      "outputs": []
+    },
+    "1e_citation_audit": {
+      "status": "pending",
+      "outputs": []
+    },
+    "2a_opentargets": {
+      "status": "pending",
+      "outputs": []
+    },
+    "2b_gtex_hpa": {
+      "status": "pending",
+      "outputs": []
+    },
+    "2c_pathways_ppi": {
+      "status": "pending",
+      "outputs": []
+    },
+    "2d_rust_somatic_bridge": {
+      "status": "pending",
+      "outputs": []
+    },
+    "2e_gate1_dossier": {
+      "status": "pending",
+      "outputs": []
+    }
+  }
+}

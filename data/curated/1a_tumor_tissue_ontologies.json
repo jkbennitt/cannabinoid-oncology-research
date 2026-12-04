@@ -1,0 +1,715 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-04T07:44:09Z",
+  "attribution": "EMBL-EBI OLS4; Uberon (https://purl.obolibrary.org/obo/uberon.owl, Mungall et al. Genome Biology 2012, CC BY 3.0); CL (CC BY 4.0); MONDO (CC BY 4.0); EFO (Apache-2.0).",
+  "tumors": [
+    {
+      "query_term": "glioblastoma",
+      "compartment": "cns",
+      "mondo_id": "MONDO:0018177",
+      "mondo_label": "glioblastoma",
+      "efo_id": "MONDO:0018177",
+      "efo_label": "glioblastoma",
+      "opentargets_disease_id": "MONDO_0018177",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0018177|MONDO:0018177",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "astrocytoma",
+      "compartment": "cns",
+      "mondo_id": "MONDO:0019781",
+      "mondo_label": "astrocytoma (excluding glioblastoma)",
+      "efo_id": "MONDO:0019781",
+      "efo_label": "astrocytoma (excluding glioblastoma)",
+      "opentargets_disease_id": "MONDO_0019781",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0019781|MONDO:0019781",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "breast carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0004989",
+      "mondo_label": "breast carcinoma",
+      "efo_id": "MONDO:0004989",
+      "efo_label": "breast carcinoma",
+      "opentargets_disease_id": "MONDO_0004989",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0004989|MONDO:0004989",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "triple-negative breast cancer",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005494",
+      "mondo_label": "triple-negative breast carcinoma",
+      "efo_id": "MONDO:0005494",
+      "efo_label": "triple-negative breast carcinoma",
+      "opentargets_disease_id": "MONDO_0005494",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005494|MONDO:0005494",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "colorectal carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0024331",
+      "mondo_label": "colorectal carcinoma",
+      "efo_id": "MONDO:0024331",
+      "efo_label": "colorectal carcinoma",
+      "opentargets_disease_id": "MONDO_0024331",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0024331|MONDO:0024331",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "pancreatic ductal adenocarcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005184",
+      "mondo_label": "pancreatic ductal adenocarcinoma",
+      "efo_id": "MONDO:0005184",
+      "efo_label": "pancreatic ductal adenocarcinoma",
+      "opentargets_disease_id": "MONDO_0005184",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005184|MONDO:0005184",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "non-small cell lung carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005233",
+      "mondo_label": "non-small cell lung carcinoma",
+      "efo_id": "MONDO:0005233",
+      "efo_label": "non-small cell lung carcinoma",
+      "opentargets_disease_id": "MONDO_0005233",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005233|MONDO:0005233",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "prostate carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005159",
+      "mondo_label": "prostate carcinoma",
+      "efo_id": "MONDO:0005159",
+      "efo_label": "prostate carcinoma",
+      "opentargets_disease_id": "MONDO_0005159",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005159|MONDO:0005159",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "melanoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005105",
+      "mondo_label": "melanoma",
+      "efo_id": "MONDO:0005105",
+      "efo_label": "melanoma",
+      "opentargets_disease_id": "MONDO_0005105",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005105|MONDO:0005105",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "hepatocellular carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0007256",
+      "mondo_label": "hepatocellular carcinoma",
+      "efo_id": "MONDO:0007256",
+      "efo_label": "hepatocellular carcinoma",
+      "opentargets_disease_id": "MONDO_0007256",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0007256|MONDO:0007256",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "clear cell renal cell carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005005",
+      "mondo_label": "clear cell renal carcinoma",
+      "efo_id": "MONDO:0005005",
+      "efo_label": "clear cell renal carcinoma",
+      "opentargets_disease_id": "MONDO_0005005",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005005|MONDO:0005005",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "ovarian carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0005140",
+      "mondo_label": "ovarian carcinoma",
+      "efo_id": "MONDO:0005140",
+      "efo_label": "ovarian carcinoma",
+      "opentargets_disease_id": "MONDO_0005140",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0005140|MONDO:0005140",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "acute myeloid leukemia",
+      "compartment": "hematologic_immune",
+      "mondo_id": "MONDO:0018874",
+      "mondo_label": "acute myeloid leukemia",
+      "efo_id": "MONDO:0018874",
+      "efo_label": "acute myeloid leukemia",
+      "opentargets_disease_id": "MONDO_0018874",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0018874|MONDO:0018874",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "diffuse large B-cell lymphoma",
+      "compartment": "hematologic_immune",
+      "mondo_id": "MONDO:0018905",
+      "mondo_label": "diffuse large B-cell lymphoma",
+      "efo_id": "MONDO:0018905",
+      "efo_label": "diffuse large B-cell lymphoma",
+      "opentargets_disease_id": "MONDO_0018905",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0018905|MONDO:0018905",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "head and neck squamous cell carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0010150",
+      "mondo_label": "head and neck squamous cell carcinoma",
+      "efo_id": "MONDO:0010150",
+      "efo_label": "head and neck squamous cell carcinoma",
+      "opentargets_disease_id": "MONDO_0010150",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0010150|MONDO:0010150",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "urothelial carcinoma",
+      "compartment": "peripheral",
+      "mondo_id": "MONDO:0040679",
+      "mondo_label": "urothelial carcinoma",
+      "efo_id": "MONDO:0040679",
+      "efo_label": "urothelial carcinoma",
+      "opentargets_disease_id": "MONDO_0040679",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "MONDO:0040679|MONDO:0040679",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-4.0"
+      }
+    }
+  ],
+  "tissues_and_cells": [
+    {
+      "query_term": "brain",
+      "ontology": "UBERON",
+      "compartment": "cns",
+      "obo_id": "UBERON:0000955",
+      "label": "brain",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000955",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000955",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "cerebral cortex",
+      "ontology": "UBERON",
+      "compartment": "cns",
+      "obo_id": "UBERON:0000956",
+      "label": "cerebral cortex",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000956",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000956",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "hippocampal formation",
+      "ontology": "UBERON",
+      "compartment": "cns",
+      "obo_id": "UBERON:0002421",
+      "label": "hippocampal formation",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002421",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002421",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "cerebellum",
+      "ontology": "UBERON",
+      "compartment": "cns",
+      "obo_id": "UBERON:0002037",
+      "label": "cerebellum",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002037",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002037",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "striatum",
+      "ontology": "UBERON",
+      "compartment": "cns",
+      "obo_id": "UBERON:0002435",
+      "label": "striatum",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002435",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002435",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "spleen",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0002106",
+      "label": "spleen",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002106",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002106",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "lymph node",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0000029",
+      "label": "lymph node",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000029",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000029",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "blood",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0000178",
+      "label": "blood",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000178",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000178",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "bone marrow",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0002371",
+      "label": "bone marrow",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002371",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002371",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "thymus",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0002370",
+      "label": "thymus",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002370",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002370",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "palatine tonsil",
+      "ontology": "UBERON",
+      "compartment": "immune",
+      "obo_id": "UBERON:0002373",
+      "label": "palatine tonsil",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002373",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002373",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "liver",
+      "ontology": "UBERON",
+      "compartment": "adme_metabolic",
+      "obo_id": "UBERON:0002107",
+      "label": "liver",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002107",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002107",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "small intestine",
+      "ontology": "UBERON",
+      "compartment": "adme_metabolic",
+      "obo_id": "UBERON:0002108",
+      "label": "small intestine",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002108",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002108",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "colon",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0001155",
+      "label": "colon",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0001155",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0001155",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "lung",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0002048",
+      "label": "lung",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002048",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002048",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "mammary gland",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0001911",
+      "label": "mammary gland",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0001911",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0001911",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "pancreas",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0001264",
+      "label": "pancreas",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0001264",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0001264",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "prostate gland",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0002367",
+      "label": "prostate gland",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002367",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002367",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "kidney",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0002113",
+      "label": "kidney",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002113",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002113",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "skin of body",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0002097",
+      "label": "skin of body",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0002097",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0002097",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "ovary",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0000992",
+      "label": "ovary",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000992",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000992",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "heart",
+      "ontology": "UBERON",
+      "compartment": "safety_organ",
+      "obo_id": "UBERON:0000948",
+      "label": "heart",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000948",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000948",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "testis",
+      "ontology": "UBERON",
+      "compartment": "peripheral",
+      "obo_id": "UBERON:0000473",
+      "label": "testis",
+      "iri": "http://purl.obolibrary.org/obo/UBERON_0000473",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "UBERON:0000473",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "B cell",
+      "ontology": "CL",
+      "compartment": "immune_cell",
+      "obo_id": "CL:0000236",
+      "label": "B cell",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000236",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000236",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "T cell",
+      "ontology": "CL",
+      "compartment": "immune_cell",
+      "obo_id": "CL:0000084",
+      "label": "T cell",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000084",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000084",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "macrophage",
+      "ontology": "CL",
+      "compartment": "immune_cell",
+      "obo_id": "CL:0000235",
+      "label": "macrophage",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000235",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000235",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "microglial cell",
+      "ontology": "CL",
+      "compartment": "cns_immune_cell",
+      "obo_id": "CL:0000129",
+      "label": "microglial cell",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000129",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000129",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "astrocyte",
+      "ontology": "CL",
+      "compartment": "cns_cell",
+      "obo_id": "CL:0000127",
+      "label": "astrocyte",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000127",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000127",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "neuron",
+      "ontology": "CL",
+      "compartment": "cns_cell",
+      "obo_id": "CL:0000540",
+      "label": "neuron",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000540",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000540",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    },
+    {
+      "query_term": "natural killer cell",
+      "ontology": "CL",
+      "compartment": "immune_cell",
+      "obo_id": "CL:0000623",
+      "label": "natural killer cell",
+      "iri": "http://purl.obolibrary.org/obo/CL_0000623",
+      "provenance": {
+        "source_db": "EMBL-EBI_OLS4",
+        "source_id": "CL:0000623",
+        "retrieved_utc": "2026-12-04T07:44:09Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "CC-BY-3.0/CC-BY-4.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Notified user to review Uberon (CC BY 3.0, https://obofoundry.org/ontology/uberon.html, https://purl.obolibrary.org/obo/uberon.owl, Mungall et al. Genome Biology 2012) and CL (CC BY 4.0, https://obofoundry.org/ontology/cl.html) terms on 2026-12-04T07:40:15Z
