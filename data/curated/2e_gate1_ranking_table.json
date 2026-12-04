@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_utc": "2026-12-04T21:00:23Z",
+  "generated_utc": "2026-12-04T21:33:16Z",
   "normalization_denominators": {
     "max_distinct_antitumor_studies": 7,
     "max_weighted_experimental_lit": 16,
@@ -179,8 +179,8 @@
         "NCT03607643"
       ],
       "supportive_care_trials_count_excluded_from_score": 5,
-      "experimental_antitumor_lit_count": 3,
-      "verified_receptor_rescue_ko_count": 1,
+      "experimental_antitumor_lit_count": 4,
+      "verified_receptor_rescue_ko_count": 2,
       "opentargets_official_therap_sum": 0.5541,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
@@ -209,20 +209,20 @@
       },
       "subscores": {
         "clinical_antitumor": 0.528,
-        "experimental_literature": 0.632,
+        "experimental_literature": 0.776,
         "opentargets_official": 0.428,
         "somatic_tcga": 0.786,
         "regimen_ddi_compatibility": 0.65
       },
-      "gate1_score_4comp_no_safety": 61.14,
-      "gate1_score_5comp_with_safety": 62.27,
+      "gate1_score_4comp_no_safety": 64.72,
+      "gate1_score_5comp_with_safety": 65.13,
       "rank_4comp_no_safety": 3,
       "rank_5comp_with_safety": 3,
       "source_id": "TCGA-PAAD|MONDO:0005184",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "0fbe7544895c59f24beb4b814a5cec8810bcb01b0d3c16b3abdbcbe1fffbfa4c"
+      "provenance_sha256": "6c05e3b91d6e6b77d814d7233d71f264e0f08cd882ca5f584626ddd5ff83ac10"
     },
     {
       "gdc_project": "TCGA-COAD",

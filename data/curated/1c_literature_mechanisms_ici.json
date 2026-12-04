@@ -899,6 +899,57 @@
     "provenance_sha256": "0031fba3bda21ce972bf7727ef42f48a3f56ac1fd1ce03148dcdab8581897ba6"
   },
   {
+    "record_id": "PMID:30061636",
+    "pmid": "30061636",
+    "pmcid": null,
+    "doi": "10.1038/s41388-018-0390-1",
+    "title": "GPR55 signalling promotes proliferation of pancreatic cancer cells and tumour growth in mice, and its inhibition increases effects of gemcitabine.",
+    "first_author": "Ferro R",
+    "journal": "Oncogene",
+    "year": 2018,
+    "pubmed_publication_types": [
+      "Journal Article",
+      "Research Support, Non-U.S. Gov't"
+    ],
+    "is_review_or_editorial": false,
+    "cited_by_count": null,
+    "source_databases": [
+      "PubMed"
+    ],
+    "query_buckets": [
+      "pdac_gpr55_cb2_trpv"
+    ],
+    "evidence_type": "preclinical_in_vivo_and_in_vitro",
+    "primary_tumor": "pancreatic_cancer",
+    "all_tumors_mentioned": [
+      "pancreatic_cancer",
+      "pan_cancer_or_solid"
+    ],
+    "mechanisms": [],
+    "targets_mentioned": [
+      "GPR55"
+    ],
+    "receptor_rescue_or_ko_verified": true,
+    "concentrations_mentioned": [],
+    "ici_interaction_signal": "not_applicable",
+    "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30061636/",
+    "doi_url": "https://doi.org/10.1038/s41388-018-0390-1",
+    "provenance": {
+      "source_db": "PubMed+OpenAlex+EuropePMC",
+      "source_id": "PMID:30061636|DOI:10.1038/s41388-018-0390-1",
+      "paper_id": "PMID:30061636",
+      "source_type": "bibliographic_metadata",
+      "retrieved_utc": "2026-12-04T21:33:00Z",
+      "license_lane": "permissive_core",
+      "upstream_license": "Bibliographic_Metadata_Only_No_Abstract_Text"
+    },
+    "source_id": "PMID:30061636",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "607413e756d76d1bf6e39798baef4568f800ff6ed207298b8a84cc557b61b56c"
+  },
+  {
     "record_id": "PMID:30195736",
     "pmid": "30195736",
     "pmcid": null,
@@ -2016,7 +2067,7 @@
     "query_buckets": [
       "gbm_clinical_trials_pub"
     ],
-    "evidence_type": "preclinical_in_vitro",
+    "evidence_type": "human_clinical_or_cohort",
     "primary_tumor": "glioblastoma_or_cns",
     "all_tumors_mentioned": [
       "glioblastoma_or_cns",
@@ -2034,15 +2085,15 @@
       "source_id": "PMID:35403130|DOI:10.21873/cdp.10011",
       "paper_id": "PMID:35403130",
       "source_type": "bibliographic_metadata",
-      "retrieved_utc": "2026-12-04T20:57:22Z",
+      "retrieved_utc": "2026-12-04T21:33:00Z",
       "license_lane": "permissive_core",
       "upstream_license": "Bibliographic_Metadata_Only_No_Abstract_Text"
     },
     "source_id": "PMID:35403130",
-    "evidence_tier": "in_vitro",
+    "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "218aafe56ace403b5f3483e965e33e01e51bd913145eec95d2e6097cbb23b870"
+    "provenance_sha256": "9f959bc7c039d815a34b4271864f71b987605838bda7f93584a3ca2d457ed60c"
   },
   {
     "record_id": "PMID:35500681",

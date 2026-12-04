@@ -1,19 +1,19 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-04T20:57:22Z",
-  "total_curated_records": 153,
-  "experimental_antitumor_records_count": 43,
+  "generated_utc": "2026-12-04T21:33:16Z",
+  "total_curated_records": 154,
+  "experimental_antitumor_records_count": 44,
   "reviews_or_editorials_excluded_from_experimental_counts": 91,
   "counts_by_evidence_tier": {
-    "in_vitro": 25,
-    "clinical": 8,
-    "in_vivo": 23,
+    "in_vitro": 24,
+    "clinical": 9,
+    "in_vivo": 24,
     "None": 94,
     "in_silico": 3
   },
   "counts_by_endpoint_class": {
     "None": 105,
-    "antitumor": 44,
+    "antitumor": 45,
     "supportive_care": 4
   },
   "experimental_antitumor_by_primary_tumor": {
@@ -21,18 +21,19 @@
     "colorectal_cancer": 4,
     "sarcoma_other": 1,
     "melanoma": 4,
+    "pancreatic_cancer": 4,
     "hematologic_malignancy": 2,
     "pan_cancer_or_solid": 8,
     "breast_cancer": 4,
-    "pancreatic_cancer": 3,
     "prostate_cancer": 1
   },
-  "verified_receptor_rescue_or_ko_count": 1,
+  "verified_receptor_rescue_or_ko_count": 2,
   "verified_receptor_rescue_pmids": [
+    "30061636",
     "36880938"
   ],
   "counts_by_ici_signal": {
-    "not_applicable": 115,
+    "not_applicable": 116,
     "mixed_or_descriptive": 20,
     "potential_blunting_or_worse_outcome": 12,
     "potential_synergy_or_enhancement": 5,

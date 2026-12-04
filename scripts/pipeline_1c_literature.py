@@ -84,7 +84,21 @@ MANUAL_REVIEW_OR_COMMENTARY_PMIDS = frozenset(
     }
 )
 
-VERIFIED_RECEPTOR_RESCUE_PMIDS = frozenset({"36880938"})
+VERIFIED_RECEPTOR_RESCUE_PMIDS = frozenset({"30061636", "36880938"})
+
+SUPPLEMENTAL_PUBMED_ARTICLES: list[dict[str, Any]] = [
+    {
+        "pmid": "30061636",
+        "title": "GPR55 signalling promotes proliferation of pancreatic cancer cells and tumour growth in mice, and its inhibition increases effects of gemcitabine.",
+        "abstract": "",
+        "doi": "10.1038/s41388-018-0390-1",
+        "pubdate": "2018 Dec",
+        "authors": ["Ferro R", "Adamska A", "Lattanzio R", "Mavrommati I", "Edling CE", "Arifin SA"],
+        "journal": "Oncogene",
+        "query_buckets": ["pdac_gpr55_cb2_trpv"],
+        "pubtypes": ["Journal Article", "Research Support, Non-U.S. Gov't"],
+    }
+]
 
 CURATED_PRIMARY_TUMOR_OVERRIDES: dict[str, str] = {
     "25974027": "melanoma",
@@ -213,6 +227,26 @@ def main() -> int:
             if pm:
                 pubmed_articles[pm] = rec
 
+    for extra in SUPPLEMENTAL_PUBMED_ARTICLES:
+        pm = str(extra["pmid"])
+        pubmed_articles.setdefault(
+            pm,
+            {
+                "pmid": pm,
+                "title": extra["title"],
+                "abstract": extra.get("abstract") or "",
+                "doi": extra.get("doi") or "",
+                "pubdate": extra.get("pubdate") or "",
+                "authors": extra.get("authors") or [],
+                "journal": extra.get("journal"),
+            },
+        )
+        buckets = pmid_to_queries.setdefault(pm, [])
+        for bucket in extra.get("query_buckets") or []:
+            if bucket not in buckets:
+                buckets.append(bucket)
+        pubtypes.setdefault(pm, list(extra.get("pubtypes") or []))
+
     oa_works: dict[str, dict[str, Any]] = {}
     for f in sorted(args.cache_dir.glob("oa_*.json")):
         if f.name == "oa_biorxiv_cannabinoid_cancer.json":
@@ -284,9 +318,18 @@ def main() -> int:
             ev_type = "review_or_editorial"
             ep = None
         else:
+            cohort_text = bool(
+                re.search(
+                    r"\b(pilot clinical study|phase\s*[123i]+|patients?\s+with\s+recurrent|retrospective|prospective cohort)\b"
+                    r"|\bretrospectiv\w*\b.{0,160}\b(?:cohort|patients?)\b",
+                    blob,
+                    re.I | re.S,
+                )
+                or re.search(r"\bpatients?\s+with\b", title, re.I)
+            )
             if any(p.lower() in ("clinical trial", "clinical trial, phase i", "randomized controlled trial", "observational study", "case reports") for p in pts) or (
-                re.search(r"\b(pilot clinical study|phase\s*[123i]+|patients?\s+with\s+recurrent|retrospective|prospective cohort)\b", blob, re.I)
-                and not re.search(r"\b(mouse|mice|murine|xenograft|cell line)\b", title, re.I)
+                cohort_text
+                and not re.search(r"\b(mouse|mice|murine|xenograft|cell line|in vitro)\b", title, re.I)
             ):
                 tier = "clinical"
                 ev_type = "human_clinical_or_cohort"

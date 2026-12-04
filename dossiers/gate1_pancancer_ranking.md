@@ -8,34 +8,34 @@
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **1. CNS Solid Tumor** | **Glioblastoma (GBM)** | `MONDO:0018177` / `TCGA-GBM` (n=160) | **85.99** (#1) | **86.78** (#1) | `CNR1` (1190.1 RSEM), `MGLL` (2233.1), `TRPV2` (252.2; OT 0.0638), `GPR55` (11.9; OT 0.0931), `PPARG` (61.5; OT 0.3499) | **PK/BBB constraint (`in_silico` TCGA/GTEx):** require `CNS MPO >= 4` and P-gp/BCRP efflux screening (`ABCG2` 787.2, `ABCB1` 324.8). Bulk TCGA-GBM `CNR2` median RSEM is **0.0** (`p90 = 1.11`, microglia-restricted); do not rely on tumor-intrinsic CB2 alone. Temozolomide showed no nabiximols PK interaction in Phase 1b (`clinical` `PMID:33623076`). |
 | **2. Peripheral Solid Tumor** | **Breast Carcinoma** | `MONDO:0004989` / `TCGA-BRCA` (n=1082) | **67.67** (#2) | **65.91** (#2) | `PPARG` (OT 0.4563), `TRPV1` (OT 0.1049), `TRPV2` (200.2 RSEM; OT 0.1018), `CNR2` (OT 0.0953; `p90 = 12.97`), `MGLL` (1290.4), `FAAH` (560.8) | **Selectivity constraint (`in_silico` OT/GTEx):** prioritize CB2/GPR55-selective or peripherally restricted scaffolds to limit `CNR1` CNS liabilities (29 OT safety events vs. 5 for `CNR2`). **ADME/DDI design constraint (`clinical` FDA SPL `EPIDIOLEX`/`MARINOL` + FAERS):** include CYP2C9/2C19/3A4/P-gp inhibition profiling in Phase 3–4 for regimens containing CYP/efflux substrates (e.g., tamoxifen, paclitaxel, everolimus). **ICI design constraint (`in_vivo` `PMID:35383142`; observational `PMID:30670598`, `PMID:32872248`):** model CB2-mediated T-cell JAK1/STAT suppression as a confounding interaction variable in PD-L1+ TNBC ICI models. |
-| *Peripheral Swap-In (#3)* | *Pancreatic Ductal Adenocarcinoma (PDAC)* | `MONDO:0005184` / `TCGA-PAAD` (n=177) | **61.14** (#3) | **62.27** (#3) | `MGLL` (4476.4 RSEM), `PPARG` (607.1; OT 0.2990), `TRPV2` (493.2), `GPR55` (13.6; OT 0.0395; KPC KO-validated `PMID:30061636`), `CNR2` (`p90 = 39.11`) | **ADME/DDI design constraint (`clinical` FDA SPL + `NCT02423239`):** PDAC SOC includes **nab-paclitaxel** (CYP2C8/CYP3A4/P-gp; used in `NCT02423239`) and **irinotecan** (FOLFIRINOX; CYP3A4/UGT1A1/ABCG2); only gemcitabine monotherapy is non-CYP (cytidine deaminase). Retains verified CB2-antagonist rescue (`SR144528` in Panc-1, `in_vitro` `PMID:36880938`) and strong TCGA target expression (`Log2 = 6.793`). |
+| *Peripheral Swap-In (#3)* | *Pancreatic Ductal Adenocarcinoma (PDAC)* | `MONDO:0005184` / `TCGA-PAAD` (n=177) | **64.72** (#3) | **65.13** (#3) | `MGLL` (4476.4 RSEM), `PPARG` (607.1; OT 0.2990), `TRPV2` (493.2), `GPR55` (13.6; OT 0.0395; scored KPC KO `PMID:30061636`), `CNR2` (`p90 = 39.11`) | **ADME/DDI design constraint (`clinical` FDA SPL + `NCT02423239`):** PDAC SOC includes **nab-paclitaxel** (CYP2C8/CYP3A4/P-gp; used in `NCT02423239`) and **irinotecan** (FOLFIRINOX; CYP3A4/UGT1A1/ABCG2); only gemcitabine monotherapy is non-CYP (cytidine deaminase). Scored literature includes CB2-antagonist rescue (`SR144528` in Panc-1, `in_vitro` `PMID:36880938`) and `Gpr55` KO plus GPR55-antagonist/gemcitabine in KPC mice (`in_vivo` `PMID:30061636`). TCGA actionable mean log2 remains `6.793`. |
 | *CB2+ Immune Benchmark* | *Diffuse Large B-Cell Lymphoma (DLBCL)* | `MONDO:0018905` / `TCGA-DLBC` (n=48) | **48.81** (#8) | **52.48** (#6) | `CNR2` (**337.8** RSEM, `p90 = 753.22`), `GPR18` (270.9), `GPR55` (43.1), `TRPV2` (1529.7) | Zero dedicated DLBCL cannabinoid trials and preclinical CAR-T suppression with CBD (`in_vitro` `PMID:37878339`); retain CCLE `PFEIFFER`/`DB` lines as Phase 3–5 CB2/GPR55 cellular positive controls. |
 
 ---
 
 ## 2. Standardized 17-Gene Target Panel, Tractability & Normal Expression Baseline
 
-Core panel: **17 standardized human genes** (`1a_target_panel_standardized.json`, `2a_opentargets_pancancer.json`, `2b_gtex_expression.json` [`permissive_core`]; HPA specificity column sourced from isolated `2b_hpa_cc_by_sa.json` [`CC-BY-SA-3.0`]).
+Core panel: **17 standardized human genes** (`1a_target_panel_standardized.json`, `2a_opentargets_pancancer.json`, `2b_gtex_expression.json` [`permissive_core`]). Human Protein Atlas tissue-specificity strings remain only in `2b_hpa_cc_by_sa.json` (`CC-BY-SA-3.0`) and are not copied into this CC-BY 4.0 table.
 
-| Symbol | Category | Ensembl Gene (GRCh38) | UniProt (aa) | OT SM Tractability Flags | OT Safety Events | GTEx CNS Max (TPM) | GTEx Immune Max (TPM) | GTEx Liver (TPM) | HPA Specificity (`CC-BY-SA-3.0`) |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `CNR1` | Receptor/Channel | `ENSG00000118432` | `P21554` (472) | 4 | **29** | **33.24** | 3.85 | 0.06 | Low tissue specificity |
-| `CNR2` | Receptor/Channel | `ENSG00000188822` | `P34972` (360) | 4 | **5** | **0.01** | **17.54** | 0.07 | Tissue enhanced |
-| `GPR55` | Receptor/Channel | `ENSG00000135898` | `Q9Y2T6` (319) | 3 | 0 | 1.64 | **21.68** | 0.04 | Tissue enhanced |
-| `GPR18` | Receptor/Channel | `ENSG00000125245` | `Q14330` (331) | 2 | 0 | 0.19 | **11.22** | 0.28 | Group enriched |
-| `GPR119` | Receptor/Channel | `ENSG00000147262` | `Q8TDV5` (335) | 4 | 0 | 0.00 | 0.00 | 0.00 | Tissue enriched |
-| `TRPV1` | Receptor/Channel | `ENSG00000196689` | `Q8NER1` (839) | 4 | 1 | 22.74 | 7.05 | 13.62 | Low tissue specificity |
-| `TRPV2` | Receptor/Channel | `ENSG00000187688` | `Q9Y5S1` (764) | 1 | 0 | 7.36 | **85.26** | 2.21 | Low tissue specificity |
-| `TRPA1` | Receptor/Channel | `ENSG00000104321` | `O75762` (1119) | 4 | 0 | 0.07 | 0.25 | 0.01 | Tissue enhanced |
-| `TRPM8` | Receptor/Channel | `ENSG00000144481` | `Q7Z2W7` (1104) | 4 | 0 | 0.11 | 0.04 | 7.75 | Group enriched |
-| `PPARG` | Receptor/Channel | `ENSG00000132170` | `P37231` (505) | 5 | 20 | 1.64 | 6.51 | 2.02 | Tissue enhanced |
-| `FAAH` | Endocannabinoid Enzyme | `ENSG00000117480` | `O00519` (579) | 3 | 8 | 68.64 | 9.23 | 34.84 | Low tissue specificity |
-| `MGLL` | Endocannabinoid Enzyme | `ENSG00000074416` | `Q99685` (303) | 5 | 0 | 72.44 | 37.83 | 31.49 | Low tissue specificity |
-| `ABCB1` | Efflux Transporter | `ENSG00000085563` | `P08183` (1280) | 4 | 72 | 13.93 | 4.92 | 7.14 | Tissue enhanced |
-| `ABCG2` | Efflux Transporter | `ENSG00000118777` | `Q9UNQ0` (655) | 3 | 14 | 17.12 | 0.65 | 3.62 | Tissue enhanced |
-| `CYP2C9` | CYP450 Enzyme | `ENSG00000138109` | `P11712` (490) | 4 | 14 | 0.04 | 0.03 | **427.58** | Tissue enriched |
-| `CYP2C19` | CYP450 Enzyme | `ENSG00000165841` | `P33261` (490) | 3 | 17 | 0.07 | 0.01 | **15.79** | Tissue enriched |
-| `CYP3A4` | CYP450 Enzyme | `ENSG00000160868` | `P08684` (503) | 5 | 18 | 0.49 | 0.37 | **338.26** | Tissue enriched |
+| Symbol | Category | Ensembl Gene (GRCh38) | UniProt (aa) | OT SM Tractability Flags | OT Safety Events | GTEx CNS Max (TPM) | GTEx Immune Max (TPM) | GTEx Liver (TPM) |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `CNR1` | Receptor/Channel | `ENSG00000118432` | `P21554` (472) | 4 | **29** | **33.24** | 3.85 | 0.06 |
+| `CNR2` | Receptor/Channel | `ENSG00000188822` | `P34972` (360) | 4 | **5** | **0.01** | **17.54** | 0.07 |
+| `GPR55` | Receptor/Channel | `ENSG00000135898` | `Q9Y2T6` (319) | 3 | 0 | 1.64 | **21.68** | 0.04 |
+| `GPR18` | Receptor/Channel | `ENSG00000125245` | `Q14330` (331) | 2 | 0 | 0.19 | **11.22** | 0.28 |
+| `GPR119` | Receptor/Channel | `ENSG00000147262` | `Q8TDV5` (335) | 4 | 0 | 0.00 | 0.00 | 0.00 |
+| `TRPV1` | Receptor/Channel | `ENSG00000196689` | `Q8NER1` (839) | 4 | 1 | 22.74 | 7.05 | 13.62 |
+| `TRPV2` | Receptor/Channel | `ENSG00000187688` | `Q9Y5S1` (764) | 1 | 0 | 7.36 | **85.26** | 2.21 |
+| `TRPA1` | Receptor/Channel | `ENSG00000104321` | `O75762` (1119) | 4 | 0 | 0.07 | 0.25 | 0.01 |
+| `TRPM8` | Receptor/Channel | `ENSG00000144481` | `Q7Z2W7` (1104) | 4 | 0 | 0.11 | 0.04 | 7.75 |
+| `PPARG` | Receptor/Channel | `ENSG00000132170` | `P37231` (505) | 5 | 20 | 1.64 | 6.51 | 2.02 |
+| `FAAH` | Endocannabinoid Enzyme | `ENSG00000117480` | `O00519` (579) | 3 | 8 | 68.64 | 9.23 | 34.84 |
+| `MGLL` | Endocannabinoid Enzyme | `ENSG00000074416` | `Q99685` (303) | 5 | 0 | 72.44 | 37.83 | 31.49 |
+| `ABCB1` | Efflux Transporter | `ENSG00000085563` | `P08183` (1280) | 4 | 72 | 13.93 | 4.92 | 7.14 |
+| `ABCG2` | Efflux Transporter | `ENSG00000118777` | `Q9UNQ0` (655) | 3 | 14 | 17.12 | 0.65 | 3.62 |
+| `CYP2C9` | CYP450 Enzyme | `ENSG00000138109` | `P11712` (490) | 4 | 14 | 0.04 | 0.03 | **427.58** |
+| `CYP2C19` | CYP450 Enzyme | `ENSG00000165841` | `P33261` (490) | 3 | 17 | 0.07 | 0.01 | **15.79** |
+| `CYP3A4` | CYP450 Enzyme | `ENSG00000160868` | `P08684` (503) | 5 | 18 | 0.49 | 0.37 | **338.26** |
 
 ### Mandatory Biological Positive & Negative Controls (All Passed)
 
@@ -81,8 +81,9 @@ Querying ClinicalTrials.gov API v2 yielded **118 verified cannabinoid oncology t
 
 ### 3.2 Experimental Literature & Citation Verification (`1c_literature_mechanisms_ici.json` & `1e_citation_audit_summary.json`)
 
-- **Strict Review/Non-Oncology Filtering (`scripts/pipeline_1c_literature.py`):** Of 153 curated bibliographic records (abstract prose omitted to avoid publisher copyright issues), **95** are PubMed/OpenAlex reviews, editorials, or title-only entries (`evidence_tier = null`, excluded from experimental scores), and **43** are verified **experimental antitumor** records (`in_vitro`, `in_vivo`, or `clinical`): GBM/CNS (16), Breast (4), Colorectal (4), Melanoma (4), PDAC (3 — after removing non-pancreatic islet papers `PMID:23499687`/`26494286`/`27607913` and moving A375 melanoma `PMID:25974027` to melanoma), Hematologic (2), Prostate (1), and pan-cancer/other (9).
-- **Receptor-Antagonist / KO Rescue Audit:** Auditing all 13 previously regex-flagged rows against full abstracts retained **1** verified receptor-antagonist rescue of a cannabinoid antitumor effect in `1c`: `PMID:36880938` (`SR144528` CB2 antagonist abolished `(±)5-epi-CP55,940` apoptosis in Panc-1 PDAC and PC-3 prostate cells). Separately, `Ferro et al. 2018` (`PMID:30061636`, `1e` `ref-5`) demonstrates `Gpr55-/-` KPC mouse survival extension.
+- **Strict Review/Non-Oncology Filtering (`scripts/pipeline_1c_literature.py`):** Of 154 curated bibliographic records (abstract prose omitted to avoid publisher copyright issues), **95** are PubMed/OpenAlex reviews, editorials, or title-only entries (`evidence_tier = null`, excluded from experimental scores), and **44** are verified **experimental antitumor** records (`in_vitro`, `in_vivo`, or `clinical`): GBM/CNS (16), Breast (4), Colorectal (4), Melanoma (4), PDAC (4, including scored `in_vivo` `PMID:30061636`; islet papers `PMID:23499687`/`26494286`/`27607913` remain excluded and A375 `PMID:25974027` remains melanoma), Hematologic (2), Prostate (1), and pan-cancer/other (9).
+- **Receptor-Antagonist / KO Rescue Audit:** `1c` counts **2** abstract-verified receptor KO or antagonist antitumor rows. `PMID:36880938` (`SR144528` CB2 antagonist abolished `(±)5-epi-CP55,940` apoptosis in Panc-1 PDAC and PC-3 prostate cells, `in_vitro`). `PMID:30061636` (Ferro 2018, Oncogene, `1e` `ref-5`) is scored on PDAC as `in_vivo` / `antitumor` / `receptor_rescue_or_ko_verified`. PubMed pubtypes are `Journal Article` and `Research Support, Non-U.S. Gov't`. The title and abstract support `Gpr55` genetic ablation in KPC mice, GPR55 antagonist plus gemcitabine in those mice, and in vitro growth reduction.
+- **`PMID:35403130` (Likar 2021):** PubMed pubtype is `Journal Article` only. The title (`Patients With Glioblastoma Multiforme`) and abstract (retrospective patient cohort, survival readout) determine `evidence_tier = clinical` and `endpoint_class = antitumor`, replacing the prior `in_vitro` tag. The row stays inside the GBM experimental-antitumor count (16).
 - **ICI-Interaction Evidence Precision:**
   - `Taha et al. 2019` (`PMID:30670598`, retrospective observational, n=140 nivolumab in melanoma/NSCLC/ccRCC): cannabis use was associated with **lower response rate only** (`15.9%` vs. `37.5%`, `p=0.016`, OR=3.13); cannabis was **not** a significant factor for PFS or OS.
   - `Bar-Sela et al. 2020` (`PMID:32872248`, prospective observational, n=102; **published 2022 erratum** `PMID:35454955`, `doi:10.3390/cancers14081957` noted in `1e`): cannabis use correlated with shorter time to tumor progression and overall survival alongside fewer irAEs.
@@ -145,7 +146,7 @@ Full formula, Open Targets datatype breakdowns, TNBC sensitivity case (`MONDO:00
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1** | **1** | `TCGA-GBM` | **Glioblastoma** (`MONDO:0018177`) | 7 | 3 | 16 (0) | 0.9356 | 6.151 | 0.900 | **85.99** | **86.78** |
 | **2** | **2** | `TCGA-BRCA` | **Breast carcinoma** (`MONDO:0004989`) | 2 | 12 | 4 (0) | 1.2214 | 6.020 | 0.600 | **67.67** | **65.91** |
-| **3** | **3** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | 2 | 3 | 3 (1) | 0.5541 | 6.793 | 0.650 | **61.14** | **62.27** |
+| **3** | **3** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | 2 | 3 | 4 (2) | 0.5541 | 6.793 | 0.650 | **64.72** | **65.13** |
 | 4 | 4 | `TCGA-COAD` | Colorectal carcinoma (`MONDO:0024331`) | 1 | 3 | 4 (0) | 0.9265 | 6.192 | 0.650 | **57.68** | **59.12** |
 | 5 | 7 | `TCGA-SKCM` | Melanoma (`MONDO:0005105`) | 0 | 1 | 4 (0) | 1.1670 | 5.763 | 0.350 | **55.03** | **50.88** |
 | 6 | 5 | `TCGA-PRAD` | Prostate carcinoma (`MONDO:0005159`) | 1 | 1 | 1 (0) | 1.2953 | 5.863 | 0.700 | **54.18** | **57.00** |
@@ -163,5 +164,5 @@ Full formula, Open Targets datatype breakdowns, TNBC sensitivity case (`MONDO:00
 
 ## 6. Upstream Attribution & License Isolation
 
-- **License Isolation:** `PermissiveCore` artifacts (Apache-2.0 / CC-BY 4.0) are verified in `data/curated/MANIFEST.sha256`. Human Protein Atlas (`CC-BY-SA-3.0`) is isolated in `data/curated/2b_hpa_cc_by_sa.json`. Zero `exploratory_noncommercial/` data or copyrighted publisher PDFs/abstracts enter `data/curated/`.
+- **License Isolation:** `PermissiveCore` artifacts (Apache-2.0 / CC-BY 4.0) are verified in `data/curated/MANIFEST.sha256`. Human Protein Atlas (`CC-BY-SA-3.0`) is isolated in `data/curated/2b_hpa_cc_by_sa.json` and its tissue-specificity strings are not copied into this CC-BY 4.0 dossier. Zero `exploratory_noncommercial/` data or copyrighted publisher PDFs/abstracts enter `data/curated/`.
 - **Upstream Sources (Logged in `.licenses/`):** Ensembl GRCh38, UniProtKB/Swiss-Prot, EMBL-EBI OLS4 (MONDO CC-BY 4.0, EFO Apache-2.0, Uberon CC-BY 3.0, Mungall et al. *Genome Biology* 2012, CL CC-BY 4.0), ClinicalTrials.gov API v2, NCBI PubMed, OpenAlex, Europe PMC, bioRxiv/medRxiv, openFDA, CrossRef, Open Targets Platform, GTEx Portal API v2, Human Protein Atlas (`CC-BY-SA-3.0`), QuickGO, Reactome, STRING, NCI GDC (`Data Release 46.0`), and cBioPortal (`TCGA PanCancer Atlas 2018` / `Broad CCLE 2019`).
