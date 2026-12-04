@@ -1,0 +1,44 @@
+# Secrets & environment variables — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Personal genomic/private data — NEVER belongs in this public repo
+*23andme*
+*genome_*
+*.vcf
+*.vcf.gz
+*.vcf.tbi
+data/personal/
+data/private/
+
+# Copyrighted publisher PDFs & raw downloads (commit DOIs + structured provenance only)
+*.pdf
+data/raw_pdfs/
+data/downloads/
+
+# Large model weights & binary caches
+*.bin
+*.bin.zst
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.feather
+*.sqlite
+*.db
+
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

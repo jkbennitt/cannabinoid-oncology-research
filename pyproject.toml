@@ -1,0 +1,17 @@
+[project]
+name = "cannabinoid-oncology-kernels"
+version = "0.1.0"
+description = "Hermetic Python/C++/CUDA physics and ML kernels invoked by the cannabis-onc Rust workspace."
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]

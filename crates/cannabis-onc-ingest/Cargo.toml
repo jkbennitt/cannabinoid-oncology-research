@@ -1,0 +1,10 @@
+[package]
+name = "cannabis-onc-ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cannabis-onc-core = { path = "../cannabis-onc-core" }
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "cannabis-onc-compute"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+cannabis-onc-core = { path = "../cannabis-onc-core" }
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

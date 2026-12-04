@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cannabis-onc-core",
+    "crates/cannabis-onc-ingest",
+    "crates/cannabis-onc-compute",
+    "crates/cannabis-onc-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["Open-Science Contributors"]
+description = "Open-science computational pharmacology, target biology, and medicinal chemistry platform for cannabinoid oncology research."
+
+[workspace.dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"

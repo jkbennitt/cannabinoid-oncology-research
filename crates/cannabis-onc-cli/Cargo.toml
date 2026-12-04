@@ -1,0 +1,17 @@
+[package]
+name = "cannabis-onc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cannabis-onc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+cannabis-onc-compute = { path = "../cannabis-onc-compute" }
+cannabis-onc-core = { path = "../cannabis-onc-core" }
+cannabis-onc-ingest = { path = "../cannabis-onc-ingest" }
+clap.workspace = true
+serde_json.workspace = true
