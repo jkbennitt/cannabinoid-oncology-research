@@ -66,8 +66,13 @@
       ]
     },
     "2a_opentargets": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/2a_opentargets_pancancer.json",
+          "sha256": "e3aae300a2df00cf3b7bb202fc5e5fa51fd11cd6733b96a945111ce5b2212442"
+        }
+      ]
     },
     "2b_gtex_hpa": {
       "status": "pending",
