@@ -1,19 +1,17 @@
-//! Core domain types, compile-time license lane guards, provenance metadata,
-//! and quantitative Go/No-Go phase-gate evaluators.
-
 use serde::{Deserialize, Serialize};
 use std::marker::PhantomData;
 use thiserror::Error;
 
-/// Marker type for strictly permissive / open-science core outputs (Apache-2.0 / CC-BY 4.0).
+pub const MAX_TARGET_BINDING_NM: f64 = 1_000.0;
+pub const MAX_CELLULAR_IC50_NM: f64 = 5_000.0;
+pub const MIN_NORMAL_CELL_SELECTIVITY_INDEX: f64 = 3.0;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PermissiveCore;
 
-/// Marker type for optional non-commercial exploratory outputs (e.g., AlphaGenome / AF3 weights).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NonCommercialExploratory;
 
-/// Runtime license lane tag serialized into every curated artifact and shard output.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum LicenseLane {
@@ -29,7 +27,6 @@ pub enum CoreError {
     LicenseLaneViolation,
 }
 
-/// Mandatory provenance attached to every curated record in the platform.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Provenance {
     pub source_db: String,
@@ -51,7 +48,6 @@ impl Provenance {
     }
 }
 
-/// 4-tier stereochemical cannabinoid/terpene/analogue classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CompoundTier {
@@ -62,7 +58,6 @@ pub enum CompoundTier {
     ReferenceAntagonist,
 }
 
-/// Stereochemically explicit compound record.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Compound {
     pub id: String,
@@ -78,7 +73,6 @@ pub struct Compound {
     pub provenance: Provenance,
 }
 
-/// Standardized human target panel (16 core cannabinoid/endocannabinoid/ADME genes).
 pub const CORE_TARGET_PANEL: &[(&str, &str)] = &[
     ("CNR1", "Cannabinoid receptor 1 (CB1)"),
     ("CNR2", "Cannabinoid receptor 2 (CB2)"),
@@ -99,7 +93,6 @@ pub const CORE_TARGET_PANEL: &[(&str, &str)] = &[
     ("CYP3A4", "Cytochrome P450 3A4"),
 ];
 
-/// Quantitative bioactivity measurement normalized to nanomolar (nM).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BioactivityNm {
     pub compound_id: String,
@@ -112,7 +105,6 @@ pub struct BioactivityNm {
     pub provenance: Provenance,
 }
 
-/// Gate 2 (Lipophilic Assay-Artifact & Specificity Filter) verdict.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum GateVerdict {
@@ -120,8 +112,10 @@ pub enum GateVerdict {
     Reject { reason: String },
 }
 
-/// Evaluates Gate 2 to reject high-concentration lipophilic membrane-lysis artifacts
-/// (>10-20 uM unverified cell-culture hits) and PAINS liabilities.
+fn is_direct_target_assay(assay_type: &str) -> bool {
+    matches!(assay_type, "Ki" | "Kd" | "EC50_receptor" | "IC50_enzyme")
+}
+
 pub fn evaluate_gate2(measurement: &BioactivityNm) -> GateVerdict {
     if measurement.pains_alerts > 0 {
         return GateVerdict::Reject {
@@ -129,29 +123,23 @@ pub fn evaluate_gate2(measurement: &BioactivityNm) -> GateVerdict {
         };
     }
 
-    let is_target_binding = matches!(
-        measurement.assay_type.as_str(),
-        "Ki" | "Kd" | "EC50_receptor" | "IC50_enzyme"
-    );
-
-    if is_target_binding {
-        if measurement.value_nm <= 1_000.0 {
+    if is_direct_target_assay(&measurement.assay_type) {
+        if measurement.value_nm <= MAX_TARGET_BINDING_NM {
             return GateVerdict::Pass;
         }
         return GateVerdict::Reject {
             reason: format!(
-                "Target potency {:.1} nM exceeds 1,000 nM (1 uM) Gate 2 cutoff",
-                measurement.value_nm
+                "Target potency {:.1} nM exceeds {:.1} nM Gate 2 cutoff",
+                measurement.value_nm, MAX_TARGET_BINDING_NM
             ),
         };
     }
 
-    // Cellular assay: guard strictly against non-specific lipophilic membrane lysis
-    if measurement.value_nm > 5_000.0 {
+    if measurement.value_nm > MAX_CELLULAR_IC50_NM {
         return GateVerdict::Reject {
             reason: format!(
-                "Cellular IC50 {:.1} nM exceeds 5,000 nM (5 uM) lipophilic artifact cutoff",
-                measurement.value_nm
+                "Cellular IC50 {:.1} nM exceeds {:.1} nM lipophilic artifact cutoff",
+                measurement.value_nm, MAX_CELLULAR_IC50_NM
             ),
         };
     }
@@ -164,9 +152,12 @@ pub fn evaluate_gate2(measurement: &BioactivityNm) -> GateVerdict {
     }
 
     match measurement.normal_cell_selectivity_index {
-        Some(si) if si > 3.0 => GateVerdict::Pass,
+        Some(si) if si > MIN_NORMAL_CELL_SELECTIVITY_INDEX => GateVerdict::Pass,
         Some(si) => GateVerdict::Reject {
-            reason: format!("Normal-cell selectivity index {si:.2} does not exceed 3.0"),
+            reason: format!(
+                "Normal-cell selectivity index {si:.2} does not exceed {:.1}",
+                MIN_NORMAL_CELL_SELECTIVITY_INDEX
+            ),
         },
         None => GateVerdict::Reject {
             reason: "Missing matched non-malignant control selectivity index".to_string(),
@@ -174,8 +165,6 @@ pub fn evaluate_gate2(measurement: &BioactivityNm) -> GateVerdict {
     }
 }
 
-/// Typestate-guarded dataset container preventing non-commercial records from entering
-/// the permissive core dataset at compile time and runtime.
 #[derive(Debug, Clone)]
 pub struct CuratedDataset<Lane> {
     records: Vec<Compound>,

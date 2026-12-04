@@ -1,9 +1,5 @@
-//! Ingestion connectors & normalized lake builders for public somatic oncology
-//! datasets (TCGA/GDC, cBioPortal, DepMap) and Phase 1-3 curated JSON/Parquet outputs.
-
 use serde::{Deserialize, Serialize};
 
-/// Supported public somatic oncology sources bridged outside installed plugins.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ExternalOncologySource {
@@ -12,7 +8,6 @@ pub enum ExternalOncologySource {
     DepMapPrism,
 }
 
-/// Summary descriptor for an ingestion job targeting the 16-gene panel.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct IngestPlan {
     pub source: ExternalOncologySource,

@@ -11,7 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Enforce no-comments / Code-as-SSOT policy
+        run: python3 scripts/check_no_comments.py
+      - name: Lint Rust workspace (zero warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace
         run: cargo test --workspace
       - name: Verify Phase 5 shard manifests

@@ -19,14 +19,14 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Print the standardized 16-gene cannabinoid & oncology ADME target panel.
+    #[command(about = "Print the standardized cannabinoid and oncology ADME target panel.")]
     Targets,
-    /// Validate a Phase 5 compute shard manifest and print its deterministic SHA-256 digest.
+    #[command(about = "Validate a Phase 5 compute shard manifest and print its SHA-256 digest.")]
     VerifyManifest {
         #[arg(long)]
         manifest: PathBuf,
     },
-    /// Run a quick Gate 2 lipophilic-artifact and specificity check on a candidate measurement.
+    #[command(about = "Run a Gate 2 lipophilic-artifact and specificity check on a measurement.")]
     Gate2Check {
         #[arg(long)]
         compound: String,

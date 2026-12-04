@@ -1,6 +1,3 @@
-//! Phase 5 volunteer compute shard manifests, deterministic SHA-256 verification,
-//! and native C++ AutoDock Vina / SIMD screening orchestration.
-
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::LicenseLane;
 use serde::{Deserialize, Serialize};
@@ -35,7 +32,6 @@ pub struct ShardManifest {
     pub tasks: Vec<ShardTask>,
 }
 
-/// Computes a deterministic SHA-256 hex digest over canonicalized manifest JSON.
 pub fn manifest_sha256(manifest: &ShardManifest) -> Result<String> {
     let bytes = serde_json::to_vec(manifest).context("serializing shard manifest")?;
     let mut hasher = Sha256::new();
@@ -43,7 +39,6 @@ pub fn manifest_sha256(manifest: &ShardManifest) -> Result<String> {
     Ok(hex::encode(hasher.finalize()))
 }
 
-/// Loads and validates a Phase 5 compute shard manifest from disk.
 pub fn load_and_verify_manifest(path: impl AsRef<Path>) -> Result<(ShardManifest, String)> {
     let path_ref = path.as_ref();
     let raw = fs::read_to_string(path_ref)
