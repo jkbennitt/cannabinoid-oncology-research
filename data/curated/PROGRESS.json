@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-04T07:50:38Z",
+  "updated_utc": "2026-12-04T07:50:57Z",
   "steps": {
     "1a_ontologies": {
       "status": "done",
@@ -44,8 +44,17 @@
       ]
     },
     "1d_openfda": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "outputs": [
+        {
+          "path": "data/curated/1d_openfda_labels_ddi.json",
+          "sha256": "f453a50e754df96cfba8bda7232d241ebd350c288f68c476cc7374c4a9e73afb"
+        },
+        {
+          "path": "data/curated/1d_openfda_faers_signals.json",
+          "sha256": "105b2107f8f19ca62d9b59db9b23f64edaacaf3487c0c1936f81b76fdd6a4c03"
+        }
+      ]
     },
     "1e_citation_audit": {
       "status": "pending",
