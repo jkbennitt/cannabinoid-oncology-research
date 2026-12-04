@@ -33,7 +33,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00046709",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f3fcc9999bfdb73f7460709bcb94714807344034cb6eb8964d6d8c99e9701ab1"
   },
   {
     "nct_id": "NCT00285051",
@@ -69,7 +74,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00285051",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b440acc2b3c0630e77cc51dcc86fcdc2e9adae1bfc33c495267e6a3f64013a07"
   },
   {
     "nct_id": "NCT00314808",
@@ -108,7 +118,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00314808",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f5b0bea8243589a12a3cce568c413b4195be9db17ee11c37baa11e18812d216c"
   },
   {
     "nct_id": "NCT00316563",
@@ -148,7 +163,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00316563",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f2af467514a2ab8167abc073227f649c9c7d9a839dad44782b217a84eac0eb38"
   },
   {
     "nct_id": "NCT00380965",
@@ -185,7 +205,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00380965",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f5d43be47c971edd86cf97074917c483a9532ff0198044e89e924eb8fa33ed4e"
   },
   {
     "nct_id": "NCT00530764",
@@ -225,7 +250,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00530764",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "cc5d9d439f47c07beb0a6b04149fcf08c80b3395c9bbeb540c584091f21fca58"
   },
   {
     "nct_id": "NCT00553059",
@@ -265,7 +295,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00553059",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "955456ccc12bca8163937ec00515d94ea50bcf122d34d8cc2ddf9ffd396bd4ac"
   },
   {
     "nct_id": "NCT00674609",
@@ -306,7 +341,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00674609",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "09e36681b97350afae8e626327810101fa319be4761dc86d2a6a013c1dc4e69e"
   },
   {
     "nct_id": "NCT00675948",
@@ -344,7 +384,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT00675948",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ebbf9f1e6148713c7842198fdf9e6781c46f87f8f2c8c13374ed3133e303fcc2"
   },
   {
     "nct_id": "NCT01262651",
@@ -382,7 +427,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01262651",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "bbf3b71e11bbc8c21e83c6959ef18c5221c0243689b5c54047348d756a615209"
   },
   {
     "nct_id": "NCT01337089",
@@ -419,7 +469,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01337089",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1f2c58799536074b722b002d734af5d39f7f9f6b2c9594beca47ec9ff37ee98f"
   },
   {
     "nct_id": "NCT01361607",
@@ -457,7 +512,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01361607",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7f6adc13ace6c0a6f9af4d0f0e8276eb58ce59b7d2848f427f0898cbde53b4ca"
   },
   {
     "nct_id": "NCT01424566",
@@ -495,7 +555,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01424566",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "10c07e9c111b61f2ca9ec52bec5ae5418f23839d6f18bceb2f265c27d838b021"
   },
   {
     "nct_id": "NCT01489826",
@@ -532,7 +597,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01489826",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "57f027d7672130d3b6399035f15b8bd79aa231ca2a2873af6582d4e057f50f39"
   },
   {
     "nct_id": "NCT01654497",
@@ -568,7 +638,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01654497",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f11cf74e48cab5e392e4677936176876748f2799e19db163eccee0b31f9f102f"
   },
   {
     "nct_id": "NCT01812603",
@@ -604,7 +679,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01812603",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "cbd4fde498e884d1f2b8cfcbdfe22b0cd88196e649b64e508da432908c541c8b"
   },
   {
     "nct_id": "NCT01812616",
@@ -641,7 +721,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01812616",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "281365f847cbbbdb5fb85ab6c26b128a5c4aa584539448fd10a1087bc8a2fbcf"
   },
   {
     "nct_id": "NCT01975688",
@@ -679,7 +764,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01975688",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a04daac9db7660e3fc97c3507685c7562625ee3d50efe70f61d5cae886e249c0"
   },
   {
     "nct_id": "NCT01983267",
@@ -716,7 +806,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT01983267",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6c6a1b35d9b4351cfe915d93319382de59218a6183e95f8163aa0e0f6e8c28b3"
   },
   {
     "nct_id": "NCT02073474",
@@ -755,7 +850,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02073474",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2dedf9a180787f4dcbe3c24a289f3868b126165dad044dfd15309fc59b75328b"
   },
   {
     "nct_id": "NCT02255292",
@@ -791,7 +891,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02255292",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "eb13ffe361297baa5ed5f9f206d0a8c8082321fed89e30ec661562f9f346f811"
   },
   {
     "nct_id": "NCT02332655",
@@ -827,7 +932,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02332655",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8d49ea1866a94532e673911705aa3d707fe3bf7e1cb3ab3ecb234186d420a035"
   },
   {
     "nct_id": "NCT02359123",
@@ -864,7 +974,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02359123",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "aa426e6e733670c48be3bc22c32b2a39a2f990838df2fdaa9f2db43f5b9e6124"
   },
   {
     "nct_id": "NCT02423239",
@@ -906,7 +1021,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02423239",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "54c1e9d70f44c7d26d0666f0b75402d2a04080fb30e670ca492df0064af08635"
   },
   {
     "nct_id": "NCT02432612",
@@ -946,7 +1066,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02432612",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "78bca8b6c8aaaadec81dd19c40e828c9aac97bbbba6099f1dfd9c5cdbee1a0f8"
   },
   {
     "nct_id": "NCT02544750",
@@ -984,7 +1109,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02544750",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b00c688775865870877a7e5ba287bb90e1179e0b82386a868628877be38bb996"
   },
   {
     "nct_id": "NCT02544763",
@@ -1022,7 +1152,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02544763",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "69d645af40d1b18922d07747c552afe0bce5e0d55bb32cdcc5f9551e27e89351"
   },
   {
     "nct_id": "NCT02675842",
@@ -1063,7 +1198,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02675842",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4831494a1dc1ad6af1dc1d6caa06e4e0a0a055f7213a218b101085b0d3aec1e7"
   },
   {
     "nct_id": "NCT02735941",
@@ -1099,7 +1239,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02735941",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "df74297a0c73644ad844f900e49db40116c0ef4dc9cb66ca3b74c4cc06544117"
   },
   {
     "nct_id": "NCT02802540",
@@ -1143,7 +1288,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT02802540",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8905aaeeeeb8bd8f12dd7fef8e9132a4df862eb69823ad2162cb693b1617500b"
   },
   {
     "nct_id": "NCT03052738",
@@ -1179,7 +1329,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03052738",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e8701b6e18cb49478d1c4145ec36218a87090cbaebbbd966a1eea6fab5e7b1cc"
   },
   {
     "nct_id": "NCT03245658",
@@ -1221,7 +1376,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03245658",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ad17861cea6ccb1371e2d97cbcd236ca33628e9270e2fb304cf4828579b8fd2e"
   },
   {
     "nct_id": "NCT03246113",
@@ -1259,7 +1419,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03246113",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "daa8f9dfb5847eb04159c097818526b0bc1b874a1cc18e71ccc28a726c87d3c6"
   },
   {
     "nct_id": "NCT03339622",
@@ -1297,7 +1462,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03339622",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3d464d55b2d419abab9f4f9a3583ffc1be761eec3ed0319ec0ca823f80d396f6"
   },
   {
     "nct_id": "NCT03360799",
@@ -1333,7 +1503,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03360799",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d7420c09b9afad5eea8fbcdd14b7ae003f05264099177cc2f57e2526b54667eb"
   },
   {
     "nct_id": "NCT03431363",
@@ -1369,7 +1544,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03431363",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3b1f35d50cc5a3407a1e6948d94acd13047c05afd3e330f4a553ab8bb56b2c5b"
   },
   {
     "nct_id": "NCT03522467",
@@ -1406,7 +1586,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03522467",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3ab714c77f448d6d8ee0fb8c3176b6261bee9d9eee6bc09f350a5c80e4b9690c"
   },
   {
     "nct_id": "NCT03529448",
@@ -1445,7 +1630,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03529448",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "734fd1ba7a9254b0c82492d98c87fee025754eddb01be1025d747b0018cefeeb"
   },
   {
     "nct_id": "NCT03564548",
@@ -1483,7 +1673,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03564548",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b3fb5e8b69509f09b09cb0f8097b9e4d583a94303b86f345a34529dd77ce80bc"
   },
   {
     "nct_id": "NCT03607643",
@@ -1533,7 +1728,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03607643",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6127cd74d82cdb6f93ebe53ffaead8bc808c555a5e3fa129c0479007000e6c39"
   },
   {
     "nct_id": "NCT03617692",
@@ -1567,7 +1767,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03617692",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b67d2d4ccbb8c87b982243d9c98097975b1247d9f9195adcb92750afcd7fc212"
   },
   {
     "nct_id": "NCT03635593",
@@ -1605,7 +1810,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03635593",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "fb3bb85551a9adbf617a683aabab320354e7eb3be3980a49f3c3fd43617a8a51"
   },
   {
     "nct_id": "NCT03661892",
@@ -1643,7 +1853,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03661892",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "95a3f8ec95fcccc453fb05c2c050d92e777a000e10542f5db7406de1813dee5f"
   },
   {
     "nct_id": "NCT03763851",
@@ -1683,7 +1898,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03763851",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8dda0866a2f113f0369e84cd96e947ecfdb6505d8c6efa7224fab06db65e3594"
   },
   {
     "nct_id": "NCT03886753",
@@ -1737,7 +1957,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03886753",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c5138a075acfd10613fa52d6562db1fa617524b948f9dfb67bc61d28dba5bbe3"
   },
   {
     "nct_id": "NCT03944447",
@@ -1808,7 +2033,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03944447",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8fceb720bad0851b6f9bbfb53590c20501d2c2ba0b473f4cc12d436dad50c0db"
   },
   {
     "nct_id": "NCT03948074",
@@ -1847,7 +2077,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03948074",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "735ede6339d1c9ca69462551b8f60bbed0b79aff1ccce32dddd8db571f755607"
   },
   {
     "nct_id": "NCT03984214",
@@ -1886,7 +2121,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT03984214",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2019876b9bd5f477261ec3e55b8c315f2bfcec466bd9efbe013b5a5425f5959a"
   },
   {
     "nct_id": "NCT04001010",
@@ -1926,7 +2166,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04001010",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6551d49dc2c6a87c8a7f00d97bc0c1a9d43f93823ee917764b7382ae5790579a"
   },
   {
     "nct_id": "NCT04042545",
@@ -1966,7 +2211,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04042545",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "36a1ad96d6e03e3a5c41fad348a9fe613074b75b7f609cfc836b0bb4940e1614"
   },
   {
     "nct_id": "NCT04106336",
@@ -2002,7 +2252,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04106336",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3b8cac37119fe7f61e4fc685f3b46b36ddc798506bc21bcc4bf0a83dfafecd26"
   },
   {
     "nct_id": "NCT04155008",
@@ -2046,7 +2301,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04155008",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4fbf10ec1eb5bbb4a3e4601754ca61128867a18e01ea11b19e8be390909a6efb"
   },
   {
     "nct_id": "NCT04398446",
@@ -2093,7 +2353,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04398446",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "21081c59a7f224d2d517447d59925f64aea2b560a321d993de4d3ab07a63e66a"
   },
   {
     "nct_id": "NCT04428203",
@@ -2133,7 +2398,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04428203",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "faff55d06b5531ebd55966c3f401d765ddc31dd1aa8c25f089d1e91bb19b31cb"
   },
   {
     "nct_id": "NCT04447846",
@@ -2169,7 +2439,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04447846",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1c3b4743a45775e39ca6fec52c87b2b79e123ea3058eac12ba3de1fcd29432cd"
   },
   {
     "nct_id": "NCT04482244",
@@ -2208,7 +2483,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04482244",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f2b8542e6d8de1e82ceb90f2cda4987eb540a6e79fcdb100d988e5284868523e"
   },
   {
     "nct_id": "NCT04485104",
@@ -2250,7 +2530,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04485104",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7f67a7ede125a45092a128a6bb78912b2677d5a0eb4b2edda1c8b8287114af33"
   },
   {
     "nct_id": "NCT04567394",
@@ -2289,7 +2574,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04567394",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b076998c4691e9188d36bb6508d8e1b711851cba19a97acd5ed786a86d85bec1"
   },
   {
     "nct_id": "NCT04585841",
@@ -2331,7 +2621,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04585841",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "681b57d18e5f9958f2c903adac6a11c8c4f6c2a013af746a3f8505384d8da7b7"
   },
   {
     "nct_id": "NCT04754399",
@@ -2368,7 +2663,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04754399",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "283ca31ca97e7da9df93f2b4ad111864ef5008e0e2dbb49b5656617e07052050"
   },
   {
     "nct_id": "NCT04808531",
@@ -2408,7 +2708,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04808531",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "06cbc00b73d87723cf5319a1b5bfee39dc818bb2e5042bd9facb464f8f75d9e9"
   },
   {
     "nct_id": "NCT04827992",
@@ -2448,7 +2753,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04827992",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "42c50fac7c8eecee32776f12fa61d9d95d91c091575befc652d21cd5aefeea2e"
   },
   {
     "nct_id": "NCT04875286",
@@ -2487,7 +2797,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04875286",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4662281c0909b6256fce77aff560a353b20611c71662522115d340bbe396214e"
   },
   {
     "nct_id": "NCT04923230",
@@ -2525,7 +2840,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04923230",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2f68a71b91b5b624cd2b1b5582082bfa54df299331c78b9b28aa59427b9d8b90"
   },
   {
     "nct_id": "NCT04964739",
@@ -2567,7 +2887,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04964739",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "080a5806afb8cf292b2cc8592b6f7cbaf8e2599feb20043e25c98cc3f1c00afa"
   },
   {
     "nct_id": "NCT04988490",
@@ -2606,7 +2931,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT04988490",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "23882919791c93dedfc5d9739e938a89d79fa0f5fa76caf8ee1fb305355864dd"
   },
   {
     "nct_id": "NCT05016349",
@@ -2649,7 +2979,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05016349",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a6fdac5fd49a9cc48d8f836f00264be5ace3efd491011eb9104a9ccc35fc5167"
   },
   {
     "nct_id": "NCT05044819",
@@ -2687,7 +3022,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05044819",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "54078e6d40d4d0e5a93ed3f5f4d679274a14fbf2ba7fc38692b2e282700b584d"
   },
   {
     "nct_id": "NCT05064319",
@@ -2731,7 +3071,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05064319",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5627f5d06a50f3668f2d4ea9709efc84858a2a9dda759231873b50d9b64ca166"
   },
   {
     "nct_id": "NCT05119244",
@@ -2767,7 +3112,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05119244",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "76c62f1cd575dee9c704b149ac381ee33d0d8e5faae2f321b306ee54d9db2cf3"
   },
   {
     "nct_id": "NCT05132842",
@@ -2804,7 +3154,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05132842",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "10565a09efa314be6f1e01ce5b09ab4bfb2cad046a9479f80e2dc01d7a99b3fe"
   },
   {
     "nct_id": "NCT05210660",
@@ -2840,7 +3195,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05210660",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0db41b986e824475908c2625faaf6c70d79b1435f6f818a0f87e16e81af87526"
   },
   {
     "nct_id": "NCT05272865",
@@ -2883,7 +3243,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05272865",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a5ceafd8abbe512161d39ad2141a8840c91f8e66de4a0aaa88fca85a859d18f8"
   },
   {
     "nct_id": "NCT05388058",
@@ -2923,7 +3288,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05388058",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c8c681c714ad4d218fd9acb83ff0f478315642dd368a0aeedd5d69f39d1b2f21"
   },
   {
     "nct_id": "NCT05407298",
@@ -2959,7 +3329,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05407298",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f3e73705718266966604ec8f3705ce7c5c0b1892ee5c89fe4a41c47b1dc4f657"
   },
   {
     "nct_id": "NCT05485831",
@@ -2997,7 +3372,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05485831",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1e4b958e69980e891bd208f536d72e5b687ba466ecd44c20aae7633ba890fdff"
   },
   {
     "nct_id": "NCT05520294",
@@ -3034,7 +3414,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05520294",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5866c496464e052cebd35e8809eff44dbc7e99bcc859706ff270d5264677e5d6"
   },
   {
     "nct_id": "NCT05629702",
@@ -3075,7 +3460,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05629702",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "115f9b48cb12d7bf5e449b732a00673486331141d9a84f756fb594b64afaf763"
   },
   {
     "nct_id": "NCT05663346",
@@ -3116,7 +3506,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05663346",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d9510a00940e3eeb7b90eb9b8fb69be86155c46e9d75316db84945da06a1819d"
   },
   {
     "nct_id": "NCT05672342",
@@ -3157,7 +3552,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05672342",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8a89c8f1091d2ce345af142b7035f0a60f5e8188bb1eddd7fb806dfd30f21576"
   },
   {
     "nct_id": "NCT05753007",
@@ -3195,7 +3595,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05753007",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c2d211a7d48ec89524d3fe8379a7c6b566f4b29c35a9779f1fe19f6db7073b3a"
   },
   {
     "nct_id": "NCT05754840",
@@ -3234,7 +3639,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05754840",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2132bb1f6a7a9f4981ed772b7b6ae3734a6c953f1ea594729d6e19d38550de62"
   },
   {
     "nct_id": "NCT05836857",
@@ -3271,7 +3681,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05836857",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b651cd7d8f22f1b455b06a2dfff68807acde076611c6db4d2cdf01043a3da412"
   },
   {
     "nct_id": "NCT05863910",
@@ -3309,7 +3724,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05863910",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "88e72d6b38befb6b74f5c4d844fafa4e5deafa8016251554c2a582d849a42396"
   },
   {
     "nct_id": "NCT05864846",
@@ -3349,7 +3769,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05864846",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6986fa5d09846843cf723f02d5a589dbeea4fc59dcb98d4059408ea42c5ab9b7"
   },
   {
     "nct_id": "NCT05935891",
@@ -3387,7 +3812,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05935891",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "84a8cf9a6ea019a70cc29f6e61ccc15eb55b72609646b13c3259020320a5bb63"
   },
   {
     "nct_id": "NCT05969314",
@@ -3424,7 +3854,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT05969314",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5406c7d9a530d89361a3ba5e173d43b7d81a6d9154501e03d3664b7aad51d211"
   },
   {
     "nct_id": "NCT06037681",
@@ -3460,7 +3895,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06037681",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "fb24515de05288db4c6c54278ec1fbdf172b464094e8fd21ffa84d137f5a5fbc"
   },
   {
     "nct_id": "NCT06097533",
@@ -3499,7 +3939,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06097533",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f4de5218b55d03b4dbd92106d20d0f1acfbea6e55e492b37f9f7cb4e7296f5be"
   },
   {
     "nct_id": "NCT06148038",
@@ -3537,7 +3982,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06148038",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "62cfa2decb135504d6527a150fca525b0ed78ae9a4432b0a9c46680463dfa9fb"
   },
   {
     "nct_id": "NCT06206941",
@@ -3575,7 +4025,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06206941",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8fbcd094c0ddb961197a556e5fe100c09bd962ace943e4d41dbeeda6afbcd7e2"
   },
   {
     "nct_id": "NCT06225232",
@@ -3613,7 +4068,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06225232",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1af9f956d0524423ed725ad79cd037a09f81e07a2bbcf82a64b4e0b4a708e028"
   },
   {
     "nct_id": "NCT06266611",
@@ -3658,7 +4118,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06266611",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ae3d918563fb4d40a65e854d516b1e1839d8365f784f62d9ac3059ad003019d4"
   },
   {
     "nct_id": "NCT06418204",
@@ -3698,7 +4163,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06418204",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ee0d844007702356ba96152e16a921ab5208e636ca1033636c071b5977d03183"
   },
   {
     "nct_id": "NCT06518434",
@@ -3735,7 +4205,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06518434",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4cf56d36f4825ec798ab2682362119a6b2d1d7c9992c733169394dec0eac3132"
   },
   {
     "nct_id": "NCT06533657",
@@ -3775,7 +4250,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06533657",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3edfde6729b8f116acab8f09fa8bc0f465912b5ebc92a0bd199d124b6cbddee4"
   },
   {
     "nct_id": "NCT06538389",
@@ -3821,7 +4301,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06538389",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "dea3caf72f8068a04c3dc387cc9be2fca9ac86f51b34e7ba1be6675f985e74a1"
   },
   {
     "nct_id": "NCT06601218",
@@ -3861,7 +4346,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06601218",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4b5893745dab27f3e41b55cade8c790bc609494f3c4efa6b2c0c1fd674e0beaa"
   },
   {
     "nct_id": "NCT06605430",
@@ -3899,7 +4389,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06605430",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "98808409b02fc742479d2968f623790252adf7d839c147019d18bfa7864d0cc0"
   },
   {
     "nct_id": "NCT06607835",
@@ -3940,7 +4435,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06607835",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2d2675ed0c174d3b9faf2a48fee6cdd508cf099b7143515cdf4adb16e141463d"
   },
   {
     "nct_id": "NCT06731894",
@@ -3982,7 +4482,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06731894",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "bc176dca5b5d3b5a46111f120af150a3daa67cfe6c7a9607cac945569e2a9fb9"
   },
   {
     "nct_id": "NCT06787118",
@@ -4023,7 +4528,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT06787118",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3bef8202a577bbd520484762e83bd828392ac6a2c3986b472573e0d5b90e3f9c"
   },
   {
     "nct_id": "NCT07089225",
@@ -4057,7 +4567,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07089225",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "38f00074ac764c5380764317bb689310e971f2813e5786c1bf8da9e98298c086"
   },
   {
     "nct_id": "NCT07107607",
@@ -4092,7 +4607,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07107607",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "07a235cc79c382f552aa43b8d5ee48281e9298deae2838d6ae8f52e09ead0555"
   },
   {
     "nct_id": "NCT07167446",
@@ -4132,7 +4652,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07167446",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "750d401f782dab3ca7ba70dc985234c7cfda8f5bab78262ceda7ac89db4a6115"
   },
   {
     "nct_id": "NCT07225738",
@@ -4170,7 +4695,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07225738",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "120c63e8b2978210176cbad4f31a69d8b254d434af3899b6bd0dc16076f44811"
   },
   {
     "nct_id": "NCT07227324",
@@ -4205,7 +4735,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07227324",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "251a7f18caceddedf0c5d8ca84ac2c195c995a0e3aac0e6ec232ea2e6cd60b59"
   },
   {
     "nct_id": "NCT07403266",
@@ -4242,7 +4777,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07403266",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e0a2caa066e940cb7e6353bb62b36a19c6f737f3c6b08f34a608cbea59e6e5c9"
   },
   {
     "nct_id": "NCT07459920",
@@ -4279,7 +4819,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07459920",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a969e006103dac0df089e7f8352e5e7b9fe211a7abb66305900a64cd76745e02"
   },
   {
     "nct_id": "NCT07516301",
@@ -4322,7 +4867,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07516301",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c808aeb6e5201ddf785f316d5b0044ca9fd59dc87ef79b53b66fe1ffdbddc20f"
   },
   {
     "nct_id": "NCT07549256",
@@ -4359,7 +4909,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07549256",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "24c86274d131912f9060636c6aadfc4d216ee390b723451a02a1768afa53fa20"
   },
   {
     "nct_id": "NCT07565974",
@@ -4399,7 +4954,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07565974",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "faf4e5ad94186959f4ec53d6a70914b0a19bbdb2938a5274492638cf11127edf"
   },
   {
     "nct_id": "NCT07577999",
@@ -4435,7 +4995,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07577999",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5bba6eaaa0e47340ad2ca43c24e37c9276032dff7da01dd72a9a3cd6bf0994bc"
   },
   {
     "nct_id": "NCT07594496",
@@ -4473,7 +5038,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07594496",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "08883858ed8e8d5b0f140847968ccbc5f1b2b610d0eef9b893b05005ccfe936a"
   },
   {
     "nct_id": "NCT07658677",
@@ -4517,7 +5087,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07658677",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d2d9b342edf25a8c74a3d261c749ba86c67152008b829973a9882a3566615c4e"
   },
   {
     "nct_id": "NCT07661459",
@@ -4556,7 +5131,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07661459",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "21787c9fe4d1483ea7a462128a287a683bce0ab51e21c79d6280e5223b48bdd6"
   },
   {
     "nct_id": "NCT07671248",
@@ -4594,7 +5174,12 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07671248",
+    "evidence_tier": "clinical",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "986aadf267e5982a5f81301c602a9cfbfb8630e87d087a6f4cce101891a63f4e"
   },
   {
     "nct_id": "NCT07909811",
@@ -4630,6 +5215,11 @@
       "retrieved_utc": "2026-12-04T07:44:59Z",
       "license_lane": "permissive_core",
       "upstream_license": "Public_Domain_US_Gov"
-    }
+    },
+    "source_id": "NCT07909811",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b1105a97fab898e9f3b0cbc41c575227f54e54fc13ff01369dda3cb21ea9cd64"
   }
 ]

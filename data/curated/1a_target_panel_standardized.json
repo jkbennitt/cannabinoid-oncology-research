@@ -29,7 +29,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000118432|P21554",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1c8ebc4592caac52a5093cd28361834898b621dcae8cc94c7fe31d4b071430a5"
     },
     {
       "symbol": "CNR2",
@@ -56,7 +61,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000188822|P34972",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "54faeaf73c5f20c3b0200d6390bd580dadd9d741a64a70d4184e7f214292eca7"
     },
     {
       "symbol": "GPR55",
@@ -83,7 +93,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000135898|Q9Y2T6",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2fec17e0c30495411cb9b017e3c04cf40bdd252f8542d8232a2a1ea75266695e"
     },
     {
       "symbol": "GPR18",
@@ -110,7 +125,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000125245|Q14330",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2a3d59d18daa892221e035a714f7b2c7f115daac1de024755d958d216c865fcf"
     },
     {
       "symbol": "GPR119",
@@ -137,7 +157,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000147262|Q8TDV5",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1d643105e09845a1015037ab38d392192226e83cb6cbe8807b635de561948225"
     },
     {
       "symbol": "TRPV1",
@@ -164,7 +189,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000196689|Q8NER1",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c097c321ba7b786e0037ba23761b53b5acfb7d85b2523708383c36083b48bcc9"
     },
     {
       "symbol": "TRPV2",
@@ -191,7 +221,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000187688|Q9Y5S1",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f911cd8ac19fbc2f7cc72e8f0ae4ed4b0c130c048c4c53f67d2945cb9d608687"
     },
     {
       "symbol": "TRPA1",
@@ -218,7 +253,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000104321|O75762",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f0c45ae58bbab332bceec0d252f61a40655d687c9f8693685feb100fe15d6c6d"
     },
     {
       "symbol": "TRPM8",
@@ -245,7 +285,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000144481|Q7Z2W7",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b30304501f8b6a9d404f3c1c4a00c1288d2212ede61722bc8999918f42d66eb2"
     },
     {
       "symbol": "PPARG",
@@ -272,7 +317,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000132170|P37231",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ef8b6da4a77c583428ce5ac0685268d05a5448fe1285f10a2fb5f17bd47fdcf4"
     },
     {
       "symbol": "FAAH",
@@ -299,7 +349,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000117480|O00519",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "eaced4cf07cf4d3adc2af0564e85599258d572aa51b9f9e7354757c493596639"
     },
     {
       "symbol": "MGLL",
@@ -326,7 +381,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000074416|Q99685",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "94d4eda4d7a8f45c5269c51ef6c882fa080ac95ecf810401e39b06897a129f01"
     },
     {
       "symbol": "ABCB1",
@@ -353,7 +413,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000085563|P08183",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fd9a1c08cacf915336d1c94a40e202829810cbb0d60f9a21c7f3d235560c8c5b"
     },
     {
       "symbol": "ABCG2",
@@ -380,7 +445,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000118777|Q9UNQ0",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "475f6d287e5165f713708c9c8afe1090a8379d0efdbc0180ef28e7551b1a9be5"
     },
     {
       "symbol": "CYP2C9",
@@ -407,7 +477,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000138109|P11712",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "405d1b7104cc05865c73fbfb47b97079510248c133a85b1fe91106f5a8cdf303"
     },
     {
       "symbol": "CYP2C19",
@@ -434,7 +509,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000165841|P33261",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0004e946d814ebac043286ff32829adbf9d0d2741e7ced5b850c8bdac758fff4"
     },
     {
       "symbol": "CYP3A4",
@@ -461,7 +541,12 @@
         "retrieved_utc": "2026-12-04T07:44:09Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0/CC-BY-4.0"
-      }
+      },
+      "source_id": "ENSG00000160868|P08684",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "103c0f04ea62a1143415cd2108dc53103a59dfad5cb5ab6dfea644584ac281da"
     }
   ]
 }

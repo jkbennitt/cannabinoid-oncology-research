@@ -10,7 +10,12 @@
       "found_entities": 4,
       "total_entities": 32,
       "p_value": 3.957275419497197e-05,
-      "fdr": 0.0036802661401323933
+      "fdr": 0.0036802661401323933,
+      "source_id": "R-HSA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "cceeaf37b33b506e205e875fe20b20645ac74be07c4a2ffbe01a510030913401"
     },
     {
       "stId": "R-BTA-3295583",
@@ -19,7 +24,12 @@
       "found_entities": 4,
       "total_entities": 29,
       "p_value": 0.0001317136594142232,
-      "fdr": 0.004741691738912035
+      "fdr": 0.004741691738912035,
+      "source_id": "R-BTA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ea0f8bf30b3616bdaa9b12b7907c1d8ab488e9f94d75477daa875e53262a9766"
     },
     {
       "stId": "R-SSC-3295583",
@@ -28,7 +38,12 @@
       "found_entities": 4,
       "total_entities": 31,
       "p_value": 0.00019565623753825534,
-      "fdr": 0.005282718413532894
+      "fdr": 0.005282718413532894,
+      "source_id": "R-SSC-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d5f198de6546a35729bee637820933f7ebeafd962332157c7bb17de51148229a"
     },
     {
       "stId": "R-CFA-3295583",
@@ -37,7 +52,12 @@
       "found_entities": 4,
       "total_entities": 30,
       "p_value": 0.00019677339840007413,
-      "fdr": 0.00806770933440304
+      "fdr": 0.00806770933440304,
+      "source_id": "R-CFA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f24feccd57c89e9322a7d81a21dbdc8cb21d8e63a41af1efe6d7096bbcc86a2f"
     },
     {
       "stId": "R-GGA-3295583",
@@ -46,7 +66,12 @@
       "found_entities": 4,
       "total_entities": 27,
       "p_value": 0.00020812344463316812,
-      "fdr": 0.007076197117527716
+      "fdr": 0.007076197117527716,
+      "source_id": "R-GGA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1d95ddc0322a55865e92ebc4cdc1d5c5cac049c76ceaed54b833c90b7704ec41"
     },
     {
       "stId": "R-HSA-2161517",
@@ -55,7 +80,12 @@
       "found_entities": 2,
       "total_entities": 9,
       "p_value": 0.0012921772881665516,
-      "fdr": 0.02383956461932013
+      "fdr": 0.02383956461932013,
+      "source_id": "R-HSA-2161517",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "17267c1b5e6000001b90c5b70ca06b7cb48aa2b0f12af8a3c6a5317a1a10538a"
     },
     {
       "stId": "R-HSA-9841922",
@@ -64,7 +94,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0013288990524126243,
-      "fdr": 0.02383956461932013
+      "fdr": 0.02383956461932013,
+      "source_id": "R-HSA-9841922",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a792e5fbe9c75d226e3cc26d4f5c0c91c1d69e04dcda7573e21cb224e8ebfa54"
     },
     {
       "stId": "R-HSA-9851695",
@@ -73,7 +108,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0013288990524126243,
-      "fdr": 0.02383956461932013
+      "fdr": 0.02383956461932013,
+      "source_id": "R-HSA-9851695",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fe120ffb6c87b5c4c1a72973bd02e326161768edf444b6b9f8fa87f537a3260a"
     },
     {
       "stId": "R-HSA-9818564",
@@ -82,7 +122,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0013288990524126243,
-      "fdr": 0.02383956461932013
+      "fdr": 0.02383956461932013,
+      "source_id": "R-HSA-9818564",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1bb595b0f5cf9f4e1d4fb69b26252b83ccdd006a591d8358851c9688b1095b3b"
     },
     {
       "stId": "R-HSA-9022707",
@@ -91,7 +136,12 @@
       "found_entities": 2,
       "total_entities": 10,
       "p_value": 0.0015893043079546754,
-      "fdr": 0.02383956461932013
+      "fdr": 0.02383956461932013,
+      "source_id": "R-HSA-9022707",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4b0e51b632bafb3da229c9ca8b67894758cd9331f0c1d7d84c2cfd59097aced7"
     },
     {
       "stId": "R-XTR-3295583",
@@ -100,7 +150,12 @@
       "found_entities": 3,
       "total_entities": 19,
       "p_value": 0.001975155354897895,
-      "fdr": 0.04345341780775369
+      "fdr": 0.04345341780775369,
+      "source_id": "R-XTR-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a2ce93051bf07e6bd6e8a1f732da69392a300c6520dff08aec36ddf93ffc06b1"
     },
     {
       "stId": "R-HSA-9818032",
@@ -109,7 +164,12 @@
       "found_entities": 2,
       "total_entities": 12,
       "p_value": 0.002271494106745986,
-      "fdr": 0.026537113374245358
+      "fdr": 0.026537113374245358,
+      "source_id": "R-HSA-9818032",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "41388cf423591030852b4aeeec61036ae30ab9da479011d122a71585d11b23e2"
     },
     {
       "stId": "R-HSA-9843743",
@@ -118,7 +178,12 @@
       "found_entities": 3,
       "total_entities": 47,
       "p_value": 0.002653711337424536,
-      "fdr": 0.026537113374245358
+      "fdr": 0.026537113374245358,
+      "source_id": "R-HSA-9843743",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "586ba93d52512ab77abd4cae40f432dd1760e5e0eee397e4b84534189e032765"
     },
     {
       "stId": "R-HSA-9844594",
@@ -127,7 +192,12 @@
       "found_entities": 3,
       "total_entities": 47,
       "p_value": 0.002653711337424536,
-      "fdr": 0.026537113374245358
+      "fdr": 0.026537113374245358,
+      "source_id": "R-HSA-9844594",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2a8bc637d4534003835bee13956377cfe574e176cca5a7914eda2c4c5497d186"
     },
     {
       "stId": "R-HSA-9917777",
@@ -136,7 +206,12 @@
       "found_entities": 5,
       "total_entities": 171,
       "p_value": 0.0032430073342086807,
-      "fdr": 0.029187066007878126
+      "fdr": 0.029187066007878126,
+      "source_id": "R-HSA-9917777",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a6e0497b884039d1e6a3b2a72a140da8500403501e820f3b03398240519e9062"
     },
     {
       "stId": "R-HSA-2672351",
@@ -145,7 +220,12 @@
       "found_entities": 4,
       "total_entities": 120,
       "p_value": 0.005324499087713486,
-      "fdr": 0.04035647218987992
+      "fdr": 0.04035647218987992,
+      "source_id": "R-HSA-2672351",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b1fbf595b9abe44f1cd3389a2ecfd5ba64d70951225267652a648e4ea2bc2fff"
     },
     {
       "stId": "R-HSA-9754706",
@@ -154,7 +234,12 @@
       "found_entities": 2,
       "total_entities": 20,
       "p_value": 0.006123582836956132,
-      "fdr": 0.04035647218987992
+      "fdr": 0.04035647218987992,
+      "source_id": "R-HSA-9754706",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6b7d52d5d84cb123cbe2b6e57c5cccf428ea1bbb82053fc6dc73d5ee2fb00c75"
     },
     {
       "stId": "R-HSA-2142816",
@@ -163,7 +248,12 @@
       "found_entities": 2,
       "total_entities": 20,
       "p_value": 0.006123582836956132,
-      "fdr": 0.04035647218987992
+      "fdr": 0.04035647218987992,
+      "source_id": "R-HSA-2142816",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "514aa72f2564af1cdfe2348b25624ec8ee1016bc03665d59ddb5f337e680e7c3"
     },
     {
       "stId": "R-HSA-9027307",
@@ -172,7 +262,12 @@
       "found_entities": 2,
       "total_entities": 21,
       "p_value": 0.00672607869831332,
-      "fdr": 0.04035647218987992
+      "fdr": 0.04035647218987992,
+      "source_id": "R-HSA-9027307",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d8495d168cf1eb48e4622b49c9a65f5810acb94832bb3ebedbbe8d6cdec985ce"
     },
     {
       "stId": "R-HSA-2142670",
@@ -181,7 +276,12 @@
       "found_entities": 2,
       "total_entities": 23,
       "p_value": 0.00800823223944691,
-      "fdr": 0.04301774837939254
+      "fdr": 0.04301774837939254,
+      "source_id": "R-HSA-2142670",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e20360128fd1eefe1602a7eb109702ed77f329354b09add85e562f340fab2add"
     },
     {
       "stId": "R-HSA-211981",
@@ -190,7 +290,12 @@
       "found_entities": 3,
       "total_entities": 72,
       "p_value": 0.008603549675878508,
-      "fdr": 0.04301774837939254
+      "fdr": 0.04301774837939254,
+      "source_id": "R-HSA-211981",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "508f197b2c7e320600c7868e7135981852950ce7a48d20a2871a3b7b0b8b0803"
     },
     {
       "stId": "R-HSA-9843745",
@@ -199,7 +304,12 @@
       "found_entities": 4,
       "total_entities": 147,
       "p_value": 0.010665343208300926,
-      "fdr": 0.048574036706625634
+      "fdr": 0.048574036706625634,
+      "source_id": "R-HSA-9843745",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8a852dda25ffa02129d0a954270c65b7993dddd49fe661f0fc54544b52d6d355"
     },
     {
       "stId": "R-HSA-9749641",
@@ -208,7 +318,12 @@
       "found_entities": 3,
       "total_entities": 79,
       "p_value": 0.01104196831927351,
-      "fdr": 0.048574036706625634
+      "fdr": 0.048574036706625634,
+      "source_id": "R-HSA-9749641",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "498c320ae369c857cdfd17f360684c06a6fbce087d0ce4627dc27183135aec83"
     },
     {
       "stId": "R-HSA-9748784",
@@ -217,7 +332,12 @@
       "found_entities": 5,
       "total_entities": 236,
       "p_value": 0.012143509176656408,
-      "fdr": 0.048574036706625634
+      "fdr": 0.048574036706625634,
+      "source_id": "R-HSA-9748784",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5279ddd5e031a5c67e55b9d8874ad1d4503371293d3d8c5abd8491790686485f"
     },
     {
       "stId": "R-HSA-9018682",
@@ -226,7 +346,12 @@
       "found_entities": 2,
       "total_entities": 29,
       "p_value": 0.012449932676753428,
-      "fdr": 0.04979973070701371
+      "fdr": 0.04979973070701371,
+      "source_id": "R-HSA-9018682",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "443cd1f1a778d91575da8eba4fe71767371c3c23bc8784aa8317f92063a0ee9e"
     }
   ],
   "reactome_therapeutic12_fdr05": [
@@ -237,7 +362,12 @@
       "found_entities": 4,
       "total_entities": 32,
       "p_value": 2.9203198279592613e-05,
-      "fdr": 0.0017229886984959641
+      "fdr": 0.0017229886984959641,
+      "source_id": "R-HSA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "cceeaf37b33b506e205e875fe20b20645ac74be07c4a2ffbe01a510030913401"
     },
     {
       "stId": "R-BTA-3295583",
@@ -246,7 +376,12 @@
       "found_entities": 4,
       "total_entities": 29,
       "p_value": 9.75899962060156e-05,
-      "fdr": 0.003513239863416562
+      "fdr": 0.003513239863416562,
+      "source_id": "R-BTA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ea0f8bf30b3616bdaa9b12b7907c1d8ab488e9f94d75477daa875e53262a9766"
     },
     {
       "stId": "R-SSC-3295583",
@@ -255,7 +390,12 @@
       "found_entities": 4,
       "total_entities": 31,
       "p_value": 0.00014520326904587932,
-      "fdr": 0.003920488264238742
+      "fdr": 0.003920488264238742,
+      "source_id": "R-SSC-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d5f198de6546a35729bee637820933f7ebeafd962332157c7bb17de51148229a"
     },
     {
       "stId": "R-CFA-3295583",
@@ -264,7 +404,12 @@
       "found_entities": 4,
       "total_entities": 30,
       "p_value": 0.00014603597078788333,
-      "fdr": 0.0059874748023032165
+      "fdr": 0.0059874748023032165,
+      "source_id": "R-CFA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f24feccd57c89e9322a7d81a21dbdc8cb21d8e63a41af1efe6d7096bbcc86a2f"
     },
     {
       "stId": "R-GGA-3295583",
@@ -273,7 +418,12 @@
       "found_entities": 4,
       "total_entities": 27,
       "p_value": 0.0001544974590893533,
-      "fdr": 0.005252913609038012
+      "fdr": 0.005252913609038012,
+      "source_id": "R-GGA-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1d95ddc0322a55865e92ebc4cdc1d5c5cac049c76ceaed54b833c90b7704ec41"
     },
     {
       "stId": "R-HSA-9841922",
@@ -282,7 +432,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0009395390136027748,
-      "fdr": 0.013153546190438847
+      "fdr": 0.013153546190438847,
+      "source_id": "R-HSA-9841922",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a792e5fbe9c75d226e3cc26d4f5c0c91c1d69e04dcda7573e21cb224e8ebfa54"
     },
     {
       "stId": "R-HSA-9851695",
@@ -291,7 +446,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0009395390136027748,
-      "fdr": 0.013153546190438847
+      "fdr": 0.013153546190438847,
+      "source_id": "R-HSA-9851695",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fe120ffb6c87b5c4c1a72973bd02e326161768edf444b6b9f8fa87f537a3260a"
     },
     {
       "stId": "R-HSA-9818564",
@@ -300,7 +460,12 @@
       "found_entities": 5,
       "total_entities": 139,
       "p_value": 0.0009395390136027748,
-      "fdr": 0.013153546190438847
+      "fdr": 0.013153546190438847,
+      "source_id": "R-HSA-9818564",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1bb595b0f5cf9f4e1d4fb69b26252b83ccdd006a591d8358851c9688b1095b3b"
     },
     {
       "stId": "R-HSA-9022707",
@@ -309,7 +474,12 @@
       "found_entities": 2,
       "total_entities": 10,
       "p_value": 0.0013641240651871556,
-      "fdr": 0.015005364717058711
+      "fdr": 0.015005364717058711,
+      "source_id": "R-HSA-9022707",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4b0e51b632bafb3da229c9ca8b67894758cd9331f0c1d7d84c2cfd59097aced7"
     },
     {
       "stId": "R-XTR-3295583",
@@ -318,7 +488,12 @@
       "found_entities": 3,
       "total_entities": 19,
       "p_value": 0.0015830883453528122,
-      "fdr": 0.03482794359776187
+      "fdr": 0.03482794359776187,
+      "source_id": "R-XTR-3295583",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a2ce93051bf07e6bd6e8a1f732da69392a300c6520dff08aec36ddf93ffc06b1"
     },
     {
       "stId": "R-HSA-9843743",
@@ -327,7 +502,12 @@
       "found_entities": 3,
       "total_entities": 47,
       "p_value": 0.0021300926224362415,
-      "fdr": 0.016228274237718332
+      "fdr": 0.016228274237718332,
+      "source_id": "R-HSA-9843743",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "586ba93d52512ab77abd4cae40f432dd1760e5e0eee397e4b84534189e032765"
     },
     {
       "stId": "R-HSA-9844594",
@@ -336,7 +516,12 @@
       "found_entities": 3,
       "total_entities": 47,
       "p_value": 0.0021300926224362415,
-      "fdr": 0.016228274237718332
+      "fdr": 0.016228274237718332,
+      "source_id": "R-HSA-9844594",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2a8bc637d4534003835bee13956377cfe574e176cca5a7914eda2c4c5497d186"
     },
     {
       "stId": "R-HSA-9917777",
@@ -345,7 +530,12 @@
       "found_entities": 5,
       "total_entities": 171,
       "p_value": 0.002318324891102619,
-      "fdr": 0.016228274237718332
+      "fdr": 0.016228274237718332,
+      "source_id": "R-HSA-9917777",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a6e0497b884039d1e6a3b2a72a140da8500403501e820f3b03398240519e9062"
     },
     {
       "stId": "R-HSA-2672351",
@@ -354,7 +544,12 @@
       "found_entities": 4,
       "total_entities": 120,
       "p_value": 0.004047019325023382,
-      "fdr": 0.024282115950140293
+      "fdr": 0.024282115950140293,
+      "source_id": "R-HSA-2672351",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b1fbf595b9abe44f1cd3389a2ecfd5ba64d70951225267652a648e4ea2bc2fff"
     },
     {
       "stId": "R-HSA-9843745",
@@ -363,7 +558,12 @@
       "found_entities": 4,
       "total_entities": 147,
       "p_value": 0.008178642744273268,
-      "fdr": 0.04089321372136634
+      "fdr": 0.04089321372136634,
+      "source_id": "R-HSA-9843745",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8a852dda25ffa02129d0a954270c65b7993dddd49fe661f0fc54544b52d6d355"
     }
   ],
   "string_mapped_proteins": [
@@ -2612,7 +2812,12 @@
           "eco_id": "EXP",
           "go_name": "membrane raft"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P21554",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9e7630f61f35bfa735e45fc42012fc64fe93add70a89eddc25bcf02c68a87918"
     },
     {
       "symbol": "CNR2",
@@ -2667,7 +2872,12 @@
           "eco_id": "IDA",
           "go_name": "endoplasmic reticulum"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P34972",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "62112b024894ed3bd46707e3dea1ca7def2eb93d39a55df14c0385ec508c0988"
     },
     {
       "symbol": "GPR55",
@@ -2754,7 +2964,12 @@
           "eco_id": "IDA",
           "go_name": "plasma membrane"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q9Y2T6",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "46b79cac1ddac665e506e223e36488f214e923c5357954a818855afa86f09a48"
     },
     {
       "symbol": "GPR18",
@@ -2777,7 +2992,12 @@
           "eco_id": "IPI",
           "go_name": "protein binding"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q14330",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "67168a3b4d2a15d0f387759f3b6b57cf354c280466af6cdc6a40c466a38dad54"
     },
     {
       "symbol": "GPR119",
@@ -2800,7 +3020,12 @@
           "eco_id": "IDA",
           "go_name": "signaling receptor complex"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q8TDV5",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "17dc11fde1837bce43e65ebc27ab3161465177a032eeab2b052c81c7bf9543b1"
     },
     {
       "symbol": "TRPV1",
@@ -2887,7 +3112,12 @@
           "eco_id": "IDA",
           "go_name": "membrane"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q8NER1",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e6a583cc3c27f2d782ee6f7ecf374bf15260155a6e9f21363410b1f470bc89ab"
     },
     {
       "symbol": "TRPV2",
@@ -2926,7 +3156,12 @@
           "eco_id": "IDA",
           "go_name": "plasma membrane"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q9Y5S1",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a039cd84510571c4c23fe99fb7c0094e083c49708c40ca0faf74b4abd2a1a477"
     },
     {
       "symbol": "TRPA1",
@@ -3013,7 +3248,12 @@
           "eco_id": "IMP",
           "go_name": "plasma membrane"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:O75762",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "840710ed81d810b5a09b6d4f0e01334692ced66bbea30223438be0e5657809c1"
     },
     {
       "symbol": "TRPM8",
@@ -3044,7 +3284,12 @@
           "eco_id": "EXP",
           "go_name": "plasma membrane"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q7Z2W7",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "db7ff4e8ed4cb382e9e78551008f4fd907172fb1f3c0a4212aa43765515d3b8c"
     },
     {
       "symbol": "PPARG",
@@ -3211,7 +3456,12 @@
           "eco_id": "IPI",
           "go_name": "protein binding"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P37231",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "38eca5ed760b670e4646a84cde2d0df792238f27c55f00433b89d890e5b28769"
     },
     {
       "symbol": "FAAH",
@@ -3242,7 +3492,12 @@
           "eco_id": "IDA",
           "go_name": "fatty acid catabolic process"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:O00519",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "425fe182e21aa9fc7c975af75cceac94519d0b774a153752b2a24fe190d2e87b"
     },
     {
       "symbol": "MGLL",
@@ -3281,7 +3536,12 @@
           "eco_id": "IDA",
           "go_name": "acylglycerol catabolic process"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q99685",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7a2976b2b63d3888b5d3f8a973f802f86afcccb0d7b3943073ef4b1d2ff4b0d2"
     },
     {
       "symbol": "ABCB1",
@@ -3488,7 +3748,12 @@
           "eco_id": "IDA",
           "go_name": "cytoplasm"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P08183",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ef87682cc2060f1fdf1e81a23eb10fe750b35925ae6918a82c4f269d2fbf2435"
     },
     {
       "symbol": "ABCG2",
@@ -3663,7 +3928,12 @@
           "eco_id": "IDA",
           "go_name": "membrane raft"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:Q9UNQ0",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "183223a75c3083e85f72e357bfbd381a2b34a9687eb6ed658a8c8f6b9e0930af"
     },
     {
       "symbol": "CYP2C9",
@@ -3862,7 +4132,12 @@
           "eco_id": "IDA",
           "go_name": "intracellular membrane-bounded organelle"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P11712",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "762be26e2b30d3a059568405f685f6febdc2efe0c1c79b6748bb27dd39635dd8"
     },
     {
       "symbol": "CYP2C19",
@@ -3989,7 +4264,12 @@
           "eco_id": "IDA",
           "go_name": "xenobiotic catabolic process"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P33261",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6db15e76e6c10a77bc7ea61a898fbbb9314cb0bbda2e535ad5b786b0e70a9ce2"
     },
     {
       "symbol": "CYP3A4",
@@ -4196,7 +4476,12 @@
           "eco_id": "IDA",
           "go_name": "steroid metabolic process"
         }
-      ]
+      ],
+      "source_id": "UniProtKB:P08684",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c5a5189fb4d66300e2cd0d87d197662bb9dff74e6529b724b146b3de495165ae"
     }
   ],
   "provenance": {

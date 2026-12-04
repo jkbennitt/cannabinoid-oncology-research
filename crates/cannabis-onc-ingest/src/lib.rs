@@ -197,6 +197,11 @@ pub struct CohortGeneSignal {
     pub homdel_fraction: f64,
     pub mutated_sample_count: usize,
     pub mutation_fraction: f64,
+    pub source_id: String,
+    pub evidence_tier: String,
+    pub endpoint_class: Option<String>,
+    pub license_lane: LicenseLane,
+    pub provenance_sha256: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -212,6 +217,11 @@ pub struct CcleGeneLineageSummary {
     pub total_cell_lines: usize,
     pub median_expr_by_cancer_type: BTreeMap<String, f64>,
     pub top_expressing_cell_lines: Vec<CcleTopCellLine>,
+    pub source_id: String,
+    pub evidence_tier: String,
+    pub endpoint_class: Option<String>,
+    pub license_lane: LicenseLane,
+    pub provenance_sha256: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -499,6 +509,8 @@ async fn fetch_sample_list_count(client: &Client, sample_list_id: &str) -> Resul
 async fn fetch_ccle_signals(
     client: &Client,
     genes: &[ResolvedGeneId],
+    source_db: &str,
+    retrieved_utc: &str,
 ) -> Result<Vec<CcleGeneLineageSummary>> {
     let entrez_ids: Vec<i64> = genes.iter().map(|g| g.entrez_gene_id).collect();
     let clin_url = format!(
@@ -570,11 +582,18 @@ async fn fetch_ccle_signals(
         }
         ranked.sort_by(|a, b| b.expression_value.total_cmp(&a.expression_value));
         ranked.truncate(10);
+        let source_id = format!("ccle_broad_2019:{}", g.symbol);
+        let provenance_sha256 = sha256_bytes(format!("{source_db}|{source_id}|{retrieved_utc}").as_bytes());
         out.push(CcleGeneLineageSummary {
             symbol: g.symbol.clone(),
             total_cell_lines: total,
             median_expr_by_cancer_type: median_map,
             top_expressing_cell_lines: ranked,
+            source_id,
+            evidence_tier: "in_vitro".to_string(),
+            endpoint_class: None,
+            license_lane: LicenseLane::PermissiveCore,
+            provenance_sha256,
         });
     }
     Ok(out)
@@ -585,6 +604,8 @@ pub async fn run_somatic_bridge(output_path: &Path) -> Result<(PathBuf, String, 
     let gdc_status = fetch_gdc_status(&client).await?;
     let genes = resolve_cbioportal_genes(&client).await?;
     let entrez_ids: Vec<i64> = genes.iter().map(|g| g.entrez_gene_id).collect();
+    let source_db = "cBioPortal_TCGA_PanCancerAtlas_2018+CCLE_2019+NCI_GDC";
+    let now_utc = Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
 
     let mut cohort_signals = Vec::with_capacity(TCGA_PANCANCER_COHORTS.len() * genes.len());
     for cohort in TCGA_PANCANCER_COHORTS {
@@ -675,6 +696,9 @@ pub async fn run_somatic_bridge(output_path: &Path) -> Result<(PathBuf, String, 
                 0.0
             };
 
+            let source_id = format!("{}:{}", cohort.study_id, g.symbol);
+            let provenance_sha256 =
+                sha256_bytes(format!("{source_db}|{source_id}|{now_utc}").as_bytes());
             cohort_signals.push(CohortGeneSignal {
                 study_id: cohort.study_id.to_string(),
                 gdc_project: cohort.gdc_project.to_string(),
@@ -696,14 +720,18 @@ pub async fn run_somatic_bridge(output_path: &Path) -> Result<(PathBuf, String, 
                 homdel_fraction: gistic.homdel_fraction,
                 mutated_sample_count: mut_cnt,
                 mutation_fraction: mut_frac,
+                source_id,
+                evidence_tier: "clinical".to_string(),
+                endpoint_class: None,
+                license_lane: LicenseLane::PermissiveCore,
+                provenance_sha256,
             });
         }
     }
 
-    let ccle_signals = fetch_ccle_signals(&client, &genes).await?;
-    let now_utc = Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+    let ccle_signals = fetch_ccle_signals(&client, &genes, source_db, &now_utc).await?;
     let provenance = Provenance {
-        source_db: "cBioPortal_TCGA_PanCancerAtlas_2018+CCLE_2019+NCI_GDC".to_string(),
+        source_db: source_db.to_string(),
         source_id: format!("15_TCGA_cohorts+CCLE|GDC_{}", gdc_status.tag),
         retrieved_utc: now_utc.clone(),
         license_lane: LicenseLane::PermissiveCore,

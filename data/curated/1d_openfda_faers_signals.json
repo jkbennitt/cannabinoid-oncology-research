@@ -75,7 +75,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS:CANNABIDIOL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1b5664d4615f11825465041ff0441dbf5dd1c2f0b8fc541484a7f3d9c5bfe1f6"
     },
     {
       "generic_name": "DRONABINOL",
@@ -149,7 +154,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS:DRONABINOL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c3290258e63acb8c4afbc5d7d3aeed322fbcda2fe26b3285d559ca47e537a8fd"
     },
     {
       "generic_name": "NABILONE",
@@ -223,7 +233,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS:NABILONE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9d15f27439801377e9927556aa84f373c9f794c2ec90fcf9b28444c82a1e167f"
     },
     {
       "generic_name": "NABIXIMOLS",
@@ -297,7 +312,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS:NABIXIMOLS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b9742d88dbad210bebbc5f6d1c1952543e33c4e0a7702fecfdb004e904627521"
     }
   ],
   "oncology_and_control_co_exposure_probes": [
@@ -346,7 +366,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+EVEROLIMUS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3d71e13293a97b2d2a6e369cbeb054eb7f14feebf1f04d52b7da47564b516e36"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -393,7 +418,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TACROLIMUS",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "33b4c39f5b01c35d7bce37fb0e77d079ae7af1602f066c579dcd4626b55212fb"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -440,7 +470,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TEMOZOLOMIDE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9c9860a31ce6a891e653a643c026a2a3b9e0660890ecaad113534f109b54f05c"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -487,7 +522,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+PACLITAXEL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c2116a96e47837cd0b76bf2c9152bf57a73e98d774a821fa8848c9928f3c7bae"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -534,7 +574,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+TAMOXIFEN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3eb5a030c7fc86facb6ee10813c7489f70a38197121becf8cf13735b54bd0965"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -581,7 +626,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+PEMBROLIZUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7f610466cec83630a29dfb1b8d9b6571368b7686c4444b360d32e891360d08dd"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -628,7 +678,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+NIVOLUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f6fc2cb700f849b5f1cfc3563ec4d136f2e6228214e7a6b1777585896c0d0740"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -675,7 +730,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+WARFARIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0190f1bc6068bcd39f59f56dd9bc9974271b4b40aac37dd10aeb195c00518c4e"
     },
     {
       "cannabinoid": "CANNABIDIOL",
@@ -722,7 +782,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:CANNABIDIOL+CLOBAZAM",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3ca01e36ec82eb585da8bbfef9e50bb3b53ec828d1f51f61a785f8860e5cd895"
     },
     {
       "cannabinoid": "DRONABINOL",
@@ -769,7 +834,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+PACLITAXEL",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4423be8b9ac810a88e879a0513c871a01a85597ec4f2cacbff028ca74860e6a2"
     },
     {
       "cannabinoid": "DRONABINOL",
@@ -816,7 +886,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+PEMBROLIZUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ddc1b6f321e8d37809555b4251fb1ef60b7f5d6d67b0473d324d10c806fd53f4"
     },
     {
       "cannabinoid": "DRONABINOL",
@@ -863,7 +938,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+NIVOLUMAB",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ec82712c8a1482f73898f4ccb06bf0b1114a706b496b08a7ff00d816621e0a9a"
     },
     {
       "cannabinoid": "DRONABINOL",
@@ -910,7 +990,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+WARFARIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9cfc9be96c4244c4f3b83277ad4230c54fc5ba4b6b4b1d77582d8191a254d1fe"
     },
     {
       "cannabinoid": "DRONABINOL",
@@ -957,7 +1042,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:DRONABINOL+TEMOZOLOMIDE",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8cb02cde72b8e4738d41d7f42be25062fac68235baa404adee8430969e9b6e62"
     },
     {
       "cannabinoid": "NABILONE",
@@ -1004,7 +1094,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "FAERS_PAIR:NABILONE+CISPLATIN",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7dfa75eedf6c072ac2c543198dbcb23646cce1d7ad4cbb677b85e70a384ac8fe"
     }
   ]
 }

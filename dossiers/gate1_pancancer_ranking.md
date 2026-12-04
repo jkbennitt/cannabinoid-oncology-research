@@ -156,12 +156,12 @@ Ingested via standalone Rust CLI (`cannabis-onc ingest-somatic`; NCI GDC `Data R
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1** | `TCGA-GBM` | **Glioblastoma** (`MONDO:0018177`) | CNS | 8 | 38 (4) | 0.78 | 6.15 | 0.90 | **82.68** | Bulk `CNR2` median 0.0; high BBB `ABCG2`/`ABCB1` efflux |
 | **2** | `TCGA-BRCA` | **Breast carcinoma** (`MONDO:0004989`) | Peripheral | 2 | 9 (1) | **1.74** | 6.02 | 0.65 | **68.75** | CYP DDIs (tamoxifen/taxanes/everolimus); avoid CB2+ICI in PD-L1+ TNBC |
-| **3** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | Peripheral | 2 | 9 (1) | 0.00 | 6.79 | 0.85 | **62.29** | Zero Open Targets genetic score yet; strong *in vivo* KPC `Gpr55` KO data |
-| 4 | `TCGA-DLBC` | Diffuse large B-cell lymphoma (`MONDO:0018905`) | Heme/Immune | 0 | 5 (0) | 0.00 | **7.39** | 0.70 | 48.77 | No dedicated DLBCL trials; CAR-T suppression risk; retain as CB2+ benchmark |
-| 5 | `TCGA-PRAD` | Prostate carcinoma (`MONDO:0005159`) | Peripheral | 1 | 1 (0) | 0.37 | 5.86 | 0.70 | 47.15 | Strong `TRPM8`/`FAAH`; CYP3A4 DDI with AR pathway inhibitors |
-| 6 | `TCGA-COAD` | Colorectal carcinoma (`MONDO:0024331`) | Peripheral | 0 | 8 (0) | 0.00 | 6.19 | 0.75 | 44.89 | No dedicated CRC antitumor trials; high `ABCB1` (479.2) |
-| 7 | `TCGA-LAML` | Acute myeloid leukemia (`MONDO:0018874`) | Heme/Immune | 0 | 5 (0) | 0.00 | 6.61 | 0.60 | 44.31 | High `GPR55`/`CNR2`, but venetoclax/FLT3i CYP3A4 DDI risk |
-| 8 | `TCGA-SKCM` | Melanoma (`MONDO:0005105`) | Peripheral | 0 | 7 (2) | 0.46 | 5.76 | 0.25 | 38.80 | **High 1L ICI blunting risk** (anti-PD-1/CTLA-4 SOC) |
+| **3** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | Peripheral | 2 | 9 (5) | 0.00 | 6.79 | 0.85 | **62.29** | Zero Open Targets genetic score yet; strong *in vivo* KPC `Gpr55` KO data |
+| 4 | `TCGA-DLBC` | Diffuse large B-cell lymphoma (`MONDO:0018905`) | Heme/Immune | 0 | 5 (1) | 0.00 | **7.39** | 0.70 | 48.77 | No dedicated DLBCL trials; CAR-T suppression risk; retain as CB2+ benchmark |
+| 5 | `TCGA-PRAD` | Prostate carcinoma (`MONDO:0005159`) | Peripheral | 1 | 1 (1) | 0.37 | 5.86 | 0.70 | 47.15 | Strong `TRPM8`/`FAAH`; CYP3A4 DDI with AR pathway inhibitors |
+| 6 | `TCGA-COAD` | Colorectal carcinoma (`MONDO:0024331`) | Peripheral | 0 | 8 (1) | 0.00 | 6.19 | 0.75 | 44.89 | No dedicated CRC antitumor trials; high `ABCB1` (479.2) |
+| 7 | `TCGA-LAML` | Acute myeloid leukemia (`MONDO:0018874`) | Heme/Immune | 0 | 5 (1) | 0.00 | 6.61 | 0.60 | 44.31 | High `GPR55`/`CNR2`, but venetoclax/FLT3i CYP3A4 DDI risk |
+| 8 | `TCGA-SKCM` | Melanoma (`MONDO:0005105`) | Peripheral | 0 | 7 (0) | 0.46 | 5.76 | 0.25 | 38.80 | **High 1L ICI blunting risk** (anti-PD-1/CTLA-4 SOC) |
 | 9 | `TCGA-LIHC` | Hepatocellular carcinoma (`MONDO:0007256`) | Peripheral | 1 | 0 (0) | 1.29 | 6.02 | 0.20 | 37.47 | **Severe hepatic/CYP3A4 + 1L ICI (atezo/bev) risk** + `ABCB1` 1488.9 |
 | 10 | `TCGA-LGG` | Astrocytoma (`MONDO:0019781`) | CNS | 0 | 1 (0) | 0.00 | 5.86 | 0.85 | 36.97 | No dedicated LGG antitumor trials; subsumed under GBM CNS track |
 | 11 | `TCGA-LUAD` | Non-small cell lung carcinoma (`MONDO:0005233`) | Peripheral | 0 | 1 (0) | 0.38 | 6.73 | 0.30 | 33.13 | **High 1L ICI blunting risk** (`PMID:30670598`, `PMID:32872248`) |

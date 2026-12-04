@@ -55,7 +55,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "SPL:8bf27097-4870-43fb-94f0-f3d0871d1eec",
+      "evidence_tier": "clinical",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "49fd813b95a9dd407eb50a52cef7d40b11557c7004090bb420665469234ab5eb"
     },
     {
       "brand_name": "MARINOL",
@@ -98,7 +103,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "SPL:d0efeeec-640d-43c3-8f0a-d31324a11c68",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4e3df90cac483d8c6e5c24b163a234077e49cb09a92e7d9426653fa6985b01d4"
     },
     {
       "brand_name": "SYNDROS",
@@ -141,7 +151,12 @@
         "retrieved_utc": "2026-12-04T07:47:12Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "SPL:3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1f04a096896ad42bf894d8e1f2dbb01da91c376d3432b011e5f4f7cf9791a9dd"
     },
     {
       "brand_name": "CESAMET",
@@ -182,7 +197,12 @@
         "retrieved_utc": "2026-12-04T07:48:53Z",
         "license_lane": "permissive_core",
         "upstream_license": "Public_Domain_CC0"
-      }
+      },
+      "source_id": "SPL:83c7ac15-ece9-47de-b83c-d575544fa449",
+      "evidence_tier": "clinical",
+      "endpoint_class": "supportive_care",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "66f2bd9488a42c23e40ce318923f7e02c7ea5c0a8273d9f65f64a34490ce2fe4"
     }
   ]
 }

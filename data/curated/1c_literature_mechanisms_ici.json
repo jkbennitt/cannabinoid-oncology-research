@@ -41,7 +41,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:14979873",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "442f4d5f0f4806966ef03bd1cb077e198c15c5170a86d4eae4973036bb5d24e3"
   },
   {
     "record_id": "PMID:15361550",
@@ -86,7 +91,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:15361550",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "04d52198e293f451607882eebae2646265c1812440ce43fe88a024681ec3dcae"
   },
   {
     "record_id": "PMID:16804518",
@@ -129,7 +139,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:16804518",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7b5ac15df6030711d37dd9fd5fac72ef906822c6977feee539e95ccd9f93cb8a"
   },
   {
     "record_id": "PMID:17675107",
@@ -174,7 +189,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:17675107",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "961d157a9043981c76a86502946c2ab11c8cf2ad814e3be7e9bcceb82c1fe332"
   },
   {
     "record_id": "PMID:17823781",
@@ -219,7 +239,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:17823781",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "47cb52d2761f92fa650532100b81def0c12db090d4fd9519e52992ef07024486"
   },
   {
     "record_id": "PMID:17952650",
@@ -264,7 +289,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:17952650",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d345f54eb6284f2990741d81197edb2b5bc4e8aa7fc98d2890f0a44276848559"
   },
   {
     "record_id": "PMID:19509271",
@@ -312,7 +342,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:19509271",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7fdd41cb6d288b2a5498c75d4d3ebcaf8b4e088a7e3a59b4a6d4f6718bad7396"
   },
   {
     "record_id": "PMID:20143779",
@@ -354,7 +389,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:20143779",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6c8ef29ee7fa4cb92fbf0e8941ea7ef040115a68214e6bb1a34bff06bc241af2"
   },
   {
     "record_id": "PMID:21412772",
@@ -400,7 +440,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:21412772",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a5b37819095bbfe4484273fb368647297cf78342c3f98a6fd552c955f9437709"
   },
   {
     "record_id": "PMID:21719698",
@@ -444,7 +489,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:21719698",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "00de83fb92283e01f242b56ddce416eb66721fb82a9e13e0e00607b4104fe087"
   },
   {
     "record_id": "PMID:23499687",
@@ -488,7 +538,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:23499687",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9db3375ad955f219a55d7d04af45980cf819ac50c8501c36be30ba66e6aab973"
   },
   {
     "record_id": "PMID:24039449",
@@ -535,7 +590,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:24039449",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7d02d2882a63d4a83c992fceed3cb9dd3847422784a1193741ed9de3b7cbf2cc"
   },
   {
     "record_id": "PMID:25974027",
@@ -584,7 +644,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:25974027",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c8628c4bcf6a12db83a65920b47e8bee4ec8ef8a109bab026261f56fb948e4e4"
   },
   {
     "record_id": "PMID:26494286",
@@ -629,7 +694,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:26494286",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f729189b9691b7caa9dd340c43857a2ec3528e2434231e88128708277b15afc7"
   },
   {
     "record_id": "PMID:27607913",
@@ -672,7 +742,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:27607913",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "31cc49df692e8cc36007ee53eb0a74ef9258ea223d68911d21c262ce227b2eeb"
   },
   {
     "record_id": "PMID:27635674",
@@ -716,7 +791,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:27635674",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "21b0abc1f07654e3b4ab5d361cb43f370e55f93f96d595c04d93dec850f7ee30"
   },
   {
     "record_id": "PMID:28567065",
@@ -759,7 +839,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:28567065",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3f224894a0528898c92c5847998fdbccbb830b8ce98753e402af2d089addd0c1"
   },
   {
     "record_id": "PMID:30195736",
@@ -800,7 +885,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:30195736",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f0d8f375989593e9b1a1431cf4a42e3e78fb1c3b6d0bf8f10743657249ffcc21"
   },
   {
     "record_id": "PMID:30597288",
@@ -843,7 +933,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:30597288",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "cfd1ba2533af03767d4c46a5248d378ba4d4116658e5b9c055745bf95126bb5c"
   },
   {
     "record_id": "PMID:30657268",
@@ -885,7 +980,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:30657268",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "68b5d9e68e574eb11e8c172415ec35a0ed5efec3119b75d88e8a05a196b0eecc"
   },
   {
     "record_id": "PMID:31024307",
@@ -931,7 +1031,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:31024307",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "74d6f457a05b471e57892d5244b71f4f1f55218992fd8a1134572791014c281f"
   },
   {
     "record_id": "PMID:31653969",
@@ -981,7 +1086,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:31653969",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "94b1a34c665423213f814cdd3b0e42bb858b6f1a812ea71e184755aa841b1808"
   },
   {
     "record_id": "PMID:31878942",
@@ -1028,7 +1138,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:31878942",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7a858edd6f0d772bc72ee0fa55d60a85bdbbabea4a364dd282b096df5c5db6f0"
   },
   {
     "record_id": "PMID:32134708",
@@ -1070,7 +1185,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:32134708",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "851d94376e431784524c00737b9b98225b784c67c40d70b9048ede85e2febac8"
   },
   {
     "record_id": "PMID:32673642",
@@ -1110,7 +1230,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:32673642",
+    "evidence_tier": "clinical",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "cad3ad4363612d6b55574773c142b913fe755442f96d73ac17df58cba23da477"
   },
   {
     "record_id": "PMID:33001012",
@@ -1159,7 +1284,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:33001012",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1199b7191339580854a6762e08afcaf3dd6ac70078c042aa2f956c733f3500cd"
   },
   {
     "record_id": "PMID:33466435",
@@ -1206,7 +1336,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:33466435",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "976488601cdafb21d36380a71a6539ac08b244c8173bb84c9ec0e1fa9910ed09"
   },
   {
     "record_id": "PMID:33477420",
@@ -1249,7 +1384,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:33477420",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2c28ad6bae158829e08884050b8d17990daed87852244bc139c74f90cbfc263f"
   },
   {
     "record_id": "PMID:33623077",
@@ -1290,7 +1430,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:33623077",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "853cadecbcbc6a856c9865353cc3646654e3d4d2511ced5b5a3ee95e00aa77ca"
   },
   {
     "record_id": "PMID:33629929",
@@ -1335,7 +1480,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:33629929",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e4f0fd5148637933a1a87d0cd33672d4ad52332dcdc82ffe65aa4bc0e6111d70"
   },
   {
     "record_id": "PMID:34007062",
@@ -1380,7 +1530,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:34007062",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e7570fdb4ecf66840022d600f8d14db7922e10e86dd99fbac1b8cff77c530124"
   },
   {
     "record_id": "PMID:34456736",
@@ -1425,7 +1580,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:34456736",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "862b901a4a1238be281e5d7383edcddbe2bf3a5230ffb44e6946926856452f4a"
   },
   {
     "record_id": "PMID:34850894",
@@ -1474,7 +1634,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:34850894",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8b6adc5160e213478f2e75844a8922efad03a3e5dc5699863ef1a53fe0fc0a85"
   },
   {
     "record_id": "PMID:34916909",
@@ -1519,7 +1684,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:34916909",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6cd6276f1bacfb734c4c3eab88b363d7fe32bd4be5f6d70a24301297f5332367"
   },
   {
     "record_id": "PMID:34971020",
@@ -1562,7 +1732,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:34971020",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4f093f6c1d65686370e1a7c1460498dbba440598d364bef12fa3efb8bc066949"
   },
   {
     "record_id": "PMID:35322459",
@@ -1609,7 +1784,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35322459",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "714c9fba3c9d301929695584e1f6f8832f3cb87de48cbe6d1d847dadadeff04b"
   },
   {
     "record_id": "PMID:35356807",
@@ -1653,7 +1833,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35356807",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "29016ffefb434b13a811da1ee8e75b1ea6daec083b08ef7ce257d4962a90e0f5"
   },
   {
     "record_id": "PMID:35383142",
@@ -1697,7 +1882,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35383142",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d11120971748eb26183756c0a8f918f378e08c9556543ce81a8a07214ecc8f7b"
   },
   {
     "record_id": "PMID:35403130",
@@ -1738,7 +1928,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35403130",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2a22b8f6ee14f711dbf0d7614df5839f45bbee57d7734eedfff8962e00e8f00c"
   },
   {
     "record_id": "PMID:35500681",
@@ -1786,7 +1981,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35500681",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "23864605e891267ed1104ae1853786563a42e7c93f4af8b35f1a2301e80f9f7c"
   },
   {
     "record_id": "PMID:35749680",
@@ -1828,7 +2028,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35749680",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2047665739abda0695ce6db094920b81aaeb1fce3ed4b91ea0c2ad0fcfb8f9e4"
   },
   {
     "record_id": "PMID:35779108",
@@ -1870,7 +2075,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35779108",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "333c3ffcf62c2f5f2b0978581593ae13b561bc285eaedf10848ad7bc61c42fda"
   },
   {
     "record_id": "PMID:35847486",
@@ -1913,7 +2123,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35847486",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b0775be8a7b6a7c3973e5a720a80052cc1cdcabdd292bf04a1b39b9df956583d"
   },
   {
     "record_id": "PMID:35955786",
@@ -1959,7 +2174,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:35955786",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "94d395b265627bf4a9b95c9bf6ec9032a1f29e27f038f0abc8f00bde059c5a74"
   },
   {
     "record_id": "PMID:36011049",
@@ -2002,7 +2222,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36011049",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "44dcc36075072e95b90326080e8e5d13990c562b362318848093d7f6735b4344"
   },
   {
     "record_id": "PMID:36254639",
@@ -2050,7 +2275,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36254639",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ea948e6736c89a1117dfab33ede5e8181b362e658a65ccb4e14e772942a145ae"
   },
   {
     "record_id": "PMID:36497400",
@@ -2097,7 +2327,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36497400",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4ca3a8254ed0f86d2c960e0b8cc0b68950a64884ba51dc53f84c0d09dcd5a9bf"
   },
   {
     "record_id": "PMID:36502663",
@@ -2139,7 +2374,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36502663",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5347ae68704f9879f353745577f9f3818f4224d56cb913075acb90fb4fbf05a0"
   },
   {
     "record_id": "PMID:36525104",
@@ -2181,7 +2421,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36525104",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "09da76ff7dfb9c3d67cfda6a3c04c5f59f565efe7e358004f0e9a7b1a64f598f"
   },
   {
     "record_id": "PMID:36614303",
@@ -2225,7 +2470,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36614303",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0eae8643c50f2814e527773871bf345e42a15a587228f3235a07a292b71450c5"
   },
   {
     "record_id": "PMID:36805391",
@@ -2274,7 +2524,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36805391",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "516f16292c1b8d253b8c4b6f71905f1af189ced1dc8ee982a4e865eaad1e20c3"
   },
   {
     "record_id": "PMID:36854495",
@@ -2317,7 +2572,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36854495",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e9d26d9e0a9af1c83e56be3d6f4fa90b442973dac5739481ac60435d3b0b8efe"
   },
   {
     "record_id": "PMID:36880938",
@@ -2370,7 +2630,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:36880938",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "614f8f16488c5959d3913b787fa4776469bea4bf2e2ef54e985416d6fa14d986"
   },
   {
     "record_id": "PMID:37046779",
@@ -2412,7 +2677,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37046779",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d3101780cfad07d58bd7ce93a59b5227c7f36bc7b09b688663d164e97f042bff"
   },
   {
     "record_id": "PMID:37062216",
@@ -2455,7 +2725,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37062216",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9a061b56a64d1802e3d009239b715aa6e1339ed2f6567e19ddb136b5c5ed9d36"
   },
   {
     "record_id": "PMID:37173906",
@@ -2500,7 +2775,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37173906",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "83707dac2f047ab0399da69b95d7a638f63fa23e94838c9930dbccc2ada92db8"
   },
   {
     "record_id": "PMID:37238634",
@@ -2546,7 +2826,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37238634",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "23677841341be471e6b53088c104cda99d86881310ddb9cac59911a49f1b855c"
   },
   {
     "record_id": "PMID:37478557",
@@ -2593,7 +2878,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37478557",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9f67dd50393449756cb066350da7674485ab134596655397ac0ad845eadd6fb4"
   },
   {
     "record_id": "PMID:37703852",
@@ -2637,7 +2927,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37703852",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "31f02bb0e91209cd0d2acff7734d88c75e1d380fd59017dcb68ea3dd62121117"
   },
   {
     "record_id": "PMID:37830595",
@@ -2680,7 +2975,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37830595",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f0ad0de532d3fd30b365a7cef239b0b66096221ca98c6e0335bd95cc00f64edf"
   },
   {
     "record_id": "PMID:37878339",
@@ -2726,7 +3026,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37878339",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6b09f44d085a564604b7cc1f68e4e9170e17660e8f741072fd65a8be04719eea"
   },
   {
     "record_id": "PMID:37887294",
@@ -2769,7 +3074,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:37887294",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "4ff15d75f43e71629df3fc35a23bb2affe919210a2932ed7f076818495c0a3c2"
   },
   {
     "record_id": "PMID:38074691",
@@ -2814,7 +3124,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38074691",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "92a713921db542be0a6ed227f39567d2477bb1bdd57f532b940fb82718a709c2"
   },
   {
     "record_id": "PMID:38334660",
@@ -2861,7 +3176,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38334660",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0e357efde3ae34b190828440af90d3bf575937080d1b7532c88e965e7dccd4e0"
   },
   {
     "record_id": "PMID:38338469",
@@ -2905,7 +3225,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38338469",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "fc78776d2e040a288414d225790fb538b7fdbef7288832dba4a995f1024ffcf3"
   },
   {
     "record_id": "PMID:38457018",
@@ -2949,7 +3274,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38457018",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e4e1c2d7655955e78851426f143431c0d37b7e72049f44f24ec725a175222b59"
   },
   {
     "record_id": "PMID:38621244",
@@ -2993,7 +3323,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38621244",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9c332933ffe4e71e4112153a907de219950187f5e4104028fb9e69b9aedb9453"
   },
   {
     "record_id": "PMID:38683724",
@@ -3035,7 +3370,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38683724",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a210acd12b93632ca17b589c6bbd95c3f22e08df743fed9e7d0996b921a231ab"
   },
   {
     "record_id": "PMID:38690023",
@@ -3077,7 +3417,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:38690023",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0998dba67d1dc9349365a4abc015dd20b413a67d29bfaee0a9012793bc2eed32"
   },
   {
     "record_id": "PMID:39039940",
@@ -3123,7 +3468,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:39039940",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ab2ab785e22846f43fcea6fde8da5bdddfbc12ac5f6da3e54655c98987bb962d"
   },
   {
     "record_id": "PMID:39358616",
@@ -3167,7 +3517,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:39358616",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7551b9c64912ccdb8f0f302fc6001c98f4c12d6e5eaf4eb66a228cf4cd166360"
   },
   {
     "record_id": "PMID:39516685",
@@ -3208,7 +3563,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:39516685",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2f673e9861f712576d8bdd2f974bc00749a7bf06d3e30feacc973ede89e0df79"
   },
   {
     "record_id": "PMID:39684447",
@@ -3255,7 +3615,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:39684447",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "fe0a3ec9bbfc982e8db38ba4a5e7ac8af738162afdcd31125a41b8a10138e1de"
   },
   {
     "record_id": "PMID:40109334",
@@ -3300,7 +3665,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40109334",
+    "evidence_tier": "clinical",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0552ff9c6e84cfe65c99fc1c01cecf4e799c704aaa1b93b623c731ed8545a30f"
   },
   {
     "record_id": "PMID:40166425",
@@ -3344,7 +3714,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40166425",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "317d60736b787308f97679cd320892fc1881d63c306dd1a251127f28fcc8dc6d"
   },
   {
     "record_id": "PMID:40488304",
@@ -3390,7 +3765,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40488304",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ccd7dd978de212cdbdf6f86c719222c6a9b6b074b8ac1ded469f9eb2789a1b9e"
   },
   {
     "record_id": "PMID:40599866",
@@ -3434,7 +3814,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40599866",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d2b4439106384d0b1aed011e3279bcd5b126a75aaff4eede49015e9c923cbafe"
   },
   {
     "record_id": "PMID:40766353",
@@ -3477,7 +3862,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40766353",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6ad4de05280b168994453d8a835e5536e9e4f5632c7b63144e242436a82cdace"
   },
   {
     "record_id": "PMID:40767250",
@@ -3521,7 +3911,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40767250",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3e96a32a4375345ffa5d11efc8deea735bababd1e9e79b8d52ffc92a1bed131e"
   },
   {
     "record_id": "PMID:40781861",
@@ -3567,7 +3962,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:40781861",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "efad7c8ad71cb11ec763eed9a7dffdfe2aa8c94d3b9423dc523b49618d03d5b4"
   },
   {
     "record_id": "PMID:41008526",
@@ -3611,7 +4011,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41008526",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c49403a5cb7abebd974d971766a20736329dd9c89af9d114758396d8e34f784e"
   },
   {
     "record_id": "PMID:41031216",
@@ -3656,7 +4061,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41031216",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "331be6a668264a4e5556ab5073e5c8a5d3d4aaa2132bc20c87e8e06afd8b007e"
   },
   {
     "record_id": "PMID:41102423",
@@ -3700,7 +4110,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41102423",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9cb8431f1ccbd53f1768010baa9ec58511790f8cbed7bd687621f0cef88866cc"
   },
   {
     "record_id": "PMID:41151304",
@@ -3742,7 +4157,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41151304",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c386bb25444a2f64d84843fe484a01c824002d0c51b1999daf75f45fd2c56f99"
   },
   {
     "record_id": "PMID:41155283",
@@ -3791,7 +4211,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41155283",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7e1e7efb628c979489e9384e65fe9040ffd5c5f051d8e2eef99d74c639b1f910"
   },
   {
     "record_id": "PMID:41233461",
@@ -3835,7 +4260,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41233461",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a6343145c5bf4c33ec07a4823bd3c6f1c7ba54d6c21b2a7f3d9f35cfdc2aaa69"
   },
   {
     "record_id": "PMID:41257868",
@@ -3881,7 +4311,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41257868",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "11556133c81f645bdfb1f1cd2d8462e15a21b98a405e69d392136c9ecd3aceee"
   },
   {
     "record_id": "PMID:41393573",
@@ -3924,7 +4359,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:41393573",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0d6c4453c37067b5a6c97ebe13f516b5c3b1bd48789876a64af4d866b32ba1e2"
   },
   {
     "record_id": "PMID:42603608",
@@ -3965,7 +4405,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:42603608",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e3d99739ffb3c99044e5ca8147f28a4abaaa0398ef4313d705425e13f5916c6c"
   },
   {
     "record_id": "PMID:42613898",
@@ -4009,7 +4454,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:42613898",
+    "evidence_tier": "in_vivo",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "68ddd8d1461846c242b93092e4e5936fb37ec8dfa54068bbda81729d259df41f"
   },
   {
     "record_id": "PMID:43090672",
@@ -4054,7 +4504,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "Metadata_CC0_Public"
-    }
+    },
+    "source_id": "PMID:43090672",
+    "evidence_tier": "in_vitro",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b1447302b9816ff7d0cefa6283a90f2adb3aafc7286ed623d82359988ec7a991"
   },
   {
     "record_id": "W2067267561",
@@ -4094,7 +4549,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:21527731",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e87e3fcd13c9a187378ebfd596bcd43ff7281518f6a931fd410d0640b8489ff9"
   },
   {
     "record_id": "W2160615487",
@@ -4132,7 +4592,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:21937710",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "bd8d005993da4bec23c2320428e8d050e294787cb57f43944810f8aecc03de6c"
   },
   {
     "record_id": "W2265836483",
@@ -4172,7 +4637,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:26807644",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "844516b070b68d6c71faf8523cbd3067291b269045b1edc83b022a5b3b40d8ed"
   },
   {
     "record_id": "W2079351077",
@@ -4214,7 +4684,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:24113172",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "812e2f71497976d7607ced376e1a84a5b85d2e4d2d21b9fb06939d7b882a073b"
   },
   {
     "record_id": "W3165294846",
@@ -4252,7 +4727,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34048704",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a6d74283cfef77efee04310d81963c2948621a8b4e31e768b4b98c957da3b8e2"
   },
   {
     "record_id": "W2540365220",
@@ -4290,7 +4770,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:27782333",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "90f9a661d1afe88bdd9d74e1453f15168af49dca0a774ef79ad5e9f75810e39e"
   },
   {
     "record_id": "W2168453644",
@@ -4330,7 +4815,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:26389781",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "18c24069594e431db4cccbbced8e8af8dc079d33bdbf0b0a2eb4a42a3a066b24"
   },
   {
     "record_id": "W2772110171",
@@ -4368,7 +4858,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "DOI:10.1016/j.apjtb.2017.10.016",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d056982f5976865b45a092a83e3c8c942b5aea6aced00d5817522cea062aac92"
   },
   {
     "record_id": "W2134197723",
@@ -4411,7 +4906,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:19425170",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2c3e15cc4f26e320ff87735e4dc70561fbaee62397a02dc7abff35faa4278a61"
   },
   {
     "record_id": "W3044908880",
@@ -4451,7 +4951,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32711004",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8e6f4528253b7c5e1fbb1e78b9a48f8ec31d1ced3fb16592469c668c6aa6fa6d"
   },
   {
     "record_id": "W2765684626",
@@ -4489,7 +4994,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29055040",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "59fbd59258f9a9b77f59ca585c8533034c43c08896bd806dcd0ee5817cfa332b"
   },
   {
     "record_id": "W2561631604",
@@ -4529,7 +5039,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:28119804",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e0de5af97d9fd306a58744341a7d757c5069ef5ce9dfb7ccf3a3c83bedc9c39f"
   },
   {
     "record_id": "W3005474073",
@@ -4569,7 +5084,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32029741",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "98e365c8bf8497812111716a1d6233f6675b24a50b0380b17241ae7b94e71610"
   },
   {
     "record_id": "W3109004754",
@@ -4609,7 +5129,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34337348",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8fbbc1404e5796820825a252ce82117b9bbc6fffc98e73986d649f0c7389f667"
   },
   {
     "record_id": "W2783643850",
@@ -4649,7 +5174,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29507865",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "27935b7552e42fdc4f6e6e124c9351f5a17ae1225002b4802b54ac5b218bf0b2"
   },
   {
     "record_id": "W2886166995",
@@ -4687,7 +5217,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:30086289",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2dadbfea576613e914b0b2ef7d4624f953c37f7457b2a08e6511dc399193509b"
   },
   {
     "record_id": "W2109890960",
@@ -4731,7 +5266,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:21566064",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8342c7e6c4d1e6167950fc10729d570fe979141271352cd1aa0c944a9c98e5b6"
   },
   {
     "record_id": "W2902363655",
@@ -4771,7 +5311,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:30627539",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "27bc6832b4bd9de5851b0fd8b3ef01425b1a5772005540d326af090962ff48ae"
   },
   {
     "record_id": "W4312140587",
@@ -4809,7 +5354,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:36551687",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b32bd2bf667c1a66b066197ed08902678f251fa490990dc4e754e1f6b1d33fb3"
   },
   {
     "record_id": "W3191712277",
@@ -4847,7 +5397,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34336089",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e4521128fe6eb63531a46fab23c68ec2da760592deab84a17820e2cc7298ae9d"
   },
   {
     "record_id": "W2155881038",
@@ -4887,7 +5442,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:26182361",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "5df8105165b84fe08f6d3b58b3f4bf269814d50ea20a9d3f635ee58633e622a0"
   },
   {
     "record_id": "W2789922692",
@@ -4925,7 +5485,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29500312",
+    "evidence_tier": null,
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "39817ffaeb414466966cbdb9f6228795e15511f575ec3557f304dfb6248e5831"
   },
   {
     "record_id": "W2078693224",
@@ -4965,7 +5530,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:22237205",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "f803777e53ef79f1ded698c95c0afa9c6b44a476bd66dd48e224b9f5f603d847"
   },
   {
     "record_id": "W2430007335",
@@ -5005,7 +5575,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:27331412",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2de4e0abe8655206518628b660f1d02a89d164e5190a34e44c3f50768b73ad2c"
   },
   {
     "record_id": "W4210771126",
@@ -5043,7 +5618,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:35093949",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "22d7f25ac4c8ffe29040b506e1c1a640c5417c445a44430d6839b0be5e3adc29"
   },
   {
     "record_id": "W3196785030",
@@ -5081,7 +5661,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34502379",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "97e9aba058cd64fd8de50798ad6a790e4798c1efad8aaa788b96fd632e28ae88"
   },
   {
     "record_id": "W2514974009",
@@ -5119,7 +5704,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:27539936",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "81f9c45cee8e6e736ba7e451a2982c15c96a3a309dc404f0bfd55ed650971a4c"
   },
   {
     "record_id": "W3083248748",
@@ -5157,7 +5747,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32906622",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "85197159385e0545b3be8e4ccbfee1945a517b9a3245bf4e53a28f37afca0eb6"
   },
   {
     "record_id": "W3198368127",
@@ -5199,7 +5794,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34503307",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8a1dca6fbff02facb9d23fdad5ead8a278598de6694d1552dc3778a1c7117660"
   },
   {
     "record_id": "W4221056777",
@@ -5237,7 +5837,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:35328765",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8d2f0a42b292d92418c0cbd4146c0abb36273bce150f691e211b440ed91ef923"
   },
   {
     "record_id": "W3097411329",
@@ -5277,7 +5882,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:33143283",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ab0f748dee2fd30e3a1e851117728acec3b1c8cb20a4dc357e15da31d658c908"
   },
   {
     "record_id": "W1821794896",
@@ -5317,7 +5927,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:25115386",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "047e1c3b1bb9bd689932256f3d7dfde89af7179337925ce6c379144c23bf4ee3"
   },
   {
     "record_id": "W3045475100",
@@ -5357,7 +5972,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32708138",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "dd870b68c6f9cfdba861bd1005475260004df92d3e989d70ed39ff8a19ac594a"
   },
   {
     "record_id": "W2888796235",
@@ -5397,7 +6017,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:30172249",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "6749b54e1f8fd27f2571fe8ac1e3b2a68d4beba25094a9d817fc9f3e413b01fa"
   },
   {
     "record_id": "W2800242435",
@@ -5435,7 +6060,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29770251",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7d821876026b4c54c19e82333bff2bc18aa85cecde7ba9dd3b2ae892192ff6c0"
   },
   {
     "record_id": "W2989091742",
@@ -5473,7 +6103,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:31683894",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c6e9c05397ba011b8199380e1eddc97c968e26001dbaf2a3f7a802adb91c98e2"
   },
   {
     "record_id": "W4376224728",
@@ -5511,7 +6146,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:37169742",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9ad060a0873840cf41904ed9562cfcb619418234f78d864ee904ac64a7f3bb09"
   },
   {
     "record_id": "W3019448405",
@@ -5549,7 +6189,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32357565",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1e676aada59344cb228ee2c33fdb4dc4f032dd371fb93f0323e98e92edb83cb5"
   },
   {
     "record_id": "W3189014225",
@@ -5587,7 +6232,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34384982",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "b7c662f3b67c8ace17ce35aeebea95001fdb6fc16b7f2c01f8e379b7b6a272a6"
   },
   {
     "record_id": "W2792848996",
@@ -5627,7 +6277,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29473338",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "140d5f7d1cb2076fab2f1a11e60a5aa3b870f1b9275cd919341b51fefba20a13"
   },
   {
     "record_id": "W2029003083",
@@ -5667,7 +6322,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:21964594",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "7ae676bb7bab7fe1811e77c5cbe70319853b7c18172e683f82b4d38be6919c2f"
   },
   {
     "record_id": "W2490444719",
@@ -5707,7 +6367,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:28061686",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "9857839dfdd3e066c2f4b51846d2f796464ea07d6228bbcc89869d59c19fc653"
   },
   {
     "record_id": "W3163882233",
@@ -5745,7 +6410,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34069940",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e62c2f43c9f9cf8f919b5e9f747c0114f550adf7b2457063f2d6e8a6a60b7482"
   },
   {
     "record_id": "W2913738642",
@@ -5787,7 +6457,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:30670598",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "517e9ac94d81d42e20eb752cb8e93cecd61eeb4cbc2dc49c0680306b385a2d23"
   },
   {
     "record_id": "W3001018370",
@@ -5827,7 +6502,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:31979368",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "d31bcdc68da51ea1f14d93a86fa56d23420f94a8cd5b6b85456284d1a59aa1dc"
   },
   {
     "record_id": "W4221049236",
@@ -5865,7 +6545,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:35277658",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "c98d3317359b0130e43f8eb9b701d9e0bed2012d3bbc4062007c52f8eb4dcac8"
   },
   {
     "record_id": "W3133835086",
@@ -5903,7 +6588,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:33799988",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "0fbfc953cbcc844bfc258fab2e4d063da57c459a7f513a287b425e0375a042ce"
   },
   {
     "record_id": "W3035987365",
@@ -5941,7 +6631,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32585801",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "bf7f1569286ed91a890ed6f6cb3192d82f7f6b5246b64cd6518a5ac94a8e2c7f"
   },
   {
     "record_id": "W4387055251",
@@ -5979,7 +6674,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:37893004",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8b6c39be9f0f17007575ed42fc2e99b7b0d38b10ab3d14410ca5751cf031625c"
   },
   {
     "record_id": "W3082953460",
@@ -6021,7 +6721,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:32872248",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1645cd4ef80ed0979d2f49b0ca038128e730da0f891c287074bfa5efa1c3deb7"
   },
   {
     "record_id": "W4310228494",
@@ -6061,7 +6766,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:36446847",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "dae3c496226565e22bf516f17c71ed6c2dabd4fb71dc5aaa014801c2c23229d4"
   },
   {
     "record_id": "W3113047089",
@@ -6101,7 +6811,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:33303485",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "db4063d74f79c4eba631ecdab916c8abd5ea555575f5e5181bb84f570d6ebaf1"
   },
   {
     "record_id": "W2767708644",
@@ -6139,7 +6854,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:29176975",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "a527377b68c7e6098b439b1a048ec25b636bd4bc1f316058a3a049580cdbaeaf"
   },
   {
     "record_id": "W4210717963",
@@ -6177,7 +6897,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:35074524",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "1ca183708e7ff2a366997835c5978a3c409e8da3cf016e61c7051ae39a4fce18"
   },
   {
     "record_id": "W4387602070",
@@ -6217,7 +6942,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:37833492",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8eefe2d98cdd9d28f020393dbacc700dadfd0f7e70b05dc900752b52fe7d7bc3"
   },
   {
     "record_id": "W2481334488",
@@ -6257,7 +6987,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:27407130",
+    "evidence_tier": null,
+    "endpoint_class": "supportive_care",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "3cfdd6ecdc3864ba79b80e6a5ceab8cb8ba021ba2d18fa47b00dc9dd85e9c58e"
   },
   {
     "record_id": "W4386724871",
@@ -6298,7 +7033,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:37760496",
+    "evidence_tier": null,
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "dd19b84c8227f8581d753d736652c794503a2fde647e18ea48cbe2bc38fe96f8"
   },
   {
     "record_id": "W3191438323",
@@ -6340,7 +7080,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "CC0"
-    }
+    },
+    "source_id": "PMID:34408525",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ed4f6942f0867fa587235d9f405cb077f2b87f5b455c69e59ecdafb1058363f7"
   },
   {
     "record_id": "bioRxiv:10.1101/2022.10.07.511321",
@@ -6381,7 +7126,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "bioRxiv_metadata"
-    }
+    },
+    "source_id": "DOI:10.1101/2022.10.07.511321",
+    "evidence_tier": null,
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "2ac8c0fc69fe751d8034fd8fe43ed531d650e8431f44861b3ff1f4985d301100"
   },
   {
     "record_id": "bioRxiv:10.1101/2024.03.29.24305070",
@@ -6419,7 +7169,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "bioRxiv_metadata"
-    }
+    },
+    "source_id": "DOI:10.1101/2024.03.29.24305070",
+    "evidence_tier": "in_silico",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "e7ed149e4dd2eb706ae8d1e51ce8420043f1f5525f8f5e042f51890e6744d277"
   },
   {
     "record_id": "bioRxiv:10.1101/2025.09.13.676018",
@@ -6461,7 +7216,12 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "bioRxiv_metadata"
-    }
+    },
+    "source_id": "DOI:10.1101/2025.09.13.676018",
+    "evidence_tier": "in_silico",
+    "endpoint_class": "antitumor",
+    "license_lane": "permissive_core",
+    "provenance_sha256": "8f0819bcd2bd983c4714bf537794dba847cc3a7b8aaa592662fedd9b8e2eb4e6"
   },
   {
     "record_id": "bioRxiv:10.1101/2020.12.21.20248688",
@@ -6499,6 +7259,11 @@
       "retrieved_utc": "2026-12-04T07:50:38Z",
       "license_lane": "permissive_core",
       "upstream_license": "bioRxiv_metadata"
-    }
+    },
+    "source_id": "DOI:10.1101/2020.12.21.20248688",
+    "evidence_tier": "in_silico",
+    "endpoint_class": null,
+    "license_lane": "permissive_core",
+    "provenance_sha256": "ba4590ea8a3182eb45bfe140bb4c470e04a9945f908074e25214c8b35071927e"
   }
 ]

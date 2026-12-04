@@ -49,7 +49,13 @@
         "ici_cyp_safety_20pct": 0.9
       },
       "gate1_composite_score": 82.68,
-      "rank": 1
+      "rank": 1,
+      "supportive_care_trials_count_excluded_from_score": 3,
+      "source_id": "TCGA-GBM|MONDO:0018177",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "15e329d1f38657594d4282657d795f508447e34352a17bf68be6986cf432bfbd"
     },
     {
       "gdc_project": "TCGA-BRCA",
@@ -86,7 +92,13 @@
         "ici_cyp_safety_20pct": 0.65
       },
       "gate1_composite_score": 68.75,
-      "rank": 2
+      "rank": 2,
+      "supportive_care_trials_count_excluded_from_score": 12,
+      "source_id": "TCGA-BRCA|MONDO:0004989",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "bf001a8c9f2e1d8e7a1930cadf79bc788c2d86122a2c3f17bd1f55027df77173"
     },
     {
       "gdc_project": "TCGA-PAAD",
@@ -123,7 +135,13 @@
         "ici_cyp_safety_20pct": 0.85
       },
       "gate1_composite_score": 62.29,
-      "rank": 3
+      "rank": 3,
+      "supportive_care_trials_count_excluded_from_score": 3,
+      "source_id": "TCGA-PAAD|MONDO:0005184",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c0c45b09f88fc7f6aa5008a339d680abaf418ca09c3a772e0ad1cf516ace3e4c"
     },
     {
       "gdc_project": "TCGA-DLBC",
@@ -157,7 +175,13 @@
         "ici_cyp_safety_20pct": 0.7
       },
       "gate1_composite_score": 48.77,
-      "rank": 4
+      "rank": 4,
+      "supportive_care_trials_count_excluded_from_score": 2,
+      "source_id": "TCGA-DLBC|MONDO:0018905",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "26003f1653d0c10ff0506d089f32b8ccda9ed42783b0e1d26ea9c758aaa962ca"
     },
     {
       "gdc_project": "TCGA-PRAD",
@@ -193,7 +217,13 @@
         "ici_cyp_safety_20pct": 0.7
       },
       "gate1_composite_score": 47.15,
-      "rank": 5
+      "rank": 5,
+      "supportive_care_trials_count_excluded_from_score": 1,
+      "source_id": "TCGA-PRAD|MONDO:0005159",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e4736fb767ebda1dc2c7532585c0501b32f446459b90f107c060892840067bde"
     },
     {
       "gdc_project": "TCGA-COAD",
@@ -227,7 +257,13 @@
         "ici_cyp_safety_20pct": 0.75
       },
       "gate1_composite_score": 44.89,
-      "rank": 6
+      "rank": 6,
+      "supportive_care_trials_count_excluded_from_score": 3,
+      "source_id": "TCGA-COAD|MONDO:0024331",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e540543e1c80922feac21daf20b4ad9864a55213306b524bd39a3972207f2590"
     },
     {
       "gdc_project": "TCGA-LAML",
@@ -261,7 +297,13 @@
         "ici_cyp_safety_20pct": 0.6
       },
       "gate1_composite_score": 44.31,
-      "rank": 7
+      "rank": 7,
+      "supportive_care_trials_count_excluded_from_score": 2,
+      "source_id": "TCGA-LAML|MONDO:0018874",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6f7acd7bf85713f2c9d3f15a5db6e25392a517def405005efa764ca391e7dc4e"
     },
     {
       "gdc_project": "TCGA-SKCM",
@@ -295,7 +337,13 @@
         "ici_cyp_safety_20pct": 0.25
       },
       "gate1_composite_score": 38.8,
-      "rank": 8
+      "rank": 8,
+      "supportive_care_trials_count_excluded_from_score": 1,
+      "source_id": "TCGA-SKCM|MONDO:0005105",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2b059659e649691cc3f2138c91d27a20309361ea47a13fb5e8cddb0bd48e309b"
     },
     {
       "gdc_project": "TCGA-LIHC",
@@ -331,7 +379,13 @@
         "ici_cyp_safety_20pct": 0.2
       },
       "gate1_composite_score": 37.47,
-      "rank": 9
+      "rank": 9,
+      "supportive_care_trials_count_excluded_from_score": 0,
+      "source_id": "TCGA-LIHC|MONDO:0007256",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6c673b900ef3f771af4629c431c329513b9376f5e98e5ca6b29bd2f82b3b23fe"
     },
     {
       "gdc_project": "TCGA-LGG",
@@ -365,7 +419,13 @@
         "ici_cyp_safety_20pct": 0.85
       },
       "gate1_composite_score": 36.97,
-      "rank": 10
+      "rank": 10,
+      "supportive_care_trials_count_excluded_from_score": 0,
+      "source_id": "TCGA-LGG|MONDO:0019781",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4cf474e036965782735133664c11e5e116371325342ba17164280b902e3430d4"
     },
     {
       "gdc_project": "TCGA-LUAD",
@@ -399,7 +459,13 @@
         "ici_cyp_safety_20pct": 0.3
       },
       "gate1_composite_score": 33.13,
-      "rank": 11
+      "rank": 11,
+      "supportive_care_trials_count_excluded_from_score": 3,
+      "source_id": "TCGA-LUAD|MONDO:0005233",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c764e586baf057199f4364ef8c41a71685079ffc55583e08d7363becc975b922"
     },
     {
       "gdc_project": "TCGA-OV",
@@ -433,7 +499,13 @@
         "ici_cyp_safety_20pct": 0.6
       },
       "gate1_composite_score": 27.58,
-      "rank": 12
+      "rank": 12,
+      "supportive_care_trials_count_excluded_from_score": 0,
+      "source_id": "TCGA-OV|MONDO:0005140",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3bacc6635c6b11add6bfc6a33293ae097f3913c9d53df3675578c33610340919"
     },
     {
       "gdc_project": "TCGA-BLCA",
@@ -467,7 +539,13 @@
         "ici_cyp_safety_20pct": 0.55
       },
       "gate1_composite_score": 26.95,
-      "rank": 13
+      "rank": 13,
+      "supportive_care_trials_count_excluded_from_score": 1,
+      "source_id": "TCGA-BLCA|MONDO:0040679",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a2f74541e10e0743f931f582c7d9415ea3af4e15583e9b204dc4fc66e4900cb5"
     },
     {
       "gdc_project": "TCGA-KIRC",
@@ -501,7 +579,13 @@
         "ici_cyp_safety_20pct": 0.3
       },
       "gate1_composite_score": 26.13,
-      "rank": 14
+      "rank": 14,
+      "supportive_care_trials_count_excluded_from_score": 0,
+      "source_id": "TCGA-KIRC|MONDO:0005005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "989562c6bc59277a8403ed213865b391f8e41bd7cf3e3994558e0bf7f71da921"
     },
     {
       "gdc_project": "TCGA-HNSC",
@@ -535,7 +619,15 @@
         "ici_cyp_safety_20pct": 0.35
       },
       "gate1_composite_score": 25.16,
-      "rank": 15
+      "rank": 15,
+      "supportive_care_trials_count_excluded_from_score": 2,
+      "source_id": "TCGA-HNSC|MONDO:0010150",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "bab1c3b05408ce362dee4bc237aff64bd19cff52f2cb04fbf68f96c759d4fc15"
     }
-  ]
+  ],
+  "generated_utc": "2026-12-04T17:28:33Z",
+  "supportive_care_separation_note": "Gate 1 antitumor composite scores use ONLY antitumor_trials_count (15 trials). supportive_care_trials_count (103 trials total across oncology) is reported separately with weight 0.0 and is never summed into gate1_composite_score."
 }
