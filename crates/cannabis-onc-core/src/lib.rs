@@ -113,10 +113,7 @@ pub enum GateVerdict {
 }
 
 fn is_direct_target_assay(assay_type: &str) -> bool {
-    matches!(
-        assay_type,
-        "Ki" | "Kd" | "EC50_receptor" | "IC50_receptor" | "IC50_enzyme"
-    )
+    matches!(assay_type, "Ki" | "Kd" | "EC50_receptor" | "IC50_enzyme")
 }
 
 pub fn evaluate_gate2(measurement: &BioactivityNm) -> GateVerdict {
@@ -258,24 +255,42 @@ mod tests {
     }
 
     #[test]
-    fn gate2_evaluates_receptor_ic50_and_exact_boundaries() {
-        let gpr55_pass = BioactivityNm {
+    fn gate2_enforces_direct_target_boundaries_and_rejects_unrescued_receptor_ic50() {
+        let ec50_pass = BioactivityNm {
             compound_id: "cbd".to_string(),
-            target_symbol: "GPR55".to_string(),
-            assay_type: "IC50_receptor".to_string(),
+            target_symbol: "CNR2".to_string(),
+            assay_type: "EC50_receptor".to_string(),
             value_nm: 1_000.0,
             antagonist_or_ko_verified: false,
             normal_cell_selectivity_index: None,
             pains_alerts: 0,
             provenance: sample_prov(LicenseLane::PermissiveCore),
         };
-        assert_eq!(evaluate_gate2(&gpr55_pass), GateVerdict::Pass);
+        assert_eq!(evaluate_gate2(&ec50_pass), GateVerdict::Pass);
 
-        let gpr55_fail = BioactivityNm {
+        let ec50_fail = BioactivityNm {
             value_nm: 1_000.1,
-            ..gpr55_pass
+            ..ec50_pass.clone()
         };
-        assert!(matches!(evaluate_gate2(&gpr55_fail), GateVerdict::Reject { .. }));
+        assert!(matches!(evaluate_gate2(&ec50_fail), GateVerdict::Reject { .. }));
+
+        let enzyme_pass = BioactivityNm {
+            target_symbol: "FAAH".to_string(),
+            assay_type: "IC50_enzyme".to_string(),
+            ..ec50_pass.clone()
+        };
+        assert_eq!(evaluate_gate2(&enzyme_pass), GateVerdict::Pass);
+
+        let unrescued_ic50_receptor = BioactivityNm {
+            target_symbol: "GPR55".to_string(),
+            assay_type: "IC50_receptor".to_string(),
+            value_nm: 445.0,
+            ..ec50_pass
+        };
+        assert!(matches!(
+            evaluate_gate2(&unrescued_ic50_receptor),
+            GateVerdict::Reject { .. }
+        ));
     }
 
     #[test]
