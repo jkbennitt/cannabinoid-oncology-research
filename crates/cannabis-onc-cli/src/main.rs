@@ -1,7 +1,7 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
     VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest, load_and_verify_manifest,
-    screen_virtual_library,
+    round_sigfigs_2, screen_virtual_library, selectivity_tier,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -135,9 +135,20 @@ struct AdStatsDoc {
 }
 
 #[derive(Deserialize)]
+struct RegMetricsDoc {
+    r2: f64,
+    rmse: f64,
+}
+
+#[derive(Deserialize)]
+struct BaselineDoc {
+    test_metrics: RegMetricsDoc,
+}
+
+#[derive(Deserialize)]
 struct ModelBaselinesDoc {
-    trivial_mean: serde_json::Value,
-    physchem_2d: serde_json::Value,
+    trivial_mean: BaselineDoc,
+    physchem_2d: BaselineDoc,
 }
 
 #[derive(Deserialize)]
@@ -146,9 +157,21 @@ struct ModelCardDoc {
     license_lane: LicenseLane,
     split_protocol: SplitProtocolDoc,
     applicability_domain: AdStatsDoc,
+    winning_held_out_test_all: RegMetricsDoc,
     baselines: ModelBaselinesDoc,
     beats_mean_baseline: bool,
+    beats_physchem_baseline: bool,
+    model_passed_gate: bool,
+    model_validation_status: String,
     y_scrambling_negative_control: YScrambleDoc,
+}
+
+#[derive(Deserialize)]
+struct PairedHoldoutDoc {
+    regression_metrics: RegMetricsDoc,
+    baselines: ModelBaselinesDoc,
+    beats_mean_baseline: bool,
+    beats_physchem_baseline: bool,
 }
 
 #[derive(Deserialize)]
@@ -156,6 +179,7 @@ struct Phase4ModelsDoc {
     license_lane: LicenseLane,
     evidence_tier: EvidenceTier,
     models: HashMap<String, ModelCardDoc>,
+    cb2_over_cb1_paired_holdout: PairedHoldoutDoc,
 }
 
 fn run_screen_phase4(
@@ -219,20 +243,48 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
         if card.applicability_domain.test_total != card.split_protocol.n_test {
             bail!("Applicability domain test_total mismatch in model card {target}");
         }
-        if !card.baselines.trivial_mean.is_object() || !card.baselines.physchem_2d.is_object() {
-            bail!("Missing baseline entries in model card {target}");
+
+        let recomputed_beats_mean = card.winning_held_out_test_all.rmse
+            < card.baselines.trivial_mean.test_metrics.rmse
+            && card.winning_held_out_test_all.r2 > card.baselines.trivial_mean.test_metrics.r2;
+        if recomputed_beats_mean != card.beats_mean_baseline {
+            bail!("Recomputed beats_mean_baseline mismatch on {target}");
         }
-        if card.y_scrambling_negative_control.mean_scrambled_cv_r2 > 0.10
-            || card.y_scrambling_negative_control.mean_scrambled_test_r2 > 0.10
+        let recomputed_beats_2d = card.winning_held_out_test_all.rmse
+            < card.baselines.physchem_2d.test_metrics.rmse
+            && card.winning_held_out_test_all.r2 > card.baselines.physchem_2d.test_metrics.r2;
+        if recomputed_beats_2d != card.beats_physchem_baseline {
+            bail!("Recomputed beats_physchem_baseline mismatch on {target}");
+        }
+
+        let ys = &card.y_scrambling_negative_control;
+        let recomputed_neg_ctrl = ys.mean_scrambled_cv_r2 <= 0.05
+            && ys.mean_scrambled_test_r2 <= 0.05
+            && ys.max_scrambled_test_r2 <= 0.10;
+        if recomputed_neg_ctrl != ys.negative_control_passed {
+            bail!("Recomputed negative_control_passed mismatch on {target}");
+        }
+        let recomputed_gate = recomputed_beats_mean && recomputed_beats_2d && recomputed_neg_ctrl;
+        if recomputed_gate != card.model_passed_gate {
+            bail!("Recomputed model_passed_gate mismatch on {target}");
+        }
+        if matches!(target, "CNR2" | "CNR1" | "TRPV1") && !recomputed_gate {
+            bail!("Primary target {target} failed Phase 4 model gate");
+        }
+        if !recomputed_gate
+            && card.model_validation_status != "failed_disqualified_do_not_use_for_ranking"
         {
-            bail!("Y-scrambling mean R2 exceeded 0.10 on {target}");
+            bail!("Failed model {target} must be marked failed_disqualified_do_not_use_for_ranking");
         }
-        if card.beats_mean_baseline
-            && (card.y_scrambling_negative_control.max_scrambled_test_r2 > 0.10
-                || !card.y_scrambling_negative_control.negative_control_passed)
-        {
-            bail!("Baseline-beating model {target} failed y-scrambling negative control");
-        }
+    }
+
+    let paired = &m_doc.cb2_over_cb1_paired_holdout;
+    let p_beats_mean = paired.regression_metrics.rmse < paired.baselines.trivial_mean.test_metrics.rmse
+        && paired.regression_metrics.r2 > paired.baselines.trivial_mean.test_metrics.r2;
+    let p_beats_2d = paired.regression_metrics.rmse < paired.baselines.physchem_2d.test_metrics.rmse
+        && paired.regression_metrics.r2 > paired.baselines.physchem_2d.test_metrics.r2;
+    if p_beats_mean != paired.beats_mean_baseline || p_beats_2d != paired.beats_physchem_baseline {
+        bail!("Paired selectivity baseline verdict mismatch");
     }
 
     let s_raw = fs::read_to_string(shortlist_path)
@@ -245,6 +297,9 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
     }
     if report.evidence_tier != EvidenceTier::InSilico {
         bail!("Shortlist report must carry evidence_tier = in_silico");
+    }
+    if report.gpr55_scoring_weight != 0.0 {
+        bail!("Shortlist report must enforce gpr55_scoring_weight = 0.0");
     }
 
     let expected_digest = compute_shortlist_digest(report.seed, &report.shortlist);
@@ -272,6 +327,22 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
 
     let mut predicted = PredictedDataset::new_permissive();
     for cand in report.shortlist {
+        let expected_tier = selectivity_tier(cand.pred_cb2_over_cb1_delta_pki);
+        if cand.pred_cb2_over_cb1_selectivity_tier != expected_tier {
+            bail!(
+                "Candidate {} selectivity tier mismatch: {} != {expected_tier}",
+                cand.candidate_id,
+                cand.pred_cb2_over_cb1_selectivity_tier
+            );
+        }
+        if (cand.pred_cnr2_ki_nm - round_sigfigs_2(cand.pred_cnr2_ki_nm)).abs() > 1e-12
+            || (cand.pred_cnr1_ki_nm - round_sigfigs_2(cand.pred_cnr1_ki_nm)).abs() > 1e-12
+        {
+            bail!(
+                "Candidate {} predicted Ki is not rounded to 2 significant figures",
+                cand.candidate_id
+            );
+        }
         predicted.push(cand)?;
     }
 

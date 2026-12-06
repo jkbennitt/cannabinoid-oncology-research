@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T12:58:27Z",
+  "generated_utc": "2026-12-06T18:43:18Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_silico",
   "scope_guardrail": "In silico virtual screening predictions only. Not experimental potency, clinical efficacy, or treatment guidance; carries TCGA-GBM + TCGA-BRCA + TCGA-PAAD jointly to Phase 5.",
@@ -8,8 +8,10 @@
   "total_screened": 7019,
   "query_reference_count": 54,
   "elapsed_ms": 5,
-  "throughput_compounds_per_sec": 1283161.5169,
-  "deterministic_digest_sha256": "5856a9cc81c270c0b92e0e7794c2d37d34e58e1c0e99b653006a680c08410c4f",
+  "throughput_compounds_per_sec": 1231898.8618,
+  "deterministic_digest_sha256": "b76eb983ee6c32e6a867ef9a73918aed817a0f53568695a0c162208389fbf5c4",
+  "gpr55_scoring_weight": 0.0,
+  "brca_paad_top20_overlap": 14,
   "context_summaries": [
     {
       "context": "TCGA-GBM",
@@ -77,21 +79,21 @@
       "unique_parents_shortlisted": 8,
       "top_candidate_ids": [
         "vcan_02198",
-        "vcan_05897",
-        "vcan_00450",
         "vcan_01324",
         "vcan_01801",
+        "vcan_00619",
+        "vcan_05897",
         "vcan_04352",
-        "vcan_02580",
+        "vcan_02377",
         "vcan_00897",
-        "vcan_06642",
+        "vcan_06269",
         "vcan_04791",
-        "vcan_01115",
-        "vcan_03482",
-        "vcan_01482",
         "vcan_02459",
+        "vcan_01115",
         "vcan_02677",
+        "vcan_03482",
         "vcan_05586",
+        "vcan_01314",
         "vcan_00139",
         "vcan_01576",
         "vcan_05243",
@@ -117,11 +119,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.1232,
       "pred_cnr2_pki": 9.6698,
-      "pred_cnr2_ki_nm": 0.214,
+      "pred_cnr2_ki_nm": 0.21,
       "pred_cnr1_pki": 4.6413,
-      "pred_cnr1_ki_nm": 22838.972,
+      "pred_cnr1_ki_nm": 23000.0,
       "pred_cb2_over_cb1_delta_pki": 5.0285,
-      "pred_cb2_over_cb1_fold": 106775.65,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.946,
       "pred_trpv1_pactivity": 5.9419,
       "gpr55_in_ad": false,
@@ -167,7 +169,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -177,11 +179,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -189,11 +191,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "78487595abc96d6b59600c494fb3b4010c92eebd4ae5cf108e7b11fef91aa6ff",
+      "provenance_sha256": "9b96ae71f1dc1ccf19029895e43ff2a30cef75fd7fa7c8a5c04e8b81a2fae657",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -216,11 +218,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.1232,
       "pred_cnr2_pki": 9.7268,
-      "pred_cnr2_ki_nm": 0.188,
+      "pred_cnr2_ki_nm": 0.19,
       "pred_cnr1_pki": 3.8706,
-      "pred_cnr1_ki_nm": 134721.869,
+      "pred_cnr1_ki_nm": 130000.0,
       "pred_cb2_over_cb1_delta_pki": 5.8563,
-      "pred_cb2_over_cb1_fold": 718252.6,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9285,
       "pred_trpv1_pactivity": 5.7738,
       "gpr55_in_ad": false,
@@ -266,7 +268,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -276,11 +278,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -288,11 +290,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e8956492e05802cd67fd54d759b18ee4f8bc0dfc3cf5164f7531d6f5cf6309f2",
+      "provenance_sha256": "c17b1d1fcdb1f528f298420b70445fcb8c8cb97193373db27c87ad072bdf3d21",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -315,11 +317,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.1232,
       "pred_cnr2_pki": 9.7783,
-      "pred_cnr2_ki_nm": 0.167,
+      "pred_cnr2_ki_nm": 0.17,
       "pred_cnr1_pki": 3.8198,
-      "pred_cnr1_ki_nm": 151435.884,
+      "pred_cnr1_ki_nm": 150000.0,
       "pred_cb2_over_cb1_delta_pki": 5.9586,
-      "pred_cb2_over_cb1_fold": 908994.82,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.8888,
       "pred_trpv1_pactivity": 5.8042,
       "gpr55_in_ad": false,
@@ -365,7 +367,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -375,11 +377,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -387,11 +389,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e6d0dbafd2a7798a21f0feca3963d3817f8315c437beebba38f0f7d00c53fad3",
+      "provenance_sha256": "e581627aa4233c652a70e35282ea655a265e3c4b2f71375b5998c34ab428a08c",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -414,11 +416,11 @@
       "mmpa_n_pairs": 6,
       "mmpa_mean_delta_selectivity": 0.3139,
       "pred_cnr2_pki": 9.5112,
-      "pred_cnr2_ki_nm": 0.308,
+      "pred_cnr2_ki_nm": 0.31,
       "pred_cnr1_pki": 4.4243,
-      "pred_cnr1_ki_nm": 37643.554,
+      "pred_cnr1_ki_nm": 38000.0,
       "pred_cb2_over_cb1_delta_pki": 5.0868,
-      "pred_cb2_over_cb1_fold": 122135.63,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0032,
       "pred_trpv1_pactivity": 5.6422,
       "gpr55_in_ad": false,
@@ -464,7 +466,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -474,11 +476,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -486,11 +488,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1d4e676d57c01a66c2df0856a00643520bc0f62ee67f3802941ce2ac1be58b16",
+      "provenance_sha256": "2dafe942e287f564901260a0c112df051e7d537d16f966742c71fe15b44bf049",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0122",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -515,9 +517,9 @@
       "pred_cnr2_pki": 9.2674,
       "pred_cnr2_ki_nm": 0.54,
       "pred_cnr1_pki": 4.9533,
-      "pred_cnr1_ki_nm": 11135.047,
+      "pred_cnr1_ki_nm": 11000.0,
       "pred_cb2_over_cb1_delta_pki": 4.3141,
-      "pred_cb2_over_cb1_fold": 20612.84,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.919,
       "pred_trpv1_pactivity": 5.6978,
       "gpr55_in_ad": false,
@@ -563,7 +565,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -573,11 +575,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -585,11 +587,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2db96b3ba2f32e1fd1fe4b6550166ae0e54a9668ba6a70daf7406eed6ea6872d",
+      "provenance_sha256": "6f57d74552ca2a5937961d40ece005887f1a9705b34f05a26db12f3622c802d4",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -612,11 +614,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 8.9909,
-      "pred_cnr2_ki_nm": 1.021,
+      "pred_cnr2_ki_nm": 1.0,
       "pred_cnr1_pki": 4.8268,
-      "pred_cnr1_ki_nm": 14901.467,
+      "pred_cnr1_ki_nm": 15000.0,
       "pred_cb2_over_cb1_delta_pki": 4.1642,
-      "pred_cb2_over_cb1_fold": 14593.7,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9434,
       "pred_trpv1_pactivity": 5.891,
       "gpr55_in_ad": false,
@@ -662,7 +664,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -672,11 +674,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -684,11 +686,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "1c7210ab10c9793bdb22095bc2a0fc15b118f4e10bd64866d621dad65b9d6c07",
+      "provenance_sha256": "ff675fffb80c52ce68eb8a11cbafe5c0c59963b70d08dd4bbe88958bcb61716f",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -711,11 +713,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 0.8887,
       "pred_cnr2_pki": 9.0352,
-      "pred_cnr2_ki_nm": 0.922,
+      "pred_cnr2_ki_nm": 0.92,
       "pred_cnr1_pki": 6.6799,
-      "pred_cnr1_ki_nm": 208.963,
+      "pred_cnr1_ki_nm": 210.0,
       "pred_cb2_over_cb1_delta_pki": 2.3553,
-      "pred_cb2_over_cb1_fold": 226.6,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9852,
       "pred_trpv1_pactivity": 6.0189,
       "gpr55_in_ad": false,
@@ -761,7 +763,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -771,11 +773,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -783,11 +785,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a092f547a749648e582d20cdf2b6fa09cdfa517330a245a41dce876b9366d774",
+      "provenance_sha256": "5291b33cd9eeaa0bead946104ce0b019c4c58046a7dcebb0e4d3d032790bb733",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0032",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -810,11 +812,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 0.6192,
       "pred_cnr2_pki": 9.0352,
-      "pred_cnr2_ki_nm": 0.922,
+      "pred_cnr2_ki_nm": 0.92,
       "pred_cnr1_pki": 6.6799,
-      "pred_cnr1_ki_nm": 208.963,
+      "pred_cnr1_ki_nm": 210.0,
       "pred_cb2_over_cb1_delta_pki": 2.3553,
-      "pred_cb2_over_cb1_fold": 226.6,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9852,
       "pred_trpv1_pactivity": 6.0189,
       "gpr55_in_ad": false,
@@ -860,7 +862,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -870,11 +872,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -882,11 +884,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "803c110ed1a7170849d1aee43216af53c07fc926de9e8cf5c7298b1799d49fe8",
+      "provenance_sha256": "c2badc97c67e8aaf0ef5142a00b39e4b4be26c1a3e69634b348b8ad58fdc2c4e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0049",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -909,11 +911,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 8.8084,
-      "pred_cnr2_ki_nm": 1.555,
+      "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 6.3178,
-      "pred_cnr1_ki_nm": 481.093,
+      "pred_cnr1_ki_nm": 480.0,
       "pred_cb2_over_cb1_delta_pki": 2.4906,
-      "pred_cb2_over_cb1_fold": 309.46,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0967,
       "pred_trpv1_pactivity": 5.6986,
       "gpr55_in_ad": false,
@@ -959,7 +961,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -969,11 +971,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -981,11 +983,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "992488ce5a3b32f9214b46dda4838bc847b35cfd1fa79a444f871b377d462202",
+      "provenance_sha256": "7281c1c59d0b121327ae9ba805bae7276f72aee161cbe4820c8eeec61464ca8f",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1008,11 +1010,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 0.7076,
       "pred_cnr2_pki": 8.4947,
-      "pred_cnr2_ki_nm": 3.201,
+      "pred_cnr2_ki_nm": 3.2,
       "pred_cnr1_pki": 5.4685,
-      "pred_cnr1_ki_nm": 3400.213,
+      "pred_cnr1_ki_nm": 3400.0,
       "pred_cb2_over_cb1_delta_pki": 3.0262,
-      "pred_cb2_over_cb1_fold": 1062.11,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.2315,
       "pred_trpv1_pactivity": 5.6265,
       "gpr55_in_ad": false,
@@ -1059,7 +1061,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1070,11 +1072,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1082,11 +1084,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8d0fa0b58b97fcc208401514f6ebe86dd1203f705dc1c35052fdd842704df245",
+      "provenance_sha256": "74a45c5bb047cb98d24328a22353725593f59f445837afd758ae5355d99ee5c2",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1109,11 +1111,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 0.5643,
       "pred_cnr2_pki": 8.5774,
-      "pred_cnr2_ki_nm": 2.646,
+      "pred_cnr2_ki_nm": 2.6,
       "pred_cnr1_pki": 5.9258,
-      "pred_cnr1_ki_nm": 1186.301,
+      "pred_cnr1_ki_nm": 1200.0,
       "pred_cb2_over_cb1_delta_pki": 2.6516,
-      "pred_cb2_over_cb1_fold": 448.36,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9297,
       "pred_trpv1_pactivity": 5.1793,
       "gpr55_in_ad": false,
@@ -1160,7 +1162,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1171,11 +1173,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1183,11 +1185,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b76a6d7eac1d70b6706ad8555f48beaccb3703e78e037b334d8c292fb6ad580f",
+      "provenance_sha256": "8d2e0154981986cd5d186cc10f2f8e82916ae47e6f47dfad39b02702b5bf7510",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0065",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -1210,11 +1212,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 0.7076,
       "pred_cnr2_pki": 8.561,
-      "pred_cnr2_ki_nm": 2.748,
+      "pred_cnr2_ki_nm": 2.7,
       "pred_cnr1_pki": 5.6736,
-      "pred_cnr1_ki_nm": 2120.1,
+      "pred_cnr1_ki_nm": 2100.0,
       "pred_cb2_over_cb1_delta_pki": 2.8874,
-      "pred_cb2_over_cb1_fold": 771.59,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.339,
       "pred_trpv1_pactivity": 5.8392,
       "gpr55_in_ad": false,
@@ -1261,7 +1263,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1272,11 +1274,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1284,11 +1286,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "40c3db6ff04d7c836e923196a01922117f2d56bf508cd2f1228e38a8baa80465",
+      "provenance_sha256": "865ccb4f33623ca47a22cd792028fa3961fed0f9e62e520793925992240dcfc3",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1311,11 +1313,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 8.7534,
-      "pred_cnr2_ki_nm": 1.765,
+      "pred_cnr2_ki_nm": 1.8,
       "pred_cnr1_pki": 6.145,
-      "pred_cnr1_ki_nm": 716.111,
+      "pred_cnr1_ki_nm": 720.0,
       "pred_cb2_over_cb1_delta_pki": 2.6083,
-      "pred_cb2_over_cb1_fold": 405.82,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0405,
       "pred_trpv1_pactivity": 5.7087,
       "gpr55_in_ad": false,
@@ -1362,7 +1364,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1373,11 +1375,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1385,11 +1387,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "16bea2cbdf9166e13a0ff45415eafc1bc7c20606a005a94570378c9df372ab2a",
+      "provenance_sha256": "04beeaeb603c4d790b0d1c2ed3fe345329f3d3d6273b0464abbe44e7833befcb",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL584742|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1412,11 +1414,11 @@
       "mmpa_n_pairs": 6,
       "mmpa_mean_delta_selectivity": 0.415,
       "pred_cnr2_pki": 8.7138,
-      "pred_cnr2_ki_nm": 1.933,
+      "pred_cnr2_ki_nm": 1.9,
       "pred_cnr1_pki": 6.328,
-      "pred_cnr1_ki_nm": 469.926,
+      "pred_cnr1_ki_nm": 470.0,
       "pred_cb2_over_cb1_delta_pki": 2.3859,
-      "pred_cb2_over_cb1_fold": 243.14,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.233,
       "pred_trpv1_pactivity": 6.142,
       "gpr55_in_ad": false,
@@ -1462,7 +1464,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1472,11 +1474,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1484,11 +1486,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0b2d8b43301282bca7a5287b837f085c9dbae8a187496e2f7cf1a0e6cdeecb31",
+      "provenance_sha256": "33992581da4311687d7ba9c85167eb5374549feab174ec5d736fba246a050313",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353448|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1511,11 +1513,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 0.3542,
       "pred_cnr2_pki": 8.7138,
-      "pred_cnr2_ki_nm": 1.933,
+      "pred_cnr2_ki_nm": 1.9,
       "pred_cnr1_pki": 6.328,
-      "pred_cnr1_ki_nm": 469.926,
+      "pred_cnr1_ki_nm": 470.0,
       "pred_cb2_over_cb1_delta_pki": 2.3859,
-      "pred_cb2_over_cb1_fold": 243.14,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.233,
       "pred_trpv1_pactivity": 6.142,
       "gpr55_in_ad": false,
@@ -1561,7 +1563,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1571,11 +1573,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1583,11 +1585,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f8c7fc51a7ff3455427fa230894a8ba233c0e6dee1c85aa29746758788811c0a",
+      "provenance_sha256": "db883125c7e49fb2f54e81c0b4446f4f43adfa615aa17d4a8e13829190fa9f86",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353441|CNR2_KI+mmpa_0113",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -1610,11 +1612,11 @@
       "mmpa_n_pairs": 6,
       "mmpa_mean_delta_selectivity": 0.415,
       "pred_cnr2_pki": 8.5913,
-      "pred_cnr2_ki_nm": 2.563,
+      "pred_cnr2_ki_nm": 2.6,
       "pred_cnr1_pki": 6.2677,
-      "pred_cnr1_ki_nm": 539.829,
+      "pred_cnr1_ki_nm": 540.0,
       "pred_cb2_over_cb1_delta_pki": 2.3236,
-      "pred_cb2_over_cb1_fold": 210.65,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0409,
       "pred_trpv1_pactivity": 5.6289,
       "gpr55_in_ad": false,
@@ -1660,7 +1662,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1670,11 +1672,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1682,11 +1684,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3b9a78ff46c9f157bb6c7552e603e9c2cb267092d63415e15b79cc798d9acc60",
+      "provenance_sha256": "c252dd2ead2bbb2b4b2413dd2bb0090547fcb8b95c1aa041ad79f0a6cfa1596b",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL584742|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1709,11 +1711,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.1232,
       "pred_cnr2_pki": 8.3538,
-      "pred_cnr2_ki_nm": 4.428,
+      "pred_cnr2_ki_nm": 4.4,
       "pred_cnr1_pki": 5.8187,
-      "pred_cnr1_ki_nm": 1518.002,
+      "pred_cnr1_ki_nm": 1500.0,
       "pred_cb2_over_cb1_delta_pki": 2.5351,
-      "pred_cb2_over_cb1_fold": 342.83,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.3273,
       "pred_trpv1_pactivity": 5.9475,
       "gpr55_in_ad": false,
@@ -1760,7 +1762,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1771,11 +1773,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1783,11 +1785,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2e37a1555c0fc6f09386911f2142ccee6a48f43f6e38bddf3b2202e2fb12a819",
+      "provenance_sha256": "a50409df76fe841552065253abc93e063bd6ec1cfd01649896391d54b418666d",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL458142|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1810,11 +1812,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 0.5643,
       "pred_cnr2_pki": 8.2467,
-      "pred_cnr2_ki_nm": 5.666,
+      "pred_cnr2_ki_nm": 5.7,
       "pred_cnr1_pki": 5.9765,
-      "pred_cnr1_ki_nm": 1055.548,
+      "pred_cnr1_ki_nm": 1100.0,
       "pred_cb2_over_cb1_delta_pki": 2.2702,
-      "pred_cb2_over_cb1_fold": 186.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0586,
       "pred_trpv1_pactivity": 5.6815,
       "gpr55_in_ad": false,
@@ -1860,7 +1862,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1870,11 +1872,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1882,11 +1884,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "94be944afb123c9cd88c8421f6d0c0c92e59c68c8c3ccecdd34d155ebcb97a9d",
+      "provenance_sha256": "da031a694af9c3626391f298ffbfdf37012cb48d2132e9dc6e1bda8d9a78fb64",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1909,11 +1911,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.258,
       "pred_cnr2_pki": 8.3873,
-      "pred_cnr2_ki_nm": 4.099,
+      "pred_cnr2_ki_nm": 4.1,
       "pred_cnr1_pki": 6.4716,
-      "pred_cnr1_ki_nm": 337.612,
+      "pred_cnr1_ki_nm": 340.0,
       "pred_cb2_over_cb1_delta_pki": 1.9157,
-      "pred_cb2_over_cb1_fold": 82.37,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selective_ge_10x",
       "pred_gpr55_pactivity": 5.8766,
       "pred_trpv1_pactivity": 5.4983,
       "gpr55_in_ad": false,
@@ -1959,7 +1961,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -1969,11 +1971,11 @@
         "rank": null,
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -1981,11 +1983,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e039001a0a60500dcdb5bdc2ae16d0c5f14acd12807eb8e17184500f90cad8a4",
+      "provenance_sha256": "0202696cc8df098a08c7e155095fe7520df8500126161148588ec76564fa2f47",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL2387078|CNR2_KI+mmpa_0010",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -2008,11 +2010,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 8.0052,
-      "pred_cnr2_ki_nm": 9.881,
+      "pred_cnr2_ki_nm": 9.9,
       "pred_cnr1_pki": 5.6468,
-      "pred_cnr1_ki_nm": 2255.228,
+      "pred_cnr1_ki_nm": 2300.0,
       "pred_cb2_over_cb1_delta_pki": 2.3584,
-      "pred_cb2_over_cb1_fold": 228.23,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.758,
       "pred_trpv1_pactivity": 5.3137,
       "gpr55_in_ad": false,
@@ -2059,7 +2061,7 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
@@ -2070,11 +2072,11 @@
         "eligibility_flags": [
           "cns_mpo_not_peripherally_restricted_ge_3.5",
           "tpsa_below_70",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2082,11 +2084,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c712eea6e2585bd1efe765dcbe387db494f8d11495be156a96f336b97e3433e6",
+      "provenance_sha256": "878954377602b3d15887ddd102069a29d78e2f94f01cc3ad352445bc2fb311e3",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2111,9 +2113,9 @@
       "pred_cnr2_pki": 9.5844,
       "pred_cnr2_ki_nm": 0.26,
       "pred_cnr1_pki": 3.4717,
-      "pred_cnr1_ki_nm": 337524.931,
+      "pred_cnr1_ki_nm": 340000.0,
       "pred_cb2_over_cb1_delta_pki": 6.1127,
-      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.8628,
       "pred_trpv1_pactivity": 6.0658,
       "gpr55_in_ad": false,
@@ -2160,21 +2162,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.8095,
+        "composite_score": 0.8807,
         "rank": 1,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2182,11 +2184,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "182114f12704d52823e2bfd32b6c9768a1dec89f74521b9c12d91f7666325f80",
+      "provenance_sha256": "0f02201138e1ca85e075f0c47455282b97be37472c86e31172d01e501ff7fbc5",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2209,11 +2211,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.6454,
       "pred_cnr2_pki": 9.9096,
-      "pred_cnr2_ki_nm": 0.123,
+      "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.2228,
-      "pred_cnr1_ki_nm": 598627.422,
+      "pred_cnr1_ki_nm": 600000.0,
       "pred_cb2_over_cb1_delta_pki": 6.6868,
-      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9174,
       "pred_trpv1_pactivity": 5.8913,
       "gpr55_in_ad": false,
@@ -2261,21 +2263,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.8022,
-        "rank": 2,
+        "composite_score": 0.8599,
+        "rank": 5,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2283,11 +2285,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "150d332cbfd2e9eb27ecc6df2fad96d9cea7e2da72288738ecc5380dab8b9810",
+      "provenance_sha256": "5c430db5b44f98972039cd9f054fbd4bc98c10533c710470b169d1ff5ec28d99",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0002",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2310,11 +2312,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.0406,
       "pred_cnr2_pki": 9.9096,
-      "pred_cnr2_ki_nm": 0.123,
+      "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.2228,
-      "pred_cnr1_ki_nm": 598627.422,
+      "pred_cnr1_ki_nm": 600000.0,
       "pred_cb2_over_cb1_delta_pki": 6.6868,
-      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9174,
       "pred_trpv1_pactivity": 5.8913,
       "gpr55_in_ad": false,
@@ -2362,21 +2364,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.8015,
-        "rank": 3,
+        "composite_score": 0.859,
+        "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2384,11 +2386,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e67cedb5a7e379a9924a0b2f43d494f20cf49e7bc3d43ec2ac973b4968e0ace9",
+      "provenance_sha256": "32f335c990324ab6480d95121f4039f98c962ca130d0977b11688e10a9024d00",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0023",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2411,11 +2413,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.3921,
       "pred_cnr2_pki": 9.6005,
-      "pred_cnr2_ki_nm": 0.251,
+      "pred_cnr2_ki_nm": 0.25,
       "pred_cnr1_pki": 3.8796,
-      "pred_cnr1_ki_nm": 131936.769,
+      "pred_cnr1_ki_nm": 130000.0,
       "pred_cb2_over_cb1_delta_pki": 5.7209,
-      "pred_cb2_over_cb1_fold": 525881.22,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9001,
       "pred_trpv1_pactivity": 6.0753,
       "gpr55_in_ad": false,
@@ -2462,21 +2464,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7984,
-        "rank": 4,
+        "composite_score": 0.8649,
+        "rank": 2,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2484,11 +2486,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "84dd83ea2d40b5ffe25733bcef7b38562bbb95c0b2e12e1b226ac110cb382ad7",
+      "provenance_sha256": "5474d6837ad1f0fc8da305095d69c94a83c88ba905f6141b96c3ca35abdafbc0",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2511,11 +2513,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.3921,
       "pred_cnr2_pki": 9.717,
-      "pred_cnr2_ki_nm": 0.192,
+      "pred_cnr2_ki_nm": 0.19,
       "pred_cnr1_pki": 3.9246,
-      "pred_cnr1_ki_nm": 118959.505,
+      "pred_cnr1_ki_nm": 120000.0,
       "pred_cb2_over_cb1_delta_pki": 5.7924,
-      "pred_cb2_over_cb1_fold": 619981.93,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.8582,
       "pred_trpv1_pactivity": 5.6808,
       "gpr55_in_ad": false,
@@ -2562,21 +2564,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7967,
-        "rank": 5,
+        "composite_score": 0.8614,
+        "rank": 3,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2584,11 +2586,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2c0105125544268f2a55dc92ff322c10a979a9af8a51f514be077182c5742a07",
+      "provenance_sha256": "8425d96fdd0842d6250b97e327b6e8dffc882a32ef13582419117041da54cd4b",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2611,11 +2613,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.3921,
       "pred_cnr2_pki": 9.5758,
-      "pred_cnr2_ki_nm": 0.266,
+      "pred_cnr2_ki_nm": 0.27,
       "pred_cnr1_pki": 4.8058,
-      "pred_cnr1_ki_nm": 15639.651,
+      "pred_cnr1_ki_nm": 16000.0,
       "pred_cb2_over_cb1_delta_pki": 4.7701,
-      "pred_cb2_over_cb1_fold": 58891.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.8897,
       "pred_trpv1_pactivity": 6.0019,
       "gpr55_in_ad": false,
@@ -2662,21 +2664,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7866,
+        "composite_score": 0.8542,
         "rank": 6,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2684,11 +2686,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8bbc8b46f5901614c0dd78f07881e395a251fb0b3b1b5ea33dc88c017b3c298b",
+      "provenance_sha256": "a2b98d38636b24aee66ce0af37b9e362638d0b7a9445ec26bccfd239c236f25e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2711,11 +2713,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.0406,
       "pred_cnr2_pki": 9.9157,
-      "pred_cnr2_ki_nm": 0.121,
+      "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.6244,
-      "pred_cnr1_ki_nm": 237454.088,
+      "pred_cnr1_ki_nm": 240000.0,
       "pred_cb2_over_cb1_delta_pki": 6.2913,
-      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.955,
       "pred_trpv1_pactivity": 5.9065,
       "gpr55_in_ad": false,
@@ -2762,21 +2764,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.786,
-        "rank": 7,
+        "composite_score": 0.8375,
+        "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2784,11 +2786,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "29ec873905de60570f394c948a33cacb25f9b5853e3308e30ad9a0298596b9fc",
+      "provenance_sha256": "646d093f31594c9751ce6afe6840c43a0777516a491adb19e9d31d02de74fc5b",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0023",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2811,11 +2813,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.51,
       "pred_cnr2_pki": 9.3049,
-      "pred_cnr2_ki_nm": 0.496,
+      "pred_cnr2_ki_nm": 0.5,
       "pred_cnr1_pki": 5.0289,
-      "pred_cnr1_ki_nm": 9356.217,
+      "pred_cnr1_ki_nm": 9400.0,
       "pred_cb2_over_cb1_delta_pki": 4.276,
-      "pred_cb2_over_cb1_fold": 18880.52,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9319,
       "pred_trpv1_pactivity": 5.7954,
       "gpr55_in_ad": false,
@@ -2862,21 +2864,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7587,
+        "composite_score": 0.8256,
         "rank": 8,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2884,11 +2886,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b33e113d0a9953343baf5b54d2d1f5d2eb5e4a3cb00e1936fe5eed2b6af6db3e",
+      "provenance_sha256": "c39bb58d92e93a20120eaa3d529fefcd65f92eb0e2d2f269b9cf7fc33093094e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2913,9 +2915,9 @@
       "pred_cnr2_pki": 9.5089,
       "pred_cnr2_ki_nm": 0.31,
       "pred_cnr1_pki": 5.0439,
-      "pred_cnr1_ki_nm": 9039.071,
+      "pred_cnr1_ki_nm": 9000.0,
       "pred_cb2_over_cb1_delta_pki": 4.4651,
-      "pred_cb2_over_cb1_fold": 29178.26,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0017,
       "pred_trpv1_pactivity": 5.8731,
       "gpr55_in_ad": false,
@@ -2962,21 +2964,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7449,
-        "rank": 9,
+        "composite_score": 0.7994,
+        "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -2984,11 +2986,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "54ba48203f9cd348acccdb081fba1c22b20ae5e7334640cc20cecb7d64e45446",
+      "provenance_sha256": "c84b98fd146e3475299260f8dd8904f09389492849cee27f48091895fdf23074",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0002",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3011,11 +3013,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 8.7862,
-      "pred_cnr2_ki_nm": 1.636,
+      "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 5.9686,
-      "pred_cnr1_ki_nm": 1075.098,
+      "pred_cnr1_ki_nm": 1100.0,
       "pred_cb2_over_cb1_delta_pki": 2.8176,
-      "pred_cb2_over_cb1_fold": 657.12,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.1876,
       "pred_trpv1_pactivity": 6.4392,
       "gpr55_in_ad": false,
@@ -3062,21 +3064,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6589,
+        "composite_score": 0.7194,
         "rank": 10,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3084,11 +3086,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "46c440c92dd745fd5434f2149e48618f43aa2b293ab7d1fbe626b241e7c0bfdc",
+      "provenance_sha256": "b7ce651e529ba4cd8f681db043a57cd292b55808316e7793b49d1741046856bf",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596387|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -3113,9 +3115,9 @@
       "pred_cnr2_pki": 8.8537,
       "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.0696,
-      "pred_cnr1_ki_nm": 851.902,
+      "pred_cnr1_ki_nm": 850.0,
       "pred_cb2_over_cb1_delta_pki": 2.7841,
-      "pred_cb2_over_cb1_fold": 608.29,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0246,
       "pred_trpv1_pactivity": 6.8565,
       "gpr55_in_ad": false,
@@ -3162,21 +3164,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6493,
-        "rank": 11,
+        "composite_score": 0.6969,
+        "rank": 12,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3184,11 +3186,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "21c13d9bf886d439c2ed5494628cc2444ce635d536107d946ff2e77d8f78df55",
+      "provenance_sha256": "6a93513f789666752598ef2ed312d47f840a62293c2ddcaf591db7822ea8fd04",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3211,11 +3213,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.51,
       "pred_cnr2_pki": 8.7725,
-      "pred_cnr2_ki_nm": 1.688,
+      "pred_cnr2_ki_nm": 1.7,
       "pred_cnr1_pki": 6.3862,
-      "pred_cnr1_ki_nm": 410.993,
+      "pred_cnr1_ki_nm": 410.0,
       "pred_cb2_over_cb1_delta_pki": 2.3864,
-      "pred_cb2_over_cb1_fold": 243.43,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.1651,
       "pred_trpv1_pactivity": 6.2928,
       "gpr55_in_ad": false,
@@ -3262,21 +3264,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6328,
-        "rank": 14,
+        "composite_score": 0.6971,
+        "rank": 11,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3284,11 +3286,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5aae3d80af9765756c94a95752dcc648366d7043b2e5f8e949f8a72c3c086803",
+      "provenance_sha256": "eb45946c0a619cea91dc47c3ad31602f9f10320a41a04660af34fa727a3a6214",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3311,11 +3313,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.4905,
       "pred_cnr2_pki": 8.8476,
-      "pred_cnr2_ki_nm": 1.42,
+      "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.1109,
-      "pred_cnr1_ki_nm": 774.664,
+      "pred_cnr1_ki_nm": 770.0,
       "pred_cb2_over_cb1_delta_pki": 2.7367,
-      "pred_cb2_over_cb1_fold": 545.41,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 5.9687,
       "pred_trpv1_pactivity": 6.7046,
       "gpr55_in_ad": false,
@@ -3362,21 +3364,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6467,
-        "rank": 12,
+        "composite_score": 0.6941,
+        "rank": 14,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3384,11 +3386,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "3df7ff037d6de4b4c6dfd2aee5aeb66ceabdb2967537641fea55b9fce56f1e9b",
+      "provenance_sha256": "611537e3d0a019fcab5b1cdc2ac02cf0caf86678d99ba8379a819c399738e43c",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0007",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3411,11 +3413,11 @@
       "mmpa_n_pairs": 6,
       "mmpa_mean_delta_selectivity": 0.415,
       "pred_cnr2_pki": 8.584,
-      "pred_cnr2_ki_nm": 2.606,
+      "pred_cnr2_ki_nm": 2.6,
       "pred_cnr1_pki": 6.0705,
-      "pred_cnr1_ki_nm": 850.124,
+      "pred_cnr1_ki_nm": 850.0,
       "pred_cb2_over_cb1_delta_pki": 2.5135,
-      "pred_cb2_over_cb1_fold": 326.23,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.2126,
       "pred_trpv1_pactivity": 6.4711,
       "gpr55_in_ad": false,
@@ -3462,21 +3464,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6318,
-        "rank": 15,
+        "composite_score": 0.696,
+        "rank": 13,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3484,11 +3486,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "956cb73220928d8b936cef31a09810c357794558a0757165de805cb2c7162ba4",
+      "provenance_sha256": "b92dc7cc94e376f46d5b42b3de75bad048047ffbdf3c94a0da0eb96a3a206a20",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -3511,11 +3513,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.1706,
       "pred_cnr2_pki": 8.8834,
-      "pred_cnr2_ki_nm": 1.308,
+      "pred_cnr2_ki_nm": 1.3,
       "pred_cnr1_pki": 6.1689,
-      "pred_cnr1_ki_nm": 677.831,
+      "pred_cnr1_ki_nm": 680.0,
       "pred_cb2_over_cb1_delta_pki": 2.7145,
-      "pred_cb2_over_cb1_fold": 518.18,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.0579,
       "pred_trpv1_pactivity": 6.7671,
       "gpr55_in_ad": false,
@@ -3562,21 +3564,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6419,
-        "rank": 13,
+        "composite_score": 0.6873,
+        "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3584,11 +3586,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ab795db322fd0da5c4807df2809e8606727172ee0bcc4765ae91f7465fa883ba",
+      "provenance_sha256": "e8d59b1cbfda77d49543607213106b07ffcecc0198cbd03ce245e6bed40113cf",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3611,11 +3613,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.1706,
       "pred_cnr2_pki": 8.7992,
-      "pred_cnr2_ki_nm": 1.588,
+      "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 6.4995,
-      "pred_cnr1_ki_nm": 316.597,
+      "pred_cnr1_ki_nm": 320.0,
       "pred_cb2_over_cb1_delta_pki": 2.2997,
-      "pred_cb2_over_cb1_fold": 199.37,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.3175,
       "pred_trpv1_pactivity": 6.7453,
       "gpr55_in_ad": false,
@@ -3662,21 +3664,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6314,
-        "rank": 16,
+        "composite_score": 0.6941,
+        "rank": 15,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3684,11 +3686,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ffcb4434fe68847ece2478af3666f90ffb5a1a639b83a32519673a0a4846ac34",
+      "provenance_sha256": "03c121e910cb83d51849a526ac701f6fa200a634da51a441c67737ca18bc2f56",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3711,11 +3713,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 0.893,
       "pred_cnr2_pki": 8.5964,
-      "pred_cnr2_ki_nm": 2.533,
+      "pred_cnr2_ki_nm": 2.5,
       "pred_cnr1_pki": 6.3927,
-      "pred_cnr1_ki_nm": 404.866,
+      "pred_cnr1_ki_nm": 400.0,
       "pred_cb2_over_cb1_delta_pki": 2.2037,
-      "pred_cb2_over_cb1_fold": 159.85,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.1782,
       "pred_trpv1_pactivity": 6.9236,
       "gpr55_in_ad": false,
@@ -3762,21 +3764,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6228,
+        "composite_score": 0.6886,
         "rank": 18,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3784,11 +3786,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e4a74afd2a1e254eabf1345eff84f85480b6fa59874d44f9eba20eef014c379b",
+      "provenance_sha256": "2e72e71f181855394837744790cf89ae1e9f0ae850603fa5568ff00cc2eb6bc3",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3811,11 +3813,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 0.4533,
       "pred_cnr2_pki": 8.6806,
-      "pred_cnr2_ki_nm": 2.086,
+      "pred_cnr2_ki_nm": 2.1,
       "pred_cnr1_pki": 6.3015,
-      "pred_cnr1_ki_nm": 499.48,
+      "pred_cnr1_ki_nm": 500.0,
       "pred_cb2_over_cb1_delta_pki": 2.3791,
-      "pred_cb2_over_cb1_fold": 239.41,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.2481,
       "pred_trpv1_pactivity": 6.7746,
       "gpr55_in_ad": false,
@@ -3862,21 +3864,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6224,
+        "composite_score": 0.6826,
         "rank": 19,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3884,11 +3886,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fff31282f05e4f89f2833a89033e3b69e80ef2f5d43f011e59e060e1645067b8",
+      "provenance_sha256": "a9dbe4e37e223159d1bb4a40b60334462613ab7207a92f6a53b2b4b8ad2640cf",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596387|CNR2_KI+mmpa_0083",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -3911,11 +3913,11 @@
       "mmpa_n_pairs": 4,
       "mmpa_mean_delta_selectivity": 1.1232,
       "pred_cnr2_pki": 8.6108,
-      "pred_cnr2_ki_nm": 2.45,
+      "pred_cnr2_ki_nm": 2.5,
       "pred_cnr1_pki": 6.3159,
-      "pred_cnr1_ki_nm": 483.175,
+      "pred_cnr1_ki_nm": 480.0,
       "pred_cb2_over_cb1_delta_pki": 2.2949,
-      "pred_cb2_over_cb1_fold": 197.19,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.214,
       "pred_trpv1_pactivity": 6.6354,
       "gpr55_in_ad": false,
@@ -3962,21 +3964,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6154,
+        "composite_score": 0.6776,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -3984,11 +3986,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8320254cf723b954555a170c5912efdf6ccbd2785ab161ab200231cc61136366",
+      "provenance_sha256": "e316132e4d466d5fddf27d29c036e679d2b6c7e78485dc620eda1ecb8ff38e67",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4011,11 +4013,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.3921,
       "pred_cnr2_pki": 8.6094,
-      "pred_cnr2_ki_nm": 2.458,
+      "pred_cnr2_ki_nm": 2.5,
       "pred_cnr1_pki": 6.2164,
-      "pred_cnr1_ki_nm": 607.551,
+      "pred_cnr1_ki_nm": 610.0,
       "pred_cb2_over_cb1_delta_pki": 2.393,
-      "pred_cb2_over_cb1_fold": 247.17,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.1377,
       "pred_trpv1_pactivity": 6.2808,
       "gpr55_in_ad": false,
@@ -4062,21 +4064,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6158,
+        "composite_score": 0.6798,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -4084,11 +4086,411 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "d60a5bdc739cb6e6cec4ac51f95285a9a0947b1f2931adef4e4492cf362faffe",
+      "provenance_sha256": "f29d166008c1000f0d4eed0c143ca6e3f2e50260bea6ae99d1f59410f9a7aab3",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00619",
+      "inchikey": "CCSKYJBNFKKOBK-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1c(CCCCNS(C)(=O)=O)cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1O",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822941",
+      "parent_name": "CHEMBL1822941",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0005",
+      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.51,
+      "pred_cnr2_pki": 9.4588,
+      "pred_cnr2_ki_nm": 0.35,
+      "pred_cnr1_pki": 3.6838,
+      "pred_cnr1_ki_nm": 210000.0,
+      "pred_cb2_over_cb1_delta_pki": 5.775,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
+      "pred_gpr55_pactivity": 5.8844,
+      "pred_trpv1_pactivity": 5.9332,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.803,
+      "cnr1_max_tanimoto": 0.803,
+      "mw": 505.568,
+      "clogp": 2.23,
+      "tpsa": 137.6,
+      "hbd": 4,
+      "hba": 6,
+      "rotb": 11,
+      "cns_mpo": 2.89,
+      "sa_score": 2.68,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.803,
+      "morgan_best_query_id": "CHEMBL1822941",
+      "pharmacophore_tanimoto_max": 0.9719,
+      "pharmacophore_best_query_id": "CHEMBL1822941",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.87,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8604,
+        "rank": 4,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "62d1dc8fc28df6ae4611f268a1607cfc5dd3d8ab94977de48d89c28562550da7",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0005",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02377",
+      "inchikey": "JMQPAEFIZQHGMD-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.5095,
+      "pred_cnr2_ki_nm": 0.31,
+      "pred_cnr1_pki": 3.8527,
+      "pred_cnr1_ki_nm": 140000.0,
+      "pred_cb2_over_cb1_delta_pki": 5.6568,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
+      "pred_gpr55_pactivity": 5.9169,
+      "pred_trpv1_pactivity": 5.9001,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8485,
+      "cnr1_max_tanimoto": 0.8485,
+      "mw": 512.582,
+      "clogp": 3.01,
+      "tpsa": 121.7,
+      "hbd": 4,
+      "hba": 5,
+      "rotb": 11,
+      "cns_mpo": 2.49,
+      "sa_score": 2.72,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8485,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.8929,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8601,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8473,
+        "rank": 7,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e7787451f5ff16efe8f56a7da5b7c6ff4d5065844e6be9f5c2edad426c243261",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_06269",
+      "inchikey": "XKJYAGMQXUQLGR-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.1553,
+      "pred_cnr2_ki_nm": 0.7,
+      "pred_cnr1_pki": 4.7659,
+      "pred_cnr1_ki_nm": 17000.0,
+      "pred_cb2_over_cb1_delta_pki": 4.3894,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
+      "pred_gpr55_pactivity": 5.9032,
+      "pred_trpv1_pactivity": 5.9574,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8,
+      "cnr1_max_tanimoto": 0.8,
+      "mw": 470.501,
+      "clogp": 2.69,
+      "tpsa": 121.6,
+      "hbd": 4,
+      "hba": 5,
+      "rotb": 10,
+      "cns_mpo": 2.86,
+      "sa_score": 2.55,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.8696,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8273,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8105,
+        "rank": 9,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "07a5283553b49f4fd93a094e01546de01023722ecf9899f2c0e8b512b5830da5",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01314",
+      "inchikey": "FNGJGZGLOOYIGJ-UHFFFAOYSA-N",
+      "isomeric_smiles": "CS(=O)(=O)Nc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCC2(CC1)CC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL596579",
+      "parent_name": "CHEMBL596579",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0005",
+      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.51,
+      "pred_cnr2_pki": 8.4699,
+      "pred_cnr2_ki_nm": 3.4,
+      "pred_cnr1_pki": 5.9362,
+      "pred_cnr1_ki_nm": 1200.0,
+      "pred_cb2_over_cb1_delta_pki": 2.5337,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
+      "pred_gpr55_pactivity": 6.0597,
+      "pred_trpv1_pactivity": 7.1263,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7538,
+      "cnr1_max_tanimoto": 0.7538,
+      "mw": 649.688,
+      "clogp": 2.01,
+      "tpsa": 163.9,
+      "hbd": 2,
+      "hba": 8,
+      "rotb": 8,
+      "cns_mpo": 3.49,
+      "sa_score": 4.05,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7538,
+      "morgan_best_query_id": "CHEMBL596579",
+      "pharmacophore_tanimoto_max": 0.9055,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.691,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6926,
+        "rank": 16,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ef74e5b135f397fb4cd5afd96273b85685d9f959e1be1906dbcfdf62c3aef083",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0005",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4111,11 +4513,11 @@
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 1.4905,
       "pred_cnr2_pki": 8.852,
-      "pred_cnr2_ki_nm": 1.406,
+      "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.6623,
-      "pred_cnr1_ki_nm": 217.632,
+      "pred_cnr1_ki_nm": 220.0,
       "pred_cb2_over_cb1_delta_pki": 2.1897,
-      "pred_cb2_over_cb1_fold": 154.78,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
       "pred_gpr55_pactivity": 6.2169,
       "pred_trpv1_pactivity": 6.8486,
       "gpr55_in_ad": false,
@@ -4163,21 +4565,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6278,
+        "composite_score": 0.6913,
         "rank": 17,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -4185,11 +4587,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9794192c447615715bdd677b3a16b820720d25a9ef82b03aabf7e4f94f724883",
+      "provenance_sha256": "16d55f218cab77209f5d7e5206aafb1e00828e96d6f41173f7a82cc419b9b7ef",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0007",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4212,11 +4614,11 @@
       "mmpa_n_pairs": 14,
       "mmpa_mean_delta_selectivity": 0.2564,
       "pred_cnr2_pki": 9.0516,
-      "pred_cnr2_ki_nm": 0.888,
+      "pred_cnr2_ki_nm": 0.89,
       "pred_cnr1_pki": 7.0698,
-      "pred_cnr1_ki_nm": 85.155,
+      "pred_cnr1_ki_nm": 85.0,
       "pred_cb2_over_cb1_delta_pki": 1.9818,
-      "pred_cb2_over_cb1_fold": 95.9,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selective_ge_10x",
       "pred_gpr55_pactivity": 6.2514,
       "pred_trpv1_pactivity": 6.6794,
       "gpr55_in_ad": false,
@@ -4263,21 +4665,21 @@
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
         ]
       },
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6203,
+        "composite_score": 0.6807,
         "rank": 20,
         "eligibility_flags": [
           "eligible_peripheral_paad",
-          "gpr55_qsar_out_of_ad_zero_weight"
+          "gpr55_qsar_disqualified_zero_weight"
         ],
         "context_caveats": [
           "in_silico_prediction_only",
-          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
@@ -4285,11 +4687,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "71c4b0893773e4e962c6d9ec8bfeecbff3102e9330ca952292b41f255555fca2",
+      "provenance_sha256": "fa45c3b449fa95b599ddf4ec99c260dec9fb5872abd2f80530b13d672166713c",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL382728|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "retrieved_utc": "2026-12-06T18:43:18Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"

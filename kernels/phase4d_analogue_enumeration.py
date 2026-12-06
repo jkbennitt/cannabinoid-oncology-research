@@ -69,6 +69,20 @@ def seed_determinism(seed: int = DETERMINISTIC_SEED) -> None:
     np.random.seed(seed)
 
 
+def round_sigfigs(val: float, sig: int = 2) -> float:
+    if val == 0.0 or not np.isfinite(val):
+        return float(val)
+    return float(f"{float(val):.{sig}g}")
+
+
+def selectivity_tier(delta_pki: float) -> str:
+    if delta_pki >= 2.0:
+        return "predicted_high_selectivity_ge_100x"
+    if delta_pki >= 1.0:
+        return "predicted_selective_ge_10x"
+    return "unselective_or_cb1_biased"
+
+
 def load_core_helpers() -> tuple[Any, Any, Any]:
     s = str(CHEM_CORE_SCRIPTS)
     if s not in sys.path:
@@ -492,15 +506,18 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
         scores[target] = score_with_bundle(bundle, X_2d, X_fp, cand_fps)
 
     cand_df["pred_cnr2_pki"] = np.round(scores["CNR2"]["pred"], 4)
-    cand_df["pred_cnr2_ki_nm"] = np.round(10.0 ** (9.0 - scores["CNR2"]["pred"]), 3)
+    cand_df["pred_cnr2_ki_nm"] = [
+        round_sigfigs(10.0 ** (9.0 - float(v)), 2) for v in scores["CNR2"]["pred"]
+    ]
     cand_df["pred_cnr1_pki"] = np.round(scores["CNR1"]["pred"], 4)
-    cand_df["pred_cnr1_ki_nm"] = np.round(10.0 ** (9.0 - scores["CNR1"]["pred"]), 3)
-    cand_df["pred_cb2_over_cb1_delta_pki"] = np.round(
-        scores["CNR2"]["pred"] - scores["CNR1"]["pred"], 4
-    )
-    cand_df["pred_cb2_over_cb1_fold"] = np.round(
-        10.0 ** np.clip(scores["CNR2"]["pred"] - scores["CNR1"]["pred"], -6.0, 6.0), 2
-    )
+    cand_df["pred_cnr1_ki_nm"] = [
+        round_sigfigs(10.0 ** (9.0 - float(v)), 2) for v in scores["CNR1"]["pred"]
+    ]
+    delta_pki_arr = np.round(scores["CNR2"]["pred"] - scores["CNR1"]["pred"], 4)
+    cand_df["pred_cb2_over_cb1_delta_pki"] = delta_pki_arr
+    cand_df["pred_cb2_over_cb1_selectivity_tier"] = [
+        selectivity_tier(float(d)) for d in delta_pki_arr
+    ]
     cand_df["pred_gpr55_pactivity"] = np.round(scores["GPR55"]["pred"], 4)
     cand_df["pred_trpv1_pactivity"] = np.round(scores["TRPV1"]["pred"], 4)
 
@@ -602,7 +619,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
                 "pred_cnr1_pki": rec["pred_cnr1_pki"],
                 "pred_cnr1_ki_nm": rec["pred_cnr1_ki_nm"],
                 "pred_cb2_over_cb1_delta_pki": rec["pred_cb2_over_cb1_delta_pki"],
-                "pred_cb2_over_cb1_fold": rec["pred_cb2_over_cb1_fold"],
+                "pred_cb2_over_cb1_selectivity_tier": rec["pred_cb2_over_cb1_selectivity_tier"],
                 "pred_gpr55_pactivity": rec["pred_gpr55_pactivity"],
                 "pred_trpv1_pactivity": rec["pred_trpv1_pactivity"],
                 "gpr55_in_ad": bool(rec["gpr55_in_ad"]),

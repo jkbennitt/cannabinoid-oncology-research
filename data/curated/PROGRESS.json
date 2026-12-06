@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T13:03:16Z",
+  "updated_utc": "2026-12-06T18:43:41Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -580,11 +580,11 @@
     },
     "4b_qsar_training": {
       "status": "done",
-      "completed_utc": "2026-12-06T13:01:46Z",
+      "completed_utc": "2026-12-06T18:41:58Z",
       "outputs": [
         {
           "path": "data/curated/4b_qsar_models_and_metrics.json",
-          "sha256": "33efe3b5ae551b0c79336bc8d0b7278db6326345c3b70cffc119c3dad3f642e7"
+          "sha256": "674a45305de9950e9a5696a293e5fd295f8a159d716266d3cf244e164df21536"
         },
         {
           "path": "data/curated/4b_qsar_holdout_predictions.parquet",
@@ -608,39 +608,39 @@
     },
     "4d_analogue_enumeration": {
       "status": "done",
-      "completed_utc": "2026-12-06T12:58:31Z",
+      "completed_utc": "2026-12-06T18:43:30Z",
       "outputs": [
         {
           "path": "data/curated/4d_enumerated_analogues.parquet",
-          "sha256": "0c732425ac6c3270be8502da541dcbc72658ed0ddc60b9ad6e518f4763428e46"
+          "sha256": "c5243f5a187dad34bbdae2018f71024e08e6b602a63dd0adb627f3b43eb0f87e"
         },
         {
           "path": "data/curated/4d_enumeration_summary.json",
-          "sha256": "284378925c43892d32844e32a8d3fd831d8ecc648d48ff463e6e6a91e45731cb"
+          "sha256": "3481b60e3faca9e8e03167e782d9f711ad096caf69b38ede3a9892a7070eed6e"
         }
       ]
     },
     "4e_rust_simd_screening": {
       "status": "done",
-      "completed_utc": "2026-12-06T13:01:56Z",
+      "completed_utc": "2026-12-06T18:43:41Z",
       "outputs": [
         {
           "path": "data/curated/4e_rust_screened_shortlist.json",
-          "sha256": "2bcff0e30c288efe800e213c9f950d10b8b7e5fb13940050d1459e7dcd9ee0b9"
+          "sha256": "18605c8b9f329d0df574b990efecf04373cccaf0cb176744ed155f86b497c718"
         },
         {
           "path": "data/curated/4e_rust_screened_shortlist.parquet",
-          "sha256": "1d68d4d23c231d16d14e1bc92767ad7b214ced3298cf8b49a9ea1fa170df319f"
+          "sha256": "d463c640a10715552a8a7089a58e01fc3e38080c4747de09956e2a2461945fc7"
         }
       ]
     },
     "4f_phase4_shortlist": {
       "status": "done",
-      "completed_utc": "2026-12-06T13:03:16Z",
+      "completed_utc": "2026-12-06T18:43:41Z",
       "outputs": [
         {
           "path": "dossiers/phase4_qsar_screening.md",
-          "sha256": "6b137b37b518b1f8bff014792b3325c3f701d0b55b8f79dded7ec0257fb731db"
+          "sha256": "25fb6ba9d4d2bd09e07cd430d77083f4a0746e130069b69cf44fb0a18589faa2"
         }
       ]
     }

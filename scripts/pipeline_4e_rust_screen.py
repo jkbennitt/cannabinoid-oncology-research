@@ -74,7 +74,7 @@ def run(
                 "pred_cnr1_pki": row["pred_cnr1_pki"],
                 "pred_cnr1_ki_nm": row["pred_cnr1_ki_nm"],
                 "pred_cb2_over_cb1_delta_pki": row["pred_cb2_over_cb1_delta_pki"],
-                "pred_cb2_over_cb1_fold": row["pred_cb2_over_cb1_fold"],
+                "pred_cb2_over_cb1_selectivity_tier": row["pred_cb2_over_cb1_selectivity_tier"],
                 "pred_gpr55_pactivity": row["pred_gpr55_pactivity"],
                 "pred_trpv1_pactivity": row["pred_trpv1_pactivity"],
                 "gpr55_in_ad": row["gpr55_in_ad"],

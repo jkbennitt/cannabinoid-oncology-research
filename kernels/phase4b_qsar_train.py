@@ -524,12 +524,15 @@ def run_y_scrambling_control(
     test_r2s = [r["scrambled_test_r2"] for r in runs]
     cv_r2s = [r["scrambled_cv_r2"] for r in runs]
     spearmans = [abs(r["scrambled_test_spearman"]) for r in runs]
-    passed = bool(max(test_r2s) <= 0.10 and max(cv_r2s) <= 0.10)
+    mean_cv = float(np.mean(cv_r2s))
+    mean_test = float(np.mean(test_r2s))
+    max_test = float(np.max(test_r2s))
+    passed = bool(mean_cv <= 0.05 and mean_test <= 0.05 and max_test <= 0.10)
     return {
         "n_permutations": len(runs),
-        "mean_scrambled_cv_r2": round(float(np.mean(cv_r2s)), 4),
-        "mean_scrambled_test_r2": round(float(np.mean(test_r2s)), 4),
-        "max_scrambled_test_r2": round(float(np.max(test_r2s)), 4),
+        "mean_scrambled_cv_r2": round(mean_cv, 4),
+        "mean_scrambled_test_r2": round(mean_test, 4),
+        "max_scrambled_test_r2": round(max_test, 4),
         "mean_abs_scrambled_test_spearman": round(float(np.mean(spearmans)), 4),
         "negative_control_passed": passed,
         "runs": runs,
@@ -697,6 +700,18 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
                 f"time-held-out test split (beats_mean={beats_mean}, beats_physchem={beats_physchem}; "
                 f"test_r2={winner_test_all['r2']})."
             )
+        if not y_scramble["negative_control_passed"]:
+            caveats.append(
+                f"{target_symbol} FAILED the tightened y-scrambling negative control "
+                f"(mean_cv={y_scramble['mean_scrambled_cv_r2']}, mean_test={y_scramble['mean_scrambled_test_r2']}, "
+                f"max_test={y_scramble['max_scrambled_test_r2']} > 0.10); model is DISQUALIFIED from scoring/ranking."
+            )
+        model_passed_gate = bool(beats_mean and beats_physchem and y_scramble["negative_control_passed"])
+        model_validation_status = (
+            "passed_for_prospective_scoring"
+            if model_passed_gate
+            else "failed_disqualified_do_not_use_for_ranking"
+        )
         if winner_test_in_ad["n"] == 0:
             caveats.append(
                 f"Zero {target_symbol} time-held-out test molecules fell inside the combined applicability domain "
@@ -770,6 +785,8 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
             },
             "beats_mean_baseline": beats_mean,
             "beats_physchem_baseline": beats_physchem,
+            "model_passed_gate": model_passed_gate,
+            "model_validation_status": model_validation_status,
             "y_scrambling_negative_control": y_scramble,
             "physical_descriptor_attribution": attributions,
             "skill_congeneric_ml_benchmark": skill_summary,
@@ -875,10 +892,22 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
 
     cnr2_all = df_all[df_all["target_symbol"] == "CNR2"].set_index("inchikey")
     cnr1_all = df_all[df_all["target_symbol"] == "CNR1"].set_index("inchikey")
+    paired_train_iks = sorted(
+        ik
+        for ik in (set(cnr2_all.index) & set(cnr1_all.index))
+        if cnr2_all.loc[ik, "split"] == "train" and cnr1_all.loc[ik, "split"] == "train"
+    )
     paired_test_iks = sorted(
         ik
         for ik in (set(cnr2_all.index) & set(cnr1_all.index))
         if cnr2_all.loc[ik, "split"] == "test" and cnr1_all.loc[ik, "split"] == "test"
+    )
+    obs_delta_train = np.array(
+        [
+            float(cnr2_all.loc[ik, "pchembl_value"]) - float(cnr1_all.loc[ik, "pchembl_value"])
+            for ik in paired_train_iks
+        ],
+        dtype=np.float64,
     )
     obs_delta = np.array(
         [
@@ -900,12 +929,64 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
         if 0 < sel_true_bin.sum() < len(sel_true_bin)
         else None
     )
+
+    paired_mean_train = float(np.mean(obs_delta_train))
+    paired_mean_pred = np.full(len(obs_delta), paired_mean_train, dtype=np.float64)
+    paired_mean_metrics = compute_regression_metrics(obs_delta, paired_mean_pred)
+
+    X_paired_tr_2d = cnr2_all.loc[paired_train_iks, list(CANONICAL_2D_COLS)].to_numpy(dtype=np.float64)
+    X_paired_te_2d = cnr2_all.loc[paired_test_iks, list(CANONICAL_2D_COLS)].to_numpy(dtype=np.float64)
+    paired_spec_2d = {
+        "family": "Ridge",
+        "var_thresh": 0.0,
+        "scale": True,
+        "grid": [{"alpha": a} for a in (0.1, 1.0, 10.0, 100.0, 1000.0)],
+    }
+    paired_2d_params = select_best_params_inner_cv(X_paired_tr_2d, obs_delta_train, paired_spec_2d, n_inner=5)
+    paired_2d_prep = TabularPreprocessor(variance_threshold=0.0, scale=True)
+    X_paired_tr_s = paired_2d_prep.fit_transform(X_paired_tr_2d)
+    X_paired_te_s = paired_2d_prep.transform(X_paired_te_2d)
+    paired_2d_est = Ridge(alpha=float(paired_2d_params["alpha"]))
+    paired_2d_est.fit(X_paired_tr_s, obs_delta_train)
+    paired_2d_pred = paired_2d_est.predict(X_paired_te_s)
+    paired_2d_metrics = compute_regression_metrics(obs_delta, paired_2d_pred)
+    paired_2d_auc = (
+        round(float(roc_auc_score(sel_true_bin, paired_2d_pred)), 4)
+        if 0 < sel_true_bin.sum() < len(sel_true_bin)
+        else None
+    )
+
+    paired_reg = compute_regression_metrics(obs_delta, pred_delta)
+    paired_beats_mean = bool(
+        paired_reg["rmse"] < paired_mean_metrics["rmse"] and paired_reg["r2"] > paired_mean_metrics["r2"]
+    )
+    paired_beats_physchem = bool(
+        paired_reg["rmse"] < paired_2d_metrics["rmse"] and paired_reg["r2"] > paired_2d_metrics["r2"]
+    )
+
     paired_holdout_metrics = {
         "description": "Strict time-held-out paired CB2-over-CB1 selectivity (both CNR2 and CNR1 document_year > 2016)",
+        "n_paired_train": int(len(paired_train_iks)),
         "n_paired_holdout": int(len(paired_test_iks)),
         "selective_ge_10x_count": int(sel_true_bin.sum()),
-        "regression_metrics": compute_regression_metrics(obs_delta, pred_delta),
+        "regression_metrics": paired_reg,
         "selective_ge_10x_roc_auc": sel_roc_auc,
+        "baselines": {
+            "trivial_mean": {
+                "name": "paired_selectivity_trivial_mean",
+                "train_mean_delta_pki": round(paired_mean_train, 4),
+                "test_metrics": paired_mean_metrics,
+                "selective_ge_10x_roc_auc": 0.5,
+            },
+            "physchem_2d": {
+                "name": "paired_selectivity_physchem_2d_ridge",
+                "selected_params": paired_2d_params,
+                "test_metrics": paired_2d_metrics,
+                "selective_ge_10x_roc_auc": paired_2d_auc,
+            },
+        },
+        "beats_mean_baseline": paired_beats_mean,
+        "beats_physchem_baseline": paired_beats_physchem,
         "evidence_tier": "in_silico",
     }
 

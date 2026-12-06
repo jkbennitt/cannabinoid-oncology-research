@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T12:52:50Z",
+  "generated_utc": "2026-12-06T18:41:29Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_silico",
   "deterministic_seed": 20261206,
@@ -168,6 +168,8 @@
       },
       "beats_mean_baseline": true,
       "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
       "y_scrambling_negative_control": {
         "n_permutations": 5,
         "mean_scrambled_cv_r2": -0.2045,
@@ -634,7 +636,7 @@
         "Out-of-AD test molecules (n=163) show degraded performance (R2=0.0916, RMSE=1.0853) vs in-AD (n=558, R2=0.3019, RMSE=0.9994).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "0f6254e2780c389cffa49da6106682c43ca68a4a28c344e9d7b21488c390f1b8"
+      "provenance_sha256": "4b25a7d7f4bc01ae6dc7918d54f44440f26c498eb996a21ce5d5a90ca6a89189"
     },
     "CNR1": {
       "target_symbol": "CNR1",
@@ -796,6 +798,8 @@
       },
       "beats_mean_baseline": true,
       "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
       "y_scrambling_negative_control": {
         "n_permutations": 5,
         "mean_scrambled_cv_r2": -0.2105,
@@ -1262,7 +1266,7 @@
         "Out-of-AD test molecules (n=85) show degraded performance (R2=-0.3536, RMSE=1.0954) vs in-AD (n=427, R2=0.3944, RMSE=0.9652).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "81ebaf11d9a10b74a50191aacaa0cc4d65e2260efb9b59c2c5b80345eb236aa9"
+      "provenance_sha256": "4a1c29146fc7f9260bfa1a34a8af6474b1d1006b14ffbd67567e882875b6304e"
     },
     "GPR55": {
       "target_symbol": "GPR55",
@@ -1424,6 +1428,8 @@
       },
       "beats_mean_baseline": false,
       "beats_physchem_baseline": true,
+      "model_passed_gate": false,
+      "model_validation_status": "failed_disqualified_do_not_use_for_ranking",
       "y_scrambling_negative_control": {
         "n_permutations": 5,
         "mean_scrambled_cv_r2": -0.5,
@@ -1888,11 +1894,12 @@
       ],
       "caveats": [
         "GPR55 winning CV architecture (Morgan_FP_2048__TanimotoKernelRidge) did NOT outperform both baselines on the time-held-out test split (beats_mean=False, beats_physchem=True; test_r2=-0.1653).",
+        "GPR55 FAILED the tightened y-scrambling negative control (mean_cv=-0.5, mean_test=-0.1011, max_test=0.2122 > 0.10); model is DISQUALIFIED from scoring/ranking.",
         "Zero GPR55 time-held-out test molecules fell inside the combined applicability domain (0/44 with Tanimoto >= 0.4); predictions represent severe scaffold extrapolation.",
         "GPR55 has small sample size (N_train=104, N_test=44), mixes EC50/IC50 receptor functional readouts, and 2023 test compounds share <0.40 Tanimoto similarity to <=2021 training leads.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "2924de8806b0169ccca75738f5f568d4f27dc91b836ad698c11aecf6071753cc"
+      "provenance_sha256": "5f7c92b181407df245e6f1ccbbd19f0d36e9488675b26e562eedb3491a9cee92"
     },
     "TRPV1": {
       "target_symbol": "TRPV1",
@@ -2054,6 +2061,8 @@
       },
       "beats_mean_baseline": true,
       "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
       "y_scrambling_negative_control": {
         "n_permutations": 5,
         "mean_scrambled_cv_r2": -0.1779,
@@ -2521,11 +2530,12 @@
         "TRPV1 mixes IC50_receptor (n=2474) and Ki (n=952); across 266 overlapping compounds Ki vs IC50 agreement is r=0.4511, MAE=1.2823 pChEMBL units.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "0998a42f3c160bfe37dff55d23061f3117b6760729c6d2e2e305da8b3aeb9ca9"
+      "provenance_sha256": "76a8c24d085e8b5a74b6f2e5c6a7351c68df9f7a628cd3f0486180cb2abb906f"
     }
   },
   "cb2_over_cb1_paired_holdout": {
     "description": "Strict time-held-out paired CB2-over-CB1 selectivity (both CNR2 and CNR1 document_year > 2016)",
+    "n_paired_train": 1767,
     "n_paired_holdout": 343,
     "selective_ge_10x_count": 81,
     "regression_metrics": {
@@ -2537,6 +2547,38 @@
       "spearman_rho": 0.7115
     },
     "selective_ge_10x_roc_auc": 0.7963,
+    "baselines": {
+      "trivial_mean": {
+        "name": "paired_selectivity_trivial_mean",
+        "train_mean_delta_pki": 0.4399,
+        "test_metrics": {
+          "n": 343,
+          "r2": -0.1848,
+          "rmse": 1.7698,
+          "mae": 1.3464,
+          "pearson_r": 0.0,
+          "spearman_rho": 0.0
+        },
+        "selective_ge_10x_roc_auc": 0.5
+      },
+      "physchem_2d": {
+        "name": "paired_selectivity_physchem_2d_ridge",
+        "selected_params": {
+          "alpha": 0.1
+        },
+        "test_metrics": {
+          "n": 343,
+          "r2": 0.1484,
+          "rmse": 1.5005,
+          "mae": 1.1743,
+          "pearson_r": 0.5446,
+          "spearman_rho": 0.5621
+        },
+        "selective_ge_10x_roc_auc": 0.7745
+      }
+    },
+    "beats_mean_baseline": true,
+    "beats_physchem_baseline": true,
     "evidence_tier": "in_silico"
   }
 }

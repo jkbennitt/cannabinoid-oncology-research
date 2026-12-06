@@ -119,7 +119,7 @@ pub struct VirtualCandidateInput {
     pub pred_cnr1_pki: f64,
     pub pred_cnr1_ki_nm: f64,
     pub pred_cb2_over_cb1_delta_pki: f64,
-    pub pred_cb2_over_cb1_fold: f64,
+    pub pred_cb2_over_cb1_selectivity_tier: String,
     pub pred_gpr55_pactivity: f64,
     pub pred_trpv1_pactivity: f64,
     pub gpr55_in_ad: bool,
@@ -169,6 +169,8 @@ pub struct ContextRankingSummary {
     pub top_candidate_ids: Vec<String>,
 }
 
+pub const GPR55_SCORING_WEIGHT: f64 = 0.0;
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VirtualScreenReport {
     pub schema_version: String,
@@ -182,6 +184,8 @@ pub struct VirtualScreenReport {
     pub elapsed_ms: u128,
     pub throughput_compounds_per_sec: f64,
     pub deterministic_digest_sha256: String,
+    pub gpr55_scoring_weight: f64,
+    pub brca_paad_top20_overlap: usize,
     pub context_summaries: Vec<ContextRankingSummary>,
     pub shortlist: Vec<VirtualScreeningCandidate>,
 }
@@ -192,6 +196,23 @@ fn clamp01(x: f64) -> f64 {
 
 fn round4(x: f64) -> f64 {
     (x * 10_000.0).round() / 10_000.0
+}
+
+pub fn round_sigfigs_2(x: f64) -> f64 {
+    if !x.is_finite() || x == 0.0 {
+        return x;
+    }
+    format!("{x:.1e}").parse::<f64>().unwrap_or(x)
+}
+
+pub fn selectivity_tier(delta_pki: f64) -> &'static str {
+    if delta_pki >= 2.0 {
+        "predicted_high_selectivity_ge_100x"
+    } else if delta_pki >= 1.0 {
+        "predicted_selective_ge_10x"
+    } else {
+        "unselective_or_cb1_biased"
+    }
 }
 
 fn score_gbm_context(
@@ -327,7 +348,7 @@ fn score_brca_context(
         eligibility_flags: flags,
         context_caveats: vec![
             "in_silico_prediction_only".to_string(),
-            "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3".to_string(),
+            "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3".to_string(),
         ],
     }
 }
@@ -370,26 +391,18 @@ fn score_paad_context(
     if eligible {
         flags.push("eligible_peripheral_paad".to_string());
     }
-    if !c.gpr55_in_ad {
-        flags.push("gpr55_qsar_out_of_ad_zero_weight".to_string());
-    }
+    flags.push("gpr55_qsar_disqualified_zero_weight".to_string());
 
     let potency_norm = clamp01((c.pred_cnr2_pki - 6.0) / 4.0);
     let sel_norm = clamp01(c.pred_cb2_over_cb1_delta_pki / 3.5);
     let periph_norm = clamp01(0.5 * (1.0 - c.cns_mpo / 6.0) + 0.5 * ((c.tpsa - 60.0) / 70.0));
-    let gpr55_norm = if c.gpr55_in_ad {
-        clamp01((c.pred_gpr55_pactivity - 5.0) / 3.0)
-    } else {
-        0.0
-    };
     let composite = if eligible {
         round4(
             0.35 * potency_norm
                 + 0.25 * sel_norm
-                + 0.15 * periph_norm
-                + 0.10 * gpr55_norm
+                + 0.20 * periph_norm
                 + 0.10 * sim_score
-                + 0.05 * sa_prec_score,
+                + 0.10 * sa_prec_score,
         )
     } else {
         0.0
@@ -403,7 +416,7 @@ fn score_paad_context(
         eligibility_flags: flags,
         context_caveats: vec![
             "in_silico_prediction_only".to_string(),
-            "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding".to_string(),
+            "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding".to_string(),
             "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3".to_string(),
         ],
     }
@@ -558,11 +571,12 @@ pub fn screen_virtual_library(
                 mmpa_n_pairs: c.mmpa_n_pairs,
                 mmpa_mean_delta_selectivity: c.mmpa_mean_delta_selectivity,
                 pred_cnr2_pki: c.pred_cnr2_pki,
-                pred_cnr2_ki_nm: c.pred_cnr2_ki_nm,
+                pred_cnr2_ki_nm: round_sigfigs_2(c.pred_cnr2_ki_nm),
                 pred_cnr1_pki: c.pred_cnr1_pki,
-                pred_cnr1_ki_nm: c.pred_cnr1_ki_nm,
+                pred_cnr1_ki_nm: round_sigfigs_2(c.pred_cnr1_ki_nm),
                 pred_cb2_over_cb1_delta_pki: c.pred_cb2_over_cb1_delta_pki,
-                pred_cb2_over_cb1_fold: c.pred_cb2_over_cb1_fold,
+                pred_cb2_over_cb1_selectivity_tier: selectivity_tier(c.pred_cb2_over_cb1_delta_pki)
+                    .to_string(),
                 pred_gpr55_pactivity: c.pred_gpr55_pactivity,
                 pred_trpv1_pactivity: c.pred_trpv1_pactivity,
                 gpr55_in_ad: c.gpr55_in_ad,
@@ -668,6 +682,8 @@ pub fn screen_virtual_library(
         summarize_ctx(Phase5Context::PaadPeripheral, &paad_sel, paad_total),
     ];
 
+    let brca_set: HashSet<usize> = brca_sel.iter().copied().collect();
+    let brca_paad_top20_overlap = paad_sel.iter().filter(|idx| brca_set.contains(idx)).count();
     let digest = compute_shortlist_digest(seed, &shortlist);
 
     Ok(VirtualScreenReport {
@@ -682,6 +698,8 @@ pub fn screen_virtual_library(
         elapsed_ms,
         throughput_compounds_per_sec: round4(throughput),
         deterministic_digest_sha256: digest,
+        gpr55_scoring_weight: GPR55_SCORING_WEIGHT,
+        brca_paad_top20_overlap,
         context_summaries,
         shortlist,
     })
@@ -720,7 +738,7 @@ mod tests {
             pred_cnr1_pki: 5.8,
             pred_cnr1_ki_nm: 1584.9,
             pred_cb2_over_cb1_delta_pki: 2.8,
-            pred_cb2_over_cb1_fold: 630.96,
+            pred_cb2_over_cb1_selectivity_tier: "predicted_high_selectivity_ge_100x".to_string(),
             pred_gpr55_pactivity: 6.2,
             pred_trpv1_pactivity: 5.1,
             gpr55_in_ad: false,
@@ -833,6 +851,32 @@ mod tests {
             assert_ne!(row.candidate_id, "c_pains");
             assert_eq!(row.evidence_tier, EvidenceTier::InSilico);
             assert_eq!(row.license_lane, LicenseLane::PermissiveCore);
+            assert_eq!(
+                row.pred_cb2_over_cb1_selectivity_tier,
+                "predicted_high_selectivity_ge_100x"
+            );
+            assert!(row.brca_context.context_caveats.iter().any(|s| s.contains("25855725")));
         }
+        assert_eq!(report1.gpr55_scoring_weight, 0.0);
+    }
+
+    #[test]
+    fn round_sigfigs_and_gpr55_zero_weight_invariants_hold() {
+        assert_eq!(round_sigfigs_2(0.214), 0.21);
+        assert_eq!(round_sigfigs_2(0.188), 0.19);
+        assert_eq!(round_sigfigs_2(1584.9), 1600.0);
+        assert_eq!(round_sigfigs_2(0.0364), 0.036);
+        assert_eq!(selectivity_tier(2.0), "predicted_high_selectivity_ge_100x");
+        assert_eq!(selectivity_tier(1.99), "predicted_selective_ge_10x");
+        assert_eq!(selectivity_tier(0.99), "unselective_or_cb1_biased");
+
+        let mut cand_low_gpr = base_candidate("c_a", "pA", 3.1, 80.0);
+        cand_low_gpr.gpr55_in_ad = true;
+        cand_low_gpr.pred_gpr55_pactivity = 5.0;
+        let mut cand_high_gpr = cand_low_gpr.clone();
+        cand_high_gpr.pred_gpr55_pactivity = 9.5;
+        let s1 = score_paad_context(&cand_low_gpr, 0.8, 0.9);
+        let s2 = score_paad_context(&cand_high_gpr, 0.8, 0.9);
+        assert_eq!(s1.composite_score, s2.composite_score);
     }
 }
