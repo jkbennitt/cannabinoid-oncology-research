@@ -512,6 +512,28 @@ def main() -> int:
 
     peripheral_comparison = build_peripheral_comparison(ranking_doc, bio_doc, named_decisions)
 
+    cellular_rescue_si_rows = [
+        row
+        for row in bio_doc["cellular_oncology_measurements"]
+        if row["antagonist_or_ko_verified"]
+        and row["normal_cell_selectivity_index"] is not None
+        and float(row["normal_cell_selectivity_index"]) > MIN_NORMAL_CELL_SELECTIVITY_INDEX
+    ]
+    cellular_branch_evidence = {
+        "curated_cell_line_ic50_records": len(cellular_verdicts),
+        "records_with_antagonist_or_ko_rescue": sum(
+            1 for row in bio_doc["cellular_oncology_measurements"] if row["antagonist_or_ko_verified"]
+        ),
+        "records_with_rescue_and_si_gt_3": len(cellular_rescue_si_rows),
+        "records_passing_cellular_branch": sum(1 for row in cellular_verdicts if row["verdict"] == "pass"),
+        "branch_b_exercised": bool(cellular_rescue_si_rows),
+        "advanceable_shortlist_basis": (
+            "receptor_potency_and_cellular"
+            if any(row["verdict"] == "pass" for row in cellular_verdicts)
+            else "receptor_potency_only"
+        ),
+    }
+
     adv_leads = [r for r in named_decisions if r["verdict"] == "advance"]
     adv_probes = [r for r in named_decisions if r["verdict"] == "advance_reference_probe"]
     disc_named = [r for r in named_decisions if r["verdict"] == "discard"]
@@ -519,7 +541,7 @@ def main() -> int:
     disc_series = [r for r in series_decisions if r["verdict"] == "discard"]
 
     doc = {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "generated_utc": now,
         "license_lane": LICENSE_LANE_PERMISSIVE,
         "thresholds": {
@@ -543,6 +565,7 @@ def main() -> int:
             "congeneric_series_total_paired_cb2_cb1": series_doc["paired_cb2_cb1_compound_count"],
             "congeneric_series_cb2_selective_scaffolds": len(series_doc["top_cb2_selective_scaffolds"]),
         },
+        "cellular_rescue_si_evidence": cellular_branch_evidence,
         "peripheral_indication_comparison": peripheral_comparison,
         "named_compound_decisions": named_decisions,
         "cellular_artifact_and_rescue_decisions": cellular_verdicts,

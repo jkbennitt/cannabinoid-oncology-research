@@ -278,6 +278,21 @@ class Phase3Gate2IntegrityTests(unittest.TestCase):
         self.assertNotIn("TCGA-PAAD leads on the real regimen DDI/ICI differentiator", rationale)
         v2.verify_recommendation_rationale(paad, brca, rationale)
 
+    def test_cellular_branch_b_is_unexercised_in_curated_data(self) -> None:
+        d3f = self.loaded["3f_gate2_filter_results.json"]
+        evidence = d3f["cellular_rescue_si_evidence"]
+        self.assertEqual(evidence["curated_cell_line_ic50_records"], 6)
+        self.assertEqual(evidence["records_with_antagonist_or_ko_rescue"], 0)
+        self.assertEqual(evidence["records_with_rescue_and_si_gt_3"], 0)
+        self.assertEqual(evidence["records_passing_cellular_branch"], 0)
+        self.assertFalse(evidence["branch_b_exercised"])
+        self.assertEqual(evidence["advanceable_shortlist_basis"], "receptor_potency_only")
+        gate2_md = (REPO_ROOT / "docs" / "gate_decisions" / "gate2.md").read_text(encoding="utf-8")
+        dossier_md = (REPO_ROOT / "dossiers" / "gate2_specificity_filter.md").read_text(encoding="utf-8")
+        for text in (gate2_md, dossier_md):
+            self.assertIn("branch (b) is unexercised", text)
+            self.assertIn("receptor-potency only", text)
+
     def test_gate1_decision_record_remains_present_and_locked(self) -> None:
         g1 = self.progress["gates"]["gate1"]
         self.assertEqual(g1["gate_id"], "gate1")

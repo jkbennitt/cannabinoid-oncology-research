@@ -20,6 +20,7 @@ from pipeline_3f_gate2_filter import (
 )
 
 INDEPENDENT_SENSITIVITY_BAND_5COMP_POINTS = 2.0
+INDEPENDENT_MIN_NORMAL_CELL_SELECTIVITY_INDEX = 3.0
 
 EXPECTED_PHASE3_STEPS = (
     "3a_library_build",
@@ -306,6 +307,28 @@ def verify_scientific_controls_and_rules(loaded: dict[str, Any]) -> None:
     if summ != expected_summary:
         raise AssertionError(f"Summary mismatch: {summ} != {expected_summary}")
 
+    cellular_evidence = d3f.get("cellular_rescue_si_evidence")
+    if not isinstance(cellular_evidence, dict):
+        raise AssertionError("3f missing cellular_rescue_si_evidence")
+    raw_cellular = d3b["cellular_oncology_measurements"]
+    expected_rescue = sum(1 for row in raw_cellular if row["antagonist_or_ko_verified"])
+    expected_rescue_si = sum(
+        1
+        for row in raw_cellular
+        if row["antagonist_or_ko_verified"]
+        and row["normal_cell_selectivity_index"] is not None
+        and float(row["normal_cell_selectivity_index"]) > INDEPENDENT_MIN_NORMAL_CELL_SELECTIVITY_INDEX
+    )
+    if cellular_evidence["records_with_antagonist_or_ko_rescue"] != expected_rescue:
+        raise AssertionError("Cellular rescue-count evidence does not match 3b")
+    if cellular_evidence["records_with_rescue_and_si_gt_3"] != expected_rescue_si:
+        raise AssertionError("Cellular rescue+SI evidence does not match 3b")
+    if expected_rescue_si == 0:
+        if cellular_evidence["branch_b_exercised"] is not False:
+            raise AssertionError("Gate 2 branch (b) must be marked unexercised when no rescue+SI row exists")
+        if cellular_evidence["advanceable_shortlist_basis"] != "receptor_potency_only":
+            raise AssertionError("Advanceable shortlist must be receptor-potency only when branch (b) is empty")
+
 
 def _independent_metric_leader(paad_value: float, brca_value: float) -> str | None:
     if paad_value > brca_value:
@@ -487,6 +510,12 @@ def verify_gate2_decision_record(
         raise AssertionError("gates.gate2 thresholds diverge from 3f_gate2_filter_results.json")
     if g2["frozen_scores"]["summary"] != d3f["summary"]:
         raise AssertionError("gates.gate2 summary diverges from 3f_gate2_filter_results.json")
+    if g2["frozen_scores"]["cellular_rescue_si_evidence"] != d3f["cellular_rescue_si_evidence"]:
+        raise AssertionError("gates.gate2 cellular rescue/SI evidence diverges from 3f")
+    if d3f["cellular_rescue_si_evidence"]["records_with_rescue_and_si_gt_3"] == 0:
+        for label, text in (("docs/gate_decisions/gate2.md", gate2_md), ("dossiers/gate2_specificity_filter.md", dossier_md)):
+            if "branch (b) is unexercised" not in text or "receptor-potency only" not in text:
+                raise AssertionError(f"{label} must state that Gate 2 branch (b) is unexercised")
 
     q_g2 = g2["frozen_scores"]["peripheral_comparison"]
     for cohort in ("TCGA-PAAD", "TCGA-BRCA"):

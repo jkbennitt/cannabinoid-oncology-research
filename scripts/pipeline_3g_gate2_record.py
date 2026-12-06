@@ -58,6 +58,7 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
         "frozen_scores": {
             "source": "data/curated/3f_gate2_filter_results.json",
             "summary": d3f["summary"],
+            "cellular_rescue_si_evidence": d3f["cellular_rescue_si_evidence"],
             "peripheral_comparison": periph["quantitative_comparison"],
             "recommendation_rationale": periph["recommendation_rationale"],
             "advancing_lead_ids": advancing_leads,
@@ -82,6 +83,7 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
     paad = qcomp["TCGA-PAAD"]
     brca = qcomp["TCGA-BRCA"]
     thresh = gate2["thresholds"]
+    cellular_evidence = gate2["frozen_scores"]["cellular_rescue_si_evidence"]
     fc_counts = d3g["fact_check_verdict_counts"]
     supported_claims = int(fc_counts.get("SUPPORTED", 0))
     total_claims = int(d3g["fact_check_claim_count"])
@@ -106,6 +108,16 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
         if periph["recommended_pick"] is None
         else ("Recommended (`recommended_pending_maintainer_approval`)" if periph["recommended_pick"] == "TCGA-BRCA" else "Alternate")
     )
+    if cellular_evidence["records_with_rescue_and_si_gt_3"] == 0:
+        cellular_branch_summary = (
+            "No curated cell-line IC50 has both antagonist/KO rescue and matched normal-cell SI > 3; "
+            "branch (b) is unexercised in the data and the advanceable shortlist is receptor-potency only."
+        )
+    else:
+        cellular_branch_summary = (
+            f"{cellular_evidence['records_with_rescue_and_si_gt_3']} curated cell-line IC50 records have "
+            f"rescue and SI > 3; {cellular_evidence['records_passing_cellular_branch']} pass the cellular branch."
+        )
 
     lines = [
         "# Gate 2 decision record (pending maintainer approval)",
@@ -132,6 +144,7 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
         f"- Max PAINS alerts: `{thresh['max_pains_alerts']}`",
         f"- Named library ({summ['named_total']} compounds): **{summ['named_advance_leads']}** `advance` leads, **{summ['named_advance_reference_probes']}** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **{summ['named_discard']}** `discard`",
         f"- Curated tumor cellular `IC50_cell` assays ({summ['cellular_records_total']} assays): **{summ['cellular_records_pass']}** `pass`, **{summ['cellular_records_reject']}** `reject` (14.6–26.7 uM artifacts)",
+        f"- Cellular branch (b): {cellular_branch_summary}",
         f"- ChEMBL CB2-selective top 50 series: **{summ['top50_cb2_series_advance']}** `advance` (**{summ['top50_cb2_series_advance_cns_mpo_ge_4']}** with CNS MPO >= 4.0), **{summ['top50_cb2_series_discard_pains']}** `discard` (PAINS); **{summ['congeneric_series_total_paired_cb2_cb1']}** paired CB2/CB1 compounds across **{summ['congeneric_series_cb2_selective_scaffolds']}** selective scaffolds (n >= 15)",
         f"- Citation audit (`dossiers/gate2_specificity_filter.md`): {d3g['reference_count']} references checked ({correct_refs} exact metadata matches, {minor_refs} minor venue-label mismatch; {d3g['open_access_fulltext_pdfs_downloaded']} open-access PDFs downloaded); {supported_claims} of {total_claims} claims verified against full text, {no_fulltext_claims} without full text.",
         "",

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T11:00:45Z",
+  "updated_utc": "2026-12-06T11:01:57Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T11:00:45Z",
+      "generated_utc": "2026-12-06T11:01:57Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -103,6 +103,14 @@
           "top50_cb2_series_advance_cns_mpo_ge_4": 18,
           "congeneric_series_total_paired_cb2_cb1": 2113,
           "congeneric_series_cb2_selective_scaffolds": 14
+        },
+        "cellular_rescue_si_evidence": {
+          "curated_cell_line_ic50_records": 6,
+          "records_with_antagonist_or_ko_rescue": 0,
+          "records_with_rescue_and_si_gt_3": 0,
+          "records_passing_cellular_branch": 0,
+          "branch_b_exercised": false,
+          "advanceable_shortlist_basis": "receptor_potency_only"
         },
         "peripheral_comparison": {
           "TCGA-PAAD": {
@@ -477,7 +485,7 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:00:45Z",
+      "completed_utc": "2026-12-06T11:01:57Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
@@ -525,29 +533,29 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:00:45Z",
+      "completed_utc": "2026-12-06T11:01:57Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "0c508bacf358949fcb6f8f16baca53587bb1d8964954189c7596d83a475f5a44"
+          "sha256": "b3f61cec0ad8148eb56badb19a3ee9c8b713037effc0a3d6ecbe3f1d5c2d876c"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:00:45Z",
+      "completed_utc": "2026-12-06T11:01:57Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
-          "sha256": "90db88064137670355bd6339a7f2858502369503e78d78c50bf923c2e5156f60"
+          "sha256": "856c060be18bd51ed028bd677cad4537b41b96fa84f5d66a0af1c430e5f0605c"
         },
         {
           "path": "dossiers/gate2_specificity_filter.md",
-          "sha256": "c99fcb6f453c13fc35db48b1909cb712493c17d9c475d956c5d754777f7dd2f2"
+          "sha256": "caaaeae233588b74c21cd48a8004cad804fc84e19dca97c1767cdc2cffddd3fd"
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "e0479e10c7849b77266d698036885cdf79cd296425b5cb6c6bc5c7602217ab82"
+          "sha256": "c28ff9a1a5e1ea3b88cbab57eb7fd1b735daabdca46f1d3a5da1b995d6553423"
         }
       ]
     }

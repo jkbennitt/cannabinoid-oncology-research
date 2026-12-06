@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2",
-  "generated_utc": "2026-12-06T11:00:45Z",
+  "schema_version": "1.3",
+  "generated_utc": "2026-12-06T11:01:57Z",
   "license_lane": "permissive_core",
   "thresholds": {
     "max_target_binding_nm": 1000.0,
@@ -22,6 +22,14 @@
     "top50_cb2_series_advance_cns_mpo_ge_4": 18,
     "congeneric_series_total_paired_cb2_cb1": 2113,
     "congeneric_series_cb2_selective_scaffolds": 14
+  },
+  "cellular_rescue_si_evidence": {
+    "curated_cell_line_ic50_records": 6,
+    "records_with_antagonist_or_ko_rescue": 0,
+    "records_with_rescue_and_si_gt_3": 0,
+    "records_passing_cellular_branch": 0,
+    "branch_b_exercised": false,
+    "advanceable_shortlist_basis": "receptor_potency_only"
   },
   "peripheral_indication_comparison": {
     "disposition": "within_band_pending_maintainer_approval",

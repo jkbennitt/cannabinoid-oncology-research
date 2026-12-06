@@ -6,7 +6,7 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 | :--- | :--- |
 | Gate | `gate2` |
 | Status | `pending_maintainer_approval` |
-| Generated UTC | `2026-12-06T11:00:45Z` |
+| Generated UTC | `2026-12-06T11:01:57Z` |
 | Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |
 | Source commit | `8e673be405a709545a8202adbab051885124452d` |
 | Gate 1 baseline | `7b0ab651c7400a9a2ec949a433bc34d2d7205e33` (`gate1-2026-12-06`) |
@@ -22,6 +22,7 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 - Max PAINS alerts: `0`
 - Named library (31 compounds): **14** `advance` leads, **3** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **14** `discard`
 - Curated tumor cellular `IC50_cell` assays (6 assays): **0** `pass`, **6** `reject` (14.6–26.7 uM artifacts)
+- Cellular branch (b): No curated cell-line IC50 has both antagonist/KO rescue and matched normal-cell SI > 3; branch (b) is unexercised in the data and the advanceable shortlist is receptor-potency only.
 - ChEMBL CB2-selective top 50 series: **48** `advance` (**18** with CNS MPO >= 4.0), **2** `discard` (PAINS); **2113** paired CB2/CB1 compounds across **14** selective scaffolds (n >= 15)
 - Citation audit (`dossiers/gate2_specificity_filter.md`): 22 references checked (21 exact metadata matches, 1 minor venue-label mismatch; 10 open-access PDFs downloaded); 48 of 96 claims verified against full text, 48 without full text.
 

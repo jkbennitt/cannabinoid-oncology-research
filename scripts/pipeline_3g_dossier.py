@@ -40,6 +40,17 @@ def build_dossier(curated_dir: Path) -> str:
     qcomp = periph["quantitative_comparison"]
     paad = qcomp["TCGA-PAAD"]
     brca = qcomp["TCGA-BRCA"]
+    cellular_evidence = d3f["cellular_rescue_si_evidence"]
+    if cellular_evidence["records_with_rescue_and_si_gt_3"] == 0:
+        cellular_branch_note = (
+            "No curated cell-line IC50 has both antagonist/KO rescue and matched normal-cell SI > 3; "
+            "Gate 2 branch (b) is unexercised in the data and the advanceable shortlist is receptor-potency only."
+        )
+    else:
+        cellular_branch_note = (
+            f"{cellular_evidence['records_with_rescue_and_si_gt_3']} curated cell-line IC50 records have "
+            f"rescue and SI > 3; {cellular_evidence['records_passing_cellular_branch']} pass the cellular branch."
+        )
     pick_label = periph["recommended_pick"] if periph["recommended_pick"] else "None (within sensitivity band — maintainer decides)"
 
     lines: list[str] = [
@@ -54,6 +65,7 @@ def build_dossier(curated_dir: Path) -> str:
 
         f"- **Gate 2 Compound Filtering ({summ['named_total']} Named Compounds, Strict Direct-Affinity + Cellular Rules):** **{summ['named_advance_leads']}** advancing agonist/modulator leads + **{summ['named_advance_reference_probes']}** advancing wet-lab reference antagonist probes + **{summ['named_discard']}** discarded (`Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme` <= 1,000 nM at a human 17-panel target and `0` PAINS alerts; functional `IC50_receptor` does not bypass the cellular gate).",
         f"- **Cellular Assay Gate ({summ['cellular_records_total']} Curated Tumor `IC50_cell` Assays):** **{summ['cellular_records_pass']}** pass and **{summ['cellular_records_reject']}** discard (all {summ['cellular_records_reject']} curated `IC50_cell` cytotoxicity measurements sit in the 14.6–26.7 µM lipophilic artifact band lacking antagonist/KO rescue and matched normal-cell selectivity index > 3).",
+        f"- **Cellular Branch (b) Evidence:** {cellular_branch_note}",
         f"- **ChEMBL Congeneric Series (`CNR2` / `CNR1` / `GPR55` / `TRPV1`):** **{d3b_ser['total_curated_measurements']}** WT human exact measurements across **{d3b_ser['unique_compounds']}** unique compounds (`{d3b_ser['paired_cb2_cb1_compound_count']}` paired CB2/CB1 compounds; **{d3b_ser['cb2_selective_le_1000nm_ge_10x_count']}** with CB2 Ki <= 1,000 nM and >= 10x CB2/CB1 selectivity across **{summ['congeneric_series_cb2_selective_scaffolds']}** scaffolds with n >= 15). Of the top 50 CB2-selective series representatives, **{summ['top50_cb2_series_advance']}** pass Gate 2 (**{summ['top50_cb2_series_advance_cns_mpo_ge_4']}** achieve `CNS MPO >= 4.0`) and **{summ['top50_cb2_series_discard_pains']}** are discarded for PAINS alerts.",
         "",
         "### A. Quantitative Peripheral Cohort Comparison (`TCGA-PAAD` vs. `TCGA-BRCA`, Within Sensitivity Band)",
