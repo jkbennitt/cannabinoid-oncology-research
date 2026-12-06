@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T11:01:57Z",
+  "updated_utc": "2026-12-06T11:05:22Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T11:01:57Z",
+      "generated_utc": "2026-12-06T11:05:22Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -80,7 +80,7 @@
         "sensitivity_band_5comp_points": 2.0,
         "lock": "unlocked_pending_maintainer_approval"
       },
-      "source_commit": "8e673be405a709545a8202adbab051885124452d",
+      "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
       "thresholds": {
         "max_target_binding_nm": 1000.0,
         "max_cellular_ic50_nm": 5000.0,
@@ -485,7 +485,7 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:01:57Z",
+      "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
@@ -533,17 +533,17 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:01:57Z",
+      "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "b3f61cec0ad8148eb56badb19a3ee9c8b713037effc0a3d6ecbe3f1d5c2d876c"
+          "sha256": "c87a02d56f66cebce91b7ab32fe711c2f2038a78d2d25928b33796ebd0ae7528"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T11:01:57Z",
+      "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
@@ -555,7 +555,7 @@
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "c28ff9a1a5e1ea3b88cbab57eb7fd1b735daabdca46f1d3a5da1b995d6553423"
+          "sha256": "bbc4d9ce762654cc2c75952934e2645d1ff74fbe86e6a4a77930147edf3729b3"
         }
       ]
     }

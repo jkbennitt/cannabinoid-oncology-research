@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "generated_utc": "2026-12-06T11:01:57Z",
+  "generated_utc": "2026-12-06T11:05:22Z",
   "license_lane": "permissive_core",
   "thresholds": {
     "max_target_binding_nm": 1000.0,

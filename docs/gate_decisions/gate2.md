@@ -6,9 +6,9 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 | :--- | :--- |
 | Gate | `gate2` |
 | Status | `pending_maintainer_approval` |
-| Generated UTC | `2026-12-06T11:01:57Z` |
+| Generated UTC | `2026-12-06T11:05:22Z` |
 | Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |
-| Source commit | `8e673be405a709545a8202adbab051885124452d` |
+| Source commit | `1e34ab1ec01640740e61f3663896f71d927a9970` |
 | Gate 1 baseline | `7b0ab651c7400a9a2ec949a433bc34d2d7205e33` (`gate1-2026-12-06`) |
 | Dossier | `dossiers/gate2_specificity_filter.md` |
 | Filter results | `data/curated/3f_gate2_filter_results.json` |

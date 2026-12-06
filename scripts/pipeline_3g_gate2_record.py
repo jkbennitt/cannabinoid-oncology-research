@@ -3,14 +3,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, REPO_ROOT, utc_now_iso
 
-GATE2_SOURCE_COMMIT = "8e673be405a709545a8202adbab051885124452d"
+GATE2_SOURCE_COMMIT = "1e34ab1ec01640740e61f3663896f71d927a9970"
 GATE1_BASELINE_COMMIT = "7b0ab651c7400a9a2ec949a433bc34d2d7205e33"
 GATE1_TAG = "gate1-2026-12-06"
+
+
+def current_source_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=REPO_ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return GATE2_SOURCE_COMMIT
 
 
 def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
@@ -53,7 +66,7 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
             "sensitivity_band_5comp_points": periph["sensitivity_band_5comp_points"],
             "lock": "unlocked_pending_maintainer_approval",
         },
-        "source_commit": GATE2_SOURCE_COMMIT,
+        "source_commit": current_source_commit(),
         "thresholds": d3f["thresholds"],
         "frozen_scores": {
             "source": "data/curated/3f_gate2_filter_results.json",
