@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-06T10:56:56Z",
+  "generated_utc": "2026-12-06T10:57:18Z",
   "license_lane": "permissive_core",
   "unit_standard": "nM",
   "named_compound_count": 31,
@@ -25677,7 +25677,9 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "700140dcb622abd68b9d09538eceb7e0166095885bf435c5c7b67ea4cd8ad3b9"
+      "provenance_sha256": "c1b2021902e03eaa56ef982c8fead2bdc476f124d9c38cc3eb541cb4a260ce73",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "paad_ferro_2018_gpr55_lof",
@@ -25705,7 +25707,9 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "ea982b24e06deab5df4927b87b5df067f4d05e7944215612870c9d1ca156a665"
+      "provenance_sha256": "67ed9dce308036deb5c1e3bcfe7a6e3ec20e40ebf88c5eddfbe6b1968bd00b2a",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "paad_karelia_2024_invitro_screen",
@@ -25731,7 +25735,9 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "dc51aff377c4342615cea1e4380ad33132ec7b5b372adec5a291202db9cb4569"
+      "provenance_sha256": "c1aad22a26328a7b7a452cd394656d383545355d32e3bb7cbd35397e82056d9f",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "brca_qamri_2009_invivo_cb2_rescue",
@@ -25759,9 +25765,11 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "6d10ca30874ea0391b15144765fb96f1a0160d5a3e525a35589414d0af7e8d15",
+      "provenance_sha256": "628dc84b509ac777446e7be92ea6e08964d0248055edb4dbd87bccfe31b08c9c",
       "fulltext_verified": true,
-      "fulltext_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128286/"
+      "fulltext_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128286/",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "brca_caffarel_2010_mmtv_neu",
@@ -25790,7 +25798,9 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "5cef6d20dd89f2b96a20fc22d62a7c9850f4b00bffc3b71a644f2c728e17670f"
+      "provenance_sha256": "b52f1f8e799011cf760ea77ffcaa77f478aec3fa5f210d6a2efb7917eb283538",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "brca_perez_gomez_2015_her2_caveat",
@@ -25801,7 +25811,7 @@
       "mechanism_direction": "receptor_crosstalk_caveat",
       "in_vitro_rescue_verified": false,
       "in_vivo_rescue_verified": false,
-      "model_summary": "HER2+ breast cancer subtype only (MMTV-neu + human HER2+ tissue): endogenous CB2–HER2 crosstalk via c-SRC and physical heteromers",
+      "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment.",
       "year": 2015,
       "doi": "10.1093/jnci/djv077",
       "provenance": {
@@ -25810,13 +25820,16 @@
         "retrieved_utc": "2026-12-06T10:39:39Z",
         "license_lane": "permissive_core",
         "upstream_license": "PubMed_Metadata_CC-BY-4.0",
-        "notes": "Perez-Gomez et al. 2015 JNCI: scoped strictly to HER2+ breast cancer; endogenous CB2 promotes HER2 pro-oncogenic crosstalk and forms HER2-CB2 heteromers, contrasting with exogenous agonist reduction in Caffarel 2010 (PMID:20649976) in MMTV-neu."
+        "notes": "Perez-Gomez et al. 2015 JNCI, PubMed abstract checked 2026-12-06: CB2 loss impairs tumor generation in MMTV-neu; HER2-CB2 heteromers and c-SRC signaling; human HER2+ series associate CB2 with poor prognosis. This is a pro-oncogenic mechanistic/prognostic caveat, not an antitumor efficacy experiment. evidence_tier remains in_vivo for the mouse arm; the row is excluded from antitumor pathway counts."
       },
       "source_id": "PMID:25855725",
       "evidence_tier": "in_vivo",
-      "endpoint_class": "antitumor",
+      "endpoint_class": "pro_oncogenic_caveat",
       "license_lane": "permissive_core",
-      "provenance_sha256": "c422f4e4a26b18c7fb3873ea704896dc4a008e55c014d0c283933aa2374b7fb2"
+      "provenance_sha256": "dd0066937c0c20c43f95aec734f1d2aa6799e3671f8775c9110d5ddf8d588080",
+      "antitumor_efficacy_evidence": false,
+      "include_in_antitumor_pathway_counts": false,
+      "evidence_tier_detail": "mouse_in_vivo_plus_human_observational"
     },
     {
       "record_id": "brca_andradas_2016_gpr55_tnbc",
@@ -25842,7 +25855,9 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "496584f01e911d2b09b2a8d45ae4205b06a0e866f1cd8de254a1796144eabdbb"
+      "provenance_sha256": "8cdcf4ddd2752c3924a4e008669598ffe8cfdbcbca9f32a1688e5770b4de66af",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
@@ -25870,7 +25885,9 @@
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "aa3339dc2334b8002bfe3463aee6f9041fce1339ebcca780686be459aa4d0019"
+      "provenance_sha256": "1b026e4cb65c30017ee6fa64987d2b662e39610c9eca37b65526ef7f072bbfa1",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     },
     {
       "record_id": "brca_tomko_2019_gpr55_gpr18",
@@ -25896,7 +25913,9 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "787a64af31d3dd10873e35a0c27cc6723ee23491bef9ef5cc83fff8c45ab3760"
+      "provenance_sha256": "d2ed98b99f9244781a8328e09fe3c064556098be1f17822c026a14e345331f72",
+      "antitumor_efficacy_evidence": true,
+      "include_in_antitumor_pathway_counts": true
     }
   ]
 }

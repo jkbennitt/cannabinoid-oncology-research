@@ -67,15 +67,24 @@ def summarize_cohort_pathway_evidence(
     pathway_rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
     rows = [r for r in pathway_rows if r["tumor_cohort"] == cohort]
-    in_vivo_rows = [r for r in rows if r["evidence_tier"] == "in_vivo"]
+    countable_rows = [
+        r
+        for r in rows
+        if r.get("include_in_antitumor_pathway_counts", False)
+        and r.get("endpoint_class") == "antitumor"
+        and r.get("antitumor_efficacy_evidence", False)
+    ]
+    in_vivo_rows = [r for r in countable_rows if r["evidence_tier"] == "in_vivo"]
     in_vivo_rescue_lib = [
         r for r in in_vivo_rows if r["in_vivo_rescue_verified"] and r["library_compound_matched"]
     ]
-    in_vitro_rescue = [r for r in rows if r["evidence_tier"] == "in_vitro" and r["in_vitro_rescue_verified"]]
+    in_vitro_rescue = [
+        r for r in countable_rows if r["evidence_tier"] == "in_vitro" and r["in_vitro_rescue_verified"]
+    ]
     axes = sorted(
         {
             r["target_axis"]
-            for r in rows
+            for r in countable_rows
             if r["mechanism_direction"] != "receptor_crosstalk_caveat"
         }
     )
@@ -87,14 +96,21 @@ def summarize_cohort_pathway_evidence(
             "target_axis": r["target_axis"],
             "mechanism_direction": r["mechanism_direction"],
             "evidence_tier": r["evidence_tier"],
+            "endpoint_class": r["endpoint_class"],
             "library_compound_matched": r["library_compound_matched"],
             "in_vitro_rescue_verified": r["in_vitro_rescue_verified"],
             "in_vivo_rescue_verified": r["in_vivo_rescue_verified"],
+            "include_in_antitumor_pathway_counts": r["include_in_antitumor_pathway_counts"],
             "model_summary": r["model_summary"],
         }
         for r in rows
     ]
     return {
+        "curated_pathway_rows_count": len(rows),
+        "antitumor_pathway_studies_count": len(countable_rows),
+        "excluded_from_antitumor_pathway_counts": [
+            r["provenance"]["source_id"] for r in rows if r not in countable_rows
+        ],
         "in_vivo_antagonist_rescue_library_count": len(in_vivo_rescue_lib),
         "in_vivo_antagonist_rescue_library_refs": [r["provenance"]["source_id"] for r in in_vivo_rescue_lib],
         "in_vivo_pathway_studies_count": len(in_vivo_rows),

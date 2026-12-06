@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T10:57:03Z",
+  "updated_utc": "2026-12-06T10:57:39Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T10:57:03Z",
+      "generated_utc": "2026-12-06T10:57:39Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -112,6 +112,9 @@
             "tcga_pparg_med_rsem": 607.055,
             "gate2_advancing_cb2_ligands": 14,
             "gate2_advancing_gpr55_ligands": 3,
+            "curated_pathway_rows_count": 3,
+            "antitumor_pathway_studies_count": 3,
+            "excluded_from_antitumor_pathway_counts": [],
             "in_vivo_antagonist_rescue_library_count": 0,
             "in_vivo_antagonist_rescue_library_refs": [],
             "in_vivo_pathway_studies_count": 1,
@@ -128,9 +131,11 @@
                 "target_axis": "CNR2",
                 "mechanism_direction": "receptor_agonist",
                 "evidence_tier": "in_vitro",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 + ceramide/p8/ATF4/TRB3 siRNA rescue); two animal models without in vivo antagonist/KO rescue"
               },
               {
@@ -140,9 +145,11 @@
                 "target_axis": "GPR55",
                 "mechanism_direction": "loss_of_function_inhibition",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": false,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine"
               },
               {
@@ -152,9 +159,11 @@
                 "target_axis": "CNR2",
                 "mechanism_direction": "receptor_agonist",
                 "evidence_tier": "in_vitro",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": false,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940"
               }
             ],
@@ -171,11 +180,16 @@
             "tcga_pparg_med_rsem": 118.7645,
             "gate2_advancing_cb2_ligands": 14,
             "gate2_advancing_gpr55_ligands": 3,
+            "curated_pathway_rows_count": 6,
+            "antitumor_pathway_studies_count": 5,
+            "excluded_from_antitumor_pathway_counts": [
+              "PMID:25855725"
+            ],
             "in_vivo_antagonist_rescue_library_count": 1,
             "in_vivo_antagonist_rescue_library_refs": [
               "PMID:19887554"
             ],
-            "in_vivo_pathway_studies_count": 5,
+            "in_vivo_pathway_studies_count": 4,
             "in_vitro_rescue_studies_count": 1,
             "target_axes_evidenced": [
               "CNR2",
@@ -191,9 +205,11 @@
                 "target_axis": "CNR2",
                 "mechanism_direction": "receptor_agonist",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": true,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm."
               },
               {
@@ -203,9 +219,11 @@
                 "target_axis": "CNR2",
                 "mechanism_direction": "receptor_agonist",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": false,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition"
               },
               {
@@ -215,10 +233,12 @@
                 "target_axis": "CNR2",
                 "mechanism_direction": "receptor_crosstalk_caveat",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "pro_oncogenic_caveat",
                 "library_compound_matched": false,
                 "in_vitro_rescue_verified": false,
                 "in_vivo_rescue_verified": false,
-                "model_summary": "HER2+ breast cancer subtype only (MMTV-neu + human HER2+ tissue): endogenous CB2–HER2 crosstalk via c-SRC and physical heteromers"
+                "include_in_antitumor_pathway_counts": false,
+                "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment."
               },
               {
                 "record_id": "brca_andradas_2016_gpr55_tnbc",
@@ -227,9 +247,11 @@
                 "target_axis": "GPR55",
                 "mechanism_direction": "loss_of_function_inhibition",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": false,
                 "in_vitro_rescue_verified": false,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3"
               },
               {
@@ -239,9 +261,11 @@
                 "target_axis": "TRPV2",
                 "mechanism_direction": "ion_channel_sensitizer",
                 "evidence_tier": "in_vivo",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo"
               },
               {
@@ -251,9 +275,11 @@
                 "target_axis": "GPR55+GPR18",
                 "mechanism_direction": "receptor_agonist",
                 "evidence_tier": "in_vitro",
+                "endpoint_class": "antitumor",
                 "library_compound_matched": false,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
                 "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD"
               }
             ],
@@ -445,11 +471,11 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:03Z",
+      "completed_utc": "2026-12-06T10:57:39Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
-          "sha256": "65eb216fef20e6ea910b7378780c3cc67757b336c5bf38a9a078d403c71bba8c"
+          "sha256": "081d15d11fb4973513421def6d7ecb70afbda9b3b512aaf0eeda4ed02d21f93e"
         },
         {
           "path": "data/curated/3b_chembl_congeneric_series.json",
@@ -493,29 +519,29 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:03Z",
+      "completed_utc": "2026-12-06T10:57:39Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "e898fd369d15ccc8db14739de581568f43a3d24a38eab00f785d878103256b55"
+          "sha256": "9bb931c3e58ffe604a6529666dc25ba032e1b35d0b3109a6e426fadfa3788d8f"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:03Z",
+      "completed_utc": "2026-12-06T10:57:39Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
-          "sha256": "c4b95027efd6963046f2b63edf3b7eb8fb474a9cb1f3db64764fc6c5d98e5115"
+          "sha256": "d562146926b239831b0cd0e0b3e590c239755d7b2079af81b4d20e54b15a8c65"
         },
         {
           "path": "dossiers/gate2_specificity_filter.md",
-          "sha256": "d8715c5f7d311f8e0cafa9faec4cb2ecf9e04cfeca579e87593e880c41c718e6"
+          "sha256": "efe1c14d8999c3819303ddbe262c2fac6e3c4ee5f89525517e094957a03ebe37"
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "bb7fd48188fc5247ae5888d21460edac68846f3193f8397d22d1d1ce53d6e88c"
+          "sha256": "1ee86ba406a50490a3b095c5ab99cc390958336121f86b2b025d0c5576e0d432"
         }
       ]
     }

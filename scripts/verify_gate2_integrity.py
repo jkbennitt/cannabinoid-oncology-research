@@ -175,6 +175,13 @@ def verify_scientific_controls_and_rules(loaded: dict[str, Any]) -> None:
         raise AssertionError("Karelia 2024 (±)5-epi-CP55,940 must not be marked as a library compound")
     if pathway_by_id["paad_ferro_2018_gpr55_lof"]["mechanism_direction"] != "loss_of_function_inhibition":
         raise AssertionError("Ferro 2018 GPR55 must be tagged as loss_of_function_inhibition")
+    perez = pathway_by_id["brca_perez_gomez_2015_her2_caveat"]
+    if perez["endpoint_class"] != "pro_oncogenic_caveat":
+        raise AssertionError("Perez-Gomez 2015 is a pro-oncogenic caveat, not antitumor efficacy")
+    if perez["include_in_antitumor_pathway_counts"] is not False:
+        raise AssertionError("Perez-Gomez 2015 must be excluded from antitumor pathway counts")
+    if perez["antitumor_efficacy_evidence"] is not False:
+        raise AssertionError("Perez-Gomez 2015 must not be marked as antitumor efficacy evidence")
 
     d3c = loaded["3c_admet_physchem.json"]
     c3 = d3c["controls"]
@@ -323,6 +330,20 @@ def verify_gate2_decision_record(
         raise AssertionError("PAAD pathway rescue summary disagrees with 3b preclinical_pathway_evidence")
     if q_3f["TCGA-BRCA"]["in_vivo_antagonist_rescue_library_count"] != recomputed_brca_pw["in_vivo_antagonist_rescue_library_count"]:
         raise AssertionError("BRCA pathway rescue summary disagrees with 3b preclinical_pathway_evidence")
+    for cohort in ("TCGA-PAAD", "TCGA-BRCA"):
+        independent_in_vivo_ids = {
+            row["provenance"]["source_id"]
+            for row in d3b["preclinical_pathway_evidence"]
+            if row["tumor_cohort"] == cohort
+            and row["evidence_tier"] == "in_vivo"
+            and row["endpoint_class"] == "antitumor"
+            and row.get("antitumor_efficacy_evidence") is True
+            and row.get("include_in_antitumor_pathway_counts") is True
+        }
+        if q_3f[cohort]["in_vivo_pathway_studies_count"] != len(independent_in_vivo_ids):
+            raise AssertionError(f"{cohort} in-vivo pathway count is not independently reproducible")
+        if "PMID:25855725" in independent_in_vivo_ids:
+            raise AssertionError("Perez-Gomez 2015 must not be counted as an antitumor in-vivo study")
 
     recomputed_periph = derive_peripheral_decision(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"])
     for key in (
