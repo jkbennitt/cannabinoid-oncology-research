@@ -22,7 +22,25 @@ query DiseasePanelTargets($efoId: String!, $targets: [String!]!) {
   disease(efoId: $efoId) {
     id
     name
-    associatedTargets(Bs: $targets, page: {index: 0, size: 50}) {
+    default: associatedTargets(Bs: $targets, page: {index: 0, size: 50}) {
+      count
+      rows {
+        score
+        target {
+          id
+          approvedSymbol
+        }
+        datatypeScores {
+          id
+          score
+        }
+        datasourceScores {
+          id
+          score
+        }
+      }
+    }
+    direct: associatedTargets(Bs: $targets, enableIndirect: false, page: {index: 0, size: 50}) {
       count
       rows {
         score
@@ -49,6 +67,40 @@ def run_ot(ot_dir: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["uv", "run", "scripts/query_opentargets.py", *args], cwd=ot_dir, capture_output=True, text=True, check=False)
 
 
+def summarize_association_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    scores_by_gene: dict[str, float] = {}
+    datatypes_by_gene: dict[str, dict[str, float]] = {}
+    for row in rows:
+        symbol = row["target"]["approvedSymbol"]
+        scores_by_gene[symbol] = round(float(row["score"]), 4)
+        datatypes_by_gene[symbol] = {
+            dt["id"]: round(float(dt["score"]), 4)
+            for dt in (row.get("datatypeScores") or [])
+            if float(dt.get("score", 0.0)) > 0.0
+        }
+    therapeutic_scores = {k: v for k, v in scores_by_gene.items() if k in THERAPEUTIC_SYMBOLS}
+    genetic = sum(
+        datatypes_by_gene.get(k, {}).get("genetic_association", 0.0)
+        + datatypes_by_gene.get(k, {}).get("somatic_mutation", 0.0)
+        for k in therapeutic_scores
+    )
+    literature = sum(datatypes_by_gene.get(k, {}).get("literature", 0.0) for k in therapeutic_scores)
+    clinical = sum(datatypes_by_gene.get(k, {}).get("clinical", 0.0) for k in therapeutic_scores)
+    return {
+        "panel_targets_associated": len(scores_by_gene),
+        "therapeutic_targets_associated": len(therapeutic_scores),
+        "sum_official_therapeutic_ot_score": round(sum(therapeutic_scores.values()), 4),
+        "max_official_therapeutic_ot_score": round(max(therapeutic_scores.values()), 4) if therapeutic_scores else 0.0,
+        "therapeutic_datatype_sums": {
+            "literature": round(literature, 4),
+            "genetic_plus_somatic": round(genetic, 4),
+            "clinical": round(clinical, 4),
+        },
+        "official_scores_by_gene": scores_by_gene,
+        "datatype_scores_by_gene": datatypes_by_gene,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch official Open Targets disease-target overall association scores and target druggability/safety.")
     parser.add_argument("--cache-dir", type=Path, required=True)
@@ -69,7 +121,7 @@ def main() -> int:
 
     def fetch_disease(tm: dict[str, Any]) -> dict[str, Any]:
         did = tm["opentargets_disease_id"]
-        out_f = args.cache_dir / f"ot_disease_{did}.json"
+        out_f = args.cache_dir / f"ot_disease_v2_{did}.json"
         if not out_f.exists():
             run_ot(
                 ot_dir,
@@ -81,44 +133,22 @@ def main() -> int:
             )
         raw = json.loads(out_f.read_text(encoding="utf-8"))
         dis = raw.get("disease") or (raw.get("data") or {}).get("disease") or {}
-        rows = (dis.get("associatedTargets") or {}).get("rows") or []
-
-        scores_by_gene: dict[str, float] = {}
-        datatypes_by_gene: dict[str, dict[str, float]] = {}
-        for r in rows:
-            sym = r["target"]["approvedSymbol"]
-            scores_by_gene[sym] = round(float(r["score"]), 4)
-            datatypes_by_gene[sym] = {
-                dt["id"]: round(float(dt["score"]), 4)
-                for dt in (r.get("datatypeScores") or [])
-                if float(dt.get("score", 0.0)) > 0.0
-            }
-
-        ther_scores = {k: v for k, v in scores_by_gene.items() if k in THERAPEUTIC_SYMBOLS}
-        ther_genetic = sum(
-            datatypes_by_gene.get(k, {}).get("genetic_association", 0.0)
-            + datatypes_by_gene.get(k, {}).get("somatic_mutation", 0.0)
-            for k in ther_scores
-        )
-        ther_lit = sum(datatypes_by_gene.get(k, {}).get("literature", 0.0) for k in ther_scores)
-        ther_clin = sum(datatypes_by_gene.get(k, {}).get("clinical", 0.0) for k in ther_scores)
+        default_summary = summarize_association_rows((dis.get("default") or {}).get("rows") or [])
+        direct_summary = summarize_association_rows((dis.get("direct") or {}).get("rows") or [])
 
         row: dict[str, Any] = {
             "tumor_name": tm["query_term"],
             "compartment": tm["compartment"],
             "disease_id": did,
             "opentargets_disease_name": dis.get("name"),
-            "panel_targets_associated": len(scores_by_gene),
-            "therapeutic_targets_associated": len(ther_scores),
-            "sum_official_therapeutic_ot_score": round(sum(ther_scores.values()), 4),
-            "max_official_therapeutic_ot_score": round(max(ther_scores.values()), 4) if ther_scores else 0.0,
-            "therapeutic_datatype_sums": {
-                "literature": round(ther_lit, 4),
-                "genetic_plus_somatic": round(ther_genetic, 4),
-                "clinical": round(ther_clin, 4),
-            },
-            "official_scores_by_gene": scores_by_gene,
-            "datatype_scores_by_gene": datatypes_by_gene,
+            **default_summary,
+            "direct_panel_targets_associated": direct_summary["panel_targets_associated"],
+            "direct_therapeutic_targets_associated": direct_summary["therapeutic_targets_associated"],
+            "direct_sum_official_therapeutic_ot_score": direct_summary["sum_official_therapeutic_ot_score"],
+            "direct_max_official_therapeutic_ot_score": direct_summary["max_official_therapeutic_ot_score"],
+            "direct_therapeutic_datatype_sums": direct_summary["therapeutic_datatype_sums"],
+            "direct_official_scores_by_gene": direct_summary["official_scores_by_gene"],
+            "direct_datatype_scores_by_gene": direct_summary["datatype_scores_by_gene"],
             "provenance": {
                 "source_db": "OpenTargets_Platform_GraphQL_Official_AssociatedTargets",
                 "source_id": did,
@@ -159,6 +189,8 @@ def main() -> int:
                 "disease_id": row["disease_id"],
                 "official_overall_score": row["official_scores_by_gene"][sym],
                 "datatype_scores": row["datatype_scores_by_gene"].get(sym, {}),
+                "direct_official_overall_score": row["direct_official_scores_by_gene"].get(sym),
+                "direct_datatype_scores": row["direct_datatype_scores_by_gene"].get(sym, {}),
             }
             for row in tumor_matrix
             if sym in row["official_scores_by_gene"]
@@ -185,9 +217,9 @@ def main() -> int:
     (args.output_dir / "2a_opentargets_pancancer.json").write_text(
         json.dumps(
             {
-                "schema_version": "2.0",
+                "schema_version": "2.1",
                 "generated_utc": now,
-                "query_method": "Direct Open Targets GraphQL disease(efoId).associatedTargets(Bs: [17 Ensembl IDs]) returning official overall association score and datatypeScores without top-N truncation.",
+                "query_method": "Direct Open Targets GraphQL disease(efoId).associatedTargets(Bs: [17 Ensembl IDs]) with default ontology-propagated and enableIndirect:false direct association rows, official overall scores, and datatypeScores without top-N truncation.",
                 "targets": targets_out,
                 "pan_cancer_tumor_matrix": tumor_matrix,
             },

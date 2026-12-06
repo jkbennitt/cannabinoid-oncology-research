@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-04T21:34:53Z",
+  "updated_utc": "2026-12-06T07:09:58Z",
   "steps": {
     "1a_ontologies": {
       "status": "done",
@@ -35,11 +35,11 @@
       "outputs": [
         {
           "path": "data/curated/1c_literature_mechanisms_ici.json",
-          "sha256": "c9736bc25d176f4b59ec0b7fafbef86564755fe871badca5854fe9b89de22fa2"
+          "sha256": "0cbe95c3cd4adcb5228f74af10691892e148d3115cb76ca5dd56ed8fff3525a7"
         },
         {
           "path": "data/curated/1c_literature_summary.json",
-          "sha256": "711290b0cac4f924634c4a5f718db51971c719b3213a5f8148a0747477d786c2"
+          "sha256": "f4124195c46a59b05982b804deab3179ad4693cb67309681982b507fae1a2919"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "outputs": [
         {
           "path": "data/curated/1e_citation_audit_summary.json",
-          "sha256": "86e379d63913bb66a572681ed240aeafa59f887cf25a4f2b267248385e2d71ce"
+          "sha256": "c45a788d08c75c82484872d9cd46deb3bc9599c1b99795b6388f5fa9c651e40d"
         }
       ]
     },
@@ -70,7 +70,7 @@
       "outputs": [
         {
           "path": "data/curated/2a_opentargets_pancancer.json",
-          "sha256": "d7ec89c5ae561400addf4b80a5da641c3f9764b75b9824c795025ff52db51d9b"
+          "sha256": "b93fd65846d77422ea8cfc8ac25dc6052a180a844fe4f66b9a30eefb5be54afa"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "outputs": [
         {
           "path": "data/curated/2e_gate1_ranking_table.json",
-          "sha256": "882d419e09e69fc034346a3aff985342e6eb3563ea3b1f560564f5f444721381"
+          "sha256": "0dc03f90afcf3132a430443e3851938f16f31816eee6f4b8ce983469c60bade5"
         },
         {
           "path": "dossiers/gate1_pancancer_ranking.md",
-          "sha256": "1b2f1d8e81c639355b09d1076eca03edba917f640f6a46062e501ffe48426e1b"
+          "sha256": "d2abdf5969ced439514ef231a77ec2a2f56b5af9a6accb16e945d836009b01cd"
         }
       ]
     }

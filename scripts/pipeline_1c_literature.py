@@ -86,6 +86,33 @@ MANUAL_REVIEW_OR_COMMENTARY_PMIDS = frozenset(
 
 VERIFIED_RECEPTOR_RESCUE_PMIDS = frozenset({"30061636", "36880938"})
 
+OUT_OF_SCOPE_PMIDS: dict[str, str] = {
+    "37062216": "CellDex encapsulated engineered-cell study without a cannabinoid intervention.",
+    "38683724": "Fluorescent mast-cell imaging probe study without a cannabinoid intervention.",
+}
+
+INDIRECT_SCOPE_PMIDS: dict[str, str] = {
+    "42613898": "Berberine intervention with endocannabinoid-system readouts; not a cannabinoid intervention.",
+}
+
+CURATED_MULTI_TUMOR_ATTRIBUTIONS: dict[str, list[str]] = {
+    "36254639": ["pancreatic_cancer", "breast_cancer"],
+    "36880938": ["pancreatic_cancer", "prostate_cancer"],
+}
+
+CURATED_DIRECTION_OVERRIDES: dict[str, str] = {
+    "33477420": "mixed",
+}
+
+CURATED_DIRECTION_NOTES: dict[str, str] = {
+    "33477420": "In-vitro cytotoxicity was observed, but orthotopic medulloblastoma/ependymoma models showed no survival advantage.",
+}
+
+CURATED_ICI_SIGNAL_OVERRIDES: dict[str, str] = {
+    "30670598": "potential_blunting_or_worse_outcome",
+    "32872248": "potential_blunting_or_worse_outcome",
+}
+
 SUPPLEMENTAL_PUBMED_ARTICLES: list[dict[str, Any]] = [
     {
         "pmid": "30061636",
@@ -116,19 +143,25 @@ CURATED_PRIMARY_TUMOR_OVERRIDES: dict[str, str] = {
     "19509271": "sarcoma_other",
     "41008526": "non_oncology",
     "41393573": "glioblastoma_or_cns",
+    "33477420": "cns_other",
 }
 
 CURATED_TIER_ENDPOINT_OVERRIDES: dict[str, tuple[str | None, str | None]] = {
     "39516685": ("in_vitro", "antitumor"),
     "35383142": ("in_vivo", "antitumor"),
     "40109334": (None, None),
-    "30670598": ("clinical", "antitumor"),
-    "32872248": ("clinical", "antitumor"),
+    "30670598": ("clinical", "ici_interaction"),
+    "32872248": ("clinical", "ici_interaction"),
     "19425170": ("in_vivo", "antitumor"),
     "21566064": ("in_vitro", "antitumor"),
     "33477420": ("in_vivo", "antitumor"),
     "36497400": ("in_vitro", "antitumor"),
     "37887294": ("in_vitro", "antitumor"),
+    "41233461": ("in_vitro", "antitumor"),
+    "37062216": ("in_vivo", None),
+    "38683724": ("in_vivo", None),
+    "42613898": ("in_vivo", None),
+    "40766353": ("in_vivo", "antitumor"),
     "42603608": ("in_vivo", "supportive_care"),
     "41393573": ("clinical", None),
     "35779108": ("clinical", "supportive_care"),
@@ -184,6 +217,124 @@ def classify_primary_tumor(pmid: str | None, title: str, abstract: str) -> tuple
     return (tumors[0] if tumors else "unspecified"), tumors
 
 
+def derive_peer_review_status(row: dict[str, Any]) -> str:
+    pubtypes = " ".join(str(p) for p in row.get("pubmed_publication_types") or []).lower()
+    journal = str(row.get("journal") or "").lower()
+    sources = " ".join(str(s) for s in row.get("source_databases") or []).lower()
+    if "preprint" in pubtypes or "preprint" in journal or "biorxiv" in sources or "medrxiv" in sources:
+        return "preprint"
+    if row.get("pmid") or row.get("doi"):
+        return "peer_reviewed"
+    return "unknown"
+
+
+def derive_study_design(row: dict[str, Any]) -> str:
+    if row.get("is_review_or_editorial"):
+        return "review_or_editorial"
+    tier = row.get("evidence_tier")
+    pubtypes = " ".join(str(p) for p in row.get("pubmed_publication_types") or []).lower()
+    if tier == "clinical":
+        if "clinical trial" in pubtypes or "randomized controlled trial" in pubtypes:
+            return "interventional_clinical_trial"
+        if "observational" in pubtypes:
+            return "observational_human"
+        return "human_clinical_or_cohort"
+    if tier == "in_vivo":
+        return "preclinical_in_vivo"
+    if tier == "in_vitro":
+        return "preclinical_in_vitro"
+    if tier == "in_silico":
+        return "computational"
+    return "bibliographic_or_unclassified"
+
+
+def derive_tumor_attributions(row: dict[str, Any]) -> list[str]:
+    pmid = str(row.get("pmid") or "")
+    if pmid in CURATED_MULTI_TUMOR_ATTRIBUTIONS:
+        return list(CURATED_MULTI_TUMOR_ATTRIBUTIONS[pmid])
+    primary = row.get("primary_tumor")
+    if primary in (None, "", "unspecified", "non_oncology", "pan_cancer_or_solid"):
+        return []
+    return [str(primary)]
+
+
+def derive_scope_status(row: dict[str, Any]) -> str:
+    pmid = str(row.get("pmid") or "")
+    if pmid in OUT_OF_SCOPE_PMIDS:
+        return "out_of_scope"
+    if pmid in INDIRECT_SCOPE_PMIDS:
+        return "indirect_endocannabinoid"
+    if row.get("primary_tumor") == "non_oncology":
+        return "non_oncology"
+    if row.get("is_review_or_editorial"):
+        return "review_or_editorial"
+    endpoint = row.get("endpoint_class")
+    if endpoint == "ici_interaction":
+        return "interaction_safety"
+    if endpoint == "supportive_care":
+        return "supportive_care"
+    if endpoint == "antitumor":
+        return "direct_cannabinoid"
+    return "bibliographic_or_unclassified"
+
+
+def derive_evidence_direction(row: dict[str, Any]) -> str:
+    pmid = str(row.get("pmid") or "")
+    if pmid in CURATED_DIRECTION_OVERRIDES:
+        return CURATED_DIRECTION_OVERRIDES[pmid]
+    scope = row.get("scope_status")
+    if scope in {"out_of_scope", "indirect_endocannabinoid", "non_oncology"}:
+        return "not_applicable"
+    if row.get("endpoint_class") == "ici_interaction":
+        return "interaction_only"
+    if row.get("endpoint_class") == "supportive_care":
+        return "supportive_care"
+    return "not_assessed"
+
+
+def apply_review_metadata(row: dict[str, Any]) -> dict[str, Any]:
+    pmid = str(row.get("pmid") or "")
+    if pmid in CURATED_PRIMARY_TUMOR_OVERRIDES:
+        row["primary_tumor"] = CURATED_PRIMARY_TUMOR_OVERRIDES[pmid]
+    if pmid in CURATED_TIER_ENDPOINT_OVERRIDES:
+        row["evidence_tier"], row["endpoint_class"] = CURATED_TIER_ENDPOINT_OVERRIDES[pmid]
+    tier = row.get("evidence_tier")
+    if row.get("is_review_or_editorial"):
+        row["evidence_type"] = "review_or_editorial"
+    elif tier == "clinical":
+        row["evidence_type"] = "human_clinical_or_cohort"
+    elif tier == "in_vivo":
+        row["evidence_type"] = "preclinical_in_vivo_and_in_vitro"
+    elif tier == "in_vitro":
+        row["evidence_type"] = "preclinical_in_vitro"
+    elif tier == "in_silico":
+        row["evidence_type"] = "computational"
+    row["tumor_attributions"] = derive_tumor_attributions(row)
+    row["peer_review_status"] = derive_peer_review_status(row)
+    row["study_design"] = derive_study_design(row)
+    row["scope_status"] = derive_scope_status(row)
+    row["evidence_direction"] = derive_evidence_direction(row)
+    row["direction_note"] = CURATED_DIRECTION_NOTES.get(pmid)
+    row["scope_note"] = OUT_OF_SCOPE_PMIDS.get(pmid) or INDIRECT_SCOPE_PMIDS.get(pmid)
+    if pmid in CURATED_ICI_SIGNAL_OVERRIDES:
+        row["ici_interaction_signal"] = CURATED_ICI_SIGNAL_OVERRIDES[pmid]
+    elif row["scope_status"] == "out_of_scope":
+        row["ici_interaction_signal"] = "not_applicable"
+    eligible = (
+        not row.get("is_review_or_editorial")
+        and row.get("evidence_tier") in {"in_vitro", "in_vivo", "clinical"}
+        and row.get("endpoint_class") == "antitumor"
+        and row["scope_status"] == "direct_cannabinoid"
+        and row["evidence_direction"] not in {"does_not_support", "not_applicable"}
+    )
+    row["include_in_primary_score"] = bool(eligible and row["peer_review_status"] == "peer_reviewed")
+    row["include_in_preprint_sensitivity"] = bool(
+        eligible and row["peer_review_status"] in {"peer_reviewed", "preprint"}
+    )
+    row["review_metadata_version"] = "gate1_review_v1"
+    return row
+
+
 def classify_ici_signal(pmid: str | None, mechs: list[str], blob: str) -> str:
     if pmid == "40109334":
         return "no_clinical_benefit_and_cb2_immunosuppression_concern"
@@ -198,6 +349,45 @@ def classify_ici_signal(pmid: str | None, mechs: list[str], blob: str) -> str:
     if re.search(r"\b(synerg\w*|enhanc\w*|improv\w*|sensitiz\w*)\b", blob, re.I):
         return "potential_synergy_or_enhancement"
     return "mixed_or_descriptive"
+
+
+def build_summary(records: list[dict[str, Any]], now: str) -> dict[str, Any]:
+    exp_antitumor = [r for r in records if r["include_in_primary_score"]]
+    preprint_sensitivity = [r for r in records if r["include_in_preprint_sensitivity"]]
+
+    def attributed_counts(rows: list[dict[str, Any]]) -> dict[str, int]:
+        return dict(Counter(tumor for row in rows for tumor in row["tumor_attributions"]))
+
+    return {
+        "schema_version": "2.0",
+        "generated_utc": now,
+        "total_curated_records": len(records),
+        "primary_scored_experimental_records_count": len(exp_antitumor),
+        "experimental_antitumor_records_count": len(exp_antitumor),
+        "preprint_sensitivity_records_count": len(preprint_sensitivity),
+        "preprints_excluded_from_primary_count": sum(
+            1 for r in records if r["peer_review_status"] == "preprint" and r["include_in_preprint_sensitivity"]
+        ),
+        "out_of_scope_records_count": sum(1 for r in records if r["scope_status"] == "out_of_scope"),
+        "indirect_endocannabinoid_records_count": sum(
+            1 for r in records if r["scope_status"] == "indirect_endocannabinoid"
+        ),
+        "reviews_or_editorials_excluded_from_experimental_counts": sum(1 for r in records if r["is_review_or_editorial"]),
+        "counts_by_evidence_tier": dict(Counter(str(r["evidence_tier"]) for r in records)),
+        "counts_by_endpoint_class": dict(Counter(str(r["endpoint_class"]) for r in records)),
+        "counts_by_peer_review_status": dict(Counter(r["peer_review_status"] for r in records)),
+        "counts_by_study_design": dict(Counter(r["study_design"] for r in records)),
+        "counts_by_evidence_direction": dict(Counter(r["evidence_direction"] for r in records)),
+        "counts_by_scope_status": dict(Counter(r["scope_status"] for r in records)),
+        "primary_scored_by_attributed_tumor": attributed_counts(exp_antitumor),
+        "preprint_sensitivity_by_attributed_tumor": attributed_counts(preprint_sensitivity),
+        "experimental_antitumor_by_primary_tumor": dict(Counter(r["primary_tumor"] for r in exp_antitumor)),
+        "verified_receptor_rescue_or_ko_count": sum(1 for r in exp_antitumor if r["receptor_rescue_or_ko_verified"]),
+        "verified_receptor_rescue_pmids": sorted(VERIFIED_RECEPTOR_RESCUE_PMIDS),
+        "counts_by_ici_signal": dict(Counter(r["ici_interaction_signal"] for r in records)),
+        "primary_scoring_policy": "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only; preprints are retained in a separate sensitivity case.",
+        "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only.",
+    }
 
 
 def main() -> int:
@@ -388,7 +578,10 @@ def main() -> int:
                 "upstream_license": "Bibliographic_Metadata_Only_No_Abstract_Text",
             },
         }
-        records.append(stamp_row_provenance(row, source_id, tier, ep, LICENSE_LANE_PERMISSIVE))
+        row["evidence_tier"] = tier
+        row["endpoint_class"] = ep
+        apply_review_metadata(row)
+        records.append(stamp_row_provenance(row, source_id, row["evidence_tier"], row["endpoint_class"], LICENSE_LANE_PERMISSIVE))
 
     for w in sorted(oa_works.values(), key=lambda x: x.get("cited_by_count") or 0, reverse=True):
         doi = (w.get("doi") or "").replace("https://doi.org/", "").strip().lower()
@@ -458,7 +651,10 @@ def main() -> int:
                 "upstream_license": "CC0",
             },
         }
-        records.append(stamp_row_provenance(row, source_id, tier, ep, LICENSE_LANE_PERMISSIVE))
+        row["evidence_tier"] = tier
+        row["endpoint_class"] = ep
+        apply_review_metadata(row)
+        records.append(stamp_row_provenance(row, source_id, row["evidence_tier"], row["endpoint_class"], LICENSE_LANE_PERMISSIVE))
 
     for b in biorxiv_hits:
         doi = (b.get("doi") or "").strip().lower()
@@ -508,32 +704,16 @@ def main() -> int:
                 "upstream_license": "Bibliographic_Metadata_Only_No_Abstract_Text",
             },
         }
-        records.append(stamp_row_provenance(row, source_id, tier, ep, LICENSE_LANE_PERMISSIVE))
+        row["evidence_tier"] = tier
+        row["endpoint_class"] = ep
+        apply_review_metadata(row)
+        records.append(stamp_row_provenance(row, source_id, row["evidence_tier"], row["endpoint_class"], LICENSE_LANE_PERMISSIVE))
 
-    exp_antitumor = [
-        r for r in records
-        if not r["is_review_or_editorial"]
-        and r["evidence_tier"] in ("in_vitro", "in_vivo", "clinical")
-        and r["endpoint_class"] == "antitumor"
-    ]
-    summary = {
-        "schema_version": "1.1",
-        "generated_utc": now,
-        "total_curated_records": len(records),
-        "experimental_antitumor_records_count": len(exp_antitumor),
-        "reviews_or_editorials_excluded_from_experimental_counts": sum(1 for r in records if r["is_review_or_editorial"]),
-        "counts_by_evidence_tier": dict(Counter(str(r["evidence_tier"]) for r in records)),
-        "counts_by_endpoint_class": dict(Counter(str(r["endpoint_class"]) for r in records)),
-        "experimental_antitumor_by_primary_tumor": dict(Counter(r["primary_tumor"] for r in exp_antitumor)),
-        "verified_receptor_rescue_or_ko_count": sum(1 for r in records if r["receptor_rescue_or_ko_verified"]),
-        "verified_receptor_rescue_pmids": sorted(VERIFIED_RECEPTOR_RESCUE_PMIDS),
-        "counts_by_ici_signal": dict(Counter(r["ici_interaction_signal"] for r in records)),
-        "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only.",
-    }
+    summary = build_summary(records, now)
 
     (args.output_dir / "1c_literature_mechanisms_ici.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
     (args.output_dir / "1c_literature_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"1c complete: {len(records)} total | {len(exp_antitumor)} experimental antitumor | rescue={summary['verified_receptor_rescue_or_ko_count']}")
+    print(f"1c complete: {len(records)} total | {summary['primary_scored_experimental_records_count']} primary-scored | rescue={summary['verified_receptor_rescue_or_ko_count']}")
     return 0
 
 

@@ -134,6 +134,105 @@ def compute_regimen_safety_score(proj: str) -> float:
     return round(max(0.0, min(1.0, score)), 3)
 
 
+def literature_metrics(records: list[dict[str, Any]], proj: str, bucket: str, include_field: str) -> tuple[int, int]:
+    eligible = [r for r in records if r.get(include_field)]
+    if proj == "TCGA-LGG":
+        selected = [
+            r for r in eligible
+            if bucket in (r.get("tumor_attributions") or [])
+            and ("low-grade" in r["title"].lower() or "astrocytoma" in r["title"].lower())
+        ]
+    else:
+        selected = [r for r in eligible if bucket in (r.get("tumor_attributions") or [])]
+    return len(selected), sum(1 for r in selected if r.get("receptor_rescue_or_ko_verified"))
+
+
+def score_row(
+    row: dict[str, Any],
+    *,
+    lit_field: str,
+    rescue_field: str,
+    max_studies: int,
+    max_lit_weighted: float,
+    ot_field: str,
+    max_ot: float,
+) -> dict[str, Any]:
+    s_clin = math.log1p(row["antitumor_distinct_studies_count"]) / math.log1p(max_studies) if max_studies > 0 else 0.0
+    s_lit = (
+        math.log1p(row[lit_field] + 2 * row[rescue_field]) / math.log1p(max_lit_weighted)
+        if max_lit_weighted > 0
+        else 0.0
+    )
+    s_ot = row[ot_field] / max_ot if max_ot > 0 else 0.0
+    s_somatic = min(
+        1.0,
+        0.55 * (row["tcga_actionable_mean_log2"] / 8.0)
+        + 0.25 * (row["tcga_targets_med_ge10"] / 9.0)
+        + 0.20 * (row["tcga_immune3_mean_log2"] / 8.0),
+    )
+    s_safety = compute_regimen_safety_score(row["gdc_project"])
+    raw4 = 100.0 * (0.25 * s_clin + 0.25 * s_lit + 0.20 * s_ot + 0.30 * s_somatic)
+    raw5 = 100.0 * (0.20 * s_clin + 0.20 * s_lit + 0.15 * s_ot + 0.25 * s_somatic + 0.20 * s_safety)
+    return {
+        "subscores": {
+            "antitumor_intent_trial_activity": s_clin,
+            "peer_reviewed_experimental_literature": s_lit,
+            "opentargets_official_with_indirect": s_ot,
+            "bulk_tcga_rna_expression": s_somatic,
+            "regimen_ddi_compatibility": s_safety,
+        },
+        "raw4": raw4,
+        "raw5": raw5,
+    }
+
+
+def scenario_snapshot(
+    rows: list[dict[str, Any]],
+    *,
+    lit_field: str,
+    rescue_field: str,
+    max_studies: int,
+    max_lit_weighted: float,
+    ot_field: str,
+    max_ot: float,
+) -> dict[str, Any]:
+    scored = []
+    for row in rows:
+        result = score_row(
+            row,
+            lit_field=lit_field,
+            rescue_field=rescue_field,
+            max_studies=max_studies,
+            max_lit_weighted=max_lit_weighted,
+            ot_field=ot_field,
+            max_ot=max_ot,
+        )
+        scored.append({"gdc_project": row["gdc_project"], "raw4": result["raw4"], "raw5": result["raw5"]})
+    by4 = sorted(scored, key=lambda x: x["raw4"], reverse=True)
+    by5 = sorted(scored, key=lambda x: x["raw5"], reverse=True)
+    tracked = {
+        row["gdc_project"]: {
+            "score_4comp_no_safety": round(row["raw4"], 1),
+            "score_5comp_with_safety": round(row["raw5"], 1),
+            "rank_4comp_no_safety": next(i for i, x in enumerate(by4, 1) if x["gdc_project"] == row["gdc_project"]),
+            "rank_5comp_with_safety": next(i for i, x in enumerate(by5, 1) if x["gdc_project"] == row["gdc_project"]),
+        }
+        for row in scored
+        if row["gdc_project"] in {"TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD"}
+    }
+    brca = next(x for x in scored if x["gdc_project"] == "TCGA-BRCA")
+    paad = next(x for x in scored if x["gdc_project"] == "TCGA-PAAD")
+    return {
+        "tracked_scores": tracked,
+        "breast_minus_pdac_4comp": round(brca["raw4"] - paad["raw4"], 3),
+        "breast_minus_pdac_5comp": round(brca["raw5"] - paad["raw5"], 3),
+        "peripheral_leader_4comp": "TCGA-BRCA" if brca["raw4"] > paad["raw4"] else "TCGA-PAAD",
+        "peripheral_leader_5comp": "TCGA-BRCA" if brca["raw5"] > paad["raw5"] else "TCGA-PAAD",
+        "top5_4comp": [{"gdc_project": x["gdc_project"], "score": round(x["raw4"], 1)} for x in by4[:5]],
+        "top5_5comp": [{"gdc_project": x["gdc_project"], "score": round(x["raw5"], 1)} for x in by5[:5]],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compute reproducible Gate 1 rankings (objective 4-component primary + 5-component safety sensitivity).")
     parser.add_argument("--output-dir", type=Path, default=CURATED_DIR)
@@ -166,12 +265,8 @@ def main() -> int:
             elif tr["endpoint_class"] == "supportive_care":
                 supportive_ncts_by_proj.setdefault(proj, set()).add(tr["nct_id"])
 
-    exp_antitumor_lit = [
-        r for r in t1c
-        if not r.get("is_review_or_editorial")
-        and r.get("evidence_tier") in ("in_vitro", "in_vivo", "clinical")
-        and r.get("endpoint_class") == "antitumor"
-    ]
+    primary_lit_records = t1c
+    preprint_sensitivity_records = t1c
 
     raw_rows: list[dict[str, Any]] = []
     for proj, tumor_name, comp, bucket in COHORT_SPECS:
@@ -182,21 +277,16 @@ def main() -> int:
         antitumor_ncts = sorted(antitumor_ncts_by_proj.get(proj, set()))
         supportive_ncts = sorted(supportive_ncts_by_proj.get(proj, set()))
 
-        if proj == "TCGA-LGG":
-            lit_recs = [
-                r for r in exp_antitumor_lit
-                if r["primary_tumor"] == "glioblastoma_or_cns"
-                and ("low-grade" in r["title"].lower() or "astrocytoma" in r["title"].lower())
-            ]
-        else:
-            lit_recs = [r for r in exp_antitumor_lit if r["primary_tumor"] == bucket]
-
-        lit_count = len(lit_recs)
-        lit_rescue = sum(1 for r in lit_recs if r.get("receptor_rescue_or_ko_verified"))
+        lit_count, lit_rescue = literature_metrics(primary_lit_records, proj, bucket, "include_in_primary_score")
+        lit_count_with_preprints, lit_rescue_with_preprints = literature_metrics(
+            preprint_sensitivity_records, proj, bucket, "include_in_preprint_sensitivity"
+        )
 
         ot_row = ot_by_tumor[tumor_name]
         ot_sum = float(ot_row["sum_official_therapeutic_ot_score"])
         ot_n = int(ot_row["therapeutic_targets_associated"])
+        direct_ot_sum = float(ot_row["direct_sum_official_therapeutic_ot_score"])
+        direct_ot_n = int(ot_row["direct_therapeutic_targets_associated"])
 
         mean_log2 = sum(m[g]["mean_log2_rsem_plus1"] for g in ACTIONABLE_GENES) / len(ACTIONABLE_GENES)
         n_expr_ge10 = sum(1 for g in ACTIONABLE_GENES if m[g]["median_rsem"] >= 10.0)
@@ -219,9 +309,14 @@ def main() -> int:
                 "supportive_care_trials_count_excluded_from_score": len(supportive_ncts),
                 "experimental_antitumor_lit_count": lit_count,
                 "verified_receptor_rescue_ko_count": lit_rescue,
+                "experimental_antitumor_lit_count_with_preprints": lit_count_with_preprints,
+                "verified_receptor_rescue_ko_count_with_preprints": lit_rescue_with_preprints,
                 "opentargets_official_therap_sum": round(ot_sum, 4),
                 "opentargets_therap_n": ot_n,
                 "opentargets_datatype_sums": ot_row["therapeutic_datatype_sums"],
+                "opentargets_direct_official_therap_sum": round(direct_ot_sum, 4),
+                "opentargets_direct_therap_n": direct_ot_n,
+                "opentargets_direct_datatype_sums": ot_row["direct_therapeutic_datatype_sums"],
                 "tcga_cnr1_med_rsem": m["CNR1"]["median_rsem"],
                 "tcga_cnr2_med_rsem": m["CNR2"]["median_rsem"],
                 "tcga_cnr2_p90_rsem": m["CNR2"]["p90_rsem"],
@@ -241,121 +336,214 @@ def main() -> int:
 
     max_studies = max(r["antitumor_distinct_studies_count"] for r in raw_rows)
     max_lit_weighted = max(r["experimental_antitumor_lit_count"] + 2 * r["verified_receptor_rescue_ko_count"] for r in raw_rows)
+    max_lit_weighted_with_preprints = max(
+        r["experimental_antitumor_lit_count_with_preprints"] + 2 * r["verified_receptor_rescue_ko_count_with_preprints"]
+        for r in raw_rows
+    )
     max_ot = max(r["opentargets_official_therap_sum"] for r in raw_rows)
+    max_direct_ot = max(r["opentargets_direct_official_therap_sum"] for r in raw_rows)
 
     ranked: list[dict[str, Any]] = []
     for r in raw_rows:
-        s_clin = math.log1p(r["antitumor_distinct_studies_count"]) / math.log1p(max_studies) if max_studies > 0 else 0.0
-        s_lit = (
-            math.log1p(r["experimental_antitumor_lit_count"] + 2 * r["verified_receptor_rescue_ko_count"])
-            / math.log1p(max_lit_weighted)
-            if max_lit_weighted > 0
-            else 0.0
+        result = score_row(
+            r,
+            lit_field="experimental_antitumor_lit_count",
+            rescue_field="verified_receptor_rescue_ko_count",
+            max_studies=max_studies,
+            max_lit_weighted=max_lit_weighted,
+            ot_field="opentargets_official_therap_sum",
+            max_ot=max_ot,
         )
-        s_ot = r["opentargets_official_therap_sum"] / max_ot if max_ot > 0 else 0.0
-        s_somatic = min(
-            1.0,
-            0.55 * (r["tcga_actionable_mean_log2"] / 8.0)
-            + 0.25 * (r["tcga_targets_med_ge10"] / 9.0)
-            + 0.20 * (r["tcga_immune3_mean_log2"] / 8.0),
-        )
-        s_safety = compute_regimen_safety_score(r["gdc_project"])
-
-        score_4comp = round(100.0 * (0.25 * s_clin + 0.25 * s_lit + 0.20 * s_ot + 0.30 * s_somatic), 2)
-        score_5comp = round(100.0 * (0.20 * s_clin + 0.20 * s_lit + 0.15 * s_ot + 0.25 * s_somatic + 0.20 * s_safety), 2)
-
-        r["subscores"] = {
-            "clinical_antitumor": round(s_clin, 3),
-            "experimental_literature": round(s_lit, 3),
-            "opentargets_official": round(s_ot, 3),
-            "somatic_tcga": round(s_somatic, 3),
-            "regimen_ddi_compatibility": round(s_safety, 3),
-        }
-        r["gate1_score_4comp_no_safety"] = score_4comp
-        r["gate1_score_5comp_with_safety"] = score_5comp
+        r["subscores"] = {k: round(v, 3) for k, v in result["subscores"].items()}
+        r["gate1_score_4comp_no_safety"] = round(result["raw4"], 1)
+        r["gate1_score_5comp_with_safety"] = round(result["raw5"], 1)
+        r["_sort_score_4comp"] = result["raw4"]
+        r["_sort_score_5comp"] = result["raw5"]
         ranked.append(r)
 
-    ranked.sort(key=lambda x: x["gate1_score_4comp_no_safety"], reverse=True)
+    ranked.sort(key=lambda x: x["_sort_score_4comp"], reverse=True)
     for idx, r in enumerate(ranked, 1):
         r["rank_4comp_no_safety"] = idx
 
-    by_5 = sorted(ranked, key=lambda x: x["gate1_score_5comp_with_safety"], reverse=True)
+    by_5 = sorted(ranked, key=lambda x: x["_sort_score_5comp"], reverse=True)
     rank5_map = {r["gdc_project"]: idx for idx, r in enumerate(by_5, 1)}
     for r in ranked:
         r["rank_5comp_with_safety"] = rank5_map[r["gdc_project"]]
+        del r["_sort_score_4comp"]
+        del r["_sort_score_5comp"]
 
     stamped_ranked = [
         stamp_row_provenance(r, f"{r['gdc_project']}|{r['mondo_id']}", "in_silico", "antitumor", LICENSE_LANE_PERMISSIVE)
         for r in ranked
     ]
 
-    tnbc_ot = ot_by_tumor["triple-negative breast cancer"]
-    brca_row = next(r for r in stamped_ranked if r["gdc_project"] == "TCGA-BRCA")
-    brca_tnbc_ot_sum = round(brca_row["opentargets_official_therap_sum"] + 0.5 * tnbc_ot["sum_official_therapeutic_ot_score"], 4)
-    brca_tnbc_s_ot = min(1.0, brca_tnbc_ot_sum / max_ot)
-    brca_sub = brca_row["subscores"]
-    brca_tnbc_4comp = round(
-        100.0 * (0.25 * brca_sub["clinical_antitumor"] + 0.25 * brca_sub["experimental_literature"] + 0.20 * brca_tnbc_s_ot + 0.30 * brca_sub["somatic_tcga"]),
-        2,
+    preprint_snapshot = scenario_snapshot(
+        raw_rows,
+        lit_field="experimental_antitumor_lit_count_with_preprints",
+        rescue_field="verified_receptor_rescue_ko_count_with_preprints",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted_with_preprints,
+        ot_field="opentargets_official_therap_sum",
+        max_ot=max_ot,
     )
-    brca_tnbc_5comp = round(
-        100.0
-        * (
-            0.20 * brca_sub["clinical_antitumor"]
-            + 0.20 * brca_sub["experimental_literature"]
-            + 0.15 * brca_tnbc_s_ot
-            + 0.25 * brca_sub["somatic_tcga"]
-            + 0.20 * brca_sub["regimen_ddi_compatibility"]
-        ),
-        2,
+    direct_snapshot = scenario_snapshot(
+        raw_rows,
+        lit_field="experimental_antitumor_lit_count",
+        rescue_field="verified_receptor_rescue_ko_count",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted,
+        ot_field="opentargets_direct_official_therap_sum",
+        max_ot=max_direct_ot,
+    )
+    combined_snapshot = scenario_snapshot(
+        raw_rows,
+        lit_field="experimental_antitumor_lit_count_with_preprints",
+        rescue_field="verified_receptor_rescue_ko_count_with_preprints",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted_with_preprints,
+        ot_field="opentargets_direct_official_therap_sum",
+        max_ot=max_direct_ot,
     )
 
+    brca_raw = next(r for r in raw_rows if r["gdc_project"] == "TCGA-BRCA")
+    paad_raw = next(r for r in raw_rows if r["gdc_project"] == "TCGA-PAAD")
+    brca_components = score_row(
+        brca_raw,
+        lit_field="experimental_antitumor_lit_count",
+        rescue_field="verified_receptor_rescue_ko_count",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted,
+        ot_field="opentargets_official_therap_sum",
+        max_ot=max_ot,
+    )["subscores"]
+    paad_components = score_row(
+        paad_raw,
+        lit_field="experimental_antitumor_lit_count",
+        rescue_field="verified_receptor_rescue_ko_count",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted,
+        ot_field="opentargets_official_therap_sum",
+        max_ot=max_ot,
+    )["subscores"]
+
+    def ot_break_even(scheme: int) -> dict[str, Any]:
+        if scheme == 4:
+            non_ot = (
+                0.25 * (brca_components["antitumor_intent_trial_activity"] - paad_components["antitumor_intent_trial_activity"])
+                + 0.25 * (brca_components["peer_reviewed_experimental_literature"] - paad_components["peer_reviewed_experimental_literature"])
+                + 0.30 * (brca_components["bulk_tcga_rna_expression"] - paad_components["bulk_tcga_rna_expression"])
+            )
+            non_ot_weight = 0.80
+            current_weight = 0.20
+        else:
+            non_ot = (
+                0.20 * (brca_components["antitumor_intent_trial_activity"] - paad_components["antitumor_intent_trial_activity"])
+                + 0.20 * (brca_components["peer_reviewed_experimental_literature"] - paad_components["peer_reviewed_experimental_literature"])
+                + 0.25 * (brca_components["bulk_tcga_rna_expression"] - paad_components["bulk_tcga_rna_expression"])
+                + 0.20 * (brca_components["regimen_ddi_compatibility"] - paad_components["regimen_ddi_compatibility"])
+            )
+            non_ot_weight = 0.85
+            current_weight = 0.15
+        normalized_non_ot = non_ot / non_ot_weight
+        ot_delta = brca_components["opentargets_official_with_indirect"] - paad_components["opentargets_official_with_indirect"]
+        threshold = -normalized_non_ot / (ot_delta - normalized_non_ot)
+        return {
+            "current_ot_weight": current_weight,
+            "break_even_ot_weight": round(threshold, 4),
+            "leader_below_break_even": "TCGA-PAAD" if normalized_non_ot < 0 else "TCGA-BRCA",
+            "leader_above_break_even": "TCGA-BRCA" if ot_delta > normalized_non_ot else "TCGA-PAAD",
+        }
+
+    peripheral_ranked = [r for r in ranked if r["compartment"] == "peripheral"]
+    working_pick = peripheral_ranked[0]
+    alternate = peripheral_ranked[1]
+    gate1_decision = {
+        "cns_lock": {"gdc_project": "TCGA-GBM", "status": "locked"},
+        "peripheral": {
+            "status": "provisional_no_hard_lock",
+            "working_pick": working_pick["gdc_project"],
+            "alternate": alternate["gdc_project"],
+            "basis": "Corrected primary peer-reviewed 4-component ranking.",
+            "reason": "Publication-policy, direct-ontology, and OT-weight sensitivities still change the peripheral leader or materially shrink the margin.",
+        },
+        "gate2_requirement": "Run both peripheral candidates through the same prespecified Phase 3 / Gate 2 comparison before a hard peripheral lock.",
+        "sensitivity_leaders": {
+            "including_preprints": {
+                "leader_4comp": preprint_snapshot["peripheral_leader_4comp"],
+                "leader_5comp": preprint_snapshot["peripheral_leader_5comp"],
+            },
+            "direct_opentargets_only": {
+                "leader_4comp": direct_snapshot["peripheral_leader_4comp"],
+                "leader_5comp": direct_snapshot["peripheral_leader_5comp"],
+            },
+            "including_preprints_and_direct_opentargets": {
+                "leader_4comp": combined_snapshot["peripheral_leader_4comp"],
+                "leader_5comp": combined_snapshot["peripheral_leader_5comp"],
+            },
+        },
+    }
+
     doc = {
-        "schema_version": "2.0",
+        "schema_version": "3.0",
         "generated_utc": now,
+        "score_display_policy": "Totals are displayed to 0.1 to avoid false precision; ranks use unrounded scores.",
+        "primary_scoring_policy": (
+            "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only. Preprints are retained in a separate sensitivity case. "
+            "Multi-tumor papers credit every explicitly studied cohort. Out-of-scope, indirect-only, supportive-care, and ICI-interaction records are excluded."
+        ),
         "normalization_denominators": {
             "max_distinct_antitumor_studies": max_studies,
             "max_weighted_experimental_lit": max_lit_weighted,
+            "max_weighted_experimental_lit_with_preprints": max_lit_weighted_with_preprints,
             "max_official_opentargets_therap_sum": round(max_ot, 4),
+            "max_direct_opentargets_therap_sum": round(max_direct_ot, 4),
         },
         "scoring_weights_primary_4comp_no_safety": {
-            "clinical_antitumor": 0.25,
-            "experimental_literature": 0.25,
-            "opentargets_official": 0.20,
-            "somatic_tcga": 0.30,
+            "antitumor_intent_trial_activity": 0.25,
+            "peer_reviewed_experimental_literature": 0.25,
+            "opentargets_official_with_indirect": 0.20,
+            "bulk_tcga_rna_expression": 0.30,
         },
         "scoring_weights_sensitivity_5comp_with_safety": {
-            "clinical_antitumor": 0.20,
-            "experimental_literature": 0.20,
-            "opentargets_official": 0.15,
-            "somatic_tcga": 0.25,
+            "antitumor_intent_trial_activity": 0.20,
+            "peer_reviewed_experimental_literature": 0.20,
+            "opentargets_official_with_indirect": 0.15,
+            "bulk_tcga_rna_expression": 0.25,
             "regimen_ddi_compatibility": 0.20,
         },
         "supportive_care_separation_note": (
             "Antitumor-intent clinical studies and experimental antitumor literature are scored separately from supportive-care evidence. "
-            "Supportive-care trials (weight 0.00) are tracked in supportive_care_trials_count_excluded_from_score; reviews/editorials and supportive-care papers are excluded from experimental_antitumor_lit_count."
+            "Supportive-care trials (weight 0.00) are tracked in supportive_care_trials_count_excluded_from_score. "
+            "ICI-interaction records use endpoint_class=ici_interaction and are not counted as antitumor efficacy."
+        ),
+        "opentargets_usage_note": (
+            "The 12-target sum is a repository-defined gene-set statistic, not an Open Targets disease score. "
+            "Default disease-side associations include ontology-descendant evidence; direct enableIndirect:false scores are reported as a sensitivity case. "
+            "The former TNBC add-on was removed because the parent breast carcinoma association can already include TNBC descendant evidence."
         ),
         "sensitivity_cases": {
-            "breast_with_tnbc_mondo_0005494_addon": {
-                "note": "Reported separately for transparency; NOT included in primary TCGA-BRCA score.",
-                "tnbc_official_ot_sum": tnbc_ot["sum_official_therapeutic_ot_score"],
-                "brca_plus_half_tnbc_ot_sum": brca_tnbc_ot_sum,
-                "score_4comp_no_safety": brca_tnbc_4comp,
-                "score_5comp_with_safety": brca_tnbc_5comp,
-            }
+            "including_preprints": preprint_snapshot,
+            "direct_opentargets_only": direct_snapshot,
+            "including_preprints_and_direct_opentargets": combined_snapshot,
+            "opentargets_weight_break_even": {
+                "peripheral_pair": ["TCGA-BRCA", "TCGA-PAAD"],
+                "four_component": ot_break_even(4),
+                "five_component": ot_break_even(5),
+            },
         },
+        "gate1_decision": gate1_decision,
         "rankings": stamped_ranked,
     }
 
     (out / "2e_gate1_ranking_table.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
-    print("2e complete: Gate 1 rankings (4-comp objective + 5-comp safety sensitivity):")
+    print("2e complete: corrected Gate 1 rankings with direct-OT, preprint, and OT-weight sensitivities:")
     for r in stamped_ranked:
         print(
-            f"  4c#{r['rank_4comp_no_safety']:2d} ({r['gate1_score_4comp_no_safety']:5.2f}) | "
-            f"5c#{r['rank_5comp_with_safety']:2d} ({r['gate1_score_5comp_with_safety']:5.2f}) | "
+            f"  4c#{r['rank_4comp_no_safety']:2d} ({r['gate1_score_4comp_no_safety']:5.1f}) | "
+            f"5c#{r['rank_5comp_with_safety']:2d} ({r['gate1_score_5comp_with_safety']:5.1f}) | "
             f"{r['gdc_project']:9s} | CT={r['antitumor_distinct_studies_count']} | "
             f"Lit={r['experimental_antitumor_lit_count']:2d}({r['verified_receptor_rescue_ko_count']}) | "
-            f"OT={r['opentargets_official_therap_sum']:.4f} | Log2={r['tcga_actionable_mean_log2']:.3f} | "
+            f"OT={r['opentargets_official_therap_sum']:.4f} | DirectOT={r['opentargets_direct_official_therap_sum']:.4f} | "
             f"Safe={r['subscores']['regimen_ddi_compatibility']:.2f}"
         )
     return 0

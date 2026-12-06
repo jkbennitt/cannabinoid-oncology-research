@@ -15,7 +15,7 @@ from common_provenance import (
 
 REQUIRED_FIELDS = {"source_id", "evidence_tier", "endpoint_class", "license_lane", "provenance_sha256"}
 VALID_TIERS = {None, "in_vitro", "in_vivo", "in_silico", "clinical"}
-VALID_ENDPOINTS = {None, "antitumor", "supportive_care"}
+VALID_ENDPOINTS = {None, "antitumor", "supportive_care", "ici_interaction"}
 
 
 def verify_row_list(name: str, rows: list[dict], expected_lane: str) -> None:
@@ -82,19 +82,65 @@ def main() -> int:
     verify_row_list("2d_ccle", d2d["ccle_cell_line_signals"], LICENSE_LANE_PERMISSIVE)
     verify_row_list("2e_rankings", d2e["rankings"], LICENSE_LANE_PERMISSIVE)
 
+    for row in d2a["pan_cancer_tumor_matrix"]:
+        if "direct_sum_official_therapeutic_ot_score" not in row or "direct_official_scores_by_gene" not in row:
+            raise AssertionError(f"2a direct-association sensitivity missing for {row['tumor_name']}")
+    if "breast_with_tnbc_mondo_0005494_addon" in d2e.get("sensitivity_cases", {}):
+        raise AssertionError("TNBC add-on must be removed because ontology descendants are already included")
+    if d2e["gate1_decision"]["peripheral"]["status"] != "provisional_no_hard_lock":
+        raise AssertionError("Peripheral hard lock must remain deferred")
+    if d2e["gate1_decision"]["peripheral"]["working_pick"] != "TCGA-PAAD":
+        raise AssertionError("Corrected primary ranking should have PDAC as provisional peripheral working pick")
+
     for rec in d1c:
         if "abstract_excerpt" in rec:
             raise AssertionError(f"Copyrightable abstract_excerpt present on {rec['record_id']}")
         if rec.get("is_review_or_editorial") and rec["evidence_tier"] is not None:
             raise AssertionError(f"Review/editorial {rec['record_id']} has experimental tier {rec['evidence_tier']}")
+        required_review_fields = {
+            "peer_review_status",
+            "study_design",
+            "scope_status",
+            "evidence_direction",
+            "tumor_attributions",
+            "include_in_primary_score",
+            "include_in_preprint_sensitivity",
+        }
+        missing_review_fields = required_review_fields - set(rec)
+        if missing_review_fields:
+            raise AssertionError(f"1c {rec['record_id']} missing review fields: {missing_review_fields}")
+        if rec["include_in_primary_score"] and rec["peer_review_status"] != "peer_reviewed":
+            raise AssertionError(f"Non-peer-reviewed record in primary score: {rec['record_id']}")
+        if rec["include_in_primary_score"] and rec["scope_status"] != "direct_cannabinoid":
+            raise AssertionError(f"Non-direct record in primary score: {rec['record_id']}")
+
+    by_pmid = {rec.get("pmid"): rec for rec in d1c}
+    for pmid in ("37062216", "38683724"):
+        if by_pmid[pmid]["scope_status"] != "out_of_scope" or by_pmid[pmid]["include_in_primary_score"]:
+            raise AssertionError(f"Out-of-scope false positive not excluded: PMID {pmid}")
+    if by_pmid["42613898"]["scope_status"] != "indirect_endocannabinoid":
+        raise AssertionError("Berberine indirect-scope record not labeled")
+    if by_pmid["41233461"]["evidence_tier"] != "in_vitro":
+        raise AssertionError("PMID 41233461 must be in_vitro")
+    if by_pmid["33477420"]["primary_tumor"] != "cns_other":
+        raise AssertionError("PMID 33477420 must not be scored as GBM")
+    if by_pmid["40766353"]["peer_review_status"] != "preprint" or by_pmid["40766353"]["include_in_primary_score"]:
+        raise AssertionError("PMID 40766353 preprint policy not applied")
+    if not by_pmid["40766353"]["include_in_preprint_sensitivity"]:
+        raise AssertionError("PMID 40766353 must remain in preprint sensitivity")
+    if set(by_pmid["36254639"]["tumor_attributions"]) != {"pancreatic_cancer", "breast_cancer"}:
+        raise AssertionError("PMID 36254639 multi-tumor attribution missing")
+    for pmid in ("30670598", "32872248"):
+        if by_pmid[pmid]["endpoint_class"] != "ici_interaction" or by_pmid[pmid]["include_in_primary_score"]:
+            raise AssertionError(f"ICI interaction record misclassified as antitumor: PMID {pmid}")
 
     dos_lines = (REPO_ROOT / "dossiers" / "gate1_pancancer_ranking.md").read_text(encoding="utf-8").splitlines()
     doc_lines = (REPO_ROOT / "docs" / "GATE1_SCORING.md").read_text(encoding="utf-8").splitlines()
 
     for r in d2e["rankings"]:
         proj = r["gdc_project"]
-        s4 = f"{r['gate1_score_4comp_no_safety']:.2f}"
-        s5 = f"{r['gate1_score_5comp_with_safety']:.2f}"
+        s4 = f"{r['gate1_score_4comp_no_safety']:.1f}"
+        s5 = f"{r['gate1_score_5comp_with_safety']:.1f}"
         ot4 = f"{r['opentargets_official_therap_sum']:.4f}"
         lit = f"{r['experimental_antitumor_lit_count']} ({r['verified_receptor_rescue_ko_count']})"
 
@@ -120,7 +166,7 @@ def main() -> int:
             if cell not in dos_som:
                 raise AssertionError(f"Somatic table drift in dossier for {proj}: missing {cell} in {dos_som}")
 
-    print("GATE1_INTEGRITY_VERIFIED: 100% row-content hashes, HPA CC-BY-SA isolation, 1c review/abstract checks, and 0.00 drift across JSON, somatic table, dossier, and GATE1_SCORING.md.")
+    print("GATE1_INTEGRITY_VERIFIED: row hashes, review-scope/tier regressions, direct OT sensitivity, provisional gate decision, HPA isolation, and 0.0 drift across JSON, somatic table, dossier, and GATE1_SCORING.md.")
     return 0
 
 

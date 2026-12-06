@@ -1,12 +1,8 @@
 # Gate 1 Pan-Cancer Scoring Specification (Phases 1–2)
 
-> **Research-Use-Only Scope:** This specification documents the exact reproducible formulas generating `data/curated/2e_gate1_ranking_table.json` and `dossiers/gate1_pancancer_ranking.md` across all 15 surveyed TCGA/MONDO tumor indications. All scoring inputs originate strictly from `LicenseLane::PermissiveCore` artifacts under `data/curated/`. Human Protein Atlas (`CC-BY-SA-3.0`) data is isolated in `data/curated/2b_hpa_cc_by_sa.json` (`license_lane: "share_alike_cc_by_sa_3_0"`), and zero inputs come from `exploratory_noncommercial/` (e.g., AlphaGenome).
+> **Research-Use-Only Scope:** This specification documents the reproducible formulas generating `data/curated/2e_gate1_ranking_table.json` and `dossiers/gate1_pancancer_ranking.md`. It is preclinical hypothesis prioritization, not clinical efficacy, treatment, or dosing guidance. All scoring inputs originate from `LicenseLane::PermissiveCore` artifacts. Human Protein Atlas (`CC-BY-SA-3.0`) data is isolated in `data/curated/2b_hpa_cc_by_sa.json`; zero inputs come from `exploratory_noncommercial/`.
 
----
-
-## 1. Reproducible Generating Scripts (`scripts/`)
-
-Every curated table can be regenerated deterministically from committed scripts (all comment-free per `AGENTS.md` and `scripts/check_no_comments.py`):
+## 1. Generating Scripts and Review Policy
 
 | Stage | Script | Output(s) |
 | :--- | :--- | :--- |
@@ -14,71 +10,106 @@ Every curated table can be regenerated deterministically from committed scripts 
 | 1b | `scripts/pipeline_1b_clinical_trials.py` | `1b_clinical_trials.json`, `1b_clinical_trials_summary.json` |
 | 1c | `scripts/pipeline_1c_literature.py` | `1c_literature_mechanisms_ici.json`, `1c_literature_summary.json` |
 | 1d | `scripts/pipeline_1d_openfda.py` | `1d_openfda_labels_ddi.json`, `1d_openfda_faers_signals.json` |
-| 2a | `scripts/pipeline_2a_opentargets.py` | `2a_opentargets_pancancer.json` |
-| 2b | `scripts/pipeline_2b_gtex_hpa.py` | `2b_gtex_expression.json` (`permissive_core`), `2b_hpa_cc_by_sa.json` (`share_alike_cc_by_sa_3_0`) |
+| 2a | `scripts/pipeline_2a_opentargets.py` | `2a_opentargets_pancancer.json` with default and direct association rows |
+| 2b | `scripts/pipeline_2b_gtex_hpa.py` | `2b_gtex_expression.json`, `2b_hpa_cc_by_sa.json` |
 | 2c | `scripts/pipeline_2c_pathways_ppi.py` | `2c_pathways_ppi_go.json` |
-| 2d | `crates/cannabis-onc-ingest/src/lib.rs` (`cannabis-onc ingest-somatic`) | `2d_somatic_tcga_cbioportal.json`, `2d_somatic_tcga_cbioportal.sha256` |
+| 2d | `cannabis-onc ingest-somatic` | `2d_somatic_tcga_cbioportal.json`, `2d_somatic_tcga_cbioportal.sha256` |
 | 2e | `scripts/pipeline_2e_gate1_score.py` | `2e_gate1_ranking_table.json` |
-| QC | `scripts/verify_gate1_integrity.py` | Verifies row-content SHA-256 hashes, HPA license isolation, review/abstract exclusions, and 0.00 numerical drift across JSON, dossier, and this file |
+| QC | `scripts/verify_gate1_integrity.py` | Row hashes, review regressions, license isolation, sensitivity presence, and JSON/Markdown drift |
 
-*Note on `1e_citation_audit_summary.json`:* Generated via the Antigravity `citation-checker` + `paper-finder` workflow against CrossRef, OpenAlex, and local artifact-only OA PDFs (never committed to git).
+The primary literature policy is deliberately conservative:
 
----
+- Include only peer-reviewed, direct-cannabinoid, antitumor-endpoint records.
+- Retain preprints in a separate sensitivity case rather than silently mixing them with peer-reviewed work.
+- Credit every explicitly studied tumor cohort for multi-tumor papers.
+- Exclude out-of-scope false positives, indirect-only endocannabinoid studies, supportive-care records, reviews/editorials, and ICI-interaction records from the antitumor score.
+- Track `peer_review_status`, `study_design`, `scope_status`, `evidence_direction`, and `tumor_attributions` on every literature row. `evidence_direction` remains `not_assessed` unless a record-level direction was actually reviewed; it is not inferred from a favorable title.
 
-## 2. Primary Objective 4-Component Formula & 5-Component Safety Sensitivity
+## 2. Primary 4-Component Formula and 5-Component Safety Sensitivity
 
-To avoid letting a subjective regimen-compatibility score dominate indication ranking, `scripts/pipeline_2e_gate1_score.py` reports **both**:
+\[
+S^{(4)}_i = 100(0.25s_{trial,i}+0.25s_{lit,i}+0.20s_{OT,i}+0.30s_{bulkRNA,i})
+\]
 
-1. **Primary Objective 4-Component Score (No Safety Weight):**
-$$
-S^{(4)}_i = 100 \times \left( 0.25\,s_{\text{clin},i} + 0.25\,s_{\text{lit},i} + 0.20\,s_{\text{OT},i} + 0.30\,s_{\text{somatic},i} \right)
-$$
+\[
+S^{(5)}_i = 100(0.20s_{trial,i}+0.20s_{lit,i}+0.15s_{OT,i}+0.25s_{bulkRNA,i}+0.20s_{safety,i})
+\]
 
-2. **5-Component Sensitivity Score (With Source-Backed Regimen/DDI Compatibility, 20%):**
-$$
-S^{(5)}_i = 100 \times \left( 0.20\,s_{\text{clin},i} + 0.20\,s_{\text{lit},i} + 0.15\,s_{\text{OT},i} + 0.25\,s_{\text{somatic},i} + 0.20\,s_{\text{safety},i} \right)
-$$
+Scores are displayed to **0.1** to avoid false precision. Ranks use unrounded values. The 4-component score remains primary because the safety rubric is not compound-specific.
 
-### Exact Component Definitions & API Fields
+### Component Definitions and Limits
 
-| Subscore Key | 4-Comp / 5-Comp Weight | Exact Formula & Denominators | Source File & API Field |
+| Component | 4c / 5c weight | Formula and source | Interpretation limit |
 | :--- | :---: | :--- | :--- |
-| `clinical_antitumor` ($s_{\text{clin},i}$) | **0.25 / 0.20** | $\dfrac{\ln(1 + N_{\text{distinct\_antitumor\_studies},i})}{\ln(1 + 7)}$ where $\max = 7$ (`TCGA-GBM`) | `1b_clinical_trials.json`: `study_group_id` where `endpoint_class == "antitumor"`. Collapses `NCT01812603` + `NCT01812616` into 1 study (`GWCA1208`). Uniform multi-tumor rule credits each antitumor-intent study equally to every surveyed TCGA cohort matched in `conditionsModule.conditions` or `briefTitle` (`NCT03607643` -> `GBM`, `PAAD`, `LIHC`, `COAD`; `NCT02423239` -> `PAAD`, `LIHC`). **Supportive-care trials (103) have weight 0.00.** |
-| `experimental_literature` ($s_{\text{lit},i}$) | **0.25 / 0.20** | $\dfrac{\ln(1 + N_{\text{exp\_lit},i} + 2\,N_{\text{rescue},i})}{\ln(1 + 16)}$ where $\max = 16$ (`TCGA-GBM`) | `1c_literature_mechanisms_ici.json`: counts **only** `is_review_or_editorial == false`, `evidence_tier in {in_vitro, in_vivo, clinical}`, and `endpoint_class == "antitumor"`. Reviews/editorials (verified via PubMed `esummary` `pubtype`), non-oncology papers (e.g., pancreatic islets), and supportive-care papers are strictly excluded. `verified_receptor_rescue_ko_count` counts abstract-verified cannabinoid-receptor antagonist or genetic-KO antitumor rows (`PMID:36880938` CB2-antagonist rescue in Panc-1; `PMID:30061636` `Gpr55` ablation in KPC mice and GPR55 antagonist plus gemcitabine). |
-| `opentargets_official` ($s_{\text{OT},i}$) | **0.20 / 0.15** | $\dfrac{\Sigma_{\text{OT\_official},i}}{1.2953}$ where $\max = 1.2953$ (`TCGA-PRAD`) | `2a_opentargets_pancancer.json`: direct GraphQL `disease(efoId).associatedTargets(Bs: [17 Ensembl IDs])` returning the **official Open Targets Platform overall association `score`** and `datatypeScores` (`literature`, `somatic_mutation`, `genetic_association`, `rna_expression`, `clinical`) with **zero top-N truncation**. Summed across the 12 therapeutic targets (`CNR1`, `CNR2`, `GPR55`, `GPR18`, `GPR119`, `TRPV1`, `TRPV2`, `TRPA1`, `TRPM8`, `PPARG`, `FAAH`, `MGLL`); excludes `ABCB1`/`ABCG2`/`CYP*`. Most cannabinoid target scores in Open Targets are driven by `literature` text-mining plus `somatic_mutation` (`PPARG`) and `rna_expression` — **not** germline GWAS genetics. |
-| `somatic_tcga` ($s_{\text{somatic},i}$) | **0.30 / 0.25** | $\min\!\left(1.0,\; 0.55\dfrac{\bar{L}_{9,i}}{8.0} + 0.25\dfrac{K_{\ge 10,i}}{9.0} + 0.20\dfrac{\bar{L}_{\text{immune3},i}}{8.0}\right)$ | `2d_somatic_tcga_cbioportal.json`: $\bar{L}_{9,i}$ = mean `mean_log2_rsem_plus1` across 9 actionable genes (`CNR1`, `CNR2`, `GPR55`, `GPR18`, `TRPV1`, `TRPV2`, `PPARG`, `FAAH`, `MGLL`); $K_{\ge 10,i}$ = count with `median_rsem >= 10.0`; $\bar{L}_{\text{immune3},i}$ = mean `mean_log2_rsem_plus1` of `CNR2`, `GPR55`, `TRPV2`. |
-| `regimen_ddi_compatibility` ($s_{\text{safety},i}$) | **0.00 / 0.20** | $\max(0,\; 1.0 - P_{\text{CYP}} - P_{\text{ICI\_1L}} - P_{\text{hepatic}})$ | Additive penalty rubric derived from FDA SPL labels (`1d_openfda_labels_ddi.json`), FAERS co-reports (`1d_openfda_faers_signals.json`), and observational/mouse ICI cohorts (`PMID:30670598`, `PMID:32872248`, `PMID:35383142`). Specifically, `TCGA-PAAD` receives $P_{\text{CYP}} = 0.30$ (nab-paclitaxel CYP2C8/3A4/P-gp in `NCT02423239` and FOLFIRINOX irinotecan CYP3A4/UGT1A1/ABCG2; only gemcitabine monotherapy is non-CYP) and $P_{\text{ICI\_1L}} = 0.05$ (MSI-H/dMMR subset), giving $s_{\text{safety}} = 0.650$. |
+| Antitumor-intent trial activity | 0.25 / 0.20 | `ln(1+N_distinct_antitumor_studies)/ln(1+7)` from `1b_clinical_trials.json`; multi-tumor studies credit every matched cohort and `NCT01812603` + `NCT01812616` collapse to `GWCA1208`. | Measures research activity, **not clinical benefit**. Safety-endpoint, unknown-status, terminated, and not-yet-recruiting studies remain in the activity count. Supportive-care trials have weight 0. |
+| Peer-reviewed experimental literature | 0.25 / 0.20 | `ln(1+N_lit+2N_rescue)/ln(1+14)` from `1c_literature_mechanisms_ici.json` where `include_in_primary_score=true`; multi-tumor attribution uses `tumor_attributions`. | Search results are not a systematic-review prevalence estimate. The rescue bonus is a mechanistic-quality heuristic, not a measured effect size. |
+| Open Targets association | 0.20 / 0.15 | Sum of official overall scores over 12 therapeutic targets divided by the cohort maximum, 1.2953 (`TCGA-PRAD`), from `2a_opentargets_pancancer.json`. | This is a repository-defined gene-set statistic, not an OT disease score, a confidence score, a direction-of-effect measurement, or cannabinoid-specific evidence. Default disease-side associations include ontology descendants. Literature, somatic, and expression evidence overlap the other components. |
+| Bulk TCGA RNA expression | 0.30 / 0.25 | `min(1, 0.55*mean_log2_9/8 + 0.25*K_median_ge10/9 + 0.20*mean_log2_immune3/8)` from `2d_somatic_tcga_cbioportal.json`. | Absolute bulk-tumor RNA only. It is not somatic mutation, tumor-versus-normal overexpression, tumor-cell-intrinsic expression, or functional dependency. Immune/stromal admixture can contribute. |
+| Regimen/DDI compatibility | 0.00 / 0.20 | `max(0, 1-P_CYP-P_ICI-P_hepatic)` from the source-informed rubric in `pipeline_2e_gate1_score.py`. | Numeric penalties are analyst-assigned rubric points, not measured safety differences. No compound-specific DDI conclusion is available at Gate 1. |
 
-### Separate Sensitivity Case: Breast Carcinoma + TNBC (`MONDO:0005494`)
+Normalization maxima are cohort-relative: 7 distinct antitumor-intent studies, weighted literature 14, default OT sum 1.2953, and direct-only OT sum 1.1082. Adding or removing a cohort changes normalized scores, so ranks must be read with the sensitivity cases below.
 
-In the primary ranking, `TCGA-BRCA` uses **only** `MONDO:0004989` (`breast carcinoma`, official OT sum = `1.2214`). `MONDO:0005494` (`triple-negative breast cancer`, official OT sum = `0.4217`) is **not** added into the primary `TCGA-BRCA` score; adding `+0.5 * OT_TNBC` as a documented sensitivity case raises `TCGA-BRCA` from `67.67` to `68.79` (4-comp) and `65.91` to `66.75` (5-comp), leaving its #2 rank unchanged.
+## 3. Corrected 15-Indication Ranking
 
----
+| 4c | 5c | Cohort | Indication | Studies | Lit (rescue) | OT default | OT direct | s_trial | s_lit | s_OT | s_bulk | s_safety | **4c** | **5c** |
+|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | `TCGA-GBM` | glioblastoma (`MONDO:0018177`) | 7 | 14 (0) | 0.9356 | 0.6919 | 1.000 | 1.000 | 0.722 | 0.718 | 0.900 | **86.0** | **86.8** |
+| 2 | 2 | `TCGA-PAAD` | pancreatic ductal adenocarcinoma (`MONDO:0005184`) | 2 | 5 (2) | 0.5541 | 0.5538 | 0.528 | 0.850 | 0.428 | 0.786 | 0.650 | **66.6** | **66.6** |
+| 3 | 3 | `TCGA-BRCA` | breast carcinoma (`MONDO:0004989`) | 2 | 3 (0) | 1.2214 | 1.0241 | 0.528 | 0.512 | 0.943 | 0.713 | 0.600 | **66.3** | **64.8** |
+| 4 | 4 | `TCGA-PRAD` | prostate carcinoma (`MONDO:0005159`) | 1 | 2 (1) | 1.2953 | 1.1082 | 0.333 | 0.594 | 1.000 | 0.658 | 0.700 | **62.9** | **64.0** |
+| 5 | 5 | `TCGA-COAD` | colorectal carcinoma (`MONDO:0024331`) | 1 | 3 (0) | 0.9265 | 0.4171 | 0.333 | 0.512 | 0.715 | 0.695 | 0.650 | **56.3** | **58.0** |
+| 6 | 7 | `TCGA-SKCM` | melanoma (`MONDO:0005105`) | 0 | 4 (0) | 1.1670 | 0.8141 | 0.000 | 0.594 | 0.901 | 0.760 | 0.350 | **55.7** | **51.4** |
+| 7 | 9 | `TCGA-LIHC` | hepatocellular carcinoma (`MONDO:0007256`) | 3 | 0 (0) | 0.9410 | 0.9410 | 0.667 | 0.000 | 0.726 | 0.642 | 0.200 | **50.5** | **44.3** |
+| 8 | 6 | `TCGA-DLBC` | diffuse large B-cell lymphoma (`MONDO:0018905`) | 0 | 2 (0) | 0.6748 | 0.6748 | 0.000 | 0.406 | 0.521 | 0.956 | 0.650 | **49.3** | **52.8** |
+| 9 | 8 | `TCGA-LAML` | acute myeloid leukemia (`MONDO:0018874`) | 0 | 2 (0) | 0.4096 | 0.3906 | 0.000 | 0.406 | 0.316 | 0.858 | 0.600 | **42.2** | **46.3** |
+| 10 | 10 | `TCGA-LUAD` | non-small cell lung carcinoma (`MONDO:0005233`) | 0 | 0 (0) | 1.1300 | 0.9721 | 0.000 | 0.000 | 0.872 | 0.811 | 0.350 | **41.8** | **40.4** |
+| 11 | 13 | `TCGA-HNSC` | head and neck squamous cell carcinoma (`MONDO:0010150`) | 0 | 0 (0) | 0.6735 | 0.4054 | 0.000 | 0.000 | 0.520 | 0.640 | 0.500 | **29.6** | **33.8** |
+| 12 | 15 | `TCGA-KIRC` | clear cell renal cell carcinoma (`MONDO:0005005`) | 0 | 0 (0) | 0.3427 | 0.3075 | 0.000 | 0.000 | 0.265 | 0.805 | 0.300 | **29.5** | **30.1** |
+| 13 | 12 | `TCGA-OV` | ovarian carcinoma (`MONDO:0005140`) | 0 | 0 (0) | 0.6423 | 0.4383 | 0.000 | 0.000 | 0.496 | 0.623 | 0.700 | **28.6** | **37.0** |
+| 14 | 11 | `TCGA-LGG` | astrocytoma (`MONDO:0019781`) | 0 | 0 (0) | 0.3934 | 0.2090 | 0.000 | 0.000 | 0.304 | 0.654 | 0.850 | **25.7** | **37.9** |
+| 15 | 14 | `TCGA-BLCA` | urothelial carcinoma (`MONDO:0040679`) | 0 | 0 (0) | 0.4064 | 0.0363 | 0.000 | 0.000 | 0.314 | 0.638 | 0.500 | **25.4** | **30.7** |
 
-## 3. Exact 15-Indication Score Table (Matches `2e_gate1_ranking_table.json` & `dossiers/gate1_pancancer_ranking.md`)
+## 4. Sensitivity and Gate Decision
 
-| 4c Rank | 5c Rank | Cohort | Indication (`MONDO`) | Antitumor Studies (Collapsed) | Supportive Trials (Wt 0.00) | Exp. Antitumor Lit (Rescue) | Official OT Sum | TCGA Log2 | `s_clin` | `s_lit` | `s_OT` | `s_somatic` | `s_safety` | **4-Comp Score** | **5-Comp Score** |
-| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **1** | `TCGA-GBM` | glioblastoma (`MONDO:0018177`) | 7 | 3 | 16 (0) | 0.9356 | 6.151 | 1.000 | 1.000 | 0.722 | 0.718 | 0.900 | **85.99** | **86.78** |
-| **2** | **2** | `TCGA-BRCA` | breast carcinoma (`MONDO:0004989`) | 2 | 12 | 4 (0) | 1.2214 | 6.020 | 0.528 | 0.568 | 0.943 | 0.713 | 0.600 | **67.67** | **65.91** |
-| **3** | **3** | `TCGA-PAAD` | pancreatic ductal adenocarcinoma (`MONDO:0005184`) | 2 | 3 | 4 (2) | 0.5541 | 6.793 | 0.528 | 0.776 | 0.428 | 0.786 | 0.650 | **64.72** | **65.13** |
-| 4 | 4 | `TCGA-COAD` | colorectal carcinoma (`MONDO:0024331`) | 1 | 3 | 4 (0) | 0.9265 | 6.192 | 0.333 | 0.568 | 0.715 | 0.695 | 0.650 | **57.68** | **59.12** |
-| 5 | 7 | `TCGA-SKCM` | melanoma (`MONDO:0005105`) | 0 | 1 | 4 (0) | 1.1670 | 5.763 | 0.000 | 0.568 | 0.901 | 0.760 | 0.350 | **55.03** | **50.88** |
-| 6 | 5 | `TCGA-PRAD` | prostate carcinoma (`MONDO:0005159`) | 1 | 1 | 1 (0) | 1.2953 | 5.863 | 0.333 | 0.245 | 1.000 | 0.658 | 0.700 | **54.18** | **57.00** |
-| 7 | 9 | `TCGA-LIHC` | hepatocellular carcinoma (`MONDO:0007256`) | 3 | 0 | 0 (0) | 0.9410 | 6.018 | 0.667 | 0.000 | 0.726 | 0.642 | 0.200 | **50.47** | **44.29** |
-| 8 | 6 | `TCGA-DLBC` | diffuse large B-cell lymphoma (`MONDO:0018905`) | 0 | 2 | 2 (0) | 0.6748 | 7.386 | 0.000 | 0.388 | 0.521 | 0.956 | 0.650 | **48.81** | **52.48** |
-| 9 | 10 | `TCGA-LUAD` | non-small cell lung carcinoma (`MONDO:0005233`) | 0 | 3 | 0 (0) | 1.1300 | 6.728 | 0.000 | 0.000 | 0.872 | 0.812 | 0.350 | **41.79** | **40.37** |
-| 10 | 8 | `TCGA-LAML` | acute myeloid leukemia (`MONDO:0018874`) | 0 | 2 | 2 (0) | 0.4096 | 6.613 | 0.000 | 0.388 | 0.316 | 0.858 | 0.600 | **41.76** | **45.95** |
-| 11 | 13 | `TCGA-HNSC` | head and neck squamous cell carcinoma (`MONDO:0010150`) | 0 | 2 | 0 (0) | 0.6735 | 5.307 | 0.000 | 0.000 | 0.520 | 0.640 | 0.500 | **29.60** | **33.80** |
-| 12 | 15 | `TCGA-KIRC` | clear cell renal cell carcinoma (`MONDO:0005005`) | 0 | 0 | 0 (0) | 0.3427 | 6.749 | 0.000 | 0.000 | 0.265 | 0.805 | 0.300 | **29.45** | **30.10** |
-| 13 | 12 | `TCGA-OV` | ovarian carcinoma (`MONDO:0005140`) | 0 | 0 | 0 (0) | 0.6423 | 5.283 | 0.000 | 0.000 | 0.496 | 0.623 | 0.700 | **28.61** | **37.02** |
-| 14 | 11 | `TCGA-LGG` | astrocytoma (`MONDO:0019781`) | 0 | 0 | 0 (0) | 0.3934 | 5.861 | 0.000 | 0.000 | 0.304 | 0.654 | 0.850 | **25.70** | **37.91** |
-| 15 | 14 | `TCGA-BLCA` | urothelial carcinoma (`MONDO:0040679`) | 0 | 1 | 0 (0) | 0.4064 | 5.894 | 0.000 | 0.000 | 0.314 | 0.638 | 0.500 | **25.41** | **30.65** |
+| Scenario | GBM 4c / 5c | PDAC 4c / 5c | Breast 4c / 5c | Peripheral leader 4c / 5c |
+| :--- | :---: | :---: | :---: | :--- |
+| Primary: peer-reviewed, default OT | 86.0 / 86.8 | 66.6 / 66.6 | 66.3 / 64.8 | PDAC / PDAC |
+| Include preprints | 86.0 / 86.8 | 66.6 / 66.6 | 68.3 / 66.4 | Breast / PDAC |
+| Direct OT only | 84.0 / 85.3 | 68.0 / 67.7 | 65.9 / 64.5 | PDAC / PDAC |
+| Include preprints + direct OT | 84.0 / 85.3 | 68.0 / 67.7 | 68.0 / 66.2 | PDAC / PDAC |
 
----
+In the combined scenario, PDAC and Breast both display as 68.0 in the 4-component score; PDAC leads by 0.072 on the unrounded values. The 4-component Breast-minus-PDAC margins are +1.744 when preprints are included, -2.132 with direct OT only, and -0.072 in the combined case. The 5-component margins are respectively -0.192, -3.202, and -1.554.
 
-## 4. Row-Content Provenance Hashing & License Hygiene
+The OT-weight break-even analysis keeps the other components' relative weights unchanged and renormalizes them:
 
-- **Row-Content `provenance_sha256`:** Every curated row under `data/curated/` (and every `CohortGeneSignal`/`CcleGeneLineageSummary` emitted by `crates/cannabis-onc-ingest`) hashes the canonical sorted-key JSON of the row content itself (excluding `provenance_sha256`), enabling tamper detection of any field edit.
-- **HPA License Isolation:** Human Protein Atlas entries (`CC-BY-SA-3.0`) stay in `data/curated/2b_hpa_cc_by_sa.json` with `license_lane = "share_alike_cc_by_sa_3_0"`, separate from `permissive_core` GTEx v2 (`2b_gtex_expression.json`). The CC-BY 4.0 dossier gene panel does not copy HPA tissue-specificity strings.
-- **Publisher Abstract Removal:** All 94 PubMed `abstract_excerpt` strings and abstract copies in `provenance.target_text` have been removed from `1c_literature_mechanisms_ici.json` so only factual bibliographic metadata and structured classifications are committed.
+| Score | Current OT weight | Break-even OT weight | Leader below break-even | Leader above break-even |
+| :--- | :---: | :---: | :--- | :--- |
+| 4-component | 0.20 | 0.2049 | PDAC | Breast |
+| 5-component | 0.15 | 0.1793 | PDAC | Breast |
+
+The former `breast carcinoma + 0.5 * TNBC` add-on was removed. Default disease-side OT associations can already include evidence propagated from TNBC and other descendants, so the add-on was not independent and risked double counting.
+
+### Gate 1 Disposition
+
+- **CNS:** lock `TCGA-GBM`.
+- **Peripheral:** `TCGA-PAAD` is the provisional working pick under the corrected primary ranking; `TCGA-BRCA` is the explicit alternate.
+- **No hard peripheral lock:** publication policy, direct-ontology handling, and plausible OT weights still change the leader or reduce the margin to near zero.
+- **Gate 2 requirement:** run both peripheral candidates through the same prespecified Phase 3 / Gate 2 comparison before a hard peripheral lock. Do not change weights or publication policy after seeing Gate 2 outcomes.
+
+## 5. Evidence QC Changes Applied
+
+- Removed false-positive cannabinoid records `PMID:37062216` and `PMID:38683724`.
+- Marked `PMID:42613898` as indirect endocannabinoid-system evidence because the intervention is berberine.
+- Corrected `PMID:41233461` from `in_vivo` to `in_vitro`.
+- Moved `PMID:33477420` to `cns_other`; it concerns medulloblastoma/ependymoma and reports no orthotopic survival advantage, so it no longer inflates GBM.
+- Marked `PMID:40766353` as a preprint, excluded it from the primary score, and retained it in the preprint sensitivity.
+- Credited `PMID:36254639` to pancreatic and breast cohorts and `PMID:36880938` to pancreatic and prostate cohorts.
+- Reclassified `PMID:30670598` and `PMID:32872248` as `ici_interaction`, not antitumor efficacy.
+- Retained the Ferro 2018 `in_vivo` and Likar 2021 `clinical` calls, which were supportable from their abstracts.
+
+## 6. Provenance and License Hygiene
+
+- Every curated row carries `source_id`, `evidence_tier`, `endpoint_class`, `license_lane`, and canonical row-content `provenance_sha256`.
+- Human Protein Atlas entries remain isolated in `2b_hpa_cc_by_sa.json` with `license_lane=share_alike_cc_by_sa_3_0`.
+- Publisher abstract text is not committed in `1c_literature_mechanisms_ici.json`.
+- Zero inputs come from `exploratory_noncommercial/`.

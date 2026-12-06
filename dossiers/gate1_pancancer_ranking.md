@@ -2,14 +2,16 @@
 
 > **Research-Use-Only Guardrail:** This dossier is a computational pharmacology and target-biology evidence synthesis for preclinical hypothesis generation and wet-lab collaborator planning. It does not establish clinical efficacy or provide clinical guidance. Every table separates **(1) antitumor-intent vs. supportive/palliative care** and **(2) preclinical mechanisms vs. human clinical or spontaneous pharmacovigilance data**. All `PermissiveCore` datasets reside under Apache-2.0 (code) / CC-BY 4.0 (curated metadata); Human Protein Atlas (`CC-BY-SA-3.0`) annotations are isolated in `data/curated/2b_hpa_cc_by_sa.json`; zero `exploratory_noncommercial/` outputs or copyrighted full-text PDFs/abstracts are committed.
 
-## 1. Executive Gate 1 Summary (Not Yet Locked — Pending Reviewer Decision)
+## 1. Executive Gate 1 Summary (GBM Locked; Peripheral Provisional)
 
-| Track | Top Candidate Indication | Ontology / TCGA Cohort | 4-Comp Objective (/100) | 5-Comp w/ Safety (/100) | Primary Actionable Targets (Human Data) | Preclinical Study-Design Constraints (With Evidence Tier) |
+**Gate 1 disposition:** `TCGA-GBM` is locked. `TCGA-PAAD` is the provisional peripheral working pick under the corrected primary ranking; `TCGA-BRCA` is the explicit alternate. No hard peripheral lock is taken because publication policy, direct-ontology handling, and plausible OT weights still change the leader or reduce the margin to near zero. Both peripheral candidates must complete the same prespecified Phase 3 / Gate 2 comparison.
+
+| Track | Candidate Indication | Ontology / TCGA Cohort | 4-Comp (/100) | 5-Comp w/ Safety (/100) | Candidate Targets (Association / Bulk-Expression Evidence) | Preclinical Study-Design Constraints (With Evidence Tier) |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **1. CNS Solid Tumor** | **Glioblastoma (GBM)** | `MONDO:0018177` / `TCGA-GBM` (n=160) | **85.99** (#1) | **86.78** (#1) | `CNR1` (1190.1 RSEM), `MGLL` (2233.1), `TRPV2` (252.2; OT 0.0638), `GPR55` (11.9; OT 0.0931), `PPARG` (61.5; OT 0.3499) | **PK/BBB constraint (`in_silico` TCGA/GTEx):** require `CNS MPO >= 4` and P-gp/BCRP efflux screening (`ABCG2` 787.2, `ABCB1` 324.8). Bulk TCGA-GBM `CNR2` median RSEM is **0.0** (`p90 = 1.11`, microglia-restricted); do not rely on tumor-intrinsic CB2 alone. Temozolomide showed no nabiximols PK interaction in Phase 1b (`clinical` `PMID:33623076`). |
-| **2. Peripheral Solid Tumor** | **Breast Carcinoma** | `MONDO:0004989` / `TCGA-BRCA` (n=1082) | **67.67** (#2) | **65.91** (#2) | `PPARG` (OT 0.4563), `TRPV1` (OT 0.1049), `TRPV2` (200.2 RSEM; OT 0.1018), `CNR2` (OT 0.0953; `p90 = 12.97`), `MGLL` (1290.4), `FAAH` (560.8) | **Selectivity constraint (`in_silico` OT/GTEx):** prioritize CB2/GPR55-selective or peripherally restricted scaffolds to limit `CNR1` CNS liabilities (29 OT safety events vs. 5 for `CNR2`). **ADME/DDI design constraint (`clinical` FDA SPL `EPIDIOLEX`/`MARINOL` + FAERS):** include CYP2C9/2C19/3A4/P-gp inhibition profiling in Phase 3–4 for regimens containing CYP/efflux substrates (e.g., tamoxifen, paclitaxel, everolimus). **ICI design constraint (`in_vivo` `PMID:35383142`; observational `PMID:30670598`, `PMID:32872248`):** model CB2-mediated T-cell JAK1/STAT suppression as a confounding interaction variable in PD-L1+ TNBC ICI models. |
-| *Peripheral Swap-In (#3)* | *Pancreatic Ductal Adenocarcinoma (PDAC)* | `MONDO:0005184` / `TCGA-PAAD` (n=177) | **64.72** (#3) | **65.13** (#3) | `MGLL` (4476.4 RSEM), `PPARG` (607.1; OT 0.2990), `TRPV2` (493.2), `GPR55` (13.6; OT 0.0395; scored KPC KO `PMID:30061636`), `CNR2` (`p90 = 39.11`) | **ADME/DDI design constraint (`clinical` FDA SPL + `NCT02423239`):** PDAC SOC includes **nab-paclitaxel** (CYP2C8/CYP3A4/P-gp; used in `NCT02423239`) and **irinotecan** (FOLFIRINOX; CYP3A4/UGT1A1/ABCG2); only gemcitabine monotherapy is non-CYP (cytidine deaminase). Scored literature includes CB2-antagonist rescue (`SR144528` in Panc-1, `in_vitro` `PMID:36880938`) and `Gpr55` KO plus GPR55-antagonist/gemcitabine in KPC mice (`in_vivo` `PMID:30061636`). TCGA actionable mean log2 remains `6.793`. |
-| *CB2+ Immune Benchmark* | *Diffuse Large B-Cell Lymphoma (DLBCL)* | `MONDO:0018905` / `TCGA-DLBC` (n=48) | **48.81** (#8) | **52.48** (#6) | `CNR2` (**337.8** RSEM, `p90 = 753.22`), `GPR18` (270.9), `GPR55` (43.1), `TRPV2` (1529.7) | Zero dedicated DLBCL cannabinoid trials and preclinical CAR-T suppression with CBD (`in_vitro` `PMID:37878339`); retain CCLE `PFEIFFER`/`DB` lines as Phase 3–5 CB2/GPR55 cellular positive controls. |
+| **1. CNS Solid Tumor — LOCKED** | **Glioblastoma (GBM)** | `MONDO:0018177` / `TCGA-GBM` (n=160) | **86.0** (#1) | **86.8** (#1) | `CNR1` (1190.1 RSEM), `MGLL` (2233.1), `TRPV2` (252.2; OT 0.0638), `GPR55` (11.9; OT 0.0931), `PPARG` (61.5; OT 0.3499) | **PK/BBB constraint (`in_silico` TCGA/GTEx):** require `CNS MPO >= 4` and P-gp/BCRP efflux screening (`ABCG2` 787.2, `ABCB1` 324.8). Bulk TCGA-GBM `CNR2` median RSEM is **0.0** (`p90 = 1.11`); do not infer tumor-intrinsic CB2 from bulk RNA. No nabiximols–temozolomide PK interaction was reported in the small Phase 1b study (`clinical` `PMID:33623076`); absence of interaction was not established. |
+| **2. Peripheral — PROVISIONAL WORKING PICK** | **Pancreatic Ductal Adenocarcinoma (PDAC)** | `MONDO:0005184` / `TCGA-PAAD` (n=177) | **66.6** (#2) | **66.6** (#2) | `MGLL` (4476.4 RSEM), `PPARG` (607.1; OT 0.2990), `TRPV2` (493.2), `GPR55` (13.6; OT 0.0395; KPC KO `PMID:30061636`), `CNR2` (`p90 = 39.11`) | **ADME/DDI design constraint (`clinical` FDA SPL + `NCT02423239`):** PDAC regimens include **nab-paclitaxel** (CYP2C8/CYP3A4/P-gp) and **irinotecan** (FOLFIRINOX; CYP3A4/UGT1A1/ABCG2). Primary literature now credits five peer-reviewed records with two rescue/KO rows, including `PMID:36254639`, `PMID:36880938`, and `PMID:30061636`. Direct-OT sensitivity favors PDAC; including the Breast preprint flips only the 4-component leader back to Breast. |
+| *Peripheral Alternate (#3)* | *Breast Carcinoma* | `MONDO:0004989` / `TCGA-BRCA` (n=1082) | **66.3** (#3) | **64.8** (#3) | `PPARG` (OT 0.4563), `TRPV1` (OT 0.1049), `TRPV2` (200.2 RSEM; OT 0.1018), `CNR2` (OT 0.0953; `p90 = 12.97`), `MGLL` (1290.4), `FAAH` (560.8) | **Selectivity constraint (`in_silico` OT/GTEx):** prioritize CB2/GPR55-selective or peripherally restricted scaffolds to limit `CNR1` CNS liabilities. **ADME/DDI design constraint (`clinical` FDA SPL + FAERS):** include CYP2C9/2C19/3A4/P-gp profiling in Phase 3–4. **ICI design constraint (`in_vivo` `PMID:35383142`; observational `PMID:30670598`, `PMID:32872248`):** model CB2-mediated T-cell JAK1/STAT suppression as an interaction variable in PD-L1+ TNBC ICI models. Breast has three primary peer-reviewed literature records; the fourth is a bioRxiv preprint retained only in sensitivity. |
+| *CNR2-high Immune Benchmark* | *Diffuse Large B-Cell Lymphoma (DLBCL)* | `MONDO:0018905` / `TCGA-DLBC` (n=48) | **49.3** (#8) | **52.8** (#6) | `CNR2` (**337.8** RSEM, `p90 = 753.22`), `GPR18` (270.9), `GPR55` (43.1), `TRPV2` (1529.7) | Zero dedicated DLBCL cannabinoid trials and preclinical CAR-T suppression with CBD (`in_vitro` `PMID:37878339`); retain CCLE `PFEIFFER`/`DB` lines as Phase 3–5 CB2/GPR55 cellular positive controls. “CNR2-high” denotes bulk RNA, not protein or functional validation. |
 
 ---
 
@@ -81,9 +83,10 @@ Querying ClinicalTrials.gov API v2 yielded **118 verified cannabinoid oncology t
 
 ### 3.2 Experimental Literature & Citation Verification (`1c_literature_mechanisms_ici.json` & `1e_citation_audit_summary.json`)
 
-- **Strict Review/Non-Oncology Filtering (`scripts/pipeline_1c_literature.py`):** Of 154 curated bibliographic records (abstract prose omitted to avoid publisher copyright issues), **95** are PubMed/OpenAlex reviews, editorials, or title-only entries (`evidence_tier = null`, excluded from experimental scores), and **44** are verified **experimental antitumor** records (`in_vitro`, `in_vivo`, or `clinical`): GBM/CNS (16), Breast (4), Colorectal (4), Melanoma (4), PDAC (4, including scored `in_vivo` `PMID:30061636`; islet papers `PMID:23499687`/`26494286`/`27607913` remain excluded and A375 `PMID:25974027` remains melanoma), Hematologic (2), Prostate (1), and pan-cancer/other (9).
-- **Receptor-Antagonist / KO Rescue Audit:** `1c` counts **2** abstract-verified receptor KO or antagonist antitumor rows. `PMID:36880938` (`SR144528` CB2 antagonist abolished `(±)5-epi-CP55,940` apoptosis in Panc-1 PDAC and PC-3 prostate cells, `in_vitro`). `PMID:30061636` (Ferro 2018, Oncogene, `1e` `ref-5`) is scored on PDAC as `in_vivo` / `antitumor` / `receptor_rescue_or_ko_verified`. PubMed pubtypes are `Journal Article` and `Research Support, Non-U.S. Gov't`. The title and abstract support `Gpr55` genetic ablation in KPC mice, GPR55 antagonist plus gemcitabine in those mice, and in vitro growth reduction.
-- **`PMID:35403130` (Likar 2021):** PubMed pubtype is `Journal Article` only. The title (`Patients With Glioblastoma Multiforme`) and abstract (retrospective patient cohort, survival readout) determine `evidence_tier = clinical` and `endpoint_class = antitumor`, replacing the prior `in_vitro` tag. The row stays inside the GBM experimental-antitumor count (16).
+- **Review-Aware Literature QC (`scripts/pipeline_1c_literature.py`):** Of 154 curated bibliographic records (abstract prose omitted), **91** are reviews/editorials and **94** have `evidence_tier = null`. The primary score contains **38 eligible peer-reviewed records**: GBM/CNS (14), Breast (3), Colorectal (3), Melanoma (4), PDAC (5), Hematologic (2), Prostate (2), sarcoma/other (1), CNS-other (1), and pan-cancer/other (3). The preprint sensitivity contains **39** records, including Breast (4). Two false positives (`PMID:37062216`, `PMID:38683724`) are excluded as out of scope, `PMID:42613898` is indirect endocannabinoid-system evidence, and two ICI-interaction records are no longer counted as antitumor efficacy.
+- **Receptor-Antagonist / KO Rescue Audit:** `1c` counts **2** abstract-verified receptor KO or antagonist antitumor rows. `PMID:36880938` (`SR144528` CB2 antagonist abolished `(±)5-epi-CP55,940` apoptosis in Panc-1 PDAC and PC-3 prostate cells, `in_vitro`) is credited to both pancreatic and prostate cohorts. `PMID:30061636` (Ferro 2018, Oncogene, `1e` `ref-5`) is scored on PDAC as `in_vivo` / `antitumor` / `receptor_rescue_or_ko_verified`; the title and abstract support `Gpr55` genetic ablation in KPC mice, GPR55 antagonist plus gemcitabine in those mice, and in vitro growth reduction.
+- **Entity, Tier, and Direction Corrections:** `PMID:33477420` is `cns_other`, not GBM, and its direction is `mixed` because in-vitro cytotoxicity did not translate to orthotopic survival benefit. `PMID:41233461` is corrected to `in_vitro`. `PMID:40766353` is marked `preprint`, excluded from primary scoring, and retained in sensitivity. `PMID:36254639` credits both pancreatic and breast cohorts. `evidence_direction` remains `not_assessed` unless record-level direction was reviewed.
+- **`PMID:35403130` (Likar 2021):** PubMed pubtype is `Journal Article` only. The title (`Patients With Glioblastoma Multiforme`) and abstract (retrospective patient cohort, survival readout) determine `evidence_tier = clinical` and `endpoint_class = antitumor`. The row remains in the GBM primary count (14).
 - **ICI-Interaction Evidence Precision:**
   - `Taha et al. 2019` (`PMID:30670598`, retrospective observational, n=140 nivolumab in melanoma/NSCLC/ccRCC): cannabis use was associated with **lower response rate only** (`15.9%` vs. `37.5%`, `p=0.016`, OR=3.13); cannabis was **not** a significant factor for PFS or OS.
   - `Bar-Sela et al. 2020` (`PMID:32872248`, prospective observational, n=102; **published 2022 erratum** `PMID:35454955`, `doi:10.3390/cancers14081957` noted in `1e`): cannabis use correlated with shorter time to tumor progression and overall survival alongside fewer irAEs.
@@ -112,9 +115,9 @@ FAERS co-exposure probes: `CBD+Clobazam` (903 control), `Dronabinol+Warfarin` (1
 - **STRING (`Homo sapiens`, Taxon `9606`):** 17/17 mapped; 66 intra-panel edges (`score >= 0.4`), 69 extended edges (`score >= 0.7`), forming GPCR/hydrolase (`CNR1–GPR55` 0.983, `CNR1–CNR2` 0.981, `FAAH–MGLL` 0.974), TRP (`TRPV1–TRPM8` 0.994), and ADME (`CYP2C9–CYP2C19` 0.988, `ABCB1–CYP3A4` 0.886) modules.
 - **QuickGO (`ECO:0000269` experimental human):** All 17 proteins annotated.
 
-### Pan-Cancer Somatic Expression Matrix (`data/curated/2d_somatic_tcga_cbioportal.json`)
+### Pan-Cancer Bulk-Tumor RNA Expression Matrix (`data/curated/2d_somatic_tcga_cbioportal.json`)
 
-Ingested via standalone Rust CLI (`cannabis-onc ingest-somatic`; NCI GDC `Data Release 46.0` + cBioPortal TCGA PanCancer Atlas 2018, 15 cohorts, 255 rows, n=5,781 tumors + Broad CCLE 2019 n=1,156 cell lines). Values are exact median RSEM (`CNR2` shows `median (p90)`):
+Ingested via standalone Rust CLI (`cannabis-onc ingest-somatic`; NCI GDC `Data Release 46.0` + cBioPortal TCGA PanCancer Atlas 2018, 15 cohorts, 255 rows, n=5,781 tumors + Broad CCLE 2019 n=1,156 cell lines). Values are exact median RSEM (`CNR2` shows `median (p90)`). This is absolute bulk-tumor RNA, not somatic mutation, tumor-versus-normal overexpression, tumor-cell-intrinsic expression, or functional dependency; immune/stromal admixture can contribute:
 
 | Cohort | N | `CNR1` | `CNR2` (p90) | `GPR55` | `TRPV2` | `PPARG` | `FAAH` | `MGLL` | `ABCB1` | `ABCG2` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -138,27 +141,40 @@ Ingested via standalone Rust CLI (`cannabis-onc ingest-somatic`; NCI GDC `Data R
 
 ---
 
-## 5. Gate 1 Pan-Cancer Ranking (Both Objective 4-Component & Safety-Sensitivity 5-Component)
+## 5. Gate 1 Pan-Cancer Ranking (Corrected Primary + Sensitivity)
 
-Full formula, Open Targets datatype breakdowns, TNBC sensitivity case (`MONDO:0005494`), and source-backed safety rubric are documented in `docs/GATE1_SCORING.md` and `data/curated/2e_gate1_ranking_table.json`.
+Full formulas, component limits, direct/default OT handling, publication policy, and the safety rubric are documented in `docs/GATE1_SCORING.md` and `data/curated/2e_gate1_ranking_table.json`. Scores are shown to 0.1; ranks use unrounded values.
 
-| 4c Rank | 5c Rank | Cohort | Indication (`MONDO`) | Antitumor Studies | Supportive Trials (Wt 0) | Exp. Antitumor Lit (Rescue) | Official OT Sum | TCGA Log2 | Safety Score | **4-Comp Score** | **5-Comp Score** |
-| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **1** | `TCGA-GBM` | **Glioblastoma** (`MONDO:0018177`) | 7 | 3 | 16 (0) | 0.9356 | 6.151 | 0.900 | **85.99** | **86.78** |
-| **2** | **2** | `TCGA-BRCA` | **Breast carcinoma** (`MONDO:0004989`) | 2 | 12 | 4 (0) | 1.2214 | 6.020 | 0.600 | **67.67** | **65.91** |
-| **3** | **3** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | 2 | 3 | 4 (2) | 0.5541 | 6.793 | 0.650 | **64.72** | **65.13** |
-| 4 | 4 | `TCGA-COAD` | Colorectal carcinoma (`MONDO:0024331`) | 1 | 3 | 4 (0) | 0.9265 | 6.192 | 0.650 | **57.68** | **59.12** |
-| 5 | 7 | `TCGA-SKCM` | Melanoma (`MONDO:0005105`) | 0 | 1 | 4 (0) | 1.1670 | 5.763 | 0.350 | **55.03** | **50.88** |
-| 6 | 5 | `TCGA-PRAD` | Prostate carcinoma (`MONDO:0005159`) | 1 | 1 | 1 (0) | 1.2953 | 5.863 | 0.700 | **54.18** | **57.00** |
-| 7 | 9 | `TCGA-LIHC` | Hepatocellular carcinoma (`MONDO:0007256`) | 3 | 0 | 0 (0) | 0.9410 | 6.018 | 0.200 | **50.47** | **44.29** |
-| 8 | 6 | `TCGA-DLBC` | Diffuse large B-cell lymphoma (`MONDO:0018905`) | 0 | 2 | 2 (0) | 0.6748 | 7.386 | 0.650 | **48.81** | **52.48** |
-| 9 | 10 | `TCGA-LUAD` | Non-small cell lung carcinoma (`MONDO:0005233`) | 0 | 3 | 0 (0) | 1.1300 | 6.728 | 0.350 | **41.79** | **40.37** |
-| 10 | 8 | `TCGA-LAML` | Acute myeloid leukemia (`MONDO:0018874`) | 0 | 2 | 2 (0) | 0.4096 | 6.613 | 0.600 | **41.76** | **45.95** |
-| 11 | 13 | `TCGA-HNSC` | Head and neck SCC (`MONDO:0010150`) | 0 | 2 | 0 (0) | 0.6735 | 5.307 | 0.500 | **29.60** | **33.80** |
-| 12 | 15 | `TCGA-KIRC` | Clear cell renal cell carcinoma (`MONDO:0005005`) | 0 | 0 | 0 (0) | 0.3427 | 6.749 | 0.300 | **29.45** | **30.10** |
-| 13 | 12 | `TCGA-OV` | Ovarian carcinoma (`MONDO:0005140`) | 0 | 0 | 0 (0) | 0.6423 | 5.283 | 0.700 | **28.61** | **37.02** |
-| 14 | 11 | `TCGA-LGG` | Astrocytoma (`MONDO:0019781`) | 0 | 0 | 0 (0) | 0.3934 | 5.861 | 0.850 | **25.70** | **37.91** |
-| 15 | 14 | `TCGA-BLCA` | Urothelial carcinoma (`MONDO:0040679`) | 0 | 1 | 0 (0) | 0.4064 | 5.894 | 0.500 | **25.41** | **30.65** |
+| 4c | 5c | Cohort | Indication (`MONDO`) | Antitumor-Intent Studies | Supportive Trials (Wt 0) | Primary Lit (Rescue) | OT Default | OT Direct | Bulk RNA Mean Log2 | Safety Rubric | **4c** | **5c** |
+|:---:|:---:|---|---|:---:|---:|:---:|---:|---:|---:|---:|---:|---:|
+| **1** | **1** | `TCGA-GBM` | **Glioblastoma** (`MONDO:0018177`) | 7 | 3 | 14 (0) | 0.9356 | 0.6919 | 6.151 | 0.900 | **86.0** | **86.8** |
+| **2** | **2** | `TCGA-PAAD` | **Pancreatic ductal adenocarcinoma** (`MONDO:0005184`) | 2 | 3 | 5 (2) | 0.5541 | 0.5538 | 6.793 | 0.650 | **66.6** | **66.6** |
+| **3** | **3** | `TCGA-BRCA` | **Breast carcinoma** (`MONDO:0004989`) | 2 | 12 | 3 (0) | 1.2214 | 1.0241 | 6.020 | 0.600 | **66.3** | **64.8** |
+| 4 | 4 | `TCGA-PRAD` | Prostate carcinoma (`MONDO:0005159`) | 1 | 1 | 2 (1) | 1.2953 | 1.1082 | 5.863 | 0.700 | **62.9** | **64.0** |
+| 5 | 5 | `TCGA-COAD` | Colorectal carcinoma (`MONDO:0024331`) | 1 | 3 | 3 (0) | 0.9265 | 0.4171 | 6.192 | 0.650 | **56.3** | **58.0** |
+| 6 | 7 | `TCGA-SKCM` | Melanoma (`MONDO:0005105`) | 0 | 1 | 4 (0) | 1.1670 | 0.8141 | 5.763 | 0.350 | **55.7** | **51.4** |
+| 7 | 9 | `TCGA-LIHC` | Hepatocellular carcinoma (`MONDO:0007256`) | 3 | 0 | 0 (0) | 0.9410 | 0.9410 | 6.018 | 0.200 | **50.5** | **44.3** |
+| 8 | 6 | `TCGA-DLBC` | Diffuse large B-cell lymphoma (`MONDO:0018905`) | 0 | 2 | 2 (0) | 0.6748 | 0.6748 | 7.386 | 0.650 | **49.3** | **52.8** |
+| 9 | 8 | `TCGA-LAML` | Acute myeloid leukemia (`MONDO:0018874`) | 0 | 2 | 2 (0) | 0.4096 | 0.3906 | 6.613 | 0.600 | **42.2** | **46.3** |
+| 10 | 10 | `TCGA-LUAD` | Non-small cell lung carcinoma (`MONDO:0005233`) | 0 | 3 | 0 (0) | 1.1300 | 0.9721 | 6.728 | 0.350 | **41.8** | **40.4** |
+| 11 | 13 | `TCGA-HNSC` | Head and neck SCC (`MONDO:0010150`) | 0 | 2 | 0 (0) | 0.6735 | 0.4054 | 5.307 | 0.500 | **29.6** | **33.8** |
+| 12 | 15 | `TCGA-KIRC` | Clear cell renal cell carcinoma (`MONDO:0005005`) | 0 | 0 | 0 (0) | 0.3427 | 0.3075 | 6.749 | 0.300 | **29.5** | **30.1** |
+| 13 | 12 | `TCGA-OV` | Ovarian carcinoma (`MONDO:0005140`) | 0 | 0 | 0 (0) | 0.6423 | 0.4383 | 5.283 | 0.700 | **28.6** | **37.0** |
+| 14 | 11 | `TCGA-LGG` | Astrocytoma (`MONDO:0019781`) | 0 | 0 | 0 (0) | 0.3934 | 0.2090 | 5.861 | 0.850 | **25.7** | **37.9** |
+| 15 | 14 | `TCGA-BLCA` | Urothelial carcinoma (`MONDO:0040679`) | 0 | 1 | 0 (0) | 0.4064 | 0.0363 | 5.894 | 0.500 | **25.4** | **30.7** |
+
+### Sensitivity and Gate Decision
+
+| Scenario | GBM 4c / 5c | PDAC 4c / 5c | Breast 4c / 5c | Peripheral leader 4c / 5c |
+| :--- | :---: | :---: | :---: | :--- |
+| Primary: peer-reviewed, default OT | 86.0 / 86.8 | 66.6 / 66.6 | 66.3 / 64.8 | PDAC / PDAC |
+| Include preprints | 86.0 / 86.8 | 66.6 / 66.6 | 68.3 / 66.4 | Breast / PDAC |
+| Direct OT only | 84.0 / 85.3 | 68.0 / 67.7 | 65.9 / 64.5 | PDAC / PDAC |
+| Include preprints + direct OT | 84.0 / 85.3 | 68.0 / 67.7 | 68.0 / 66.2 | PDAC / PDAC |
+
+The combined scenario displays PDAC and Breast as 68.0 in the 4-component score; PDAC leads by 0.072 on unrounded values. OT-weight break-even points are 0.2049 for the 4-component score and 0.1793 for the 5-component score. Below those weights PDAC leads; above them Breast leads. The former TNBC add-on was removed because default disease-side OT associations can already include TNBC descendant evidence.
+
+**Disposition:** GBM is locked. PDAC is the provisional peripheral working pick and Breast is the explicit alternate. No hard peripheral lock is taken. Both candidates must complete the same prespecified Phase 3 / Gate 2 comparison before the peripheral lock is finalized.
 
 ---
 

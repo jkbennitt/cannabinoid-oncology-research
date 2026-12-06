@@ -101,9 +101,9 @@
       "fulltext_url": null,
       "source_id": "DOI:10.1634/theoncologist.2018-0383",
       "evidence_tier": "clinical",
-      "endpoint_class": "antitumor",
+      "endpoint_class": "ici_interaction",
       "license_lane": "permissive_core",
-      "provenance_sha256": "b04097c510e0a220d73a4bbd7806874146995e8b285306c2b9a8c65dd1c8c517"
+      "provenance_sha256": "ca3287f65b6e003e32ecafdb1c8212d941855cc6c3d45b70aed7c581b23e877c"
     },
     {
       "ref_id": "ref-8",
@@ -114,9 +114,9 @@
       "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563978/",
       "source_id": "DOI:10.3390/cancers12092447",
       "evidence_tier": "clinical",
-      "endpoint_class": "antitumor",
+      "endpoint_class": "ici_interaction",
       "license_lane": "permissive_core",
-      "provenance_sha256": "19ea9c13a46101b361aad9dcc0593afb39a8249e5c2eb07355aad263e5704aae",
+      "provenance_sha256": "31f4b151092ac4219844d94c9a6eef7a598e4ac7b6fefef0b7ae11eee7574e31",
       "erratum_note": "Published erratum/correction in Cancers 2022;14(8):1957 (PMID:35454955, doi:10.3390/cancers14081957)."
     },
     {

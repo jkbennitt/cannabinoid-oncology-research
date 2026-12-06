@@ -49,7 +49,17 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "cc322d3b5c2e7e283aa2bf5e024e6caf1a120f29d9e5d36cf900247dd60bc6b0"
+    "provenance_sha256": "aab24123b9254a8e3d5a8f005ed84b72ab40dbd57a0982212debb92ac9d2b0ac",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:15361550",
@@ -102,7 +112,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "86b25ffdf1768635e1c0944505ab8a4ec7260eaa9fe9df1220c97182791ace4c"
+    "provenance_sha256": "f76a32b65fa30b1d56ad94411dca326f8391691ce2808adc79894cd3112229ce",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:16804518",
@@ -155,7 +177,19 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "89d6884dd7a8ca56b13e8d067fdfe95f3800632065f38bf8aab99f2a17befeaf"
+    "provenance_sha256": "06e5341ddcc99b644d43c289f72579a64590d76c8f11b6d9cb97e6b17253269a",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "interventional_clinical_trial",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:17675107",
@@ -209,7 +243,19 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "4a8ed749c1eb30d00df0a9a71090e0592263bb90673bce163b1eff7d1f547771"
+    "provenance_sha256": "28b8e111aae3f718dff2dfe37b89048d458f44fa436cb0c113f926204eb0ae23",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "interventional_clinical_trial",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:17823781",
@@ -262,7 +308,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3457c077b7b93cf48a733f53aa4113b7011695b7b2111461c55dbe356dd846ae"
+    "provenance_sha256": "d99cd0b166944bda4a3f3b61d6a748a9c800eede0ab8b19c6211154bed08c66b",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:17952650",
@@ -316,7 +374,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "adca721af28471724352fbebc984e88a6256a664ec689ff993d5fccc0256cfcb"
+    "provenance_sha256": "3f211342d51ffd9ab09a119a64c76ff17d2a000c3de76e785a19051652ca3fbf",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:19509271",
@@ -372,7 +442,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "5e608de5b45a19c7b668df05c47e7b48071db172d5f7559fc6952281c78922c7"
+    "provenance_sha256": "271d9904f6d74cfbc5fe434ce3e6ef85c4761eb00c68124d8abc757846711214",
+    "tumor_attributions": [
+      "sarcoma_other"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:20143779",
@@ -422,7 +504,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0248a02836a7ecdca091b85bfb7fbf88d2123f339218cf17469e057a7e940bc8"
+    "provenance_sha256": "93eb6ce8dd88f19eea0ff7df75ddba49e87aedfce507d036076ca7c6b26dac96",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:21412772",
@@ -476,7 +568,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6b92e22c294d7536cc2f6bd62951693bfbaf7444ccccf3c07c61dd021ecd85a6"
+    "provenance_sha256": "7dbf237d9767be37920dc4ee8ba53a697c6316fba94f28c6db864ef3c5808826",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:21719698",
@@ -529,7 +633,17 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "570aecee7441edb610f2d569031a429dca2cb457c4d49931e94ad1e0cbbac9b1"
+    "provenance_sha256": "c1ed23ad713e633d7a79bab04bb31bf587903a1866a0edc5dc348556d2fd4faa",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:23499687",
@@ -579,7 +693,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "a88ee1d960c1ac25379555a2b889d63ceae214e5cdbb71d6b468018559fbb9f5"
+    "provenance_sha256": "da60cbd34471db2d2c16facfc0620a4607619da95f0864746073c66f7fd03781",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:24039449",
@@ -634,7 +758,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0a84144f4eb56d733726be1eed81dc0063d071a525f665e444b0ca303da6a865"
+    "provenance_sha256": "935154a8c8d0a0e435408d7546ad809ca28199da16552c4ce5c1938a84a0ea85",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:25974027",
@@ -690,7 +826,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "988c94bd1b9f452290b7a8eecb8e447767d5c830e10453afb67c1adfa94ae265"
+    "provenance_sha256": "931b692b0e69f5d09b38d0cab2539e50514bdf17ddb12fa81d480fbf30e2c42d",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:26494286",
@@ -743,7 +891,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "1d186317f3037363e888c8fda34ea577d4029b4cc0e7b2f9e980b17d220bcb8e"
+    "provenance_sha256": "628b850ce388b192edff00075038c4a33857ce4cc4e5ad49b19f2d3c66887003",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:27607913",
@@ -793,7 +951,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8882edff207fde899bdecf644a5360320392007f02daf29eaac682db72fa68d3"
+    "provenance_sha256": "1c1cc9bb50cd3d2aad43011beb9d6beccca081f3b9611c2ae4ea31f2459e58ef",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:27635674",
@@ -845,7 +1013,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "dee40c8381bf6c5087041b28e292026bcb5af2b5e5dfd318fa749e7752362d69"
+    "provenance_sha256": "83185dcef211972b2b81471f5e26cba504540bf4dac37e7f27f3af72410cf626",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:28567065",
@@ -896,7 +1076,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0031fba3bda21ce972bf7727ef42f48a3f56ac1fd1ce03148dcdab8581897ba6"
+    "provenance_sha256": "b168ba7387f82d43f96c4d5f39b99323455398abb638944d7b24fca1acabf172",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:30061636",
@@ -947,7 +1137,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "607413e756d76d1bf6e39798baef4568f800ff6ed207298b8a84cc557b61b56c"
+    "provenance_sha256": "3367d418590c44f4a8b7aff063b45401f0810cde2b0d62d8e0936992d38a01cc",
+    "tumor_attributions": [
+      "pancreatic_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:30195736",
@@ -996,7 +1198,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3bd7f9cbc47e5e20bb548cc60c2a0680fc4b2b72c4a67afd51146672e96c86f1"
+    "provenance_sha256": "1c8fd67bb8e166d6ae83aa35bd0f008938dea95e68a3f499fa62338d494e9c46",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:30597288",
@@ -1046,7 +1260,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "e49b32cf28de92a27affa94e6523eb2c247313213961fe4c04e444f5ec52fefa"
+    "provenance_sha256": "6e0eef8663035626f29cd12e18a325a19cc0c22b98a510234d60a1dd20b42078",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:30657268",
@@ -1096,7 +1322,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8a5c10c3cb6091418bcd94174aade38f8ae3e3dbf7f93342fba688f9a1be3511"
+    "provenance_sha256": "bf1054633a72b84150c7edd4b22a1a7d5de1e5265dc410e7dd49fc4a353f205d",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:31024307",
@@ -1150,7 +1386,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0242b68c278144fc1e8540a39d1192f42eacec2ca81c211cba66bd8d039836ff"
+    "provenance_sha256": "0da70be1507759d1a2973f012874b188d1a1e18fc0261dae87cfea2e8fd2ca38",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:31653969",
@@ -1209,7 +1457,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "cfbb0b153742b4908b2d5a4c87efc5debaf4dad40d1909cf6e94c67ad9dccded"
+    "provenance_sha256": "5b1cb4052ae5fd03f9df25c54d92f74b5503e540ce54b9e06b1b445f11516453",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:31878942",
@@ -1263,7 +1523,17 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d048c4aad9c9df40a3adbc7974aa9aa79ca8a9380408dedb4c9c71a9f75369a2"
+    "provenance_sha256": "1c9bd10c73e045ad87b5c7d2b06c20ccee5cf2f9160f4d4fbdbc75d61fd93534",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:32134708",
@@ -1312,7 +1582,17 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "9a874500e486f559fc3c809c6ee62d999fef81a8e0c580bdea1b3c24a38db04b"
+    "provenance_sha256": "adb30ea643b158c141ac05c4f6d88b6cd2904e9def630eef9f38cb025fed10f1",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "supportive_care",
+    "evidence_direction": "supportive_care",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:32673642",
@@ -1359,7 +1639,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "964eb4ddb1f7e9609a9e63544767dc1c5078f0263d9d72718e9d4764b9c254df"
+    "provenance_sha256": "7af8481b57b46cb469b37117ca381cc45982fb16ce9b3cc03831fbefdcf7a701",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:33001012",
@@ -1416,7 +1706,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "442be1da0361136c5bed8bd1c20e76d109dfacb603dc80fa6d948c3681f7fca6"
+    "provenance_sha256": "a62a512e7594898733e6a000a87dd8b19560f24e10f68f7eeb983db4851eeb63",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:33466435",
@@ -1471,7 +1773,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "a685f6305f870b239d826dddcfe7ee7b2790a94b280b5bc7a92991ff9a649df3"
+    "provenance_sha256": "9f8a041ba1a906e3afd3566064c7de42573f877dfdaa2f84af9919127fc94d99",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:33477420",
@@ -1494,7 +1808,7 @@
       "er_stress_autophagy_glioma"
     ],
     "evidence_type": "preclinical_in_vivo_and_in_vitro",
-    "primary_tumor": "glioblastoma_or_cns",
+    "primary_tumor": "cns_other",
     "all_tumors_mentioned": [
       "glioblastoma_or_cns"
     ],
@@ -1521,7 +1835,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "7ec88dec8f8f759b3158b9a246533b74ef25fc88344a4d4b2f16348a950702cd"
+    "provenance_sha256": "4979274ca3bb70b1e1293bb2878533a1cb16fe3fdb1c52a4cc71d523c5aae3ac",
+    "tumor_attributions": [
+      "cns_other"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "mixed",
+    "direction_note": "In-vitro cytotoxicity was observed, but orthotopic medulloblastoma/ependymoma models showed no survival advantage.",
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:33623077",
@@ -1570,7 +1896,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d8bae67ab73fe9795cfc7092dcae6d6e1fe1e30ab4054bd44ec887d2a58b0691"
+    "provenance_sha256": "6b67ebc69c196e952f89c641395ec8daf9b28caef6ff2cdc1086938a3a661c36",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:33629929",
@@ -1623,7 +1961,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "3bc29faf7d091c91ccf4f59703645b071067942633ad1752a15c351536c121c5"
+    "provenance_sha256": "6b0e423c2cc5a7f71fdd0b5d417c35b5569b513038a45dbc50d0612e8aee50d0",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:34007062",
@@ -1676,7 +2026,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "0e9c2fcc196f96830fa6c51c94bfab77ff06c05907dafbbc19d55908f30c612b"
+    "provenance_sha256": "bdd2a2c7977d8d387b20cbf1ee542fde8b26a421a327f9650a91cd5e9cb220a5",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:34456736",
@@ -1728,7 +2090,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c68e3c241f4b5a72cbaa4394e492a29619468bc9dfda1674c6fb732bc9c27074"
+    "provenance_sha256": "1649da190051c1b747f87d930349c11776f232f5157a6d098013511ece9d4afb",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:34850894",
@@ -1785,7 +2159,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "4b5f1cf9d5c694759c709140e2286bd7e98c5b0c5c7b3a09b62bd451c3c60bf7"
+    "provenance_sha256": "6e145d66d319ce6726639c26fcbadc85ef076d06b0a3f472e35c00ce58a6ae6a",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:34916909",
@@ -1837,7 +2223,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7d0c026d7f6910580f522f55df7113e999bb6257ab99b5b95d98697fb781a0f8"
+    "provenance_sha256": "6ff64f345b7faa825aa19469372bd9d514e2105a8b407e6dde815605ead71a78",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:34971020",
@@ -1887,7 +2283,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f5202eb4f98eddb8300b25e86e097d78fa7543d41ea11709bc6453e905642f89"
+    "provenance_sha256": "fba263c98409f1a7b81d95439d90cdcf9cd869ea16772499201a0bd274f35edb",
+    "tumor_attributions": [
+      "hematologic_malignancy"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35322459",
@@ -1942,7 +2350,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7d5fe086fb7c580ebe6853bac45e0f333ee750ee32b64f113fd4008492efaccd"
+    "provenance_sha256": "1b743114e34787d08174c29e7972b1bb023eed4c2a75a35b7c581c0a00c1f372",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35356807",
@@ -1993,7 +2413,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "181ec0e1e77fb8acca260399d37158136240b37a0d97098ac2b9cdb97d9113ee"
+    "provenance_sha256": "b27ce3302f631d62dde0b0d242e68ceea32cc255e220613bcd9bcd55014430bf",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35383142",
@@ -2045,7 +2477,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "98328f8f8c64dfd7035875b9c37986fb6d99522c781a2f3b7e1d6fa08f358b62"
+    "provenance_sha256": "b9e2ad1f10546a11be366678d751d045fda19b526d1546346dd0b2133a8284cf",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35403130",
@@ -2093,7 +2535,19 @@
     "evidence_tier": "clinical",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "9f959bc7c039d815a34b4271864f71b987605838bda7f93584a3ca2d457ed60c"
+    "provenance_sha256": "53ff97c49e160d450a346da297ef975189b2e2a40b3a2fceacff0269296b2e0c",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35500681",
@@ -2149,7 +2603,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "038406654c9014c254f74b8b1c2baf4d8de527744de9e39c1538490d84b1f573"
+    "provenance_sha256": "296b88e8369888ef64f47bbf23682f9c1d48b51be65d2776e844e2b0742e5629",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35749680",
@@ -2199,7 +2665,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "529ef8803b6ef25c80ad3f09845324c447ab4a0c14400e1689cc36b46bd425d7"
+    "provenance_sha256": "a2558d19620e06515f3dfe549e3bb9b06996b9b3d4fa9c154dda3726c63f548c",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35779108",
@@ -2248,7 +2724,17 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "ddd38725ac90051aa7e428330c39ce2aecf8ae3ac51f697c8cb1b65c24398754"
+    "provenance_sha256": "dddfb7334b1d9fb314c6f6a47368f5843296436ce195303ae5609d2952c80104",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "supportive_care",
+    "evidence_direction": "supportive_care",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35847486",
@@ -2299,7 +2785,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "482d744910bcc1e7aff61d8b8969c9e3678625dc3d0ae01caa98445b965974b7"
+    "provenance_sha256": "76d6540be4950f87c135ff300da99ab4f24c3df0c7b0b3632a15d0a9f6985490",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:35955786",
@@ -2352,7 +2848,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "07fbb84575b3bfb0b0223ae799df4b632447c567a9d82c9c0769900434f00085"
+    "provenance_sha256": "ef817165264aef2182bb58fbe279abf5e5df214e6b8d9d75955e32141454e691",
+    "tumor_attributions": [
+      "hematologic_malignancy"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36011049",
@@ -2403,7 +2911,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "a0e0768565d003297242a1e6523ae25857f3da3705258e5651bacc8c3744adde"
+    "provenance_sha256": "5e7f443f3e1453b6ba6e342dd1811fa32365dde8b2a4bf4414b36a6f24495f6a",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36254639",
@@ -2457,7 +2977,20 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8fee12af2b28e712d5babae09bbcd7bb1a66a7776aa39796fc797f8d183d88fa"
+    "provenance_sha256": "1b4ae9c0657321a356f32dc5c1b59fdda2c3d8a8e85d96b3ec30cf16319c8fde",
+    "tumor_attributions": [
+      "pancreatic_cancer",
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36497400",
@@ -2511,7 +3044,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c2bf8a02ae6ffc272e143812eac040857ac674776f844810705b35e0c2d2d673"
+    "provenance_sha256": "60e3f3b9ce7c80c8a61dab66ee5ef743eeac566b9439b6f8adf50dd5aded9510",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36502663",
@@ -2561,7 +3106,17 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "b2b61e5c80ead59f89c0e88f8583139a93446cf59a2c3f434835215bf694f325"
+    "provenance_sha256": "6ea46b9bc24ac23628fbb8f4a7cb7c2cd9b4c35c0e5aa4bdc271da0ae203d3e1",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36525104",
@@ -2610,7 +3165,17 @@
     "evidence_tier": "clinical",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "f6746f77b3f6c3db7087c66160abc5169548c99593416c1420c30968a1336eab"
+    "provenance_sha256": "597875376135c7a6b1448d81396915db1fc8c8fe09f87ed388ae4a00d3ff80e2",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "supportive_care",
+    "evidence_direction": "supportive_care",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36614303",
@@ -2662,7 +3227,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "eb296fcd2db4893bec5ba4cc56b8d26f460f9436264a3e349259674ec58b69e6"
+    "provenance_sha256": "c0590245436d5072aaed798837169494c0c342e944f1e483d2b8085928719e41",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36805391",
@@ -2719,7 +3296,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "cb80b3bc3a34d4b0ff1b4f4163f0fdd113260f57dd526b4051e8044e8c10c722"
+    "provenance_sha256": "045f30eb20ff0015a81f22c56aba6dc70d802f00fc8c80deea0336c41a0c91e6",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36854495",
@@ -2770,7 +3359,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "e3e08cd5bdad0e38b9a84283a8c013192bd2330e218a23737bd1753d8a9196de"
+    "provenance_sha256": "47d8ce7c567ee4c5125ccf886bfb9a67dc407297450d38835c6d6c201f4ee82e",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:36880938",
@@ -2831,7 +3432,20 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "8d9a018e2eb8bce2e94cc26c6387972a57bab69eab82879d88dfc94186e5a181"
+    "provenance_sha256": "f331f9cf4cac0f9ef80ea72fb08366bd484745379de75db91503b8d8528578a6",
+    "tumor_attributions": [
+      "pancreatic_cancer",
+      "prostate_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37046779",
@@ -2881,7 +3495,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7a1eb598ee1d72c032d4f9d559ce285ff8ede0c7caf5058e692b49b53abc33a0"
+    "provenance_sha256": "8e4a43ed18424e0be6b38861c2406abce9d31d5c6ff10c87949798e2c4391a44",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37062216",
@@ -2915,7 +3539,7 @@
     "targets_mentioned": [],
     "receptor_rescue_or_ko_verified": false,
     "concentrations_mentioned": [],
-    "ici_interaction_signal": "mixed_or_descriptive",
+    "ici_interaction_signal": "not_applicable",
     "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37062216/",
     "doi_url": "https://doi.org/10.1016/j.biopha.2023.114665",
     "provenance": {
@@ -2929,9 +3553,21 @@
     },
     "source_id": "PMID:37062216",
     "evidence_tier": "in_vivo",
-    "endpoint_class": "antitumor",
+    "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b3d6964f00583e64388af9e15712bf7f8de0deac0a18a9c707979eba2f68d457"
+    "provenance_sha256": "502a395c62ecb43a0fe6eed94ab65790f7b28dc6170324da90400ecb957623e9",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "out_of_scope",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": "CellDex encapsulated engineered-cell study without a cannabinoid intervention.",
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37173906",
@@ -2983,7 +3619,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "a1c927f47cbcebb1b1c7ad2043d81c2e6d93369b2bd7c69df6e82e715cfc7b9e"
+    "provenance_sha256": "431a6e068645e3fa88fc667c4ed066783d83c9a2986b02c067b3ef1efbe6e187",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37238634",
@@ -3038,7 +3686,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "5d1639bc683502bc4c9a54107ae5745842ac9f20b6ccc019e1715544f9049258"
+    "provenance_sha256": "06c9b33a0133e39a54029b2c5e773274e01c579fb14d7a8eef869f7e81194539",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37478557",
@@ -3092,7 +3752,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2718061c51b84eb1f7a30a917e8d213ab627324a2383fb79440fb2b6dc81f5d7"
+    "provenance_sha256": "73af59b2c01561bf8233903b784e92ace441b634fcde94770047c383c30b844c",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37703852",
@@ -3144,7 +3816,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c17fb72b6396781e7aecc109df099c141bca4285d1e5451a803bc699bd91bcba"
+    "provenance_sha256": "71f6dc16d7bdda658ce68cc0eb58cb4aecde2afe57e06edefbb879526b4b6683",
+    "tumor_attributions": [
+      "prostate_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37830595",
@@ -3195,7 +3879,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "2f4c27ee5ce60e13e4b024f87db9a892459f8841fc3aaa3a7c9bed44b123b34a"
+    "provenance_sha256": "efde7928b34b2aeabbfc5495e69b82cd5b7cd4f0c87b4addc3535d4a5d09b8c5",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37878339",
@@ -3249,7 +3945,17 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "529f05899989311da1980ffde7983273da8f82557053021929d00d7deacec3f5"
+    "provenance_sha256": "36a98af407dfc5cae071956b0fccc708a50fda3853f8a7d0361ad1dc7262fe74",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:37887294",
@@ -3300,7 +4006,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6e377741f17593859376942bb69e7945ce497b1e860f37894b433c1749da2f7e"
+    "provenance_sha256": "0e5ef4b5341ee6f09b9d4bdeaec411724fbd0cf9f86e977a6cf6eef94a632cec",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38074691",
@@ -3353,7 +4071,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "f14f93e99ae4f9f3fb4698fcd2c3ef2c26725796cdc1421ef1bb7588fcf0ef52"
+    "provenance_sha256": "4dda292ce6c8ab9cf0b4eb4254dcfd9925f553963ad5a3917f595d82a9127084",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38334660",
@@ -3408,7 +4136,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "c0a19d2dd698be1574476b7df4de493d4e7c8ff589fa285bb8e83f366ad99356"
+    "provenance_sha256": "9755c896d613c8d87ea92201e8ea736512c4db10169bbd2751502102cc2736ed",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38338469",
@@ -3460,7 +4200,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "1c57379b583c7a058c99528ce05b8ca9cc0e95cd159bbb0332698a32d26ff3a3"
+    "provenance_sha256": "8cbaa4bec38962d706f2d781a147b516ec772e520a16c47fb02ea3bc20b42e9e",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38457018",
@@ -3512,7 +4264,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7f45024b7a1157d35046b3c97170aa1042e0e73a3927a9fe2163bca1ae313441"
+    "provenance_sha256": "287def20c0a0e060f1f9a14bbdc9e3c4778c950df5865804179b1efc059a2b52",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38621244",
@@ -3563,7 +4327,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b889acd394fdb5c9efb274fb46fe0762a39ee5662880c42c2ff39e1d54994674"
+    "provenance_sha256": "f78001107850113ab26015c81ae4f738ba57ca1cb0ef6bdd6a359df8b7798b70",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38683724",
@@ -3597,7 +4373,7 @@
     "targets_mentioned": [],
     "receptor_rescue_or_ko_verified": false,
     "concentrations_mentioned": [],
-    "ici_interaction_signal": "potential_blunting_or_worse_outcome",
+    "ici_interaction_signal": "not_applicable",
     "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/38683724/",
     "doi_url": "https://doi.org/10.1021/jacs.4c02070",
     "provenance": {
@@ -3611,9 +4387,19 @@
     },
     "source_id": "PMID:38683724",
     "evidence_tier": "in_vivo",
-    "endpoint_class": "antitumor",
+    "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d480796525f77d753ce857ad76e41b4699582e7051d0dbc4341f5fbc20f0f7eb"
+    "provenance_sha256": "95102e1c5b356a544d1a885b85d5eb80ece8b0d1c4f2f88e7b3c7c292ce368c3",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "out_of_scope",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": "Fluorescent mast-cell imaging probe study without a cannabinoid intervention.",
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:38690023",
@@ -3662,7 +4448,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "2ce5b67edb57de936b29c3b61aeb2299e49e647f2cda03c461c4ec93a0fff08d"
+    "provenance_sha256": "022efe303a3c3648a792762eb30eae83609da746daf95cb13775a37330245e6e",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:39039940",
@@ -3716,7 +4512,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "db739eac256ac5e109b3d3af3436405adcedb47afd5719f590c99fed3bca0c31"
+    "provenance_sha256": "303938fbdde07094ff9580d9637cae67a11cd855de164670b975ba0b83a85931",
+    "tumor_attributions": [
+      "melanoma"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:39358616",
@@ -3768,7 +4576,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0980c945c260af61ec0e2b962e14085fea88c6fc271bbafe057975dfbcb18298"
+    "provenance_sha256": "a173546ff16768a08308ba1cb5bfd2cc30e75016a8a4e454a5f55cede948e8ef",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:39516685",
@@ -3816,7 +4634,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "d259594dfd4c212f397e32212d5749d742355bab87c204598f6d1b9cd115c049"
+    "provenance_sha256": "2cec6088ad8475edee2440e6cdc1dc7c9a66dee9bf9d7ade7e10f9e146ad6c9e",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:39684447",
@@ -3871,7 +4701,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "98320871539a44ce01f497175e7c17deca435357e860e49e5e9d707e41c0a25d"
+    "provenance_sha256": "dc4a1653f2d91278e4d0ebc506c78ec493c535ecb312f9481cc33cbb11047b4a",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40109334",
@@ -3925,7 +4767,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "aae40b2a0ccedf3ec5a04db01311184e2c22e8ecf218ce99d9ee1d9e0c045948"
+    "provenance_sha256": "69088ead59db71ac37d5184c824738ff85d0eab4e5ccba77bf61824fda255810",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40166425",
@@ -3977,7 +4829,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "905c2d4a38fb79cbe7443628717d606f01e85edb9d2214a348786284d29adfb1"
+    "provenance_sha256": "9fbb30a07ded9c43e4878fcef0922a96fa29f2f9671d3f7b6aaadfc3b60c714f",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40488304",
@@ -4031,7 +4895,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "3a76e716a174520c314685d916f8b83098f915f6a4f78748e2e2ac30cce608a9"
+    "provenance_sha256": "223f7a8e5fa9bfcbc0f465255aef1f6a49f701779921dcbb253cdc07a1ee4172",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40599866",
@@ -4083,7 +4959,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8111dc0c63fb6edd30d376f5ae0f3cd97da9046852970a6541850ec36ee2108d"
+    "provenance_sha256": "28d46b50304730a2591b826fa3e54c4067426a6b0f2b131fd93457e5eda3c27d",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40766353",
@@ -4134,7 +5022,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "423bae92ec60e0fe1b0696d7024c562d08000b21f2193fb16ec537b577b01a7c"
+    "provenance_sha256": "181f2c24f31ec0372fbf06cf73147b9a4ef86bd53cc6455a1599062ca767db71",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "preprint",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40767250",
@@ -4186,7 +5086,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "2d5421d1591a6c7ec7f9b4fc8bb882b39a1cf03c908f8783134a6f728c3fc41d"
+    "provenance_sha256": "f05e39e9d2c303e4f8372908702164a18e859b41e93d5bb02e6dd35d65c6d61b",
+    "tumor_attributions": [
+      "pancreatic_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:40781861",
@@ -4240,7 +5152,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7dae20c08dfea4d0980191a10914195e219717ae4088f21c44168c5d29af839e"
+    "provenance_sha256": "9c9911cdb08c2151dbeb08179927c4bfbe3cad01f4298f0e46193efc5ecbee7d",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41008526",
@@ -4292,7 +5216,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d2b2bbf5776e82e8f3e95aa5c55579464f7832d13d53809752659e239f9c2be4"
+    "provenance_sha256": "35b2523cbe615bd93b7394eff2cbdea058558e3e74268cfdf75ecfcfc0867353",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41031216",
@@ -4344,7 +5278,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "56870e09be40d7629e9150bffaffd340d85af83ded30ef9be351c13c45359b7c"
+    "provenance_sha256": "f8a76870f932f5daef0daffb888ed53f0672cece123920f6118ba0e81ba911a0",
+    "tumor_attributions": [
+      "pancreatic_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41102423",
@@ -4396,7 +5342,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b6f1f4856d58c373677580be95d4a49dc26938c0a4b43c17adf52f9832ab0d15"
+    "provenance_sha256": "776f63cf3e9966179c06da3d94e3eaebe79bb2696b9a5d1d4efc3a6d2e580503",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41151304",
@@ -4445,7 +5401,17 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "bb02b2f3573cb63d7000215ecf0a4081ca7457d57519dabbe88f01dbdde81f22"
+    "provenance_sha256": "de696a820876e0a1cb0156b288e40ee0c2e0dc11b58cb03d6e01e164f429fa51",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41155283",
@@ -4501,7 +5467,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "92cfec8e19ab5caf197416d5ba6e8d5e14772d5784367cd279203c5aa893e214"
+    "provenance_sha256": "38a2a48b16cb3deb6129ad4bc49d40c5b678535cac9f85bd13ef900b4d66201a",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41233461",
@@ -4523,7 +5501,7 @@
     "query_buckets": [
       "ici_checkpoint_interaction"
     ],
-    "evidence_type": "preclinical_in_vivo_and_in_vitro",
+    "evidence_type": "preclinical_in_vitro",
     "primary_tumor": "pan_cancer_or_solid",
     "all_tumors_mentioned": [
       "pan_cancer_or_solid"
@@ -4549,10 +5527,20 @@
       "upstream_license": "Bibliographic_Metadata_Only_No_Abstract_Text"
     },
     "source_id": "PMID:41233461",
-    "evidence_tier": "in_vivo",
+    "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "0c731bc37ece0435b4a2503210464002163c1ad989f1a818b93dc60f12feb9ac"
+    "provenance_sha256": "5026d6bf5a21f2ab195f1a27c24ee4cd75b8923b1e4e65dcb240d3b7ed5a6ae1",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41257868",
@@ -4606,7 +5594,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "1a3c5a40ae7187014ae6a84a96afb160bd8696505904368baf335ab00e8b9ed2"
+    "provenance_sha256": "c7505910ef87fa71957459b472832e9bf8451874d424e51220d0397fb1808c35",
+    "tumor_attributions": [
+      "pancreatic_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:41393573",
@@ -4657,7 +5657,19 @@
     "evidence_tier": "clinical",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "f3bfdb5533381d7bbeaa8161b5eba32a58d8d0b7b0dc50a454d436dc48303c6c"
+    "provenance_sha256": "76bf87dc8bcef2e854cb20a37f320b31b2fdd28d1016608b292bddfadf97dfcc",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "bibliographic_or_unclassified",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:42603608",
@@ -4705,7 +5717,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "supportive_care",
     "license_lane": "permissive_core",
-    "provenance_sha256": "44b8d8737551399088051153613a8b3b9750c8f58b6098033848f0dc31736695"
+    "provenance_sha256": "8ec558a943110b88f73555945dd3af0b723d1d9cf55052590395e7883cad6d14",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "supportive_care",
+    "evidence_direction": "supportive_care",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:42613898",
@@ -4755,9 +5779,21 @@
     },
     "source_id": "PMID:42613898",
     "evidence_tier": "in_vivo",
-    "endpoint_class": "antitumor",
+    "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8710c8a5e19d75a635a6c457e57b9aae523d8422414aa29f19c92db10df0140d"
+    "provenance_sha256": "32ddcf6056ffdccc253b6b402a6a63e5e653722d81227ff175f48d5f46efdd92",
+    "tumor_attributions": [
+      "colorectal_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "indirect_endocannabinoid",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": "Berberine intervention with endocannabinoid-system readouts; not a cannabinoid intervention.",
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "PMID:43090672",
@@ -4810,7 +5846,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "daad793c9c981406550ef3c20774e793b75c3e352d565d4f5dfd898706e9712c"
+    "provenance_sha256": "4f6758671f482e21d2ad9dfb988d1cde87302ffe48b550e08a126232f5f20dbc",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2067267561",
@@ -4859,7 +5907,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "efd028451ae190572a252b340cbe5b1639f88e80a668433b09f094656e8b656f"
+    "provenance_sha256": "55287060146ee3fab15f01ca52e75aa5f8f1436f3a611c40cabb3d0bacd76152",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2160615487",
@@ -4906,7 +5964,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "6074f3bd8660586ad373d137374ae249509fce2849a9ea902641e81b69175790"
+    "provenance_sha256": "a806a8a0661db16724583db37ded6f142b744193bc9d4b1fa1c058f087f638ae",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2265836483",
@@ -4954,7 +6022,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "3ec515a12b3142bf10b1eaeb186899b73dba46227a707e4117fb4f9f446c7cdd"
+    "provenance_sha256": "7bff140665a4f4a183d0ec93915f051c7b72a583a4de8e0b10bf83da2ac15e3f",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2079351077",
@@ -5005,7 +6083,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "f5cfa49b2f33181695780be1b7691a9d89bbac781cc00933b646b7712f45b8dc"
+    "provenance_sha256": "903e671fc32b1caf6ac85e4e078cec582e2396e8fc0d596bce1ccefafd1a8221",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3165294846",
@@ -5051,7 +6139,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "ab0d1d40e12ca86e7b69830b22015de732b41866f1f3c0adc7127c453e3b10d2"
+    "provenance_sha256": "08412b88c9d6eee248d8f0ede90ce8f43eeb7ee2d30beb6af42bbc88771d8c38",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2540365220",
@@ -5097,7 +6195,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d56e2afda9d8da15ba74bb95b4c6a60c29670d969bd50f649919a5eb32db4abb"
+    "provenance_sha256": "d4ccd6ee409e74f0b5012d0754762001527f0477cd8041052575d1f2d2833bc6",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2168453644",
@@ -5144,7 +6252,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "306d0229f634b7cf887ccbf5471c54b8a44581f85a09032c6219ccd43c5d1865"
+    "provenance_sha256": "b9d0bd38e2674c2b47a6433ff1ac6edfbab0b598241f08218fa43e7f35e70213",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2772110171",
@@ -5187,7 +6305,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "2c4f32ab328f6a16793140f667fed7509d314f97e0b73dc519a3d23b590bf9f8"
+    "provenance_sha256": "aaf05b75a0b6c8676c80f920d86259481bc26234ffa49cf48e3c4c461d587d9d",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "bibliographic_or_unclassified",
+    "scope_status": "bibliographic_or_unclassified",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2134197723",
@@ -5238,7 +6366,19 @@
     "evidence_tier": "in_vivo",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "1ba4603df503a92bf9c4b22e11eb1d820e050d2aa111be36199182524fc1cab5"
+    "provenance_sha256": "d65a35188d4c4f2a79176426e7a5bc0c1f6292be56c51a6cdafeb2a55d3f2900",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vivo",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3044908880",
@@ -5288,7 +6428,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8fb2fb0ac142e243f8f4b2d77614c1b65b61e1ee7911fce8ec991580b7b86d14"
+    "provenance_sha256": "e0f02a5f25e6e4ea86a7119998b97175105fc5952e8c68d7ec8a1c65469a0957",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2765684626",
@@ -5333,7 +6483,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "bf3bce1021189a6f83864fce0d3f7757c34a5af2f088a172d328564576b7e5a9"
+    "provenance_sha256": "8ab5b0297d898b9bb7afd17b66084d8533cca90294656e37e182055b7e7ef566",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2561631604",
@@ -5381,7 +6541,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "6901f390075d16da55aac32480b54df2e568aba036900e7f51288c90b0ce2b7a"
+    "provenance_sha256": "e4eb9db284f366becaf8e4b02152888d0b19e78c433db44678a3b73c2a43eb06",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3005474073",
@@ -5430,7 +6600,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "c203170d74184c88e3c053afcbdec746371b70c208c1064cbd224bfcc5f50d79"
+    "provenance_sha256": "6cf1306fc46f53987f04b369f0783209c9f636b19f5291068c9e60be84d9b030",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3109004754",
@@ -5477,7 +6657,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "93fea89350bb76dab4aa11ff270dcd97a468fce72cc528e43bfaab18857c1b54"
+    "provenance_sha256": "00673eef17a04216d614eaefd630a1a0eac8d4449cff5509e8b345d55d97cd68",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2783643850",
@@ -5525,7 +6717,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "4e39d91a0c8ded8a86140ee41e1f0f7b303c7de43addce22e85bd65f60fb059a"
+    "provenance_sha256": "89a939247eaee52e8070d8c248e09d9bbf6eb9b77833fd911903b6fecaf53e37",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2886166995",
@@ -5573,7 +6775,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "4431acb54cc8c578a89f114ace2d05620ca58e7c0f940e5bb85420d2e698f7a2"
+    "provenance_sha256": "722df664fded1bc7bd463c27b580d8cc3b73faaf23fbafe0d8651bfad3555a7f",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2109890960",
@@ -5625,7 +6837,19 @@
     "evidence_tier": "in_vitro",
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "6d7a3594734b696c710e6d7e1cf29b0607e6e6a02a0ec5ebf101c5115e4299fa"
+    "provenance_sha256": "6cd1507b95571619592316214e4dbd707658342d91b053083c7cc9db93e15971",
+    "tumor_attributions": [
+      "breast_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "preclinical_in_vitro",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": true,
+    "include_in_preprint_sensitivity": true,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2902363655",
@@ -5673,7 +6897,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8636dfd872c526e3f54a0c39b99d1473eeb7e927346d13e22c283cb959b2e36b"
+    "provenance_sha256": "6ff333bfc75a700eb4ed4557c03c2116cb23470936555c8215a7ae22fb71a88c",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4312140587",
@@ -5719,7 +6953,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "902b74a368f1e8fda6acab858d4f776c8b61286533f26d8292f83ff3a3939195"
+    "provenance_sha256": "b33f719c67eeb09e336746f7fc9bb51882770871c7ad4f05b5d18152df54505f",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3191712277",
@@ -5765,7 +7009,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "4fabc8c039a6c413f3bdac98d23695f8c077d89fcb366690adea7b53187f204b"
+    "provenance_sha256": "47a886d54be3cdbe39f8950019117bece4c8ffa4b526c91dbb2756aaabfd4705",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2155881038",
@@ -5814,7 +7068,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7926d05fc5a3ccb373afad7748b06126816584505b2033d79eaf63ea788df86a"
+    "provenance_sha256": "aaa754c87009e35b2626bf2f953475a01c5922bdf553b2ea48c3bb9f74eb1cb2",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2789922692",
@@ -5861,7 +7125,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "03c5cfd0f5ee382591a383be8d15b074967da777803d19798ce086d8c866a3c5"
+    "provenance_sha256": "027e5cff289d73cb5606995e1c0e6fd41cd0c951d9d0a609ae3baf77a535d571",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2078693224",
@@ -5910,7 +7184,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b17997c2907c57a208aa1a4cfa5f930018bea8dd0de60a668764fbb2ea76f74d"
+    "provenance_sha256": "23513ef7865a1f60f44e8e67570d7da364f49498123d48c3eff3741a9c714c2e",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2430007335",
@@ -5958,7 +7242,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "f4e4569848a9a40298f5f021c99adc85503a5031114abc6577f73cd018ebfc28"
+    "provenance_sha256": "ffcf1e02af9bf13dcc155161782e2c6853092d51d718532cb2b03d9f191704f1",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4210771126",
@@ -6004,7 +7298,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "91ee5302f8a2affe8df7e12f95ae3c664227ad42630cb877be073cbddc841e16"
+    "provenance_sha256": "884ee7319f387d3a7787d1be6da9052c3efb1135b8f25d1a846952e6a20fd1b0",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3196785030",
@@ -6050,7 +7354,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "5e276cc4222d721f915f964290c818e55f623c3166897b5a6d3d53156510e4ba"
+    "provenance_sha256": "96b7ba41a905d16ec3d4462a3295fac2eee9744bbfa946319c90d4503f7221d7",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2514974009",
@@ -6096,7 +7410,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0b1fee6daa3688eea571d49d6fe987db7941a2a6a28abbffa487477ede35f47a"
+    "provenance_sha256": "aff80b2f0866204744f62e8c9286307c0548d6a8e66615df28ed50fcd20a4be9",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3083248748",
@@ -6142,7 +7466,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "2de9905323dd5e95f0b8c2af688d78381e5952fc30a86e1cd1b0cc46f25cadbc"
+    "provenance_sha256": "102ea0fd48b1da1a01008d57689b0f5529aded6dae38d8f6d289269fb67c4331",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3198368127",
@@ -6192,7 +7526,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "85c23599e5a5fb845b6c2e7135c1859ed25eecc5b419d0234f0ee4bec7e5e408"
+    "provenance_sha256": "47fdcc60a6bf7ff1b31bec6f5b1df7d4099b67e1623c695194a947a97013727c",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4221056777",
@@ -6238,7 +7582,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "7bb063bbcf743013776414a031353ed18a2e81dd8f0d4982ea3b240f136b8e09"
+    "provenance_sha256": "cd01331133776c09785f51deb1c10245b63670b6c793bf540369849811d62e81",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3097411329",
@@ -6286,7 +7640,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "888dadf7fe2885e57be63c848615819cc33824716133705d6a9ad9065ec021ea"
+    "provenance_sha256": "19ddeadfe23528ab97726a8bb017028881d64d88fd8772764bcab5e64fac6237",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W1821794896",
@@ -6336,7 +7700,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "d0bfd40a7aa39fd419d7f594cd87fdf69979c07ec03cc57b43d5e9c1a58b770a"
+    "provenance_sha256": "b90dd7206f60f642b3b6a4f502a4cbbb8fd4b599ab98bf6556f6ad008d244a88",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3045475100",
@@ -6384,7 +7758,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "ee39dbd81bedb3ddbe6cef6f7bc2109f78d84f3acfc0f435648801d9de1c45d7"
+    "provenance_sha256": "923dae5fb36fd612b2206df7ae044e3e3648a1e651a0c649e5df6e36a5e38bde",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2888796235",
@@ -6432,7 +7816,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0000844f01f06e0dbd655089fc5eb3588aa034813fb1e8b9d9d6c749d2df0887"
+    "provenance_sha256": "d1ff752a57d135732b53bb897ebdec455ade87f615414a094d4a28f37df430f6",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2800242435",
@@ -6478,7 +7872,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "35e3bf07b298b30b8e9da6c0d088a6bf94c45253a25cb949d817354843eb9871"
+    "provenance_sha256": "c9841b5017fc9412ee405f71d9325020ae67f21dd747b6bf11420f8ca5bf721a",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2989091742",
@@ -6525,7 +7929,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "6264caf0b42f41db396c972a41c5435071726e695ba2187aea52bf66ab923573"
+    "provenance_sha256": "7b52dd25fb61fcea247050979165e970c34bd243beedcf15269df49298251d37",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4376224728",
@@ -6572,7 +7986,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "6a90b7dc0dcb7827efae8c7bb974d8010ebfc126dad402e5da986738672b0ff4"
+    "provenance_sha256": "8488428036e4b88a312c726641909542f39818541f1f9123b54c0c0189dedf8f",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3019448405",
@@ -6618,7 +8042,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "404f9fd8b007586efecf04b5e69308e14c6f973dff0ec1f75f36e0f1b29c6d71"
+    "provenance_sha256": "aba7598744123e3ac9a9f3f6663009f88d0c8e6687f63bc60f17d24beff71b4d",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3189014225",
@@ -6663,7 +8097,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "df5e62647a5fc04bd9260d8f9b6a053fe1f388b589d72bee59ebcdd574e6deea"
+    "provenance_sha256": "f4650d5a7a0ef532c650e2eed793db359c0c6c50200ab33b359784d0b0a0a567",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "bibliographic_or_unclassified",
+    "scope_status": "non_oncology",
+    "evidence_direction": "not_applicable",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2792848996",
@@ -6712,7 +8156,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "a24c13ae628202c15ec33efe8154eb1e609c276f3a55480e4a4c4370fe7804af"
+    "provenance_sha256": "d26af61584642a643bf92bcd2373f254273f7d6324a4a83d92764f043b09e5f9",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2029003083",
@@ -6761,7 +8215,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "02bfaf610be6c5490ea15b946116c2655927c513a5a04bf9a405775a0c2bd2f8"
+    "provenance_sha256": "668f614c77c638dc43e962f4495cf24374355b949af23d4497187a734b75954b",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2490444719",
@@ -6810,7 +8274,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "0c1ca43e44e878b41b4b34bac7048138413aeb3e67704112c4e1900c01a35a0a"
+    "provenance_sha256": "bbc699b66c7ac6e82bae2711f61769d8c076d2fc01f7e0de109a3e571ab0dc5e",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3163882233",
@@ -6856,7 +8330,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "c9d724eb7f34f7c64088a12ed3690a91694f155ca01c0fc9a1d655a0ca7e6c6e"
+    "provenance_sha256": "de297105c97cf03bf8a152fb9454438cbfa2c5d133152125d00d77475d189757",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2913738642",
@@ -6890,7 +8374,7 @@
     "targets_mentioned": [],
     "receptor_rescue_or_ko_verified": false,
     "concentrations_mentioned": [],
-    "ici_interaction_signal": "mixed_or_descriptive",
+    "ici_interaction_signal": "potential_blunting_or_worse_outcome",
     "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30670598/",
     "doi_url": "https://doi.org/10.1634/theoncologist.2018-0383",
     "provenance": {
@@ -6904,9 +8388,19 @@
     },
     "source_id": "PMID:30670598",
     "evidence_tier": "clinical",
-    "endpoint_class": "antitumor",
+    "endpoint_class": "ici_interaction",
     "license_lane": "permissive_core",
-    "provenance_sha256": "acd8be1d328e3e477706d3e28dc2328dbb475a4d8236a0a8a96814fbd7718281"
+    "provenance_sha256": "7fb20c074576e15ae729ce2e76d7f1669fc147b5044155c392719d58a3c491f8",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "observational_human",
+    "scope_status": "interaction_safety",
+    "evidence_direction": "interaction_only",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3001018370",
@@ -6954,7 +8448,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "dfb99146b393a5445dbb0b82d70eb5389bed55b66078386b15617ddcef8cace5"
+    "provenance_sha256": "6702550e20adb71a4d9076a9730b3857c89be810e3c56e16e74e7dac57115916",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4221049236",
@@ -7001,7 +8505,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8565b0a2b1f4ad2fa191b484489a3584f9b9fbdde270dcce912a151d62db0e8a"
+    "provenance_sha256": "70e99d1a85fb5966e25dc3c030b213436ce0827691d94f79327fb8dbc7d5025d",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3133835086",
@@ -7047,7 +8561,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b2395a06161c10eaba35edd0c504209588dbf427d3a0c979f6a37172642992c2"
+    "provenance_sha256": "29688a18a5e6948168ba4db405e452583ad8068cebd5e3c8458806ca524ded09",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3035987365",
@@ -7093,7 +8617,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "690fde0eb2d7c34d668ba2d60e9b33478d3f36f17508a5c3818f49d2597e6f48"
+    "provenance_sha256": "22210507e4ff1c2212a57c40eabb2d6bec8f1d996dbc788cc3d95f4b7d29cdb9",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4387055251",
@@ -7139,7 +8673,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "6e16ba2e335424b05c66d270b271393b3cb208fd02e71b2d7522198776346a54"
+    "provenance_sha256": "b9ccc5b1e392ddc9bda7d4e2726c6f400683046a2b69587005d5a93679ea634e",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3082953460",
@@ -7172,7 +8716,7 @@
     "targets_mentioned": [],
     "receptor_rescue_or_ko_verified": false,
     "concentrations_mentioned": [],
-    "ici_interaction_signal": "mixed_or_descriptive",
+    "ici_interaction_signal": "potential_blunting_or_worse_outcome",
     "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32872248/",
     "doi_url": "https://doi.org/10.3390/cancers12092447",
     "provenance": {
@@ -7186,9 +8730,19 @@
     },
     "source_id": "PMID:32872248",
     "evidence_tier": "clinical",
-    "endpoint_class": "antitumor",
+    "endpoint_class": "ici_interaction",
     "license_lane": "permissive_core",
-    "provenance_sha256": "513c3c30bd41e7ea1afccce3b1549e8a9f682c53f44a4e8a427dc98dc0a58b25"
+    "provenance_sha256": "1e01f431f7d8ecb3af4ca3eb70ece009131b7e3f4ef194213441ca4f3eea2049",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "human_clinical_or_cohort",
+    "scope_status": "interaction_safety",
+    "evidence_direction": "interaction_only",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4310228494",
@@ -7237,7 +8791,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "742714e7a920795fdf666ed572565290f02bc14b326fc74dd5ae7d238c3fd8be"
+    "provenance_sha256": "cec97aa6b6ef8b555790cf3c0fb2b2552c888d5cf648b27775e1ee08af006f17",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3113047089",
@@ -7285,7 +8849,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "e16e5cacaf369cd5f0a2981a80701e41d9499ff9cde911fe6d48f6bdec66814f"
+    "provenance_sha256": "2cab221272f8be5570f4c0b6c3f8fd6d78fdcd12ca86ab4cd994748690f8fcff",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2767708644",
@@ -7331,7 +8905,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "f0b72dee61a7fac1b3e65fb18dc16131a5c4f71f509954f10914ce3eb38d1b23"
+    "provenance_sha256": "f841cce8072767dccfa216739ef0f1f280349ba0199ebcf1164244975bda8b62",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4210717963",
@@ -7377,7 +8961,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "eddb4a1a442af69ab5f533e8978f73e90cf50a75b9f76c0ab3de4464061fc669"
+    "provenance_sha256": "5e3a806d23d44d59460c139352316a3ca8b2ece03b79889160a511d1d93b25a9",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4387602070",
@@ -7425,7 +9019,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b3354e8e40a6048aee1bc6ee5e0980c5a509cdedb816a7cc88ffc0890a22ebe5"
+    "provenance_sha256": "22243aaafc0e110b2e435530370c716d5614f52d4cbc14180c2f73de9756f385",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W2481334488",
@@ -7473,7 +9077,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "b56d31d13103702eb124ec07569791a760c752e2db3ac068191b478badeebb97"
+    "provenance_sha256": "84c7c1df8c574159d9a8c82d634aeb923db1ff32be453d60fc7d9aa6d1ce550d",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W4386724871",
@@ -7522,7 +9136,19 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "abb5b0afcd4a7cd1d4bec903aba22bf3f8ff519916f3ef5187a0fa3324f69659"
+    "provenance_sha256": "80ef09de944e2348a315f97bafcf9528479a0fec6a943a04d139d0f6afe97fc8",
+    "tumor_attributions": [
+      "lung_cancer"
+    ],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "W3191438323",
@@ -7572,7 +9198,17 @@
     "evidence_tier": null,
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "8c2e8f34f4d54dd436fec7f1392c5fd7131f7c839fa90b99f40aa47b6336cba6"
+    "provenance_sha256": "78745e7b4331fbfd12ccf3922c4accaa5bdbee59655ddd781108b7636928bb92",
+    "tumor_attributions": [],
+    "peer_review_status": "peer_reviewed",
+    "study_design": "review_or_editorial",
+    "scope_status": "review_or_editorial",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "bioRxiv:10.1101/2020.12.21.20248688",
@@ -7594,7 +9230,7 @@
     "query_buckets": [
       "biorxiv_genetic and genomic medicine"
     ],
-    "evidence_type": "preprint_not_peer_reviewed",
+    "evidence_type": "computational",
     "primary_tumor": "unspecified",
     "all_tumors_mentioned": [],
     "mechanisms": [],
@@ -7617,7 +9253,17 @@
     "evidence_tier": "in_silico",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "80783bd32b3cd36135112d3c5fe7706ae32284fb9d28b68b0e6af6b1198b68b5"
+    "provenance_sha256": "8b17bf90e78de10119d899821c316907bd85436acb02c9fe12b173c49de835df",
+    "tumor_attributions": [],
+    "peer_review_status": "preprint",
+    "study_design": "computational",
+    "scope_status": "bibliographic_or_unclassified",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "bioRxiv:10.1101/2022.10.07.511321",
@@ -7665,7 +9311,19 @@
     "evidence_tier": null,
     "endpoint_class": "antitumor",
     "license_lane": "permissive_core",
-    "provenance_sha256": "050e1417023c6cc7dcfb3eab82446ae8dc1f250d939ce3052b29f4a632189a0e"
+    "provenance_sha256": "b7489f9714c24072079a0769b0d4dcddcdf3032cca2f2912d4c7913693ba7990",
+    "tumor_attributions": [
+      "glioblastoma_or_cns"
+    ],
+    "peer_review_status": "preprint",
+    "study_design": "bibliographic_or_unclassified",
+    "scope_status": "direct_cannabinoid",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "bioRxiv:10.1101/2024.03.29.24305070",
@@ -7687,7 +9345,7 @@
     "query_buckets": [
       "biorxiv_endocrinology"
     ],
-    "evidence_type": "preprint_not_peer_reviewed",
+    "evidence_type": "computational",
     "primary_tumor": "unspecified",
     "all_tumors_mentioned": [],
     "mechanisms": [],
@@ -7710,7 +9368,17 @@
     "evidence_tier": "in_silico",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "88486ea85d2a32dfd869de788f72670082a9a6d2c664ae43bea5032876351c88"
+    "provenance_sha256": "c5b0a04256dcaadd0c564e2fa4dd9c1238b276d80ec667debf747c7aa452f57b",
+    "tumor_attributions": [],
+    "peer_review_status": "preprint",
+    "study_design": "computational",
+    "scope_status": "bibliographic_or_unclassified",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   },
   {
     "record_id": "bioRxiv:10.1101/2025.09.13.676018",
@@ -7732,7 +9400,7 @@
     "query_buckets": [
       "biorxiv_cancer biology"
     ],
-    "evidence_type": "preprint_not_peer_reviewed",
+    "evidence_type": "computational",
     "primary_tumor": "pan_cancer_or_solid",
     "all_tumors_mentioned": [
       "pan_cancer_or_solid"
@@ -7759,6 +9427,16 @@
     "evidence_tier": "in_silico",
     "endpoint_class": null,
     "license_lane": "permissive_core",
-    "provenance_sha256": "9bbe036604fc83f309130a9bbd1a5ac5206d82d4c314dca42d9e619c9d50337c"
+    "provenance_sha256": "f34cf7ce7b9392e033ca35efc78c0fcd6ef5a0beca0f5da59026a791799285c5",
+    "tumor_attributions": [],
+    "peer_review_status": "preprint",
+    "study_design": "computational",
+    "scope_status": "bibliographic_or_unclassified",
+    "evidence_direction": "not_assessed",
+    "direction_note": null,
+    "scope_note": null,
+    "include_in_primary_score": false,
+    "include_in_preprint_sensitivity": false,
+    "review_metadata_version": "gate1_review_v1"
   }
 ]

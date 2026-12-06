@@ -1,32 +1,286 @@
 {
-  "schema_version": "2.0",
-  "generated_utc": "2026-12-04T21:33:16Z",
+  "schema_version": "3.0",
+  "generated_utc": "2026-12-06T07:07:21Z",
+  "score_display_policy": "Totals are displayed to 0.1 to avoid false precision; ranks use unrounded scores.",
+  "primary_scoring_policy": "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only. Preprints are retained in a separate sensitivity case. Multi-tumor papers credit every explicitly studied cohort. Out-of-scope, indirect-only, supportive-care, and ICI-interaction records are excluded.",
   "normalization_denominators": {
     "max_distinct_antitumor_studies": 7,
-    "max_weighted_experimental_lit": 16,
-    "max_official_opentargets_therap_sum": 1.2953
+    "max_weighted_experimental_lit": 14,
+    "max_weighted_experimental_lit_with_preprints": 14,
+    "max_official_opentargets_therap_sum": 1.2953,
+    "max_direct_opentargets_therap_sum": 1.1082
   },
   "scoring_weights_primary_4comp_no_safety": {
-    "clinical_antitumor": 0.25,
-    "experimental_literature": 0.25,
-    "opentargets_official": 0.2,
-    "somatic_tcga": 0.3
+    "antitumor_intent_trial_activity": 0.25,
+    "peer_reviewed_experimental_literature": 0.25,
+    "opentargets_official_with_indirect": 0.2,
+    "bulk_tcga_rna_expression": 0.3
   },
   "scoring_weights_sensitivity_5comp_with_safety": {
-    "clinical_antitumor": 0.2,
-    "experimental_literature": 0.2,
-    "opentargets_official": 0.15,
-    "somatic_tcga": 0.25,
+    "antitumor_intent_trial_activity": 0.2,
+    "peer_reviewed_experimental_literature": 0.2,
+    "opentargets_official_with_indirect": 0.15,
+    "bulk_tcga_rna_expression": 0.25,
     "regimen_ddi_compatibility": 0.2
   },
-  "supportive_care_separation_note": "Antitumor-intent clinical studies and experimental antitumor literature are scored separately from supportive-care evidence. Supportive-care trials (weight 0.00) are tracked in supportive_care_trials_count_excluded_from_score; reviews/editorials and supportive-care papers are excluded from experimental_antitumor_lit_count.",
+  "supportive_care_separation_note": "Antitumor-intent clinical studies and experimental antitumor literature are scored separately from supportive-care evidence. Supportive-care trials (weight 0.00) are tracked in supportive_care_trials_count_excluded_from_score. ICI-interaction records use endpoint_class=ici_interaction and are not counted as antitumor efficacy.",
+  "opentargets_usage_note": "The 12-target sum is a repository-defined gene-set statistic, not an Open Targets disease score. Default disease-side associations include ontology-descendant evidence; direct enableIndirect:false scores are reported as a sensitivity case. The former TNBC add-on was removed because the parent breast carcinoma association can already include TNBC descendant evidence.",
   "sensitivity_cases": {
-    "breast_with_tnbc_mondo_0005494_addon": {
-      "note": "Reported separately for transparency; NOT included in primary TCGA-BRCA score.",
-      "tnbc_official_ot_sum": 0.4217,
-      "brca_plus_half_tnbc_ot_sum": 1.4323,
-      "score_4comp_no_safety": 68.79,
-      "score_5comp_with_safety": 66.75
+    "including_preprints": {
+      "tracked_scores": {
+        "TCGA-GBM": {
+          "score_4comp_no_safety": 86.0,
+          "score_5comp_with_safety": 86.8,
+          "rank_4comp_no_safety": 1,
+          "rank_5comp_with_safety": 1
+        },
+        "TCGA-BRCA": {
+          "score_4comp_no_safety": 68.3,
+          "score_5comp_with_safety": 66.4,
+          "rank_4comp_no_safety": 2,
+          "rank_5comp_with_safety": 3
+        },
+        "TCGA-PAAD": {
+          "score_4comp_no_safety": 66.6,
+          "score_5comp_with_safety": 66.6,
+          "rank_4comp_no_safety": 3,
+          "rank_5comp_with_safety": 2
+        }
+      },
+      "breast_minus_pdac_4comp": 1.744,
+      "breast_minus_pdac_5comp": -0.192,
+      "peripheral_leader_4comp": "TCGA-BRCA",
+      "peripheral_leader_5comp": "TCGA-PAAD",
+      "top5_4comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 86.0
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 68.3
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 66.6
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 62.9
+        },
+        {
+          "gdc_project": "TCGA-COAD",
+          "score": 56.3
+        }
+      ],
+      "top5_5comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 86.8
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 66.6
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 66.4
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 64.0
+        },
+        {
+          "gdc_project": "TCGA-COAD",
+          "score": 58.0
+        }
+      ]
+    },
+    "direct_opentargets_only": {
+      "tracked_scores": {
+        "TCGA-GBM": {
+          "score_4comp_no_safety": 84.0,
+          "score_5comp_with_safety": 85.3,
+          "rank_4comp_no_safety": 1,
+          "rank_5comp_with_safety": 1
+        },
+        "TCGA-BRCA": {
+          "score_4comp_no_safety": 65.9,
+          "score_5comp_with_safety": 64.5,
+          "rank_4comp_no_safety": 3,
+          "rank_5comp_with_safety": 3
+        },
+        "TCGA-PAAD": {
+          "score_4comp_no_safety": 68.0,
+          "score_5comp_with_safety": 67.7,
+          "rank_4comp_no_safety": 2,
+          "rank_5comp_with_safety": 2
+        }
+      },
+      "breast_minus_pdac_4comp": -2.132,
+      "breast_minus_pdac_5comp": -3.202,
+      "peripheral_leader_4comp": "TCGA-PAAD",
+      "peripheral_leader_5comp": "TCGA-PAAD",
+      "top5_4comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 84.0
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 68.0
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 65.9
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 62.9
+        },
+        {
+          "gdc_project": "TCGA-LIHC",
+          "score": 52.9
+        }
+      ],
+      "top5_5comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 85.3
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 67.7
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 64.5
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 64.0
+        },
+        {
+          "gdc_project": "TCGA-DLBC",
+          "score": 54.2
+        }
+      ]
+    },
+    "including_preprints_and_direct_opentargets": {
+      "tracked_scores": {
+        "TCGA-GBM": {
+          "score_4comp_no_safety": 84.0,
+          "score_5comp_with_safety": 85.3,
+          "rank_4comp_no_safety": 1,
+          "rank_5comp_with_safety": 1
+        },
+        "TCGA-BRCA": {
+          "score_4comp_no_safety": 68.0,
+          "score_5comp_with_safety": 66.2,
+          "rank_4comp_no_safety": 3,
+          "rank_5comp_with_safety": 3
+        },
+        "TCGA-PAAD": {
+          "score_4comp_no_safety": 68.0,
+          "score_5comp_with_safety": 67.7,
+          "rank_4comp_no_safety": 2,
+          "rank_5comp_with_safety": 2
+        }
+      },
+      "breast_minus_pdac_4comp": -0.072,
+      "breast_minus_pdac_5comp": -1.554,
+      "peripheral_leader_4comp": "TCGA-PAAD",
+      "peripheral_leader_5comp": "TCGA-PAAD",
+      "top5_4comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 84.0
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 68.0
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 68.0
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 62.9
+        },
+        {
+          "gdc_project": "TCGA-LIHC",
+          "score": 52.9
+        }
+      ],
+      "top5_5comp": [
+        {
+          "gdc_project": "TCGA-GBM",
+          "score": 85.3
+        },
+        {
+          "gdc_project": "TCGA-PAAD",
+          "score": 67.7
+        },
+        {
+          "gdc_project": "TCGA-BRCA",
+          "score": 66.2
+        },
+        {
+          "gdc_project": "TCGA-PRAD",
+          "score": 64.0
+        },
+        {
+          "gdc_project": "TCGA-DLBC",
+          "score": 54.2
+        }
+      ]
+    },
+    "opentargets_weight_break_even": {
+      "peripheral_pair": [
+        "TCGA-BRCA",
+        "TCGA-PAAD"
+      ],
+      "four_component": {
+        "current_ot_weight": 0.2,
+        "break_even_ot_weight": 0.2049,
+        "leader_below_break_even": "TCGA-PAAD",
+        "leader_above_break_even": "TCGA-BRCA"
+      },
+      "five_component": {
+        "current_ot_weight": 0.15,
+        "break_even_ot_weight": 0.1793,
+        "leader_below_break_even": "TCGA-PAAD",
+        "leader_above_break_even": "TCGA-BRCA"
+      }
+    }
+  },
+  "gate1_decision": {
+    "cns_lock": {
+      "gdc_project": "TCGA-GBM",
+      "status": "locked"
+    },
+    "peripheral": {
+      "status": "provisional_no_hard_lock",
+      "working_pick": "TCGA-PAAD",
+      "alternate": "TCGA-BRCA",
+      "basis": "Corrected primary peer-reviewed 4-component ranking.",
+      "reason": "Publication-policy, direct-ontology, and OT-weight sensitivities still change the peripheral leader or materially shrink the margin."
+    },
+    "gate2_requirement": "Run both peripheral candidates through the same prespecified Phase 3 / Gate 2 comparison before a hard peripheral lock.",
+    "sensitivity_leaders": {
+      "including_preprints": {
+        "leader_4comp": "TCGA-BRCA",
+        "leader_5comp": "TCGA-PAAD"
+      },
+      "direct_opentargets_only": {
+        "leader_4comp": "TCGA-PAAD",
+        "leader_5comp": "TCGA-PAAD"
+      },
+      "including_preprints_and_direct_opentargets": {
+        "leader_4comp": "TCGA-PAAD",
+        "leader_5comp": "TCGA-PAAD"
+      }
     }
   },
   "rankings": [
@@ -57,13 +311,22 @@
         "NCT07909811"
       ],
       "supportive_care_trials_count_excluded_from_score": 3,
-      "experimental_antitumor_lit_count": 16,
+      "experimental_antitumor_lit_count": 14,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 14,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.9356,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
         "literature": 5.5358,
         "genetic_plus_somatic": 0.5319,
+        "clinical": 0.1241
+      },
+      "opentargets_direct_official_therap_sum": 0.6919,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 5.5358,
+        "genetic_plus_somatic": 0.0,
         "clinical": 0.1241
       },
       "tcga_cnr1_med_rsem": 1190.105,
@@ -86,82 +349,21 @@
         "rationale": "Standard temozolomide undergoes spontaneous non-enzymatic hydrolysis (no nabiximols-TMZ PK interaction in PMID:33623076; FAERS CBD+TMZ=19); no FDA-approved 1L PD-1/PD-L1 SOC."
       },
       "subscores": {
-        "clinical_antitumor": 1.0,
-        "experimental_literature": 1.0,
-        "opentargets_official": 0.722,
-        "somatic_tcga": 0.718,
+        "antitumor_intent_trial_activity": 1.0,
+        "peer_reviewed_experimental_literature": 1.0,
+        "opentargets_official_with_indirect": 0.722,
+        "bulk_tcga_rna_expression": 0.718,
         "regimen_ddi_compatibility": 0.9
       },
-      "gate1_score_4comp_no_safety": 85.99,
-      "gate1_score_5comp_with_safety": 86.78,
+      "gate1_score_4comp_no_safety": 86.0,
+      "gate1_score_5comp_with_safety": 86.8,
       "rank_4comp_no_safety": 1,
       "rank_5comp_with_safety": 1,
       "source_id": "TCGA-GBM|MONDO:0018177",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "0a7115c8f11031476d7a763441fba9817e8672cdc023181dea8c9e1a1674ea60"
-    },
-    {
-      "gdc_project": "TCGA-BRCA",
-      "tumor_name": "breast carcinoma",
-      "mondo_id": "MONDO:0004989",
-      "compartment": "peripheral",
-      "tcga_n": 1082,
-      "antitumor_distinct_studies_count": 2,
-      "antitumor_study_group_ids": [
-        "NCT05016349",
-        "NCT06148038"
-      ],
-      "antitumor_trial_ncts": [
-        "NCT05016349",
-        "NCT06148038"
-      ],
-      "supportive_care_trials_count_excluded_from_score": 12,
-      "experimental_antitumor_lit_count": 4,
-      "verified_receptor_rescue_ko_count": 0,
-      "opentargets_official_therap_sum": 1.2214,
-      "opentargets_therap_n": 12,
-      "opentargets_datatype_sums": {
-        "literature": 6.865,
-        "genetic_plus_somatic": 0.6941,
-        "clinical": 0.0608
-      },
-      "tcga_cnr1_med_rsem": 18.6727,
-      "tcga_cnr2_med_rsem": 1.4364,
-      "tcga_cnr2_p90_rsem": 12.9729,
-      "tcga_gpr55_med_rsem": 8.1275,
-      "tcga_trpv2_med_rsem": 200.1785,
-      "tcga_pparg_med_rsem": 118.7645,
-      "tcga_faah_med_rsem": 560.8145,
-      "tcga_mgll_med_rsem": 1290.355,
-      "tcga_abcb1_med_rsem": 57.3332,
-      "tcga_abcg2_med_rsem": 55.9035,
-      "tcga_actionable_mean_log2": 6.02,
-      "tcga_targets_med_ge10": 7,
-      "tcga_immune3_mean_log2": 4.207,
-      "regimen_compatibility_rubric": {
-        "cyp_transporter_penalty": 0.25,
-        "ici_1l_overlap_penalty": 0.15,
-        "hepatic_baseline_penalty": 0.0,
-        "rationale": "SOC includes CYP2C8/3A4/P-gp/CYP2D6 substrates (paclitaxel FAERS CBD=53/THC=67, tamoxifen CBD=48, everolimus CBD=72, CDK4/6i); pembrolizumab is FDA-approved 1L SOC in PD-L1+ TNBC subset only."
-      },
-      "subscores": {
-        "clinical_antitumor": 0.528,
-        "experimental_literature": 0.568,
-        "opentargets_official": 0.943,
-        "somatic_tcga": 0.713,
-        "regimen_ddi_compatibility": 0.6
-      },
-      "gate1_score_4comp_no_safety": 67.67,
-      "gate1_score_5comp_with_safety": 65.91,
-      "rank_4comp_no_safety": 2,
-      "rank_5comp_with_safety": 2,
-      "source_id": "TCGA-BRCA|MONDO:0004989",
-      "evidence_tier": "in_silico",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "6fcc4cc1e1648260a7c3904d7b3f9c146f1fb2611b1a93535b1e15c9e8a66b45"
+      "provenance_sha256": "307b3e23ca9b9ec203ef00a327bf3d14a5e64851500906fe0c3e8c34d3a4e995"
     },
     {
       "gdc_project": "TCGA-PAAD",
@@ -179,12 +381,21 @@
         "NCT03607643"
       ],
       "supportive_care_trials_count_excluded_from_score": 5,
-      "experimental_antitumor_lit_count": 4,
+      "experimental_antitumor_lit_count": 5,
       "verified_receptor_rescue_ko_count": 2,
+      "experimental_antitumor_lit_count_with_preprints": 5,
+      "verified_receptor_rescue_ko_count_with_preprints": 2,
       "opentargets_official_therap_sum": 0.5541,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
         "literature": 2.7844,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.0
+      },
+      "opentargets_direct_official_therap_sum": 0.5538,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 2.7818,
         "genetic_plus_somatic": 0.4559,
         "clinical": 0.0
       },
@@ -208,135 +419,91 @@
         "rationale": "SOC includes nab-paclitaxel (CYP2C8/CYP3A4/P-gp; used in NCT02423239) and irinotecan in FOLFIRINOX (CYP3A4/UGT1A1/ABCG2); gemcitabine monotherapy is non-CYP (CDA). PD-1 ICI is restricted to MSI-H/dMMR subset."
       },
       "subscores": {
-        "clinical_antitumor": 0.528,
-        "experimental_literature": 0.776,
-        "opentargets_official": 0.428,
-        "somatic_tcga": 0.786,
+        "antitumor_intent_trial_activity": 0.528,
+        "peer_reviewed_experimental_literature": 0.85,
+        "opentargets_official_with_indirect": 0.428,
+        "bulk_tcga_rna_expression": 0.786,
         "regimen_ddi_compatibility": 0.65
       },
-      "gate1_score_4comp_no_safety": 64.72,
-      "gate1_score_5comp_with_safety": 65.13,
-      "rank_4comp_no_safety": 3,
-      "rank_5comp_with_safety": 3,
+      "gate1_score_4comp_no_safety": 66.6,
+      "gate1_score_5comp_with_safety": 66.6,
+      "rank_4comp_no_safety": 2,
+      "rank_5comp_with_safety": 2,
       "source_id": "TCGA-PAAD|MONDO:0005184",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "6c05e3b91d6e6b77d814d7233d71f264e0f08cd882ca5f584626ddd5ff83ac10"
+      "provenance_sha256": "dbfa07adfb481051b86a7f575249dbf1024aeaf189b8d913230c3c2dc8d0b4d3"
     },
     {
-      "gdc_project": "TCGA-COAD",
-      "tumor_name": "colorectal carcinoma",
-      "mondo_id": "MONDO:0024331",
+      "gdc_project": "TCGA-BRCA",
+      "tumor_name": "breast carcinoma",
+      "mondo_id": "MONDO:0004989",
       "compartment": "peripheral",
-      "tcga_n": 592,
-      "antitumor_distinct_studies_count": 1,
+      "tcga_n": 1082,
+      "antitumor_distinct_studies_count": 2,
       "antitumor_study_group_ids": [
-        "NCT03607643"
+        "NCT05016349",
+        "NCT06148038"
       ],
       "antitumor_trial_ncts": [
-        "NCT03607643"
+        "NCT05016349",
+        "NCT06148038"
       ],
-      "supportive_care_trials_count_excluded_from_score": 7,
-      "experimental_antitumor_lit_count": 4,
+      "supportive_care_trials_count_excluded_from_score": 12,
+      "experimental_antitumor_lit_count": 3,
       "verified_receptor_rescue_ko_count": 0,
-      "opentargets_official_therap_sum": 0.9265,
-      "opentargets_therap_n": 11,
-      "opentargets_datatype_sums": {
-        "literature": 3.7302,
-        "genetic_plus_somatic": 0.7501,
-        "clinical": 0.0304
-      },
-      "tcga_cnr1_med_rsem": 4.042,
-      "tcga_cnr2_med_rsem": 0.9459,
-      "tcga_cnr2_p90_rsem": 4.9645,
-      "tcga_gpr55_med_rsem": 10.1066,
-      "tcga_trpv2_med_rsem": 189.0066,
-      "tcga_pparg_med_rsem": 1268.7197,
-      "tcga_faah_med_rsem": 856.423,
-      "tcga_mgll_med_rsem": 3109.5834,
-      "tcga_abcb1_med_rsem": 479.2168,
-      "tcga_abcg2_med_rsem": 24.4007,
-      "tcga_actionable_mean_log2": 6.192,
-      "tcga_targets_med_ge10": 6,
-      "tcga_immune3_mean_log2": 4.086,
-      "regimen_compatibility_rubric": {
-        "cyp_transporter_penalty": 0.25,
-        "ici_1l_overlap_penalty": 0.1,
-        "hepatic_baseline_penalty": 0.0,
-        "rationale": "FOLFIRI includes irinotecan (CYP3A4/UGT1A1/ABCG2); high tumor ABCB1 (479.2 RSEM); pembrolizumab is 1L SOC in MSI-H/dMMR subset."
-      },
-      "subscores": {
-        "clinical_antitumor": 0.333,
-        "experimental_literature": 0.568,
-        "opentargets_official": 0.715,
-        "somatic_tcga": 0.695,
-        "regimen_ddi_compatibility": 0.65
-      },
-      "gate1_score_4comp_no_safety": 57.68,
-      "gate1_score_5comp_with_safety": 59.12,
-      "rank_4comp_no_safety": 4,
-      "rank_5comp_with_safety": 4,
-      "source_id": "TCGA-COAD|MONDO:0024331",
-      "evidence_tier": "in_silico",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "b161920bc15467871523cc7409e1a76f3eb03d74951277a21a323c48cc72b924"
-    },
-    {
-      "gdc_project": "TCGA-SKCM",
-      "tumor_name": "melanoma",
-      "mondo_id": "MONDO:0005105",
-      "compartment": "peripheral",
-      "tcga_n": 443,
-      "antitumor_distinct_studies_count": 0,
-      "antitumor_study_group_ids": [],
-      "antitumor_trial_ncts": [],
-      "supportive_care_trials_count_excluded_from_score": 2,
-      "experimental_antitumor_lit_count": 4,
-      "verified_receptor_rescue_ko_count": 0,
-      "opentargets_official_therap_sum": 1.167,
+      "experimental_antitumor_lit_count_with_preprints": 4,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
+      "opentargets_official_therap_sum": 1.2214,
       "opentargets_therap_n": 12,
       "opentargets_datatype_sums": {
-        "literature": 4.3422,
-        "genetic_plus_somatic": 0.9778,
-        "clinical": 0.4053
+        "literature": 6.865,
+        "genetic_plus_somatic": 0.6941,
+        "clinical": 0.0608
       },
-      "tcga_cnr1_med_rsem": 12.8246,
-      "tcga_cnr2_med_rsem": 1.3049,
-      "tcga_cnr2_p90_rsem": 25.5535,
-      "tcga_gpr55_med_rsem": 15.66,
-      "tcga_trpv2_med_rsem": 2483.12,
-      "tcga_pparg_med_rsem": 51.8822,
-      "tcga_faah_med_rsem": 25.9821,
-      "tcga_mgll_med_rsem": 747.351,
-      "tcga_abcb1_med_rsem": 46.0266,
-      "tcga_abcg2_med_rsem": 46.4088,
-      "tcga_actionable_mean_log2": 5.763,
-      "tcga_targets_med_ge10": 8,
-      "tcga_immune3_mean_log2": 5.672,
+      "opentargets_direct_official_therap_sum": 1.0241,
+      "opentargets_direct_therap_n": 12,
+      "opentargets_direct_datatype_sums": {
+        "literature": 6.4576,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.0
+      },
+      "tcga_cnr1_med_rsem": 18.6727,
+      "tcga_cnr2_med_rsem": 1.4364,
+      "tcga_cnr2_p90_rsem": 12.9729,
+      "tcga_gpr55_med_rsem": 8.1275,
+      "tcga_trpv2_med_rsem": 200.1785,
+      "tcga_pparg_med_rsem": 118.7645,
+      "tcga_faah_med_rsem": 560.8145,
+      "tcga_mgll_med_rsem": 1290.355,
+      "tcga_abcb1_med_rsem": 57.3332,
+      "tcga_abcg2_med_rsem": 55.9035,
+      "tcga_actionable_mean_log2": 6.02,
+      "tcga_targets_med_ge10": 7,
+      "tcga_immune3_mean_log2": 4.207,
       "regimen_compatibility_rubric": {
-        "cyp_transporter_penalty": 0.15,
-        "ici_1l_overlap_penalty": 0.5,
+        "cyp_transporter_penalty": 0.25,
+        "ici_1l_overlap_penalty": 0.15,
         "hepatic_baseline_penalty": 0.0,
-        "rationale": "Anti-PD-1 (+/- anti-CTLA-4/LAG-3) is universal 1L metastatic melanoma SOC and represented directly in cannabis-ICI cohorts (PMID:30670598, PMID:32872248); BRAF/MEK inhibitors involve CYP2C8/3A4."
+        "rationale": "SOC includes CYP2C8/3A4/P-gp/CYP2D6 substrates (paclitaxel FAERS CBD=53/THC=67, tamoxifen CBD=48, everolimus CBD=72, CDK4/6i); pembrolizumab is FDA-approved 1L SOC in PD-L1+ TNBC subset only."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.568,
-        "opentargets_official": 0.901,
-        "somatic_tcga": 0.76,
-        "regimen_ddi_compatibility": 0.35
+        "antitumor_intent_trial_activity": 0.528,
+        "peer_reviewed_experimental_literature": 0.512,
+        "opentargets_official_with_indirect": 0.943,
+        "bulk_tcga_rna_expression": 0.713,
+        "regimen_ddi_compatibility": 0.6
       },
-      "gate1_score_4comp_no_safety": 55.03,
-      "gate1_score_5comp_with_safety": 50.88,
-      "rank_4comp_no_safety": 5,
-      "rank_5comp_with_safety": 7,
-      "source_id": "TCGA-SKCM|MONDO:0005105",
+      "gate1_score_4comp_no_safety": 66.3,
+      "gate1_score_5comp_with_safety": 64.8,
+      "rank_4comp_no_safety": 3,
+      "rank_5comp_with_safety": 3,
+      "source_id": "TCGA-BRCA|MONDO:0004989",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "fcf94638c99f523ee9ce919ec9ee9a8642f54bc35c0d6bca0a23a9ce08aa786f"
+      "provenance_sha256": "908d4f94eb4f74d785a5a48f691b08f23603a7d88f40bf965537e57250b036d4"
     },
     {
       "gdc_project": "TCGA-PRAD",
@@ -352,13 +519,22 @@
         "NCT04428203"
       ],
       "supportive_care_trials_count_excluded_from_score": 2,
-      "experimental_antitumor_lit_count": 1,
-      "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count": 2,
+      "verified_receptor_rescue_ko_count": 1,
+      "experimental_antitumor_lit_count_with_preprints": 2,
+      "verified_receptor_rescue_ko_count_with_preprints": 1,
       "opentargets_official_therap_sum": 1.2953,
       "opentargets_therap_n": 10,
       "opentargets_datatype_sums": {
         "literature": 4.4263,
         "genetic_plus_somatic": 1.4515,
+        "clinical": 0.5319
+      },
+      "opentargets_direct_official_therap_sum": 1.1082,
+      "opentargets_direct_therap_n": 10,
+      "opentargets_direct_datatype_sums": {
+        "literature": 3.9456,
+        "genetic_plus_somatic": 1.1551,
         "clinical": 0.5319
       },
       "tcga_cnr1_med_rsem": 16.3438,
@@ -381,21 +557,153 @@
         "rationale": "Androgen receptor pathway inhibitors (enzalutamide, apalutamide, abiraterone) and docetaxel involve CYP2C8/CYP2C9/CYP3A4; no 1L PD-1 ICI SOC."
       },
       "subscores": {
-        "clinical_antitumor": 0.333,
-        "experimental_literature": 0.245,
-        "opentargets_official": 1.0,
-        "somatic_tcga": 0.658,
+        "antitumor_intent_trial_activity": 0.333,
+        "peer_reviewed_experimental_literature": 0.594,
+        "opentargets_official_with_indirect": 1.0,
+        "bulk_tcga_rna_expression": 0.658,
         "regimen_ddi_compatibility": 0.7
       },
-      "gate1_score_4comp_no_safety": 54.18,
-      "gate1_score_5comp_with_safety": 57.0,
-      "rank_4comp_no_safety": 6,
-      "rank_5comp_with_safety": 5,
+      "gate1_score_4comp_no_safety": 62.9,
+      "gate1_score_5comp_with_safety": 64.0,
+      "rank_4comp_no_safety": 4,
+      "rank_5comp_with_safety": 4,
       "source_id": "TCGA-PRAD|MONDO:0005159",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "05ff3ab736eb86b7f73370c96a7cb7dd928427e1b21a32fb7b288aee7f2e5244"
+      "provenance_sha256": "e012c62015b8d4d13e69042da6119363f43b1fc121e55b965e507b70714686f3"
+    },
+    {
+      "gdc_project": "TCGA-COAD",
+      "tumor_name": "colorectal carcinoma",
+      "mondo_id": "MONDO:0024331",
+      "compartment": "peripheral",
+      "tcga_n": 592,
+      "antitumor_distinct_studies_count": 1,
+      "antitumor_study_group_ids": [
+        "NCT03607643"
+      ],
+      "antitumor_trial_ncts": [
+        "NCT03607643"
+      ],
+      "supportive_care_trials_count_excluded_from_score": 7,
+      "experimental_antitumor_lit_count": 3,
+      "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 3,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
+      "opentargets_official_therap_sum": 0.9265,
+      "opentargets_therap_n": 11,
+      "opentargets_datatype_sums": {
+        "literature": 3.7302,
+        "genetic_plus_somatic": 0.7501,
+        "clinical": 0.0304
+      },
+      "opentargets_direct_official_therap_sum": 0.4171,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 3.4317,
+        "genetic_plus_somatic": 0.0,
+        "clinical": 0.0
+      },
+      "tcga_cnr1_med_rsem": 4.042,
+      "tcga_cnr2_med_rsem": 0.9459,
+      "tcga_cnr2_p90_rsem": 4.9645,
+      "tcga_gpr55_med_rsem": 10.1066,
+      "tcga_trpv2_med_rsem": 189.0066,
+      "tcga_pparg_med_rsem": 1268.7197,
+      "tcga_faah_med_rsem": 856.423,
+      "tcga_mgll_med_rsem": 3109.5834,
+      "tcga_abcb1_med_rsem": 479.2168,
+      "tcga_abcg2_med_rsem": 24.4007,
+      "tcga_actionable_mean_log2": 6.192,
+      "tcga_targets_med_ge10": 6,
+      "tcga_immune3_mean_log2": 4.086,
+      "regimen_compatibility_rubric": {
+        "cyp_transporter_penalty": 0.25,
+        "ici_1l_overlap_penalty": 0.1,
+        "hepatic_baseline_penalty": 0.0,
+        "rationale": "FOLFIRI includes irinotecan (CYP3A4/UGT1A1/ABCG2); high tumor ABCB1 (479.2 RSEM); pembrolizumab is 1L SOC in MSI-H/dMMR subset."
+      },
+      "subscores": {
+        "antitumor_intent_trial_activity": 0.333,
+        "peer_reviewed_experimental_literature": 0.512,
+        "opentargets_official_with_indirect": 0.715,
+        "bulk_tcga_rna_expression": 0.695,
+        "regimen_ddi_compatibility": 0.65
+      },
+      "gate1_score_4comp_no_safety": 56.3,
+      "gate1_score_5comp_with_safety": 58.0,
+      "rank_4comp_no_safety": 5,
+      "rank_5comp_with_safety": 5,
+      "source_id": "TCGA-COAD|MONDO:0024331",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "bd8bfa068847e1d1452e318acbe0701ac5f43ed9b954a17ac79cfaddafbcae3a"
+    },
+    {
+      "gdc_project": "TCGA-SKCM",
+      "tumor_name": "melanoma",
+      "mondo_id": "MONDO:0005105",
+      "compartment": "peripheral",
+      "tcga_n": 443,
+      "antitumor_distinct_studies_count": 0,
+      "antitumor_study_group_ids": [],
+      "antitumor_trial_ncts": [],
+      "supportive_care_trials_count_excluded_from_score": 2,
+      "experimental_antitumor_lit_count": 4,
+      "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 4,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
+      "opentargets_official_therap_sum": 1.167,
+      "opentargets_therap_n": 12,
+      "opentargets_datatype_sums": {
+        "literature": 4.3422,
+        "genetic_plus_somatic": 0.9778,
+        "clinical": 0.4053
+      },
+      "opentargets_direct_official_therap_sum": 0.8141,
+      "opentargets_direct_therap_n": 12,
+      "opentargets_direct_datatype_sums": {
+        "literature": 3.8301,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.4053
+      },
+      "tcga_cnr1_med_rsem": 12.8246,
+      "tcga_cnr2_med_rsem": 1.3049,
+      "tcga_cnr2_p90_rsem": 25.5535,
+      "tcga_gpr55_med_rsem": 15.66,
+      "tcga_trpv2_med_rsem": 2483.12,
+      "tcga_pparg_med_rsem": 51.8822,
+      "tcga_faah_med_rsem": 25.9821,
+      "tcga_mgll_med_rsem": 747.351,
+      "tcga_abcb1_med_rsem": 46.0266,
+      "tcga_abcg2_med_rsem": 46.4088,
+      "tcga_actionable_mean_log2": 5.763,
+      "tcga_targets_med_ge10": 8,
+      "tcga_immune3_mean_log2": 5.672,
+      "regimen_compatibility_rubric": {
+        "cyp_transporter_penalty": 0.15,
+        "ici_1l_overlap_penalty": 0.5,
+        "hepatic_baseline_penalty": 0.0,
+        "rationale": "Anti-PD-1 (+/- anti-CTLA-4/LAG-3) is universal 1L metastatic melanoma SOC and represented directly in cannabis-ICI cohorts (PMID:30670598, PMID:32872248); BRAF/MEK inhibitors involve CYP2C8/3A4."
+      },
+      "subscores": {
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.594,
+        "opentargets_official_with_indirect": 0.901,
+        "bulk_tcga_rna_expression": 0.76,
+        "regimen_ddi_compatibility": 0.35
+      },
+      "gate1_score_4comp_no_safety": 55.7,
+      "gate1_score_5comp_with_safety": 51.4,
+      "rank_4comp_no_safety": 6,
+      "rank_5comp_with_safety": 7,
+      "source_id": "TCGA-SKCM|MONDO:0005105",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d3d07fef4db00d2bfed678981595c53e8b1a1ece4bfdea72dd92b189f46955cd"
     },
     {
       "gdc_project": "TCGA-LIHC",
@@ -417,10 +725,19 @@
       "supportive_care_trials_count_excluded_from_score": 0,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.941,
       "opentargets_therap_n": 12,
       "opentargets_datatype_sums": {
         "literature": 5.8752,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.2736
+      },
+      "opentargets_direct_official_therap_sum": 0.941,
+      "opentargets_direct_therap_n": 12,
+      "opentargets_direct_datatype_sums": {
+        "literature": 5.8751,
         "genetic_plus_somatic": 0.4559,
         "clinical": 0.2736
       },
@@ -444,21 +761,21 @@
         "rationale": "Atezolizumab+bevacizumab / tremelimumab+durvalumab are 1L HCC SOC; baseline cirrhosis compounds Epidiolex SPL Section 5.1 transaminase elevation risk; high CYP3A4/ABCB1."
       },
       "subscores": {
-        "clinical_antitumor": 0.667,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.726,
-        "somatic_tcga": 0.642,
+        "antitumor_intent_trial_activity": 0.667,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.726,
+        "bulk_tcga_rna_expression": 0.642,
         "regimen_ddi_compatibility": 0.2
       },
-      "gate1_score_4comp_no_safety": 50.47,
-      "gate1_score_5comp_with_safety": 44.29,
+      "gate1_score_4comp_no_safety": 50.5,
+      "gate1_score_5comp_with_safety": 44.3,
       "rank_4comp_no_safety": 7,
       "rank_5comp_with_safety": 9,
       "source_id": "TCGA-LIHC|MONDO:0007256",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "9df17fc143a71401f4436183a61d8cd6486a6eb0cfff6afa478d36e966e8e31d"
+      "provenance_sha256": "fce5da109a8f719a49dcedcc214dd2115a9e3f59665621745957bf4a1e0b57c4"
     },
     {
       "gdc_project": "TCGA-DLBC",
@@ -472,10 +789,19 @@
       "supportive_care_trials_count_excluded_from_score": 0,
       "experimental_antitumor_lit_count": 2,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 2,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.6748,
       "opentargets_therap_n": 10,
       "opentargets_datatype_sums": {
         "literature": 1.4007,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.4256
+      },
+      "opentargets_direct_official_therap_sum": 0.6748,
+      "opentargets_direct_therap_n": 10,
+      "opentargets_direct_datatype_sums": {
+        "literature": 1.4006,
         "genetic_plus_somatic": 0.4559,
         "clinical": 0.4256
       },
@@ -499,76 +825,21 @@
         "rationale": "R-CHOP includes CYP3A4/P-gp substrates (vincristine, doxorubicin, cyclophosphamide); preclinical CAR-T impairment reported with CBD (PMID:37878339)."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.388,
-        "opentargets_official": 0.521,
-        "somatic_tcga": 0.956,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.406,
+        "opentargets_official_with_indirect": 0.521,
+        "bulk_tcga_rna_expression": 0.956,
         "regimen_ddi_compatibility": 0.65
       },
-      "gate1_score_4comp_no_safety": 48.81,
-      "gate1_score_5comp_with_safety": 52.48,
+      "gate1_score_4comp_no_safety": 49.3,
+      "gate1_score_5comp_with_safety": 52.8,
       "rank_4comp_no_safety": 8,
       "rank_5comp_with_safety": 6,
       "source_id": "TCGA-DLBC|MONDO:0018905",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "444030ee39da179d0ca8437cece2e5feabc3d1be68410c34512fc7acbfe0515b"
-    },
-    {
-      "gdc_project": "TCGA-LUAD",
-      "tumor_name": "non-small cell lung carcinoma",
-      "mondo_id": "MONDO:0005233",
-      "compartment": "peripheral",
-      "tcga_n": 510,
-      "antitumor_distinct_studies_count": 0,
-      "antitumor_study_group_ids": [],
-      "antitumor_trial_ncts": [],
-      "supportive_care_trials_count_excluded_from_score": 5,
-      "experimental_antitumor_lit_count": 0,
-      "verified_receptor_rescue_ko_count": 0,
-      "opentargets_official_therap_sum": 1.13,
-      "opentargets_therap_n": 11,
-      "opentargets_datatype_sums": {
-        "literature": 5.2727,
-        "genetic_plus_somatic": 0.5699,
-        "clinical": 0.4923
-      },
-      "tcga_cnr1_med_rsem": 71.2624,
-      "tcga_cnr2_med_rsem": 5.3574,
-      "tcga_cnr2_p90_rsem": 26.7141,
-      "tcga_gpr55_med_rsem": 13.473,
-      "tcga_trpv2_med_rsem": 440.5,
-      "tcga_pparg_med_rsem": 284.066,
-      "tcga_faah_med_rsem": 369.178,
-      "tcga_mgll_med_rsem": 3856.99,
-      "tcga_abcb1_med_rsem": 45.3979,
-      "tcga_abcg2_med_rsem": 66.4135,
-      "tcga_actionable_mean_log2": 6.728,
-      "tcga_targets_med_ge10": 8,
-      "tcga_immune3_mean_log2": 5.069,
-      "regimen_compatibility_rubric": {
-        "cyp_transporter_penalty": 0.2,
-        "ici_1l_overlap_penalty": 0.45,
-        "hepatic_baseline_penalty": 0.0,
-        "rationale": "PD-1/PD-L1 ICIs are broad 1L SOC in NSCLC and represented directly in observational cannabis-ICI cohorts (PMID:30670598, PMID:32872248); EGFR/ALK TKIs are CYP3A4 substrates."
-      },
-      "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.872,
-        "somatic_tcga": 0.811,
-        "regimen_ddi_compatibility": 0.35
-      },
-      "gate1_score_4comp_no_safety": 41.79,
-      "gate1_score_5comp_with_safety": 40.37,
-      "rank_4comp_no_safety": 9,
-      "rank_5comp_with_safety": 10,
-      "source_id": "TCGA-LUAD|MONDO:0005233",
-      "evidence_tier": "in_silico",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "adb3f688a84a4faac992c0fdbd7cd8d3a25c556f52674ad6bae47032f106902a"
+      "provenance_sha256": "c59a9d6be5013517c390df18cc24941aceacfd6e538c00133c7c6033a184b729"
     },
     {
       "gdc_project": "TCGA-LAML",
@@ -582,10 +853,19 @@
       "supportive_care_trials_count_excluded_from_score": 0,
       "experimental_antitumor_lit_count": 2,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 2,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.4096,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
         "literature": 1.6772,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.1368
+      },
+      "opentargets_direct_official_therap_sum": 0.3906,
+      "opentargets_direct_therap_n": 10,
+      "opentargets_direct_datatype_sums": {
+        "literature": 1.4911,
         "genetic_plus_somatic": 0.4559,
         "clinical": 0.1368
       },
@@ -609,21 +889,85 @@
         "rationale": "Venetoclax and FLT3 inhibitors are strong CYP3A4/P-gp substrates with narrow therapeutic windows; no 1L PD-1 ICI SOC."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.388,
-        "opentargets_official": 0.316,
-        "somatic_tcga": 0.858,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.406,
+        "opentargets_official_with_indirect": 0.316,
+        "bulk_tcga_rna_expression": 0.858,
         "regimen_ddi_compatibility": 0.6
       },
-      "gate1_score_4comp_no_safety": 41.76,
-      "gate1_score_5comp_with_safety": 45.95,
-      "rank_4comp_no_safety": 10,
+      "gate1_score_4comp_no_safety": 42.2,
+      "gate1_score_5comp_with_safety": 46.3,
+      "rank_4comp_no_safety": 9,
       "rank_5comp_with_safety": 8,
       "source_id": "TCGA-LAML|MONDO:0018874",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "f05671e673100fe32f32a32b0bc4f99f64cb9e8eed33ab2582d3b8d8dc607472"
+      "provenance_sha256": "ba2a7d65ea15a02eea6a49286c86e99d3a0972340d4210cf1787a97ced04c4eb"
+    },
+    {
+      "gdc_project": "TCGA-LUAD",
+      "tumor_name": "non-small cell lung carcinoma",
+      "mondo_id": "MONDO:0005233",
+      "compartment": "peripheral",
+      "tcga_n": 510,
+      "antitumor_distinct_studies_count": 0,
+      "antitumor_study_group_ids": [],
+      "antitumor_trial_ncts": [],
+      "supportive_care_trials_count_excluded_from_score": 5,
+      "experimental_antitumor_lit_count": 0,
+      "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
+      "opentargets_official_therap_sum": 1.13,
+      "opentargets_therap_n": 11,
+      "opentargets_datatype_sums": {
+        "literature": 5.2727,
+        "genetic_plus_somatic": 0.5699,
+        "clinical": 0.4923
+      },
+      "opentargets_direct_official_therap_sum": 0.9721,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 4.4408,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.4923
+      },
+      "tcga_cnr1_med_rsem": 71.2624,
+      "tcga_cnr2_med_rsem": 5.3574,
+      "tcga_cnr2_p90_rsem": 26.7141,
+      "tcga_gpr55_med_rsem": 13.473,
+      "tcga_trpv2_med_rsem": 440.5,
+      "tcga_pparg_med_rsem": 284.066,
+      "tcga_faah_med_rsem": 369.178,
+      "tcga_mgll_med_rsem": 3856.99,
+      "tcga_abcb1_med_rsem": 45.3979,
+      "tcga_abcg2_med_rsem": 66.4135,
+      "tcga_actionable_mean_log2": 6.728,
+      "tcga_targets_med_ge10": 8,
+      "tcga_immune3_mean_log2": 5.069,
+      "regimen_compatibility_rubric": {
+        "cyp_transporter_penalty": 0.2,
+        "ici_1l_overlap_penalty": 0.45,
+        "hepatic_baseline_penalty": 0.0,
+        "rationale": "PD-1/PD-L1 ICIs are broad 1L SOC in NSCLC and represented directly in observational cannabis-ICI cohorts (PMID:30670598, PMID:32872248); EGFR/ALK TKIs are CYP3A4 substrates."
+      },
+      "subscores": {
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.872,
+        "bulk_tcga_rna_expression": 0.811,
+        "regimen_ddi_compatibility": 0.35
+      },
+      "gate1_score_4comp_no_safety": 41.8,
+      "gate1_score_5comp_with_safety": 40.4,
+      "rank_4comp_no_safety": 10,
+      "rank_5comp_with_safety": 10,
+      "source_id": "TCGA-LUAD|MONDO:0005233",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "antitumor",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fda9b0b8e12eba21c788063c8aa4d445ad48a8183fea9d7e89d96c073df10327"
     },
     {
       "gdc_project": "TCGA-HNSC",
@@ -637,12 +981,21 @@
       "supportive_care_trials_count_excluded_from_score": 4,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.6735,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
         "literature": 3.0834,
         "genetic_plus_somatic": 0.5657,
         "clinical": 0.1976
+      },
+      "opentargets_direct_official_therap_sum": 0.4054,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 2.2435,
+        "genetic_plus_somatic": 0.304,
+        "clinical": 0.1216
       },
       "tcga_cnr1_med_rsem": 4.9945,
       "tcga_cnr2_med_rsem": 1.1737,
@@ -664,10 +1017,10 @@
         "rationale": "Pembrolizumab (+/- platinum/5-FU) is FDA-approved 1L SOC for recurrent/metastatic HNSCC (KEYNOTE-048); taxanes in induction regimens involve CYP2C8/3A4."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.52,
-        "somatic_tcga": 0.64,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.52,
+        "bulk_tcga_rna_expression": 0.64,
         "regimen_ddi_compatibility": 0.5
       },
       "gate1_score_4comp_no_safety": 29.6,
@@ -678,7 +1031,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "7c9e3b7c9f32f5eb592296bad001558f45dffc0a18673c89e0d455af008b381a"
+      "provenance_sha256": "8e4b955fd8d7ff05e718db597461081f6b4055b3c270a6c1fad3f18c720e7f4c"
     },
     {
       "gdc_project": "TCGA-KIRC",
@@ -692,10 +1045,19 @@
       "supportive_care_trials_count_excluded_from_score": 0,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.3427,
       "opentargets_therap_n": 9,
       "opentargets_datatype_sums": {
         "literature": 0.6728,
+        "genetic_plus_somatic": 0.4559,
+        "clinical": 0.0
+      },
+      "opentargets_direct_official_therap_sum": 0.3075,
+      "opentargets_direct_therap_n": 6,
+      "opentargets_direct_datatype_sums": {
+        "literature": 0.3343,
         "genetic_plus_somatic": 0.4559,
         "clinical": 0.0
       },
@@ -719,13 +1081,13 @@
         "rationale": "PD-1 ICI combinations (nivolumab/ipilimumab, pembrolizumab/axitinib, nivolumab/cabozantinib) are 1L ccRCC SOC and represented in PMID:30670598; VEGFR TKIs are CYP3A4 substrates."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.265,
-        "somatic_tcga": 0.805,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.265,
+        "bulk_tcga_rna_expression": 0.805,
         "regimen_ddi_compatibility": 0.3
       },
-      "gate1_score_4comp_no_safety": 29.45,
+      "gate1_score_4comp_no_safety": 29.5,
       "gate1_score_5comp_with_safety": 30.1,
       "rank_4comp_no_safety": 12,
       "rank_5comp_with_safety": 15,
@@ -733,7 +1095,7 @@
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "8cd684ca5ea236c002480f4fa38a4169c1cbe8979aee859c620cac19ce82edb1"
+      "provenance_sha256": "f481752d708849807a55be4b76af46afbbfed364eaa334ff04368247dfc3e6d7"
     },
     {
       "gdc_project": "TCGA-OV",
@@ -747,11 +1109,20 @@
       "supportive_care_trials_count_excluded_from_score": 1,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.6423,
       "opentargets_therap_n": 11,
       "opentargets_datatype_sums": {
         "literature": 1.7549,
         "genetic_plus_somatic": 0.7916,
+        "clinical": 0.0
+      },
+      "opentargets_direct_official_therap_sum": 0.4383,
+      "opentargets_direct_therap_n": 11,
+      "opentargets_direct_datatype_sums": {
+        "literature": 1.7539,
+        "genetic_plus_somatic": 0.4559,
         "clinical": 0.0
       },
       "tcga_cnr1_med_rsem": 10.5839,
@@ -774,21 +1145,21 @@
         "rationale": "Paclitaxel (CYP2C8/3A4/P-gp) and PARP inhibitors (olaparib/rucaparib CYP3A4/P-gp) carry moderate-to-high DDI exposure; no 1L PD-1 ICI SOC."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.496,
-        "somatic_tcga": 0.623,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.496,
+        "bulk_tcga_rna_expression": 0.623,
         "regimen_ddi_compatibility": 0.7
       },
-      "gate1_score_4comp_no_safety": 28.61,
-      "gate1_score_5comp_with_safety": 37.02,
+      "gate1_score_4comp_no_safety": 28.6,
+      "gate1_score_5comp_with_safety": 37.0,
       "rank_4comp_no_safety": 13,
       "rank_5comp_with_safety": 12,
       "source_id": "TCGA-OV|MONDO:0005140",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "65125d8cc86c6d34f5011b73a1559b620971acdf12b0f84f8f5bcaffadaff18b"
+      "provenance_sha256": "e5397c37be09bd5030e68a55a05b56fdece7580c361f455962c9cd3614ddafa0"
     },
     {
       "gdc_project": "TCGA-LGG",
@@ -802,11 +1173,20 @@
       "supportive_care_trials_count_excluded_from_score": 0,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.3934,
       "opentargets_therap_n": 8,
       "opentargets_datatype_sums": {
         "literature": 1.4545,
         "genetic_plus_somatic": 0.304,
+        "clinical": 0.0
+      },
+      "opentargets_direct_official_therap_sum": 0.209,
+      "opentargets_direct_therap_n": 8,
+      "opentargets_direct_datatype_sums": {
+        "literature": 1.4022,
+        "genetic_plus_somatic": 0.0,
         "clinical": 0.0
       },
       "tcga_cnr1_med_rsem": 586.847,
@@ -829,21 +1209,21 @@
         "rationale": "Temozolomide/PCV regimens have low CYP2C9/2C19/3A4 clearance overlap; vorasidenib (CYP1A2) requires monitoring; no 1L ICI SOC."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.304,
-        "somatic_tcga": 0.654,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.304,
+        "bulk_tcga_rna_expression": 0.654,
         "regimen_ddi_compatibility": 0.85
       },
       "gate1_score_4comp_no_safety": 25.7,
-      "gate1_score_5comp_with_safety": 37.91,
+      "gate1_score_5comp_with_safety": 37.9,
       "rank_4comp_no_safety": 14,
       "rank_5comp_with_safety": 11,
       "source_id": "TCGA-LGG|MONDO:0019781",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "edaa40a1ae8ef738b7639e83ef157441b479e48253d1ffcc300cb227d91a0994"
+      "provenance_sha256": "dcfe2c5865216e5b8e0bbed01849573b525e9d9bda586dee9a9bcd1009a7ef47"
     },
     {
       "gdc_project": "TCGA-BLCA",
@@ -857,11 +1237,20 @@
       "supportive_care_trials_count_excluded_from_score": 1,
       "experimental_antitumor_lit_count": 0,
       "verified_receptor_rescue_ko_count": 0,
+      "experimental_antitumor_lit_count_with_preprints": 0,
+      "verified_receptor_rescue_ko_count_with_preprints": 0,
       "opentargets_official_therap_sum": 0.4064,
       "opentargets_therap_n": 10,
       "opentargets_datatype_sums": {
         "literature": 0.8463,
         "genetic_plus_somatic": 0.5319,
+        "clinical": 0.0
+      },
+      "opentargets_direct_official_therap_sum": 0.0363,
+      "opentargets_direct_therap_n": 5,
+      "opentargets_direct_datatype_sums": {
+        "literature": 0.2869,
+        "genetic_plus_somatic": 0.0,
         "clinical": 0.0
       },
       "tcga_cnr1_med_rsem": 8.5242,
@@ -884,21 +1273,21 @@
         "rationale": "Enfortumab vedotin + pembrolizumab and nivolumab/avelumab maintenance place PD-1/PD-L1 ICIs in 1L metastatic urothelial SOC; MMAE payload is a CYP3A4/P-gp substrate."
       },
       "subscores": {
-        "clinical_antitumor": 0.0,
-        "experimental_literature": 0.0,
-        "opentargets_official": 0.314,
-        "somatic_tcga": 0.638,
+        "antitumor_intent_trial_activity": 0.0,
+        "peer_reviewed_experimental_literature": 0.0,
+        "opentargets_official_with_indirect": 0.314,
+        "bulk_tcga_rna_expression": 0.638,
         "regimen_ddi_compatibility": 0.5
       },
-      "gate1_score_4comp_no_safety": 25.41,
-      "gate1_score_5comp_with_safety": 30.65,
+      "gate1_score_4comp_no_safety": 25.4,
+      "gate1_score_5comp_with_safety": 30.7,
       "rank_4comp_no_safety": 15,
       "rank_5comp_with_safety": 14,
       "source_id": "TCGA-BLCA|MONDO:0040679",
       "evidence_tier": "in_silico",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "e775ace1ea280ade99ddd48a62de34fe03374da7a6d6bae88039a02f9f35a1f0"
+      "provenance_sha256": "76dda9ef60c95786a3ee443436ceed20e598348d4486acad9616632247307a67"
     }
   ]
 }
