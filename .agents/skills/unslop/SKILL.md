@@ -16,9 +16,11 @@ Run this pass on every `README.md`, Pull Request description, research summary, 
 - **Lead with the concrete claim or artifact:** Open PRs and dossiers with the exact target, compound, metric, and verdict—never throat-clearing introductions ("In today's rapidly evolving landscape...", "This groundbreaking study...").
 - **Zero hype or clinical overreach:** Never use words like "cure", "breakthrough", "miracle", or "revolutionary". State exact effect sizes, concentrations (`nM`/`uM`), assay systems, and limitations.
 - **Tables over paragraphs:** Present trials, target associations, `Ki`/`IC50` values, ADMET/CYP flags, and docking metrics in compact GFM tables with explicit provenance columns.
-- **Explicit uncertainty:** If data is missing, inconclusive, or preclinical-only, state that in one plain sentence instead of hedging with filler.
+- **Precision bounded by model error & explicit uncertainty:** Never print point fold-ratios (`pred_fold`) when propagated RMSE spans orders of magnitude (e.g., `~±1.4 log` / `~±25x`); use qualitative tiers + `ΔpKi` instead, round `in_silico` predicted `Ki`/`IC50` to **2 significant figures**, and state propagated error explicitly. If data is missing, inconclusive, or preclinical-only, state that in one plain sentence instead of hedging with filler.
 - **Symmetric cohort comparisons & subtype scoping:** Never use curated paper-count imbalances (such as high-dose cytotoxicity discard counts per tumor type) as biological arguments, and scope subtype-specific liabilities (e.g., `HER2+` crosstalk) strictly to that subtype alongside conflicting model studies.
+- **Cross-context & assay provenance disclosure:** State exact top-K shortlist overlap across parallel contexts (e.g., `14/20` between `BRCA` and `PAAD`) and mark composite scores as within-context only when shared targets carry `0.0` weight. Explicitly flag any positive control pairing mixed assay formats (e.g., HTRF vs. radioligand) or separate papers as a cross-assay comparison.
 - **Plain-English audit metrics:** Format citation verification and full-text claim counts as crisp prose (`"48 of 96 claims verified against full text, 48 without full text"`), never raw serialized Python dictionaries.
+- **Traceable citations & portable links:** Include an explicit `PMID`, `DOI`, or `NCT` identifier on every literature citation (`Pérez-Gómez et al. 2015, PMID: 25855725`), and use only repo-relative or public URLs in dossiers and PR bodies (never machine-local `/Users/...` paths).
 
 ## 2. Code & Structure Rules
 
