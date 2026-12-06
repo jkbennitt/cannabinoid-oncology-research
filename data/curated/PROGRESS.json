@@ -1,8 +1,56 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T07:37:28Z",
+  "updated_utc": "2026-12-06T08:22:00Z",
+  "gates": {
+    "gate1": {
+      "gate_id": "gate1",
+      "status": "passed_provisional",
+      "decision_utc": "2026-12-06T00:00:00Z",
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "scope": "Preclinical hypothesis prioritization. Not a clinical efficacy, treatment, or dosing decision.",
+      "cns_lock": {
+        "gdc_project": "TCGA-GBM",
+        "lock": "hard",
+        "status": "locked"
+      },
+      "peripheral": {
+        "disposition": "provisional_no_hard_lock",
+        "candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ],
+        "deferred_to": "phase3_gate2"
+      },
+      "source_commit": "ba29be693c4b0de8a129a44a31ced1a732fbd01b",
+      "frozen_scores": {
+        "source": "data/curated/2e_gate1_ranking_table.json",
+        "cohorts": {
+          "TCGA-GBM": {
+            "gate1_score_4comp_no_safety": 85.98534510184255,
+            "gate1_score_5comp_with_safety": 86.78394806249304
+          },
+          "TCGA-BRCA": {
+            "gate1_score_4comp_no_safety": 66.26970700739236,
+            "gate1_score_5comp_with_safety": 64.78631247064706
+          },
+          "TCGA-PAAD": {
+            "gate1_score_4comp_no_safety": 64.52581551094663,
+            "gate1_score_5comp_with_safety": 64.97838825432504
+          }
+        }
+      },
+      "scoring_spec": "docs/GATE1_SCORING.md",
+      "dossier": "dossiers/gate1_pancancer_ranking.md",
+      "decision_mirror": "docs/gate_decisions/gate1.md",
+      "provenance": {
+        "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1",
+        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7424124952",
+        "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258"
+      }
+    }
+  },
   "steps": {
     "1a_ontologies": {
       "status": "done",

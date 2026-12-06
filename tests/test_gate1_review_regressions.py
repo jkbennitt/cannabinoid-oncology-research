@@ -9,6 +9,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CURATED = REPO_ROOT / "data" / "curated"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+from verify_gate1_integrity import verify_gate1_decision_record
 from pipeline_2e_gate1_score import (
     PERIPHERAL_PAIR,
     PERIPHERAL_STATUS_PROVISIONAL,
@@ -165,6 +166,22 @@ class Gate1ReviewRegressionTests(unittest.TestCase):
             self.assertIsInstance(break_even[scheme]["break_even_ot_weight"], float)
             self.assertIn(break_even[scheme]["leader_below_break_even"], PERIPHERAL_PAIR)
             self.assertIn(break_even[scheme]["leader_above_break_even"], PERIPHERAL_PAIR)
+
+    def test_gate1_decision_record_matches_ranking(self) -> None:
+        progress = load_json("PROGRESS.json")
+        mirror = (REPO_ROOT / "docs" / "gate_decisions" / "gate1.md").read_text(encoding="utf-8")
+        verify_gate1_decision_record(progress, self.gate, mirror)
+        gate = progress["gates"]["gate1"]
+        rankings = {row["gdc_project"]: row for row in self.gate["rankings"]}
+        band = set(self.gate["sensitivity_cases"]["opentargets_weight_break_even"]["peripheral_pair"])
+        self.assertEqual(set(gate["peripheral"]["candidates"]), band)
+        self.assertEqual(gate["peripheral"]["disposition"], PERIPHERAL_STATUS_PROVISIONAL)
+        self.assertEqual(rankings[gate["cns_lock"]["gdc_project"]]["rank_4comp_no_safety"], 1)
+        self.assertEqual(rankings[gate["cns_lock"]["gdc_project"]]["rank_5comp_with_safety"], 1)
+        for project, scores in gate["frozen_scores"]["cohorts"].items():
+            row = rankings[project]
+            self.assertEqual(scores["gate1_score_4comp_no_safety"], row["gate1_score_4comp_no_safety"])
+            self.assertEqual(scores["gate1_score_5comp_with_safety"], row["gate1_score_5comp_with_safety"])
 
 
 if __name__ == "__main__":

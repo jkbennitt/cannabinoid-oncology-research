@@ -52,6 +52,84 @@ def verify_row_list(name: str, rows: list[dict], expected_lane: str) -> None:
             raise AssertionError(f"{name}[{idx}] row content hash mismatch")
 
 
+def verify_gate1_decision_record(progress: dict, ranking: dict, mirror_text: str) -> None:
+    gate = progress["gates"]["gate1"]
+    if gate.get("gate_id") != "gate1":
+        raise AssertionError("gates.gate1.gate_id must be gate1")
+    if gate["status"] != "passed_provisional":
+        raise AssertionError("Gate 1 status must stay passed_provisional while the peripheral lock is deferred")
+    rankings = {row["gdc_project"]: row for row in ranking["rankings"]}
+    rank1_projects = {
+        row["gdc_project"]
+        for row in ranking["rankings"]
+        if row["rank_4comp_no_safety"] == 1 or row["rank_5comp_with_safety"] == 1
+    }
+    if rank1_projects != {gate["cns_lock"]["gdc_project"]}:
+        raise AssertionError("Recorded CNS lock must be the sole rank-1 cohort on both scores")
+    cns_project = gate["cns_lock"]["gdc_project"]
+    cns_row = rankings[cns_project]
+    if cns_row["rank_4comp_no_safety"] != 1 or cns_row["rank_5comp_with_safety"] != 1:
+        raise AssertionError("Recorded CNS lock is not rank 1 on both scores")
+    if gate["cns_lock"]["status"] != "locked" or gate["cns_lock"]["lock"] != "hard":
+        raise AssertionError("Recorded CNS lock must stay hard and locked")
+    if cns_project != ranking["gate1_decision"]["cns_lock"]["gdc_project"]:
+        raise AssertionError("PROGRESS CNS lock does not match 2e")
+    if ranking["gate1_decision"]["cns_lock"]["status"] != "locked":
+        raise AssertionError("2e CNS lock status drifted")
+    peripheral = gate["peripheral"]
+    if peripheral["disposition"] != PERIPHERAL_STATUS_PROVISIONAL:
+        raise AssertionError("Gate 1 peripheral disposition must stay provisional_no_hard_lock")
+    if peripheral["disposition"] != ranking["gate1_decision"]["peripheral"]["status"]:
+        raise AssertionError("PROGRESS peripheral disposition does not match 2e")
+    if ranking["gate1_decision"]["peripheral"]["separation"] != SEPARATION_WITHIN_SENSITIVITY_BAND:
+        raise AssertionError("2e peripheral separation is not within the sensitivity band")
+    band = set(ranking["sensitivity_cases"]["opentargets_weight_break_even"]["peripheral_pair"])
+    if len(band) != 2 or set(peripheral["candidates"]) != band:
+        raise AssertionError("Peripheral candidates must be exactly the two within-sensitivity-band cohorts")
+    decision = ranking["gate1_decision"]["peripheral"]
+    if decision["leader_4comp"] not in band or decision["leader_5comp"] not in band:
+        raise AssertionError("Primary peripheral leaders left the recorded candidate pair")
+    if peripheral["deferred_to"] != "phase3_gate2":
+        raise AssertionError("Peripheral hard lock must stay deferred to phase3_gate2")
+    frozen = gate["frozen_scores"]["cohorts"]
+    if set(frozen) != band | {cns_project}:
+        raise AssertionError("Frozen scores must cover the CNS lock and the two peripheral candidates")
+    for project, scores in frozen.items():
+        row = rankings[project]
+        for field in ("gate1_score_4comp_no_safety", "gate1_score_5comp_with_safety"):
+            if scores[field] != row[field]:
+                raise AssertionError(f"Frozen {field} for {project} does not match 2e")
+            if display_rounded(scores[field], DISPLAY_TOTAL_PLACES) != display_rounded(row[field], DISPLAY_TOTAL_PLACES):
+                raise AssertionError(f"Display-rounded {field} for {project} does not match 2e")
+            rendered = json.dumps(scores[field])
+            if rendered not in mirror_text or display_rounded(scores[field], DISPLAY_TOTAL_PLACES) not in mirror_text:
+                raise AssertionError(f"Decision mirror drifted for {project} {field}")
+    source_commit = gate["source_commit"]
+    if len(source_commit) != 40 or any(ch not in "0123456789abcdef" for ch in source_commit):
+        raise AssertionError("source_commit must be a 40-character hex SHA")
+    required_mirror = [
+        gate["gate_id"],
+        gate["status"],
+        gate["decision_utc"],
+        gate["decided_by"],
+        source_commit,
+        gate["cns_lock"]["gdc_project"],
+        gate["cns_lock"]["lock"],
+        gate["cns_lock"]["status"],
+        peripheral["disposition"],
+        peripheral["deferred_to"],
+        gate["scoring_spec"],
+        gate["dossier"],
+        gate["frozen_scores"]["source"],
+        gate["decision_mirror"],
+        *peripheral["candidates"],
+        *gate["provenance"].values(),
+    ]
+    missing = [item for item in required_mirror if item not in mirror_text]
+    if missing:
+        raise AssertionError(f"Decision mirror missing {missing}")
+
+
 def table_lines(lines: list[str]) -> list[str]:
     return [ln for ln in lines if ln.lstrip().startswith("|")]
 
@@ -298,13 +376,15 @@ def main() -> int:
         if actual != digest:
             raise AssertionError(f"MANIFEST.sha256 mismatch for {name}")
     progress = json.loads((CURATED_DIR / "PROGRESS.json").read_text(encoding="utf-8"))
+    mirror_text = (REPO_ROOT / "docs" / "gate_decisions" / "gate1.md").read_text(encoding="utf-8")
+    verify_gate1_decision_record(progress, d2e, mirror_text)
     for step in progress["steps"].values():
         for output in step["outputs"]:
             actual = sha256_file(REPO_ROOT / output["path"])
             if actual != output["sha256"]:
                 raise AssertionError(f"PROGRESS.json hash mismatch for {output['path']}")
 
-    print("GATE1_INTEGRITY_VERIFIED: row hashes, recomputed ranking, review regressions, provisional within-band decision, sensitivity cases, manifest/provenance hashes, and display-rounded agreement across JSON, dossier, and GATE1_SCORING.md.")
+    print("GATE1_INTEGRITY_VERIFIED: row hashes, recomputed ranking, review regressions, provisional within-band decision, Gate 1 decision record, sensitivity cases, manifest/provenance hashes, and display-rounded agreement across JSON, dossier, GATE1_SCORING.md, and docs/gate_decisions/gate1.md.")
     return 0
 
 
