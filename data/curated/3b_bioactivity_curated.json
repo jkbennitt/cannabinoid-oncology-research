@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-06T10:57:18Z",
+  "generated_utc": "2026-12-06T10:58:40Z",
   "license_lane": "permissive_core",
   "unit_standard": "nM",
   "named_compound_count": 31,
@@ -25662,7 +25662,7 @@
       "mechanism_direction": "receptor_agonist",
       "in_vitro_rescue_verified": true,
       "in_vivo_rescue_verified": false,
-      "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 + ceramide/p8/ATF4/TRB3 siRNA rescue); two animal models without in vivo antagonist/KO rescue",
+      "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue.",
       "year": 2006,
       "doi": "10.1158/0008-5472.CAN-06-0169",
       "provenance": {
@@ -25671,15 +25671,17 @@
         "retrieved_utc": "2026-12-06T10:39:39Z",
         "license_lane": "permissive_core",
         "upstream_license": "PubMed_Metadata_CC-BY-4.0",
-        "notes": "Carracedo et al. 2006 Cancer Res: CB2 blockade (SR144528) and ceramide/p8/ATF4/TRB3 siRNA prevent apoptosis in vitro (MiaPaCa2/Panc1); animal tumor-growth/spreading arm lacks in vivo rescue."
+        "notes": "Carracedo et al. 2006 Cancer Res 66:6748-6755, AACR full text checked 2026-12-06: the s.c. MiaPaCa2 arm used THC, JWH-133, or vehicle and the intrapancreatic arm used WIN55,212-2 or vehicle; neither animal arm included SR144528 or CB2-KO rescue. SR144528 and siRNA rescue evidence is in vitro."
       },
       "source_id": "PMID:16818650",
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "c1b2021902e03eaa56ef982c8fead2bdc476f124d9c38cc3eb541cb4a260ce73",
+      "provenance_sha256": "291f07085378476cfc15f98edd060c6918121b3fc940c012848983d74051479b",
       "antitumor_efficacy_evidence": true,
-      "include_in_antitumor_pathway_counts": true
+      "include_in_antitumor_pathway_counts": true,
+      "fulltext_verified": true,
+      "fulltext_source_url": "https://aacrjournals.org/cancerres/article/66/13/6748/526025/Cannabinoids-Induce-Apoptosis-of-Pancreatic-Tumor"
     },
     {
       "record_id": "paad_ferro_2018_gpr55_lof",

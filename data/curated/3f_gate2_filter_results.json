@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_utc": "2026-12-06T10:58:31Z",
+  "generated_utc": "2026-12-06T10:58:46Z",
   "license_lane": "permissive_core",
   "thresholds": {
     "max_target_binding_nm": 1000.0,
@@ -72,7 +72,7 @@
             "in_vitro_rescue_verified": true,
             "in_vivo_rescue_verified": false,
             "include_in_antitumor_pathway_counts": true,
-            "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 + ceramide/p8/ATF4/TRB3 siRNA rescue); two animal models without in vivo antagonist/KO rescue"
+            "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue."
           },
           {
             "record_id": "paad_ferro_2018_gpr55_lof",

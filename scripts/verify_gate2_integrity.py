@@ -171,6 +171,11 @@ def verify_scientific_controls_and_rules(loaded: dict[str, Any]) -> None:
     for invitro_id in ("paad_carracedo_2006_invitro_rescue", "paad_karelia_2024_invitro_screen", "brca_tomko_2019_gpr55_gpr18"):
         if pathway_by_id[invitro_id]["evidence_tier"] != "in_vitro":
             raise AssertionError(f"{invitro_id} must carry evidence_tier='in_vitro'")
+    carracedo = pathway_by_id["paad_carracedo_2006_invitro_rescue"]
+    if carracedo.get("fulltext_verified") is not True:
+        raise AssertionError("Carracedo 2006 in-vivo rescue negative claim requires full-text verification")
+    if "neither animal arm included SR144528 or CB2-KO rescue" not in carracedo["provenance"]["notes"]:
+        raise AssertionError("Carracedo 2006 full-text provenance note is missing")
     if pathway_by_id["paad_karelia_2024_invitro_screen"]["library_compound_matched"] is not False:
         raise AssertionError("Karelia 2024 (±)5-epi-CP55,940 must not be marked as a library compound")
     if pathway_by_id["paad_ferro_2018_gpr55_lof"]["mechanism_direction"] != "loss_of_function_inhibition":
