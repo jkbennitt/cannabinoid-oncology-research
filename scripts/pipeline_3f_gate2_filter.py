@@ -16,9 +16,10 @@ from common_provenance import (
 MAX_TARGET_BINDING_NM = 1000.0
 MAX_CELLULAR_IC50_NM = 5000.0
 MIN_NORMAL_CELL_SELECTIVITY_INDEX = 3.0
-DIRECT_TARGET_ASSAYS = {"Ki", "Kd", "EC50_receptor", "IC50_receptor", "IC50_enzyme"}
-REFERENCE_PROBE_IDS = {"sr141716a", "sr144528", "am630"}
+DIRECT_TARGET_ASSAYS = frozenset({"Ki", "Kd", "EC50_receptor", "IC50_enzyme"})
+REFERENCE_PROBE_IDS = frozenset({"sr141716a", "sr144528", "am630"})
 LIPOPHILIC_ARTIFACT_THRESHOLD_NM = 10000.0
+SENSITIVITY_BAND_5COMP_POINTS = 2.0
 
 
 def evaluate_gate2_row(
@@ -61,73 +62,185 @@ def classify_track(comp_id: str, best_target: str | None, sel: float | None, cns
     return "peripheral_or_tool_probe"
 
 
+def summarize_cohort_pathway_evidence(
+    cohort: str,
+    pathway_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    rows = [r for r in pathway_rows if r["tumor_cohort"] == cohort]
+    in_vivo_rows = [r for r in rows if r["evidence_tier"] == "in_vivo"]
+    in_vivo_rescue_lib = [
+        r for r in in_vivo_rows if r["in_vivo_rescue_verified"] and r["library_compound_matched"]
+    ]
+    in_vitro_rescue = [r for r in rows if r["evidence_tier"] == "in_vitro" and r["in_vitro_rescue_verified"]]
+    axes = sorted(
+        {
+            r["target_axis"]
+            for r in rows
+            if r["mechanism_direction"] != "receptor_crosstalk_caveat"
+        }
+    )
+    entries = [
+        {
+            "record_id": r["record_id"],
+            "source_id": r["provenance"]["source_id"],
+            "year": r["year"],
+            "target_axis": r["target_axis"],
+            "mechanism_direction": r["mechanism_direction"],
+            "evidence_tier": r["evidence_tier"],
+            "library_compound_matched": r["library_compound_matched"],
+            "in_vitro_rescue_verified": r["in_vitro_rescue_verified"],
+            "in_vivo_rescue_verified": r["in_vivo_rescue_verified"],
+            "model_summary": r["model_summary"],
+        }
+        for r in rows
+    ]
+    return {
+        "in_vivo_antagonist_rescue_library_count": len(in_vivo_rescue_lib),
+        "in_vivo_antagonist_rescue_library_refs": [r["provenance"]["source_id"] for r in in_vivo_rescue_lib],
+        "in_vivo_pathway_studies_count": len(in_vivo_rows),
+        "in_vitro_rescue_studies_count": len(in_vitro_rescue),
+        "target_axes_evidenced": axes,
+        "pathway_evidence_entries": entries,
+    }
+
+
+def derive_peripheral_decision(
+    paad_metrics: dict[str, Any],
+    brca_metrics: dict[str, Any],
+) -> dict[str, Any]:
+    paad_4c = float(paad_metrics["gate1_4comp_no_safety"])
+    brca_4c = float(brca_metrics["gate1_4comp_no_safety"])
+    paad_5c = float(paad_metrics["gate1_5comp_with_safety"])
+    brca_5c = float(brca_metrics["gate1_5comp_with_safety"])
+    paad_ddi = float(paad_metrics["regimen_ddi_compatibility"])
+    brca_ddi = float(brca_metrics["regimen_ddi_compatibility"])
+    paad_rna = float(paad_metrics["bulk_tcga_rna_subscore"])
+    brca_rna = float(brca_metrics["bulk_tcga_rna_subscore"])
+    paad_rescue = int(paad_metrics["in_vivo_antagonist_rescue_library_count"])
+    brca_rescue = int(brca_metrics["in_vivo_antagonist_rescue_library_count"])
+
+    diff_5c = paad_5c - brca_5c
+    paad_strictly_dominant = (
+        ((paad_4c > brca_4c and paad_5c > brca_5c) or diff_5c > SENSITIVITY_BAND_5COMP_POINTS)
+        and paad_ddi >= brca_ddi
+        and paad_rescue >= brca_rescue
+    )
+    brca_strictly_dominant = (
+        ((brca_4c > paad_4c and brca_5c > paad_5c) or (-diff_5c) > SENSITIVITY_BAND_5COMP_POINTS)
+        and brca_ddi >= paad_ddi
+        and brca_rescue >= paad_rescue
+    )
+
+    ddi_leader = "TCGA-PAAD" if paad_ddi >= brca_ddi else "TCGA-BRCA"
+    g1_4c_leader = "TCGA-BRCA" if brca_4c >= paad_4c else "TCGA-PAAD"
+
+    if paad_strictly_dominant:
+        disposition = "recommended_pending_maintainer_approval"
+        recommended_pick: str | None = "TCGA-PAAD"
+        alternate: str | None = "TCGA-BRCA"
+    elif brca_strictly_dominant:
+        disposition = "recommended_pending_maintainer_approval"
+        recommended_pick = "TCGA-BRCA"
+        alternate = "TCGA-PAAD"
+    else:
+        disposition = "within_band_pending_maintainer_approval"
+        recommended_pick = None
+        alternate = None
+
+    paad_axes = ", ".join(paad_metrics["target_axes_evidenced"])
+    brca_axes = ", ".join(brca_metrics["target_axes_evidenced"])
+    rationale = (
+        f"TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap "
+        f"{diff_5c:+.2f} pts: {paad_5c:.2f} vs {brca_5c:.2f} within +/-{SENSITIVITY_BAND_5COMP_POINTS:.1f} pts; "
+        f"no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator ({paad_ddi:.2f} vs {brca_ddi:.2f}; "
+        f"non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) "
+        f"and bulk TCGA target expression ({paad_rna:.4f} vs {brca_rna:.4f}; CNR2 p90 {paad_metrics['tcga_cnr2_p90_rsem']:.2f} vs {brca_metrics['tcga_cnr2_p90_rsem']:.2f}, "
+        f"GPR55 {paad_metrics['tcga_gpr55_med_rsem']:.2f} vs {brca_metrics['tcga_gpr55_med_rsem']:.2f}, "
+        f"TRPV2 {paad_metrics['tcga_trpv2_med_rsem']:.2f} vs {brca_metrics['tcga_trpv2_med_rsem']:.2f}), whereas TCGA-BRCA leads Gate 1 4-component "
+        f"({brca_4c:.2f} vs {paad_4c:.2f}), holds the only in vivo antagonist-rescued library compound study ({brca_rescue} vs {paad_rescue}; "
+        f"Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [{brca_axes}] axes (vs [{paad_axes}] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function "
+        f"runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly "
+        f"to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
+    )
+
+    return {
+        "disposition": disposition,
+        "recommended_pick": recommended_pick,
+        "alternate": alternate,
+        "ddi_ici_differentiator_leader": ddi_leader,
+        "gate1_4comp_and_invivo_rescue_leader": g1_4c_leader,
+        "sensitivity_band_5comp_points": SENSITIVITY_BAND_5COMP_POINTS,
+        "recommendation_rationale": rationale,
+    }
+
+
 def build_peripheral_comparison(
     ranking_doc: dict[str, Any],
-    cellular_verdicts: list[dict[str, Any]],
+    bio_doc: dict[str, Any],
     named_decisions: list[dict[str, Any]],
 ) -> dict[str, Any]:
     by_proj = {r["gdc_project"]: r for r in ranking_doc["rankings"]}
     brca = by_proj["TCGA-BRCA"]
     paad = by_proj["TCGA-PAAD"]
+    pathway_rows = bio_doc["preclinical_pathway_evidence"]
     advancing_named = [r for r in named_decisions if r["verdict"] == "advance"]
     adv_cb2 = [r for r in advancing_named if r["cb2_median_nm"] is not None and r["cb2_median_nm"] <= 1000.0]
     adv_gpr55 = [r for r in advancing_named if (r["pharmacodynamic_targets"].get("GPR55") or {}).get("median_nm", 1e9) <= 1000.0]
 
+    paad_pathway = summarize_cohort_pathway_evidence("TCGA-PAAD", pathway_rows)
+    brca_pathway = summarize_cohort_pathway_evidence("TCGA-BRCA", pathway_rows)
+
+    paad_metrics = {
+        "gate1_4comp_no_safety": paad["gate1_score_4comp_no_safety"],
+        "gate1_5comp_with_safety": paad["gate1_score_5comp_with_safety"],
+        "regimen_ddi_compatibility": paad["subscores"]["regimen_ddi_compatibility"],
+        "bulk_tcga_rna_subscore": paad["subscores"]["bulk_tcga_rna_expression"],
+        "tcga_cnr2_p90_rsem": paad["tcga_cnr2_p90_rsem"],
+        "tcga_gpr55_med_rsem": paad["tcga_gpr55_med_rsem"],
+        "tcga_trpv2_med_rsem": paad["tcga_trpv2_med_rsem"],
+        "tcga_pparg_med_rsem": paad["tcga_pparg_med_rsem"],
+        "gate2_advancing_cb2_ligands": len(adv_cb2),
+        "gate2_advancing_gpr55_ligands": len(adv_gpr55),
+        **paad_pathway,
+        "oncology_regimen_notes": (
+            "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset "
+            "(primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan."
+        ),
+    }
+    brca_metrics = {
+        "gate1_4comp_no_safety": brca["gate1_score_4comp_no_safety"],
+        "gate1_5comp_with_safety": brca["gate1_score_5comp_with_safety"],
+        "regimen_ddi_compatibility": brca["subscores"]["regimen_ddi_compatibility"],
+        "bulk_tcga_rna_subscore": brca["subscores"]["bulk_tcga_rna_expression"],
+        "tcga_cnr2_p90_rsem": brca["tcga_cnr2_p90_rsem"],
+        "tcga_gpr55_med_rsem": brca["tcga_gpr55_med_rsem"],
+        "tcga_trpv2_med_rsem": brca["tcga_trpv2_med_rsem"],
+        "tcga_pparg_med_rsem": brca["tcga_pparg_med_rsem"],
+        "gate2_advancing_cb2_ligands": len(adv_cb2),
+        "gate2_advancing_gpr55_ligands": len(adv_gpr55),
+        **brca_pathway,
+        "oncology_regimen_and_target_caveats": (
+            "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA "
+            "(contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). "
+            "Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
+        ),
+    }
+
+    derived = derive_peripheral_decision(paad_metrics, brca_metrics)
     return {
-        "disposition": "recommended_pending_maintainer_approval",
+        "disposition": derived["disposition"],
         "candidates": ["TCGA-BRCA", "TCGA-PAAD"],
-        "recommended_pick": "TCGA-PAAD",
-        "alternate": "TCGA-BRCA",
+        "recommended_pick": derived["recommended_pick"],
+        "alternate": derived["alternate"],
+        "ddi_ici_differentiator_leader": derived["ddi_ici_differentiator_leader"],
+        "gate1_4comp_and_invivo_rescue_leader": derived["gate1_4comp_and_invivo_rescue_leader"],
+        "sensitivity_band_5comp_points": derived["sensitivity_band_5comp_points"],
         "cns_locked_indication": "TCGA-GBM",
         "quantitative_comparison": {
-            "TCGA-PAAD": {
-                "gate1_4comp_no_safety": paad["gate1_score_4comp_no_safety"],
-                "gate1_5comp_with_safety": paad["gate1_score_5comp_with_safety"],
-                "regimen_ddi_compatibility": paad["subscores"]["regimen_ddi_compatibility"],
-                "bulk_tcga_rna_subscore": paad["subscores"]["bulk_tcga_rna_expression"],
-                "tcga_cnr2_p90_rsem": paad["tcga_cnr2_p90_rsem"],
-                "tcga_gpr55_med_rsem": paad["tcga_gpr55_med_rsem"],
-                "tcga_trpv2_med_rsem": paad["tcga_trpv2_med_rsem"],
-                "tcga_pparg_med_rsem": paad["tcga_pparg_med_rsem"],
-                "gate2_advancing_cb2_ligands": len(adv_cb2),
-                "gate2_advancing_gpr55_ligands": len(adv_gpr55),
-                "in_vivo_rescue_anchors": [
-                    "PMID:16818650 (Carracedo 2006: CB2 SR144528 & p8/ATF4/TRB3 siRNA rescue in MiaPaCa2/Panc1)",
-                    "PMID:30061636 (Ferro 2018: Gpr55 KO phenocopies CBD + gemcitabine survival tripling in KPC PDAC)",
-                    "PMID:36880938 (2024: SR144528 abolishes Panc-1 apoptosis)",
-                ],
-                "discarded_cellular_artifacts_count": sum(
-                    1 for c in cellular_verdicts if c["tumor_cohort"] == "TCGA-PAAD" and c["verdict"] == "reject"
-                ),
-                "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (lower 1L ICI blunting conflict than TNBC).",
-            },
-            "TCGA-BRCA": {
-                "gate1_4comp_no_safety": brca["gate1_score_4comp_no_safety"],
-                "gate1_5comp_with_safety": brca["gate1_score_5comp_with_safety"],
-                "regimen_ddi_compatibility": brca["subscores"]["regimen_ddi_compatibility"],
-                "bulk_tcga_rna_subscore": brca["subscores"]["bulk_tcga_rna_expression"],
-                "tcga_cnr2_p90_rsem": brca["tcga_cnr2_p90_rsem"],
-                "tcga_gpr55_med_rsem": brca["tcga_gpr55_med_rsem"],
-                "tcga_trpv2_med_rsem": brca["tcga_trpv2_med_rsem"],
-                "tcga_pparg_med_rsem": brca["tcga_pparg_med_rsem"],
-                "gate2_advancing_cb2_ligands": len(adv_cb2),
-                "gate2_advancing_gpr55_ligands": len(adv_gpr55),
-                "in_vivo_rescue_anchors": [
-                    "PMID:19887554 (Qamri 2009: JWH-133 MDA-MB-231/468/PyMT reversed by SR144528)",
-                ],
-                "discarded_cellular_artifacts_count": sum(
-                    1 for c in cellular_verdicts if c["tumor_cohort"] == "TCGA-BRCA" and c["verdict"] == "reject"
-                ),
-                "oncology_regimen_and_target_caveats": "PMID:25855725 reports HER2-CB2 heteromers promote pro-oncogenic signaling in HER2+ BRCA; higher 1L PD-L1+ TNBC pembrolizumab ICI blunting risk (PMID:35383142, PMID:30670598, PMID:32872248); paclitaxel/tamoxifen/everolimus CYP2C8/2D6/3A4/P-gp DDI.",
-            },
+            "TCGA-PAAD": paad_metrics,
+            "TCGA-BRCA": brca_metrics,
         },
-        "recommendation_rationale": (
-            "Recommend TCGA-PAAD (PDAC) over TCGA-BRCA as the hard peripheral indication pending maintainer approval: "
-            "PDAC leads Gate 1 5-component safety-adjusted score (65.0 vs 64.8), exhibits 3.01x higher 90th-percentile CNR2 (39.11 vs 12.97 RSEM), "
-            "1.67x higher GPR55 (13.58 vs 8.13), 2.46x higher TRPV2 (493.23 vs 200.18), and 5.11x higher PPARG (607.06 vs 118.76), "
-            "pairs dual Gate-2-verified rescue axes (CB2 + GPR55) with non-CYP gemcitabine synergy, and avoids both HER2-CB2 pro-oncogenic heteromer ambiguity (PMID:25855725) "
-            "and 1L PD-L1+ TNBC checkpoint-immunotherapy blunting conflict."
-        ),
+        "recommendation_rationale": derived["recommendation_rationale"],
     }
 
 
@@ -143,7 +256,6 @@ def main() -> int:
     admet_doc = json.loads((args.output_dir / "3c_admet_physchem.json").read_text(encoding="utf-8"))
     ranking_doc = json.loads((args.output_dir / "2e_gate1_ranking_table.json").read_text(encoding="utf-8"))
 
-    lib_by_id = {c["id"]: c for c in lib_doc["compounds"]}
     admet_by_id = {a["id"]: a for a in admet_doc["named_compounds_admet"]}
     summary_by_id = {s["compound_id"]: s for s in bio_doc["compound_target_summaries"]}
 
@@ -165,6 +277,7 @@ def main() -> int:
             passing_pd_compounds.setdefault(row["compound_id"], []).append(row)
 
     cellular_verdicts: list[dict[str, Any]] = []
+    passing_cellular_compounds: dict[str, list[dict[str, Any]]] = {}
     for row in bio_doc["cellular_oncology_measurements"]:
         pains = admet_by_id[row["compound_id"]]["pains_alerts"]
         verdict, reason = evaluate_gate2_row(
@@ -175,6 +288,8 @@ def main() -> int:
             pains_alerts=pains,
         )
         row_verdicts[row["record_id"]] = verdict
+        if verdict == "pass":
+            passing_cellular_compounds.setdefault(row["compound_id"], []).append(row)
         c_out = {
             "record_id": row["record_id"],
             "compound_id": row["compound_id"],
@@ -201,29 +316,37 @@ def main() -> int:
         best_target = summ["best_human_pd_target"]
         best_nm = summ["best_human_pd_nm"]
         pains = admet["pains_alerts"]
+        has_pd_pass = cid in passing_pd_compounds
+        has_cell_pass = cid in passing_cellular_compounds
 
         if pains > 0:
             verdict = "discard"
             rationale = f"PAINS structural alerts present ({pains})"
             track = "discarded"
-        elif best_target is not None and best_nm is not None and best_nm <= MAX_TARGET_BINDING_NM:
+        elif (has_pd_pass and best_target is not None and best_nm is not None and best_nm <= MAX_TARGET_BINDING_NM) or has_cell_pass:
             if cid in REFERENCE_PROBE_IDS:
                 verdict = "advance_reference_probe"
-                rationale = f"Reference antagonist/inverse agonist {best_target} potency {best_nm:.2f} nM <= 1000 nM, PAINS-clean"
+                rationale = f"Reference antagonist/inverse agonist {best_target} strict direct potency {best_nm:.2f} nM <= 1000 nM, PAINS-clean"
+            elif has_pd_pass:
+                verdict = "advance"
+                rationale = f"Human {best_target} strict direct potency median {best_nm:.2f} nM <= 1000 nM, PAINS-clean"
             else:
                 verdict = "advance"
-                rationale = f"Human {best_target} median potency {best_nm:.2f} nM <= 1000 nM, PAINS-clean"
-            if cid == "thca_a":
-                rationale += " (note: PPARG/TRPM8 pass; CB1/CB2 nM values excluded per PMID:28861508 decarboxylation caveat)"
+                rationale = "Cellular IC50 <= 5000 nM with antagonist/KO rescue and normal-cell SI > 3, PAINS-clean"
             track = classify_track(cid, best_target, summ["cb2_over_cb1_selectivity"], admet["cns_mpo"])
         else:
             verdict = "discard"
             non_panel = summ["pharmacodynamic_targets"]
-            if non_panel:
+            if cid == "thca_a":
+                rationale = (
+                    "No strict direct-affinity (Ki/Kd/EC50_receptor/IC50_enzyme) 17-panel target <= 1000 nM "
+                    "(functional IC50_receptor entries excluded from direct-target pass; CHEMBL4422692 CB1/CB2 flagged per PMID:28861508)"
+                )
+            elif non_panel:
                 first_k, first_v = next(iter(non_panel.items()))
-                rationale = f"No human 17-panel target <= 1000 nM (best non-panel: {first_k} {first_v['median_nm']:.1f} nM > 1000 nM)"
+                rationale = f"No human 17-panel strict direct target <= 1000 nM (best curated target: {first_k} {first_v['median_nm']:.1f} nM > 1000 nM)"
             else:
-                rationale = "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)"
+                rationale = "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)"
             track = "discarded"
 
         adme_flags = [
@@ -290,7 +413,7 @@ def main() -> int:
         stamp_row_provenance(s_row, f"{s['molecule_chembl_id']}|CNR2_KI", "in_vitro", None, LICENSE_LANE_PERMISSIVE)
         series_decisions.append(s_row)
 
-    peripheral_comparison = build_peripheral_comparison(ranking_doc, cellular_verdicts, named_decisions)
+    peripheral_comparison = build_peripheral_comparison(ranking_doc, bio_doc, named_decisions)
 
     adv_leads = [r for r in named_decisions if r["verdict"] == "advance"]
     adv_probes = [r for r in named_decisions if r["verdict"] == "advance_reference_probe"]
@@ -299,7 +422,7 @@ def main() -> int:
     disc_series = [r for r in series_decisions if r["verdict"] == "discard"]
 
     doc = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "generated_utc": now,
         "license_lane": LICENSE_LANE_PERMISSIVE,
         "thresholds": {
@@ -334,6 +457,11 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"STEP_3F_OK summary={doc['summary']}")
+    print(
+        f"PERIPHERAL_DERIVED disposition={peripheral_comparison['disposition']} "
+        f"recommended_pick={peripheral_comparison['recommended_pick']} "
+        f"ddi_leader={peripheral_comparison['ddi_ici_differentiator_leader']}"
+    )
     return 0
 
 

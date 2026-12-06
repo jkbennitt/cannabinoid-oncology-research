@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1",
-  "generated_utc": "2026-12-06T09:25:19Z",
+  "schema_version": "1.2",
+  "generated_utc": "2026-12-06T10:34:05Z",
   "license_lane": "permissive_core",
   "thresholds": {
     "max_target_binding_nm": 1000.0,
@@ -11,11 +11,11 @@
   },
   "summary": {
     "named_total": 31,
-    "named_advance_leads": 15,
+    "named_advance_leads": 14,
     "named_advance_reference_probes": 3,
-    "named_discard": 13,
-    "cellular_records_total": 9,
-    "cellular_records_pass": 3,
+    "named_discard": 14,
+    "cellular_records_total": 6,
+    "cellular_records_pass": 0,
     "cellular_records_reject": 6,
     "top50_cb2_series_advance": 48,
     "top50_cb2_series_discard_pains": 2,
@@ -24,13 +24,16 @@
     "congeneric_series_cb2_selective_scaffolds": 14
   },
   "peripheral_indication_comparison": {
-    "disposition": "recommended_pending_maintainer_approval",
+    "disposition": "within_band_pending_maintainer_approval",
     "candidates": [
       "TCGA-BRCA",
       "TCGA-PAAD"
     ],
-    "recommended_pick": "TCGA-PAAD",
-    "alternate": "TCGA-BRCA",
+    "recommended_pick": null,
+    "alternate": null,
+    "ddi_ici_differentiator_leader": "TCGA-PAAD",
+    "gate1_4comp_and_invivo_rescue_leader": "TCGA-BRCA",
+    "sensitivity_band_5comp_points": 2.0,
     "cns_locked_indication": "TCGA-GBM",
     "quantitative_comparison": {
       "TCGA-PAAD": {
@@ -42,15 +45,55 @@
         "tcga_gpr55_med_rsem": 13.5837,
         "tcga_trpv2_med_rsem": 493.228,
         "tcga_pparg_med_rsem": 607.055,
-        "gate2_advancing_cb2_ligands": 13,
+        "gate2_advancing_cb2_ligands": 14,
         "gate2_advancing_gpr55_ligands": 3,
-        "in_vivo_rescue_anchors": [
-          "PMID:16818650 (Carracedo 2006: CB2 SR144528 & p8/ATF4/TRB3 siRNA rescue in MiaPaCa2/Panc1)",
-          "PMID:30061636 (Ferro 2018: Gpr55 KO phenocopies CBD + gemcitabine survival tripling in KPC PDAC)",
-          "PMID:36880938 (2024: SR144528 abolishes Panc-1 apoptosis)"
+        "in_vivo_antagonist_rescue_library_count": 0,
+        "in_vivo_antagonist_rescue_library_refs": [],
+        "in_vivo_pathway_studies_count": 1,
+        "in_vitro_rescue_studies_count": 2,
+        "target_axes_evidenced": [
+          "CNR2",
+          "GPR55"
         ],
-        "discarded_cellular_artifacts_count": 1,
-        "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (lower 1L ICI blunting conflict than TNBC)."
+        "pathway_evidence_entries": [
+          {
+            "record_id": "paad_carracedo_2006_invitro_rescue",
+            "source_id": "PMID:16818650",
+            "year": 2006,
+            "target_axis": "CNR2",
+            "mechanism_direction": "receptor_agonist",
+            "evidence_tier": "in_vitro",
+            "library_compound_matched": true,
+            "in_vitro_rescue_verified": true,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 + ceramide/p8/ATF4/TRB3 siRNA rescue); two animal models without in vivo antagonist/KO rescue"
+          },
+          {
+            "record_id": "paad_ferro_2018_gpr55_lof",
+            "source_id": "PMID:30061636",
+            "year": 2018,
+            "target_axis": "GPR55",
+            "mechanism_direction": "loss_of_function_inhibition",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": true,
+            "in_vitro_rescue_verified": false,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine"
+          },
+          {
+            "record_id": "paad_karelia_2024_invitro_screen",
+            "source_id": "PMID:36880938",
+            "year": 2024,
+            "target_axis": "CNR2",
+            "mechanism_direction": "receptor_agonist",
+            "evidence_tier": "in_vitro",
+            "library_compound_matched": false,
+            "in_vitro_rescue_verified": true,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940"
+          }
+        ],
+        "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan."
       },
       "TCGA-BRCA": {
         "gate1_4comp_no_safety": 66.26970700739236,
@@ -61,16 +104,98 @@
         "tcga_gpr55_med_rsem": 8.1275,
         "tcga_trpv2_med_rsem": 200.1785,
         "tcga_pparg_med_rsem": 118.7645,
-        "gate2_advancing_cb2_ligands": 13,
+        "gate2_advancing_cb2_ligands": 14,
         "gate2_advancing_gpr55_ligands": 3,
-        "in_vivo_rescue_anchors": [
-          "PMID:19887554 (Qamri 2009: JWH-133 MDA-MB-231/468/PyMT reversed by SR144528)"
+        "in_vivo_antagonist_rescue_library_count": 1,
+        "in_vivo_antagonist_rescue_library_refs": [
+          "PMID:19887554"
         ],
-        "discarded_cellular_artifacts_count": 3,
-        "oncology_regimen_and_target_caveats": "PMID:25855725 reports HER2-CB2 heteromers promote pro-oncogenic signaling in HER2+ BRCA; higher 1L PD-L1+ TNBC pembrolizumab ICI blunting risk (PMID:35383142, PMID:30670598, PMID:32872248); paclitaxel/tamoxifen/everolimus CYP2C8/2D6/3A4/P-gp DDI."
+        "in_vivo_pathway_studies_count": 5,
+        "in_vitro_rescue_studies_count": 1,
+        "target_axes_evidenced": [
+          "CNR2",
+          "GPR55",
+          "GPR55+GPR18",
+          "TRPV2"
+        ],
+        "pathway_evidence_entries": [
+          {
+            "record_id": "brca_qamri_2009_invivo_cb2_rescue",
+            "source_id": "PMID:19887554",
+            "year": 2009,
+            "target_axis": "CNR2",
+            "mechanism_direction": "receptor_agonist",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": true,
+            "in_vitro_rescue_verified": true,
+            "in_vivo_rescue_verified": true,
+            "model_summary": "MDA-MB-231 / MDA-MB-468 xenografts & PyMT transgenic mice; JWH-133 40-50% tumor growth & 65-80% lung metastasis reduction reversed by SR144528"
+          },
+          {
+            "record_id": "brca_caffarel_2010_mmtv_neu",
+            "source_id": "PMID:20649976",
+            "year": 2010,
+            "target_axis": "CNR2",
+            "mechanism_direction": "receptor_agonist",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": true,
+            "in_vitro_rescue_verified": false,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition"
+          },
+          {
+            "record_id": "brca_perez_gomez_2015_her2_caveat",
+            "source_id": "PMID:25855725",
+            "year": 2015,
+            "target_axis": "CNR2",
+            "mechanism_direction": "receptor_crosstalk_caveat",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": false,
+            "in_vitro_rescue_verified": false,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "HER2+ breast cancer subtype only (MMTV-neu + human HER2+ tissue): endogenous CB2–HER2 crosstalk via c-SRC and physical heteromers"
+          },
+          {
+            "record_id": "brca_andradas_2016_gpr55_tnbc",
+            "source_id": "PMID:27340777",
+            "year": 2016,
+            "target_axis": "GPR55",
+            "mechanism_direction": "loss_of_function_inhibition",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": false,
+            "in_vitro_rescue_verified": false,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3"
+          },
+          {
+            "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
+            "source_id": "PMID:30323891",
+            "year": 2018,
+            "target_axis": "TRPV2",
+            "mechanism_direction": "ion_channel_sensitizer",
+            "evidence_tier": "in_vivo",
+            "library_compound_matched": true,
+            "in_vitro_rescue_verified": true,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo"
+          },
+          {
+            "record_id": "brca_tomko_2019_gpr55_gpr18",
+            "source_id": "PMID:31611800",
+            "year": 2019,
+            "target_axis": "GPR55+GPR18",
+            "mechanism_direction": "receptor_agonist",
+            "evidence_tier": "in_vitro",
+            "library_compound_matched": false,
+            "in_vitro_rescue_verified": true,
+            "in_vivo_rescue_verified": false,
+            "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD"
+          }
+        ],
+        "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
       }
     },
-    "recommendation_rationale": "Recommend TCGA-PAAD (PDAC) over TCGA-BRCA as the hard peripheral indication pending maintainer approval: PDAC leads Gate 1 5-component safety-adjusted score (65.0 vs 64.8), exhibits 3.01x higher 90th-percentile CNR2 (39.11 vs 12.97 RSEM), 1.67x higher GPR55 (13.58 vs 8.13), 2.46x higher TRPV2 (493.23 vs 200.18), and 5.11x higher PPARG (607.06 vs 118.76), pairs dual Gate-2-verified rescue axes (CB2 + GPR55) with non-CYP gemcitabine synergy, and avoids both HER2-CB2 pro-oncogenic heteromer ambiguity (PMID:25855725) and 1L PD-L1+ TNBC checkpoint-immunotherapy blunting conflict."
+    "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53), holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [CNR2, GPR55, GPR55+GPR18, TRPV2] axes (vs [CNR2, GPR55] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
   },
   "named_compound_decisions": [
     {
@@ -82,12 +207,12 @@
       "chembl_id": "CHEMBL465",
       "verdict": "advance",
       "track": "peripheral_or_tool_probe",
-      "rationale": "Human CNR2 median potency 36.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 36.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 36.0,
       "cb2_median_nm": 36.0,
-      "cb1_median_nm": 39.25,
-      "cb2_over_cb1_selectivity": 1.09,
+      "cb1_median_nm": 39.5,
+      "cb2_over_cb1_selectivity": 1.1,
       "cns_mpo": 3.31,
       "gbm_cns_mpo_pass": false,
       "clogp": 5.74,
@@ -101,13 +226,12 @@
       "adme_ddi_flags": [],
       "pharmacodynamic_targets": {
         "CNR1": {
-          "median_nm": 39.25,
-          "min_nm": 2.8,
+          "median_nm": 39.5,
+          "min_nm": 2.9,
           "max_nm": 269.0,
-          "n_exact": 28,
+          "n_exact": 27,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -122,10 +246,9 @@
           "median_nm": 36.0,
           "min_nm": 1.42,
           "max_nm": 327.0,
-          "n_exact": 32,
+          "n_exact": 31,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -167,26 +290,12 @@
           "median_nm": 14200.0,
           "min_nm": 14200.0,
           "max_nm": 14200.0,
-          "n_exact": 2,
-          "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL465|CHEMBL1075322|CHEMBL2384924|ACT:13321987",
-            "CHEMBL465|CHEMBL1075322|CHEMBL3217528|ACT:14532543"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 160.0,
-          "min_nm": 160.0,
-          "max_nm": 160.0,
           "n_exact": 1,
           "assay_types": [
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL465|CHEMBL1075319|CHEMBL5252528|ACT:25073082"
+            "CHEMBL465|CHEMBL1075322|CHEMBL3217528|ACT:14532543"
           ]
         }
       },
@@ -194,7 +303,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "f4c8510d44770f0f06b1e0126984a6b203c5a0f6637858b740af0172738b1fc4"
+      "provenance_sha256": "34c9657a7072986b0498aaa23a4985e93d213eb92cd3c10d796f1be597671e1d"
     },
     {
       "compound_id": "d8_thc",
@@ -205,7 +314,7 @@
       "chembl_id": "CHEMBL267227",
       "verdict": "advance",
       "track": "peripheral_or_tool_probe",
-      "rationale": "Human CNR2 median potency 25.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 25.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 25.0,
       "cb2_median_nm": 25.0,
@@ -260,7 +369,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "6112e4deb040735f189827a0532fed1dbf9a316cbdf41d78a4ee864a24b5a29b"
+      "provenance_sha256": "d4a5f18d29fb6fac0017c84e93660e78eacf2297990aa7f4d591d690c2073d86"
     },
     {
       "compound_id": "cbd",
@@ -270,13 +379,13 @@
       "pubchem_cid": 644019,
       "chembl_id": "CHEMBL190461",
       "verdict": "advance",
-      "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human TRPM8 median potency 60.00 nM <= 1000 nM, PAINS-clean",
-      "best_human_pd_target": "TRPM8",
-      "best_human_pd_nm": 60.0,
+      "track": "peripheral_or_tool_probe",
+      "rationale": "Human CNR2 strict direct potency median 372.00 nM <= 1000 nM, PAINS-clean",
+      "best_human_pd_target": "CNR2",
+      "best_human_pd_nm": 372.0,
       "cb2_median_nm": 372.0,
-      "cb1_median_nm": 2400.0,
-      "cb2_over_cb1_selectivity": 6.45,
+      "cb1_median_nm": 1934.5,
+      "cb2_over_cb1_selectivity": 5.2,
       "cns_mpo": 3.5,
       "gbm_cns_mpo_pass": false,
       "clogp": 5.85,
@@ -294,13 +403,12 @@
       ],
       "pharmacodynamic_targets": {
         "CNR1": {
-          "median_nm": 2400.0,
+          "median_nm": 1934.5,
           "min_nm": 151.0,
           "max_nm": 4350.0,
-          "n_exact": 7,
+          "n_exact": 6,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -332,44 +440,29 @@
           "median_nm": 445.0,
           "min_nm": 445.0,
           "max_nm": 445.0,
-          "n_exact": 2,
-          "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL190461|CHEMBL1075322|CHEMBL1155461|ACT:3302212",
-            "CHEMBL190461|CHEMBL1075322|CHEMBL6078669|ACT:29084134"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 60.0,
-          "min_nm": 60.0,
-          "max_nm": 60.0,
           "n_exact": 1,
           "assay_types": [
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL190461|CHEMBL1075319|CHEMBL5252528|ACT:25073079"
+            "CHEMBL190461|CHEMBL1075322|CHEMBL1155461|ACT:3302212"
           ]
         },
         "TRPV1": {
-          "median_nm": 3900.0,
+          "median_nm": 4100.0,
           "min_nm": 1000.0,
           "max_nm": 110400.0,
-          "n_exact": 6,
+          "n_exact": 5,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Kd"
           ],
           "sources": [
-            "CHEMBL190461|CHEMBL4794|CHEMBL4673241|ACT:22429324",
             "CHEMBL190461|CHEMBL4794|CHEMBL4673241|ACT:22429326",
             "CHEMBL190461|CHEMBL4794|CHEMBL5325459|ACT:25482056",
             "CHEMBL190461|CHEMBL4794|CHEMBL5325459|ACT:25482059",
-            "CHEMBL190461|CHEMBL4794|CHEMBL6078669|ACT:29084088"
+            "CHEMBL190461|CHEMBL4794|CHEMBL6078669|ACT:29084088",
+            "CHEMBL190461|CHEMBL4794|CHEMBL6078669|ACT:29084133"
           ]
         }
       },
@@ -377,7 +470,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "94726cc128f66ce6aded8267f7d462eeb0afd4592edce79c15d1a355b1e36acd"
+      "provenance_sha256": "5b7e868fb7cbd4b06a6003d4a5cf076222b4c09f6de05560213af80e626bc60a"
     },
     {
       "compound_id": "cbg",
@@ -388,12 +481,12 @@
       "chembl_id": "CHEMBL497318",
       "verdict": "advance",
       "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human TRPM8 median potency 160.00 nM <= 1000 nM, PAINS-clean",
-      "best_human_pd_target": "TRPM8",
-      "best_human_pd_nm": 160.0,
-      "cb2_median_nm": 1050.0,
-      "cb1_median_nm": 897.0,
-      "cb2_over_cb1_selectivity": 0.85,
+      "rationale": "Human TRPA1 strict direct potency median 700.00 nM <= 1000 nM, PAINS-clean",
+      "best_human_pd_target": "TRPA1",
+      "best_human_pd_nm": 700.0,
+      "cb2_median_nm": 880.0,
+      "cb1_median_nm": 828.5,
+      "cb2_over_cb1_selectivity": 0.94,
       "cns_mpo": 3.5,
       "gbm_cns_mpo_pass": false,
       "clogp": 6.07,
@@ -407,16 +500,14 @@
       "adme_ddi_flags": [],
       "pharmacodynamic_targets": {
         "CNR1": {
-          "median_nm": 897.0,
+          "median_nm": 828.5,
           "min_nm": 400.0,
-          "max_nm": 3310.0,
-          "n_exact": 5,
+          "max_nm": 2600.0,
+          "n_exact": 4,
           "assay_types": [
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
-            "CHEMBL497318|CHEMBL218|CHEMBL1821606|ACT:6351807",
             "CHEMBL497318|CHEMBL218|CHEMBL1821606|ACT:6351833",
             "CHEMBL497318|CHEMBL218|CHEMBL4422692|ACT:19371456",
             "CHEMBL497318|CHEMBL218|CHEMBL5096151|ACT:24661771",
@@ -424,20 +515,19 @@
           ]
         },
         "CNR2": {
-          "median_nm": 1050.0,
+          "median_nm": 880.0,
           "min_nm": 100.0,
-          "max_nm": 3460.0,
-          "n_exact": 6,
+          "max_nm": 2700.0,
+          "n_exact": 5,
           "assay_types": [
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
-            "CHEMBL497318|CHEMBL253|CHEMBL1821606|ACT:6351810",
             "CHEMBL497318|CHEMBL253|CHEMBL1821606|ACT:6351835",
             "CHEMBL497318|CHEMBL253|CHEMBL4422692|ACT:19371450",
             "CHEMBL497318|CHEMBL253|CHEMBL5096151|ACT:24661768",
-            "CHEMBL497318|CHEMBL253|CHEMBL5096151|ACT:24661769"
+            "CHEMBL497318|CHEMBL253|CHEMBL5096151|ACT:24661769",
+            "CHEMBL497318|CHEMBL253|CHEMBL6083178|ACT:29092157"
           ]
         },
         "PPARG": {
@@ -453,60 +543,40 @@
           ]
         },
         "TRPA1": {
-          "median_nm": 6850.0,
+          "median_nm": 700.0,
           "min_nm": 700.0,
-          "max_nm": 13000.0,
-          "n_exact": 2,
+          "max_nm": 700.0,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL497318|CHEMBL6007|CHEMBL5096151|ACT:24661714",
-            "CHEMBL497318|CHEMBL6007|CHEMBL5096151|ACT:24661726"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 160.0,
-          "min_nm": 160.0,
-          "max_nm": 160.0,
-          "n_exact": 2,
-          "assay_types": [
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL497318|CHEMBL1075319|CHEMBL5096151|ACT:24661736",
-            "CHEMBL497318|CHEMBL1075319|CHEMBL5252528|ACT:25073080"
+            "CHEMBL497318|CHEMBL6007|CHEMBL5096151|ACT:24661714"
           ]
         },
         "TRPV1": {
-          "median_nm": 1950.0,
+          "median_nm": 1300.0,
           "min_nm": 1300.0,
-          "max_nm": 2600.0,
-          "n_exact": 4,
+          "max_nm": 1300.0,
+          "n_exact": 2,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
             "CHEMBL497318|CHEMBL4794|CHEMBL1821606|ACT:6351815",
-            "CHEMBL497318|CHEMBL4794|CHEMBL1821606|ACT:6351817",
-            "CHEMBL497318|CHEMBL4794|CHEMBL5096151|ACT:24661642",
-            "CHEMBL497318|CHEMBL4794|CHEMBL5096151|ACT:24661654"
+            "CHEMBL497318|CHEMBL4794|CHEMBL5096151|ACT:24661642"
           ]
         },
         "TRPV2": {
-          "median_nm": 1600.0,
-          "min_nm": 1500.0,
+          "median_nm": 1700.0,
+          "min_nm": 1700.0,
           "max_nm": 1700.0,
-          "n_exact": 2,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL497318|CHEMBL5051|CHEMBL5096151|ACT:24661660",
-            "CHEMBL497318|CHEMBL5051|CHEMBL5096151|ACT:24661671"
+            "CHEMBL497318|CHEMBL5051|CHEMBL5096151|ACT:24661660"
           ]
         }
       },
@@ -514,7 +584,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "421c8591243ef97b6d0073cbb5bc79bfda0caa9e1944b5b0e45faf342eea3aa0"
+      "provenance_sha256": "2662ea23a3e1dad5c661ee4e5eea3828105871654ab49761bdc5ec1b40f5d57e"
     },
     {
       "compound_id": "cbc",
@@ -525,9 +595,9 @@
       "chembl_id": "CHEMBL422704",
       "verdict": "advance",
       "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human TRPA1 median potency 230.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human TRPA1 strict direct potency median 90.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "TRPA1",
-      "best_human_pd_nm": 230.0,
+      "best_human_pd_nm": 90.0,
       "cb2_median_nm": 257.0,
       "cb1_median_nm": 710.0,
       "cb2_over_cb1_selectivity": 2.76,
@@ -572,29 +642,15 @@
           ]
         },
         "TRPA1": {
-          "median_nm": 230.0,
+          "median_nm": 90.0,
           "min_nm": 90.0,
-          "max_nm": 370.0,
-          "n_exact": 2,
-          "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL422704|CHEMBL6007|CHEMBL5096151|ACT:24661717",
-            "CHEMBL422704|CHEMBL6007|CHEMBL5096151|ACT:24661729"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 40700.0,
-          "min_nm": 40700.0,
-          "max_nm": 40700.0,
+          "max_nm": 90.0,
           "n_exact": 1,
           "assay_types": [
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL422704|CHEMBL1075319|CHEMBL5096151|ACT:24661737"
+            "CHEMBL422704|CHEMBL6007|CHEMBL5096151|ACT:24661717"
           ]
         },
         "TRPV1": {
@@ -608,25 +664,13 @@
           "sources": [
             "CHEMBL422704|CHEMBL4794|CHEMBL5096151|ACT:24661645"
           ]
-        },
-        "TRPV2": {
-          "median_nm": 6500.0,
-          "min_nm": 6500.0,
-          "max_nm": 6500.0,
-          "n_exact": 1,
-          "assay_types": [
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL422704|CHEMBL5051|CHEMBL5096151|ACT:24661674"
-          ]
         }
       },
       "source_id": "CID:30219|CHEMBL422704",
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "4cedf3a076d4cb5262c2ea89c3fe343e7f2ee6113a5c44ad6a5431e34da1d8fb"
+      "provenance_sha256": "a23b9bf04ab97716bba3c98840287152e24c92e72d3f3f20f9206a74a71fb0b6"
     },
     {
       "compound_id": "cbn",
@@ -637,7 +681,7 @@
       "chembl_id": "CHEMBL74415",
       "verdict": "advance",
       "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human CNR1 median potency 87.50 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR1 strict direct potency median 87.50 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR1",
       "best_human_pd_nm": 87.5,
       "cb2_median_nm": 96.0,
@@ -690,47 +734,40 @@
           ]
         },
         "TRPA1": {
-          "median_nm": 210.0,
+          "median_nm": 180.0,
           "min_nm": 180.0,
-          "max_nm": 400.0,
-          "n_exact": 3,
+          "max_nm": 180.0,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL74415|CHEMBL6007|CHEMBL5096151|ACT:24661715",
-            "CHEMBL74415|CHEMBL6007|CHEMBL5096151|ACT:24661727",
-            "CHEMBL74415|CHEMBL6007|CHEMBL5096151|ACT:24661731"
+            "CHEMBL74415|CHEMBL6007|CHEMBL5096151|ACT:24661715"
           ]
         },
         "TRPV1": {
           "median_nm": 6200.0,
           "min_nm": 6200.0,
-          "max_nm": 82000.0,
-          "n_exact": 3,
+          "max_nm": 6200.0,
+          "n_exact": 2,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
             "CHEMBL74415|CHEMBL4794|CHEMBL4138251|ACT:18373351",
-            "CHEMBL74415|CHEMBL4794|CHEMBL5096151|ACT:24661643",
-            "CHEMBL74415|CHEMBL4794|CHEMBL5096151|ACT:24661655"
+            "CHEMBL74415|CHEMBL4794|CHEMBL5096151|ACT:24661643"
           ]
         },
         "TRPV2": {
-          "median_nm": 17350.0,
-          "min_nm": 15700.0,
+          "median_nm": 19000.0,
+          "min_nm": 19000.0,
           "max_nm": 19000.0,
-          "n_exact": 2,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL74415|CHEMBL5051|CHEMBL5096151|ACT:24661661",
-            "CHEMBL74415|CHEMBL5051|CHEMBL5096151|ACT:24661672"
+            "CHEMBL74415|CHEMBL5051|CHEMBL5096151|ACT:24661661"
           ]
         }
       },
@@ -738,7 +775,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "022cdf1dd4f824ffa4496bd6769aca8cad1bdf46957d583b4c708bae2fd5b095"
+      "provenance_sha256": "04c0ea447626eecaccc5588973a412e14a641f1570dabfcc51d070d3cb183501"
     },
     {
       "compound_id": "d9_thcv",
@@ -748,11 +785,11 @@
       "pubchem_cid": 93147,
       "chembl_id": "CHEMBL2387541",
       "verdict": "advance",
-      "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human TRPM8 median potency 20.00 nM <= 1000 nM, PAINS-clean",
-      "best_human_pd_target": "TRPM8",
-      "best_human_pd_nm": 20.0,
-      "cb2_median_nm": 62.8,
+      "track": "peripheral_or_tool_probe",
+      "rationale": "Human CNR2 strict direct potency median 62.90 nM <= 1000 nM, PAINS-clean",
+      "best_human_pd_target": "CNR2",
+      "best_human_pd_nm": 62.9,
+      "cb2_median_nm": 62.9,
       "cb1_median_nm": 75.4,
       "cb2_over_cb1_selectivity": 1.2,
       "cns_mpo": 3.33,
@@ -771,35 +808,33 @@
           "median_nm": 75.4,
           "min_nm": 1.5,
           "max_nm": 1000.0,
-          "n_exact": 6,
+          "n_exact": 5,
           "assay_types": [
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL2387541|CHEMBL218|CHEMBL4342449|ACT:19004781",
-            "CHEMBL2387541|CHEMBL218|CHEMBL4665697|ACT:22397330",
             "CHEMBL2387541|CHEMBL218|CHEMBL4665697|ACT:22397335",
             "CHEMBL2387541|CHEMBL218|CHEMBL5096151|ACT:24661742",
-            "CHEMBL2387541|CHEMBL218|CHEMBL5357085|ACT:25610598"
+            "CHEMBL2387541|CHEMBL218|CHEMBL5357085|ACT:25610598",
+            "CHEMBL2387541|CHEMBL218|CHEMBL6083178|ACT:29092152"
           ]
         },
         "CNR2": {
-          "median_nm": 62.8,
+          "median_nm": 62.9,
           "min_nm": 2.8,
           "max_nm": 98.0,
-          "n_exact": 7,
+          "n_exact": 6,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL2387541|CHEMBL253|CHEMBL4422692|ACT:19371447",
-            "CHEMBL2387541|CHEMBL253|CHEMBL4665697|ACT:22397340",
             "CHEMBL2387541|CHEMBL253|CHEMBL4665697|ACT:22397345",
             "CHEMBL2387541|CHEMBL253|CHEMBL5096151|ACT:24661626",
-            "CHEMBL2387541|CHEMBL253|CHEMBL5096151|ACT:24661628"
+            "CHEMBL2387541|CHEMBL253|CHEMBL5096151|ACT:24661628",
+            "CHEMBL2387541|CHEMBL253|CHEMBL5096151|ACT:24661637"
           ]
         },
         "GPR55": {
@@ -815,60 +850,41 @@
           ]
         },
         "TRPA1": {
-          "median_nm": 1185.0,
+          "median_nm": 785.0,
           "min_nm": 70.0,
-          "max_nm": 3070.0,
-          "n_exact": 4,
+          "max_nm": 1500.0,
+          "n_exact": 2,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
             "CHEMBL2387541|CHEMBL6007|CHEMBL5096151|ACT:24661712",
-            "CHEMBL2387541|CHEMBL6007|CHEMBL5096151|ACT:24661724",
-            "CHEMBL2387541|CHEMBL6007|CHEMBL5096151|ACT:24661730",
             "CHEMBL2387541|CHEMBL6007|CHEMBL5096151|ACT:24661734"
           ]
         },
-        "TRPM8": {
-          "median_nm": 20.0,
-          "min_nm": 20.0,
-          "max_nm": 20.0,
-          "n_exact": 1,
-          "assay_types": [
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL2387541|CHEMBL1075319|CHEMBL5096151|ACT:24661735"
-          ]
-        },
         "TRPV1": {
-          "median_nm": 1300.0,
+          "median_nm": 850.0,
           "min_nm": 200.0,
           "max_nm": 1500.0,
-          "n_exact": 3,
+          "n_exact": 2,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
             "CHEMBL2387541|CHEMBL4794|CHEMBL5096151|ACT:24661640",
-            "CHEMBL2387541|CHEMBL4794|CHEMBL5096151|ACT:24661652",
             "CHEMBL2387541|CHEMBL4794|CHEMBL5096151|ACT:24661733"
           ]
         },
         "TRPV2": {
-          "median_nm": 2450.0,
-          "min_nm": 800.0,
+          "median_nm": 4100.0,
+          "min_nm": 4100.0,
           "max_nm": 4100.0,
-          "n_exact": 2,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL2387541|CHEMBL5051|CHEMBL5096151|ACT:24661658",
-            "CHEMBL2387541|CHEMBL5051|CHEMBL5096151|ACT:24661669"
+            "CHEMBL2387541|CHEMBL5051|CHEMBL5096151|ACT:24661658"
           ]
         }
       },
@@ -876,7 +892,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "2c2f4e30019b8c613f0f39bc3fa547a6c0236b9c56eaa80520b61d0f82ddbbd1"
+      "provenance_sha256": "140138c30b2254081dfaa98fe2c4b4484a983834001ce67e7f6104d7ae174619"
     },
     {
       "compound_id": "cbdv",
@@ -887,12 +903,12 @@
       "chembl_id": "CHEMBL2387742",
       "verdict": "advance",
       "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human GPR55 median potency 400.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human GPR55 strict direct potency median 400.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "GPR55",
       "best_human_pd_nm": 400.0,
       "cb2_median_nm": 574.0,
-      "cb1_median_nm": 10155.0,
-      "cb2_over_cb1_selectivity": 17.69,
+      "cb1_median_nm": 14710.0,
+      "cb2_over_cb1_selectivity": 25.63,
       "cns_mpo": 3.5,
       "gbm_cns_mpo_pass": false,
       "clogp": 5.07,
@@ -908,17 +924,15 @@
       ],
       "pharmacodynamic_targets": {
         "CNR1": {
-          "median_nm": 10155.0,
-          "min_nm": 5600.0,
+          "median_nm": 14710.0,
+          "min_nm": 14710.0,
           "max_nm": 14710.0,
-          "n_exact": 2,
+          "n_exact": 1,
           "assay_types": [
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
-            "CHEMBL2387742|CHEMBL218|CHEMBL4422692|ACT:19371458",
-            "CHEMBL2387742|CHEMBL218|CHEMBL5528023|ACT:25922935"
+            "CHEMBL2387742|CHEMBL218|CHEMBL4422692|ACT:19371458"
           ]
         },
         "CNR2": {
@@ -949,57 +963,39 @@
           ]
         },
         "TRPA1": {
-          "median_nm": 860.0,
+          "median_nm": 420.0,
           "min_nm": 420.0,
-          "max_nm": 1300.0,
-          "n_exact": 2,
-          "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL2387742|CHEMBL6007|CHEMBL5096151|ACT:24661713",
-            "CHEMBL2387742|CHEMBL6007|CHEMBL5096151|ACT:24661725"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 900.0,
-          "min_nm": 900.0,
-          "max_nm": 900.0,
+          "max_nm": 420.0,
           "n_exact": 1,
           "assay_types": [
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL2387742|CHEMBL1075319|CHEMBL5096151|ACT:24661746"
+            "CHEMBL2387742|CHEMBL6007|CHEMBL5096151|ACT:24661713"
           ]
         },
         "TRPV1": {
-          "median_nm": 6800.0,
+          "median_nm": 3600.0,
           "min_nm": 3600.0,
-          "max_nm": 10000.0,
-          "n_exact": 2,
+          "max_nm": 3600.0,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL2387742|CHEMBL4794|CHEMBL5096151|ACT:24661641",
-            "CHEMBL2387742|CHEMBL4794|CHEMBL5096151|ACT:24661653"
+            "CHEMBL2387742|CHEMBL4794|CHEMBL5096151|ACT:24661641"
           ]
         },
         "TRPV2": {
-          "median_nm": 19150.0,
+          "median_nm": 7300.0,
           "min_nm": 7300.0,
-          "max_nm": 31000.0,
-          "n_exact": 2,
+          "max_nm": 7300.0,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL2387742|CHEMBL5051|CHEMBL5096151|ACT:24661659",
-            "CHEMBL2387742|CHEMBL5051|CHEMBL5096151|ACT:24661670"
+            "CHEMBL2387742|CHEMBL5051|CHEMBL5096151|ACT:24661659"
           ]
         }
       },
@@ -1007,7 +1003,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "79752d7e42c7c36b8381d5814c608f1fe4688b7ad34420039bdedb98d015db48"
+      "provenance_sha256": "397bcf18e6cd458df11ae1d06d62cfdc24e395c6f55ae4d871e00e2e675a8177"
     },
     {
       "compound_id": "thca_a",
@@ -1016,11 +1012,11 @@
       "inchikey": "UCONUSSAWGCZMV-HZPDHXFCSA-N",
       "pubchem_cid": 98523,
       "chembl_id": "CHEMBL465718",
-      "verdict": "advance",
-      "track": "dual_cns_and_peripheral_target",
-      "rationale": "Human TRPM8 median potency 150.00 nM <= 1000 nM, PAINS-clean (note: PPARG/TRPM8 pass; CB1/CB2 nM values excluded per PMID:28861508 decarboxylation caveat)",
-      "best_human_pd_target": "TRPM8",
-      "best_human_pd_nm": 150.0,
+      "verdict": "discard",
+      "track": "discarded",
+      "rationale": "No strict direct-affinity (Ki/Kd/EC50_receptor/IC50_enzyme) 17-panel target <= 1000 nM (functional IC50_receptor entries excluded from direct-target pass; CHEMBL4422692 CB1/CB2 flagged per PMID:28861508)",
+      "best_human_pd_target": "CNR1",
+      "best_human_pd_nm": 3100.0,
       "cb2_median_nm": 12500.0,
       "cb1_median_nm": 3100.0,
       "cb2_over_cb1_selectivity": 0.25,
@@ -1059,37 +1055,13 @@
           "sources": [
             "PMID:28861508"
           ]
-        },
-        "PPARG": {
-          "median_nm": 470.0,
-          "min_nm": 470.0,
-          "max_nm": 470.0,
-          "n_exact": 1,
-          "assay_types": [
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL465718|CHEMBL235|CHEMBL5241076|ACT:25031277"
-          ]
-        },
-        "TRPM8": {
-          "median_nm": 150.0,
-          "min_nm": 150.0,
-          "max_nm": 150.0,
-          "n_exact": 1,
-          "assay_types": [
-            "IC50_receptor"
-          ],
-          "sources": [
-            "CHEMBL465718|CHEMBL1075319|CHEMBL5252528|ACT:25073081"
-          ]
         }
       },
       "source_id": "CID:98523|CHEMBL465718",
       "evidence_tier": "in_vitro",
-      "endpoint_class": "antitumor",
+      "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4734d251aa844742472ad96bd582953196d924ec7776848256366b395684b5c1"
+      "provenance_sha256": "c967bd1e132418634fbee137c815684f4af7b020d7df111b8201063d3b117ffc"
     },
     {
       "compound_id": "cbda",
@@ -1100,7 +1072,7 @@
       "chembl_id": "CHEMBL498672",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1122,7 +1094,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "cfbe05cb4d6bd3094eb99d8d37fde7161e66ff786c7a7702f300793141d0d67c"
+      "provenance_sha256": "90780aa52d0be7761bb3eac599ac820b144bb80dfdfecdb7169277e0f4502ad3"
     },
     {
       "compound_id": "cbga",
@@ -1133,7 +1105,7 @@
       "chembl_id": "CHEMBL463843",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1155,7 +1127,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "70e75fe0b9b87798b81294c38b61710ffa4c82010f02474d25f1684cdbb7d63a"
+      "provenance_sha256": "2bdbed5de0478481f45ed9ca660b59c17ce984e75cfa9800d88c79141d7b2bb0"
     },
     {
       "compound_id": "11_oh_d9_thc",
@@ -1166,7 +1138,7 @@
       "chembl_id": "CHEMBL3229459",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No human 17-panel target <= 1000 nM (best non-panel: UGT2B7_NON_PANEL 820.0 nM > 1000 nM)",
+      "rationale": "No human 17-panel strict direct target <= 1000 nM (best curated target: UGT2B7_NON_PANEL 820.0 nM > 1000 nM)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1201,7 +1173,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c7249a34fd1023c879f9c8cfc32e2833b59459a96291b4b32fe73a9da0c72ad1"
+      "provenance_sha256": "63812ded00e9b0e108f4674286b04a5ec61c87a82e547b18343b850de886cc78"
     },
     {
       "compound_id": "11_cooh_d9_thc",
@@ -1212,7 +1184,7 @@
       "chembl_id": "CHEMBL3263381",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1234,7 +1206,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a7e0f754bcebbb169cacf9492279e962cd8a7cbfb23e47e384cdfe7f0d9b27f7"
+      "provenance_sha256": "48d3a4405d7c560f10e34934c0a58761c3dcdd84d15f0213891f049b147bf349"
     },
     {
       "compound_id": "7_oh_cbd",
@@ -1245,7 +1217,7 @@
       "chembl_id": "CHEMBL5275502",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1267,7 +1239,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "db0eaa414ee432701533e70eb9be23e1d463d920e3f5748cb3e0572894e899ee"
+      "provenance_sha256": "d7f7dea505257c2ef6c2e03d5e9364bde14a908d1875fbc72035c1f32a9a3185"
     },
     {
       "compound_id": "7_cooh_cbd",
@@ -1278,7 +1250,7 @@
       "chembl_id": "CHEMBL6144591",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1300,7 +1272,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "44599bd604d28ff335e45910682fe172652e2aa49d0abc9c04881d1c59d7b4d9"
+      "provenance_sha256": "8104f6e3d69831f667f0de1b6961de137bae99c71c5377e9927ac7fe781ab46a"
     },
     {
       "compound_id": "b_caryophyllene",
@@ -1311,7 +1283,7 @@
       "chembl_id": "CHEMBL445740",
       "verdict": "advance",
       "track": "peripheral_cb2_selective",
-      "rationale": "Human CNR2 median potency 155.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 155.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 155.0,
       "cb2_median_nm": 155.0,
@@ -1349,7 +1321,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "8f4867f0b78325c0103c440426eac1b5d4c079a78c26edcb5f5f023a2ad776e6"
+      "provenance_sha256": "e316795f2b678a41577a52d5453a0a88e26de8698c2a74cd3ee0079c1a1ff3c3"
     },
     {
       "compound_id": "a_humulene",
@@ -1360,7 +1332,7 @@
       "chembl_id": "CHEMBL251280",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1382,7 +1354,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2670c97daa27a0b9c884a39820b26594a66d484dcc4acebebff1cc1a54d2d7be"
+      "provenance_sha256": "63259cb91f31f92fafe90c0d4867fd3ff6fdbd094300a0b78eebc65a67dbff92"
     },
     {
       "compound_id": "d_limonene",
@@ -1393,7 +1365,7 @@
       "chembl_id": "CHEMBL449062",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1415,7 +1387,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a653fe7ee14314e2af4bad3d00f209178e6caa43d8920afe0c6c987d9e740ba4"
+      "provenance_sha256": "a798f7745b8a408fe52d516f6b0ed7c8b6a23550d787a63c93847ace988c87c9"
     },
     {
       "compound_id": "linalool",
@@ -1426,7 +1398,7 @@
       "chembl_id": "CHEMBL235672",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1448,7 +1420,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f76cf638f941152cf651ee2020e82f2c3318ed466b2d71f52943491aca4bb03e"
+      "provenance_sha256": "59f1a5db2c5fd397a4aeb9c703a23bf4b662e336d376d40c1edc9f4d4df9eb6d"
     },
     {
       "compound_id": "a_pinene",
@@ -1459,7 +1431,7 @@
       "chembl_id": "CHEMBL1236329",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1481,7 +1453,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "63aea2981f57240644a61b00b2ecfa3d2b412f328f40daa496d3d46f1e443384"
+      "provenance_sha256": "fc22c479a9a945bea65c7d10ba0f03e040c1e947c859dfb9508f05c003929022"
     },
     {
       "compound_id": "cannflavin_a",
@@ -1492,7 +1464,7 @@
       "chembl_id": "CHEMBL4098732",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No human 17-panel target <= 1000 nM (best non-panel: KMO_NON_PANEL 29400.0 nM > 1000 nM)",
+      "rationale": "No human 17-panel strict direct target <= 1000 nM (best curated target: KMO_NON_PANEL 29400.0 nM > 1000 nM)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1539,7 +1511,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6e03fb7292557c478ece2b8bcbe00fde65ee234c8d26b330bc0e12a23cf0b408"
+      "provenance_sha256": "8f8ccf1f12da3cea5a4bd2a344d6f20749753500e211042af381b033864661d2"
     },
     {
       "compound_id": "cannflavin_b",
@@ -1550,7 +1522,7 @@
       "chembl_id": "CHEMBL1985794",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No human 17-panel target <= 1000 nM (best non-panel: MPGES1_NON_PANEL 3700.0 nM > 1000 nM)",
+      "rationale": "No human 17-panel strict direct target <= 1000 nM (best curated target: MPGES1_NON_PANEL 3700.0 nM > 1000 nM)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1585,7 +1557,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "4b48389b382ba53976621b85876da689e81d59a97ed8da149a69d0d98a751c20"
+      "provenance_sha256": "0e108e9d76c6d1970c68e59886360dd503ace093ddcfacaf49c83d90d0ab9b37"
     },
     {
       "compound_id": "cannflavin_c",
@@ -1596,7 +1568,7 @@
       "chembl_id": "CHEMBL4293650",
       "verdict": "discard",
       "track": "discarded",
-      "rationale": "No curated human 17-panel target binding/potency <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
+      "rationale": "No curated human 17-panel strict direct target <= 1000 nM and no rescued cellular IC50 <= 5000 nM (SI > 3)",
       "best_human_pd_target": null,
       "best_human_pd_nm": null,
       "cb2_median_nm": null,
@@ -1618,7 +1590,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "341f66655fff164e231da76c560b0a7ee096ffb5bd584f97e2b4dae6bca67db9"
+      "provenance_sha256": "e47101373a0281a8d12a66ab2c26666401d0574beec0f5543038523d3cfd8c59"
     },
     {
       "compound_id": "jwh_133",
@@ -1629,7 +1601,7 @@
       "chembl_id": "CHEMBL371214",
       "verdict": "advance",
       "track": "peripheral_cb2_selective_and_cns_microenv",
-      "rationale": "Human CNR2 median potency 3.40 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 3.40 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 3.4,
       "cb2_median_nm": 3.4,
@@ -1667,10 +1639,9 @@
           "median_nm": 3.4,
           "min_nm": 0.023,
           "max_nm": 168600.0,
-          "n_exact": 26,
+          "n_exact": 24,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -1686,7 +1657,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "9b58665b4369c08ffbb4d1f64278d83823d87eae10584aa61dd86358a5671eab"
+      "provenance_sha256": "53f22a8fe856f69c5ea0f9dfb2bedfb0897acdee0889b77d5db2883a5e086468"
     },
     {
       "compound_id": "hu_308",
@@ -1697,7 +1668,7 @@
       "chembl_id": "CHEMBL2179724",
       "verdict": "advance",
       "track": "peripheral_cb2_selective",
-      "rationale": "Human CNR2 median potency 22.70 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 22.70 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 22.7,
       "cb2_median_nm": 22.7,
@@ -1737,7 +1708,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "0c735e381a3bb32c126cd811b1d2e3834158ac6607bba4145aca7f2c5b23cee9"
+      "provenance_sha256": "67b5d89896fa3b0b09d164d2fbe9a69be53c70a211dc16b78a976faed02182ad"
     },
     {
       "compound_id": "hu_910",
@@ -1748,12 +1719,12 @@
       "chembl_id": "CHEMBL3921607",
       "verdict": "advance",
       "track": "peripheral_cb2_selective_and_cns_microenv",
-      "rationale": "Human CNR2 median potency 26.40 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 16.20 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
-      "best_human_pd_nm": 26.4,
-      "cb2_median_nm": 26.4,
+      "best_human_pd_nm": 16.2,
+      "cb2_median_nm": 16.2,
       "cb1_median_nm": 1370.0,
-      "cb2_over_cb1_selectivity": 51.89,
+      "cb2_over_cb1_selectivity": 84.57,
       "cns_mpo": 3.38,
       "gbm_cns_mpo_pass": false,
       "clogp": 6.76,
@@ -1779,18 +1750,16 @@
           ]
         },
         "CNR2": {
-          "median_nm": 26.4,
+          "median_nm": 16.2,
           "min_nm": 6.0,
-          "max_nm": 162.0,
-          "n_exact": 3,
+          "max_nm": 26.4,
+          "n_exact": 2,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL3921607|CHEMBL253|CHEMBL3886783|ACT:17775968",
-            "CHEMBL3921607|CHEMBL253|CHEMBL3886783|ACT:17775989",
             "CHEMBL3921607|CHEMBL253|CHEMBL3886783|ACT:17776003"
           ]
         }
@@ -1799,7 +1768,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "78dd447013d8494bd4ad58d9883e610eca2fee636562b06fcdbd94cdd655c38e"
+      "provenance_sha256": "5438514ed89c975703494a1a9ea2a13af8b03585f0225b1e4a9827cdceb19497"
     },
     {
       "compound_id": "am1241",
@@ -1810,12 +1779,12 @@
       "chembl_id": "CHEMBL408430",
       "verdict": "advance",
       "track": "peripheral_cb2_selective_and_cns_microenv",
-      "rationale": "Human CNR2 median potency 11.48 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 11.49 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
-      "best_human_pd_nm": 11.48,
-      "cb2_median_nm": 11.48,
+      "best_human_pd_nm": 11.49,
+      "cb2_median_nm": 11.49,
       "cb1_median_nm": 1258.93,
-      "cb2_over_cb1_selectivity": 109.66,
+      "cb2_over_cb1_selectivity": 109.57,
       "cns_mpo": 2.93,
       "gbm_cns_mpo_pass": false,
       "clogp": 4.87,
@@ -1832,36 +1801,34 @@
           "median_nm": 1258.93,
           "min_nm": 280.0,
           "max_nm": 5000.0,
-          "n_exact": 12,
+          "n_exact": 11,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL408430|CHEMBL218|CHEMBL1139386|ACT:2251084",
-            "CHEMBL408430|CHEMBL218|CHEMBL1143973|ACT:2133392",
             "CHEMBL408430|CHEMBL218|CHEMBL1144013|ACT:2118410",
             "CHEMBL408430|CHEMBL218|CHEMBL1144013|ACT:2118411",
-            "CHEMBL408430|CHEMBL218|CHEMBL1156767|ACT:2980470"
+            "CHEMBL408430|CHEMBL218|CHEMBL1156767|ACT:2980470",
+            "CHEMBL408430|CHEMBL218|CHEMBL1156767|ACT:2980607"
           ]
         },
         "CNR2": {
-          "median_nm": 11.48,
+          "median_nm": 11.49,
           "min_nm": 3.4,
           "max_nm": 21.8,
-          "n_exact": 13,
+          "n_exact": 12,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL408430|CHEMBL253|CHEMBL1139386|ACT:2251085",
-            "CHEMBL408430|CHEMBL253|CHEMBL1143973|ACT:2133393",
             "CHEMBL408430|CHEMBL253|CHEMBL1144013|ACT:2118304",
             "CHEMBL408430|CHEMBL253|CHEMBL1144013|ACT:2118305",
-            "CHEMBL408430|CHEMBL253|CHEMBL1156767|ACT:2980538"
+            "CHEMBL408430|CHEMBL253|CHEMBL1156767|ACT:2980538",
+            "CHEMBL408430|CHEMBL253|CHEMBL1156767|ACT:2981897"
           ]
         }
       },
@@ -1869,7 +1836,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "058c320217df615cb3c9134cb0bbd1275875ab1f66ed901f1be3eaf9f10365f0"
+      "provenance_sha256": "165806dd080ca0ec30d6da4a88aa2a6dbe284431e411967b0ec9dd2fd378c4f5"
     },
     {
       "compound_id": "gw405833",
@@ -1880,7 +1847,7 @@
       "chembl_id": "CHEMBL73711",
       "verdict": "advance",
       "track": "peripheral_cb2_selective_and_cns_microenv",
-      "rationale": "Human CNR2 median potency 12.00 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Human CNR2 strict direct potency median 12.00 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 12.0,
       "cb2_median_nm": 12.0,
@@ -1937,7 +1904,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "003a1d04fc58d9e21b518a3978a7cb311cfc2882b56ec99a910dee6cf8562241"
+      "provenance_sha256": "be02dc02d21374b36bb9c21077827914820877ed9a6a04e48f83e2bf34eb8f9a"
     },
     {
       "compound_id": "sr141716a",
@@ -1948,11 +1915,11 @@
       "chembl_id": "CHEMBL111",
       "verdict": "advance_reference_probe",
       "track": "reference_antagonist_probe",
-      "rationale": "Reference antagonist/inverse agonist CNR1 potency 6.14 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Reference antagonist/inverse agonist CNR1 strict direct potency 6.18 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR1",
-      "best_human_pd_nm": 6.14,
-      "cb2_median_nm": 913.5,
-      "cb1_median_nm": 6.14,
+      "best_human_pd_nm": 6.18,
+      "cb2_median_nm": 790.0,
+      "cb1_median_nm": 6.18,
       "cb2_over_cb1_selectivity": 0.01,
       "cns_mpo": 2.42,
       "gbm_cns_mpo_pass": false,
@@ -1969,13 +1936,12 @@
       ],
       "pharmacodynamic_targets": {
         "CNR1": {
-          "median_nm": 6.14,
+          "median_nm": 6.18,
           "min_nm": 0.11,
           "max_nm": 586.0,
-          "n_exact": 136,
+          "n_exact": 101,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Kd",
             "Ki"
           ],
@@ -1988,34 +1954,31 @@
           ]
         },
         "CNR2": {
-          "median_nm": 913.5,
+          "median_nm": 790.0,
           "min_nm": 1.1,
           "max_nm": 31210.0,
-          "n_exact": 62,
+          "n_exact": 42,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
             "CHEMBL111|CHEMBL253|CHEMBL1135582|ACT:657381",
-            "CHEMBL111|CHEMBL253|CHEMBL1137779|ACT:2299487",
-            "CHEMBL111|CHEMBL253|CHEMBL1138208|ACT:1796899",
             "CHEMBL111|CHEMBL253|CHEMBL1138302|ACT:2005089",
-            "CHEMBL111|CHEMBL253|CHEMBL1138444|ACT:2525266"
+            "CHEMBL111|CHEMBL253|CHEMBL1138444|ACT:2525266",
+            "CHEMBL111|CHEMBL253|CHEMBL1138462|ACT:2525615",
+            "CHEMBL111|CHEMBL253|CHEMBL1138591|ACT:2518667"
           ]
         },
         "GPR18": {
           "median_nm": 10100.0,
           "min_nm": 10100.0,
           "max_nm": 10100.0,
-          "n_exact": 2,
+          "n_exact": 1,
           "assay_types": [
-            "EC50_receptor",
-            "IC50_receptor"
+            "EC50_receptor"
           ],
           "sources": [
-            "CHEMBL111|CHEMBL2384898|CHEMBL2384924|ACT:13321986",
             "CHEMBL111|CHEMBL2384898|CHEMBL3217528|ACT:14532542"
           ]
         },
@@ -2037,7 +2000,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "eeb84f129f154de11d5e072c474e589a6c48bd6def46b72b88078e21c0e6fa9e"
+      "provenance_sha256": "3982981c9442696c9766953d1d95f56cf11d88a3fb4e7042dcc2f56f70b211e4"
     },
     {
       "compound_id": "sr144528",
@@ -2048,7 +2011,7 @@
       "chembl_id": "CHEMBL381791",
       "verdict": "advance_reference_probe",
       "track": "reference_antagonist_probe",
-      "rationale": "Reference antagonist/inverse agonist CNR2 potency 5.40 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Reference antagonist/inverse agonist CNR2 strict direct potency 5.40 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
       "best_human_pd_nm": 5.4,
       "cb2_median_nm": 5.4,
@@ -2069,10 +2032,9 @@
         "CNR1": {
           "median_nm": 437.0,
           "min_nm": 0.4,
-          "max_nm": 541900.0,
-          "n_exact": 25,
+          "max_nm": 116800.0,
+          "n_exact": 23,
           "assay_types": [
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -2087,19 +2049,18 @@
           "median_nm": 5.4,
           "min_nm": 0.28,
           "max_nm": 26690.0,
-          "n_exact": 68,
+          "n_exact": 61,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Kd",
             "Ki"
           ],
           "sources": [
             "CHEMBL381689|CHEMBL253|CHEMBL1136929|ACT:2622724",
-            "CHEMBL381689|CHEMBL253|CHEMBL1139010|ACT:1691214",
             "CHEMBL381689|CHEMBL253|CHEMBL1139382|ACT:2250646",
             "CHEMBL381689|CHEMBL253|CHEMBL1140571|ACT:2052303",
-            "CHEMBL381689|CHEMBL253|CHEMBL1142276|ACT:2115220"
+            "CHEMBL381689|CHEMBL253|CHEMBL1142276|ACT:2115220",
+            "CHEMBL381689|CHEMBL253|CHEMBL1148594|ACT:1667517"
           ]
         }
       },
@@ -2107,7 +2068,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "7fab260df0a2997c3b3beb0ba56497d2c74bdba482c2043929732714adab2338"
+      "provenance_sha256": "dec99a7aee9feca4b011cb7804ce2b805d9ff76f292b212000c59bf3dfc37141"
     },
     {
       "compound_id": "am630",
@@ -2118,12 +2079,12 @@
       "chembl_id": "CHEMBL181633",
       "verdict": "advance_reference_probe",
       "track": "reference_antagonist_probe",
-      "rationale": "Reference antagonist/inverse agonist CNR2 potency 33.60 nM <= 1000 nM, PAINS-clean",
+      "rationale": "Reference antagonist/inverse agonist CNR2 strict direct potency 31.20 nM <= 1000 nM, PAINS-clean",
       "best_human_pd_target": "CNR2",
-      "best_human_pd_nm": 33.6,
-      "cb2_median_nm": 33.6,
+      "best_human_pd_nm": 31.2,
+      "cb2_median_nm": 31.2,
       "cb1_median_nm": 5152.0,
-      "cb2_over_cb1_selectivity": 153.33,
+      "cb2_over_cb1_selectivity": 165.13,
       "cns_mpo": 3.67,
       "gbm_cns_mpo_pass": false,
       "clogp": 4.13,
@@ -2153,13 +2114,12 @@
           ]
         },
         "CNR2": {
-          "median_nm": 33.6,
-          "min_nm": 30.0,
-          "max_nm": 7200.0,
-          "n_exact": 16,
+          "median_nm": 31.2,
+          "min_nm": 31.0,
+          "max_nm": 3150.0,
+          "n_exact": 13,
           "assay_types": [
             "EC50_receptor",
-            "IC50_receptor",
             "Ki"
           ],
           "sources": [
@@ -2167,7 +2127,7 @@
             "CHEMBL181633|CHEMBL253|CHEMBL1140571|ACT:2052306",
             "CHEMBL181633|CHEMBL253|CHEMBL1144302|ACT:1430928",
             "CHEMBL181633|CHEMBL253|CHEMBL1155461|ACT:3302217",
-            "CHEMBL181633|CHEMBL253|CHEMBL1155461|ACT:3316540"
+            "CHEMBL181633|CHEMBL253|CHEMBL1667752|ACT:5205350"
           ]
         }
       },
@@ -2175,7 +2135,7 @@
       "evidence_tier": "in_vitro",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "45c83b6f4c54bcec83b4843448fb2cf6a9a4965cb6815d6443be8e67ec7c3ace"
+      "provenance_sha256": "6ce97828d2d66a60c603fd974d3ed3f7e9a4ea4281cf479442a81054d370f6db"
     }
   ],
   "cellular_artifact_and_rescue_decisions": [
@@ -2273,63 +2233,6 @@
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
       "provenance_sha256": "eba93376e545bf23d474beb93501035a91c21a828430272095675bedb3177ca8"
-    },
-    {
-      "record_id": "rescue_jwh133_brca_2009",
-      "compound_id": "jwh_133",
-      "compound_name": "JWH-133",
-      "tumor_cohort": "TCGA-BRCA",
-      "cell_line": "MDA-MB-231 / MDA-MB-468 / PyMT",
-      "assay_type": "EC50_receptor",
-      "value_nm": 20.3,
-      "antagonist_or_ko_verified": true,
-      "normal_cell_selectivity_index": null,
-      "verdict": "pass",
-      "is_lipophilic_artifact_band": false,
-      "reason": "Direct human target potency 20.30 nM <= 1000 nM and PAINS-clean",
-      "source_id": "PMID:19887554|CHEMBL371214",
-      "evidence_tier": "in_vivo",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "c62b493410e1f848d2c361b2dcb93f8c57cd7c1522b79f6ae9d1e7e7d6cc47dc"
-    },
-    {
-      "record_id": "rescue_cbd_paad_gpr55_2018",
-      "compound_id": "cbd",
-      "compound_name": "(-)-CBD",
-      "tumor_cohort": "TCGA-PAAD",
-      "cell_line": "KPC PDAC / ASPC1 / PANC1 (GPR55 axis)",
-      "assay_type": "IC50_receptor",
-      "value_nm": 445.0,
-      "antagonist_or_ko_verified": true,
-      "normal_cell_selectivity_index": null,
-      "verdict": "pass",
-      "is_lipophilic_artifact_band": false,
-      "reason": "Direct human target potency 445.00 nM <= 1000 nM and PAINS-clean",
-      "source_id": "PMID:30061636|CHEMBL190461",
-      "evidence_tier": "in_vivo",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "078af6b07f788d78317ce314232a864e71d35e23ee0329762141e9afad1e0794"
-    },
-    {
-      "record_id": "rescue_thc_paad_cb2_2006",
-      "compound_id": "d9_thc",
-      "compound_name": "(-)-trans-Δ9-THC",
-      "tumor_cohort": "TCGA-PAAD",
-      "cell_line": "MiaPaCa2 / Panc1 + normal pancreatic tissue",
-      "assay_type": "Ki",
-      "value_nm": 32.2,
-      "antagonist_or_ko_verified": true,
-      "normal_cell_selectivity_index": null,
-      "verdict": "pass",
-      "is_lipophilic_artifact_band": false,
-      "reason": "Direct human target potency 32.20 nM <= 1000 nM and PAINS-clean",
-      "source_id": "PMID:16818650|CHEMBL465",
-      "evidence_tier": "in_vivo",
-      "endpoint_class": "antitumor",
-      "license_lane": "permissive_core",
-      "provenance_sha256": "ee6102e932ff137e3f000bf4b6f48abdfc5d6ffd55aed578ef5650e84a4b07e5"
     },
     {
       "record_id": "cell_cbd_lps_hepg2_paad_ref",
@@ -3427,8 +3330,8 @@
     "chembl_d9_thc_3099997": "pass",
     "chembl_d9_thc_3397740": "pass",
     "chembl_d9_thc_3564076": "pass",
-    "chembl_d9_thc_7979616": "pass",
-    "chembl_d9_thc_7979620": "pass",
+    "chembl_d9_thc_7979616": "reject",
+    "chembl_d9_thc_7979620": "reject",
     "chembl_d9_thc_8042686": "pass",
     "chembl_d9_thc_8042716": "pass",
     "chembl_d9_thc_8042779": "pass",
@@ -3464,7 +3367,7 @@
     "chembl_d9_thc_23296355": "pass",
     "chembl_d9_thc_23296357": "pass",
     "chembl_d9_thc_23296360": "reject",
-    "chembl_d9_thc_25073082": "pass",
+    "chembl_d9_thc_25073082": "reject",
     "chembl_d9_thc_25610597": "pass",
     "chembl_d9_thc_25610599": "pass",
     "chembl_d9_thc_25843336": "reject",
@@ -3509,7 +3412,7 @@
     "chembl_cbd_24665585": "pass",
     "chembl_cbd_24665590": "pass",
     "chembl_cbd_24665622": "pass",
-    "chembl_cbd_25073079": "pass",
+    "chembl_cbd_25073079": "reject",
     "chembl_cbd_25482056": "reject",
     "chembl_cbd_25482059": "reject",
     "chembl_cbd_25917765": "pass",
@@ -3519,7 +3422,7 @@
     "chembl_cbd_25922942": "reject",
     "chembl_cbd_29084088": "reject",
     "chembl_cbd_29084133": "pass",
-    "chembl_cbd_29084134": "pass",
+    "chembl_cbd_29084134": "reject",
     "chembl_cbd_29092156": "reject",
     "chembl_cbg_6351807": "reject",
     "chembl_cbg_6351810": "reject",
@@ -3536,11 +3439,11 @@
     "chembl_cbg_24661671": "reject",
     "chembl_cbg_24661714": "pass",
     "chembl_cbg_24661726": "reject",
-    "chembl_cbg_24661736": "pass",
+    "chembl_cbg_24661736": "reject",
     "chembl_cbg_24661768": "reject",
     "chembl_cbg_24661769": "reject",
     "chembl_cbg_24661771": "reject",
-    "chembl_cbg_25073080": "pass",
+    "chembl_cbg_25073080": "reject",
     "chembl_cbg_29092154": "pass",
     "chembl_cbg_29092157": "pass",
     "chembl_cbc_19371451": "pass",
@@ -3548,7 +3451,7 @@
     "chembl_cbc_24661645": "reject",
     "chembl_cbc_24661674": "reject",
     "chembl_cbc_24661717": "pass",
-    "chembl_cbc_24661729": "pass",
+    "chembl_cbc_24661729": "reject",
     "chembl_cbc_24661737": "reject",
     "chembl_cbc_25603492": "pass",
     "chembl_cbc_25603493": "pass",
@@ -3568,8 +3471,8 @@
     "chembl_cbn_24661661": "reject",
     "chembl_cbn_24661672": "reject",
     "chembl_cbn_24661715": "pass",
-    "chembl_cbn_24661727": "pass",
-    "chembl_cbn_24661731": "pass",
+    "chembl_cbn_24661727": "reject",
+    "chembl_cbn_24661731": "reject",
     "chembl_cbn_24661756": "reject",
     "chembl_cbn_24661757": "pass",
     "chembl_cbn_24661758": "pass",
@@ -3577,9 +3480,9 @@
     "chembl_cbn_29092151": "pass",
     "chembl_d9_thcv_19004781": "pass",
     "chembl_d9_thcv_19371447": "pass",
-    "chembl_d9_thcv_22397330": "pass",
+    "chembl_d9_thcv_22397330": "reject",
     "chembl_d9_thcv_22397335": "pass",
-    "chembl_d9_thcv_22397340": "pass",
+    "chembl_d9_thcv_22397340": "reject",
     "chembl_d9_thcv_22397345": "pass",
     "chembl_d9_thcv_24661626": "pass",
     "chembl_d9_thcv_24661627": "pass",
@@ -3588,13 +3491,13 @@
     "chembl_d9_thcv_24661640": "reject",
     "chembl_d9_thcv_24661652": "reject",
     "chembl_d9_thcv_24661658": "reject",
-    "chembl_d9_thcv_24661669": "pass",
+    "chembl_d9_thcv_24661669": "reject",
     "chembl_d9_thcv_24661712": "reject",
     "chembl_d9_thcv_24661724": "reject",
-    "chembl_d9_thcv_24661730": "pass",
+    "chembl_d9_thcv_24661730": "reject",
     "chembl_d9_thcv_24661733": "pass",
     "chembl_d9_thcv_24661734": "pass",
-    "chembl_d9_thcv_24661735": "pass",
+    "chembl_d9_thcv_24661735": "reject",
     "chembl_d9_thcv_24661742": "pass",
     "chembl_d9_thcv_25610598": "pass",
     "chembl_d9_thcv_25610600": "pass",
@@ -3608,12 +3511,12 @@
     "chembl_cbdv_24661713": "pass",
     "chembl_cbdv_24661725": "reject",
     "chembl_cbdv_24661739": "pass",
-    "chembl_cbdv_24661746": "pass",
+    "chembl_cbdv_24661746": "reject",
     "chembl_cbdv_24665593": "pass",
     "chembl_cbdv_25922935": "reject",
     "chembl_cbdv_29084114": "pass",
-    "chembl_thca_a_25031277": "pass",
-    "chembl_thca_a_25073081": "pass",
+    "chembl_thca_a_25031277": "reject",
+    "chembl_thca_a_25073081": "reject",
     "chembl_b_caryophyllene_19292245": "reject",
     "chembl_b_caryophyllene_19292246": "pass",
     "chembl_jwh_133_1667514": "pass",
@@ -3643,10 +3546,10 @@
     "chembl_jwh_133_15156857": "pass",
     "chembl_jwh_133_15239934": "pass",
     "chembl_jwh_133_15239945": "pass",
-    "chembl_jwh_133_15654684": "pass",
+    "chembl_jwh_133_15654684": "reject",
     "chembl_jwh_133_15654709": "pass",
     "chembl_jwh_133_19405026": "pass",
-    "chembl_jwh_133_19405057": "pass",
+    "chembl_jwh_133_19405057": "reject",
     "chembl_jwh_133_19482320": "pass",
     "chembl_jwh_133_20662813": "pass",
     "chembl_jwh_133_25443323": "pass",
@@ -3669,14 +3572,14 @@
     "chembl_hu_308_29084116": "pass",
     "chembl_hu_910_17775968": "pass",
     "chembl_hu_910_17775985": "reject",
-    "chembl_hu_910_17775989": "pass",
+    "chembl_hu_910_17775989": "reject",
     "chembl_hu_910_17776003": "pass",
     "chembl_am1241_2118304": "pass",
     "chembl_am1241_2118305": "pass",
     "chembl_am1241_2118410": "reject",
     "chembl_am1241_2118411": "reject",
-    "chembl_am1241_2133392": "pass",
-    "chembl_am1241_2133393": "pass",
+    "chembl_am1241_2133392": "reject",
+    "chembl_am1241_2133393": "reject",
     "chembl_am1241_2251084": "reject",
     "chembl_am1241_2251085": "pass",
     "chembl_am1241_2980470": "reject",
@@ -3727,8 +3630,8 @@
     "chembl_sr141716a_1400261": "pass",
     "chembl_sr141716a_1400262": "pass",
     "chembl_sr141716a_1400263": "reject",
-    "chembl_sr141716a_1425249": "pass",
-    "chembl_sr141716a_1430849": "pass",
+    "chembl_sr141716a_1425249": "reject",
+    "chembl_sr141716a_1430849": "reject",
     "chembl_sr141716a_1501049": "pass",
     "chembl_sr141716a_1601598": "pass",
     "chembl_sr141716a_1601599": "reject",
@@ -3739,13 +3642,13 @@
     "chembl_sr141716a_1773698": "pass",
     "chembl_sr141716a_1773699": "pass",
     "chembl_sr141716a_1773700": "pass",
-    "chembl_sr141716a_1796876": "pass",
-    "chembl_sr141716a_1796899": "pass",
+    "chembl_sr141716a_1796876": "reject",
+    "chembl_sr141716a_1796899": "reject",
     "chembl_sr141716a_1847010": "pass",
     "chembl_sr141716a_1847032": "pass",
-    "chembl_sr141716a_1879788": "pass",
-    "chembl_sr141716a_1896565": "pass",
-    "chembl_sr141716a_1896599": "pass",
+    "chembl_sr141716a_1879788": "reject",
+    "chembl_sr141716a_1896565": "reject",
+    "chembl_sr141716a_1896599": "reject",
     "chembl_sr141716a_1898177": "pass",
     "chembl_sr141716a_2005087": "pass",
     "chembl_sr141716a_2005089": "reject",
@@ -3762,13 +3665,13 @@
     "chembl_sr141716a_2160620": "pass",
     "chembl_sr141716a_2160626": "pass",
     "chembl_sr141716a_2191900": "reject",
-    "chembl_sr141716a_2191901": "pass",
+    "chembl_sr141716a_2191901": "reject",
     "chembl_sr141716a_2228980": "pass",
     "chembl_sr141716a_2228988": "pass",
     "chembl_sr141716a_2249679": "pass",
     "chembl_sr141716a_2249687": "pass",
     "chembl_sr141716a_2266117": "reject",
-    "chembl_sr141716a_2299486": "pass",
+    "chembl_sr141716a_2299486": "reject",
     "chembl_sr141716a_2299487": "reject",
     "chembl_sr141716a_2299490": "pass",
     "chembl_sr141716a_2349286": "pass",
@@ -3776,27 +3679,27 @@
     "chembl_sr141716a_2349968": "pass",
     "chembl_sr141716a_2349979": "pass",
     "chembl_sr141716a_2358150": "pass",
-    "chembl_sr141716a_2358193": "pass",
+    "chembl_sr141716a_2358193": "reject",
     "chembl_sr141716a_2358226": "pass",
-    "chembl_sr141716a_2360122": "pass",
+    "chembl_sr141716a_2360122": "reject",
     "chembl_sr141716a_2360123": "reject",
     "chembl_sr141716a_2360124": "pass",
     "chembl_sr141716a_2360125": "pass",
-    "chembl_sr141716a_2378291": "pass",
+    "chembl_sr141716a_2378291": "reject",
     "chembl_sr141716a_2378292": "reject",
     "chembl_sr141716a_2378293": "pass",
     "chembl_sr141716a_2398662": "reject",
     "chembl_sr141716a_2404218": "pass",
     "chembl_sr141716a_2412484": "reject",
     "chembl_sr141716a_2487721": "pass",
-    "chembl_sr141716a_2487738": "pass",
+    "chembl_sr141716a_2487738": "reject",
     "chembl_sr141716a_2487753": "pass",
-    "chembl_sr141716a_2487768": "pass",
+    "chembl_sr141716a_2487768": "reject",
     "chembl_sr141716a_2504966": "pass",
     "chembl_sr141716a_2504967": "reject",
     "chembl_sr141716a_2518667": "reject",
     "chembl_sr141716a_2518668": "pass",
-    "chembl_sr141716a_2525232": "pass",
+    "chembl_sr141716a_2525232": "reject",
     "chembl_sr141716a_2525251": "pass",
     "chembl_sr141716a_2525266": "pass",
     "chembl_sr141716a_2525614": "pass",
@@ -3808,21 +3711,21 @@
     "chembl_sr141716a_2691113": "pass",
     "chembl_sr141716a_2914158": "pass",
     "chembl_sr141716a_2914590": "pass",
-    "chembl_sr141716a_2978684": "pass",
+    "chembl_sr141716a_2978684": "reject",
     "chembl_sr141716a_2978689": "reject",
     "chembl_sr141716a_3014396": "pass",
-    "chembl_sr141716a_3076231": "pass",
-    "chembl_sr141716a_3083209": "pass",
-    "chembl_sr141716a_3083223": "pass",
-    "chembl_sr141716a_3083268": "pass",
-    "chembl_sr141716a_3088930": "pass",
+    "chembl_sr141716a_3076231": "reject",
+    "chembl_sr141716a_3083209": "reject",
+    "chembl_sr141716a_3083223": "reject",
+    "chembl_sr141716a_3083268": "reject",
+    "chembl_sr141716a_3088930": "reject",
     "chembl_sr141716a_3096533": "reject",
-    "chembl_sr141716a_3096559": "pass",
+    "chembl_sr141716a_3096559": "reject",
     "chembl_sr141716a_3111464": "pass",
     "chembl_sr141716a_3111502": "pass",
     "chembl_sr141716a_3198563": "pass",
     "chembl_sr141716a_3198572": "pass",
-    "chembl_sr141716a_3198581": "pass",
+    "chembl_sr141716a_3198581": "reject",
     "chembl_sr141716a_3198590": "pass",
     "chembl_sr141716a_3228942": "pass",
     "chembl_sr141716a_3228943": "pass",
@@ -3839,8 +3742,8 @@
     "chembl_sr141716a_5100322": "pass",
     "chembl_sr141716a_5100349": "pass",
     "chembl_sr141716a_5205788": "pass",
-    "chembl_sr141716a_6159423": "pass",
-    "chembl_sr141716a_6161462": "pass",
+    "chembl_sr141716a_6159423": "reject",
+    "chembl_sr141716a_6161462": "reject",
     "chembl_sr141716a_6161490": "pass",
     "chembl_sr141716a_6161497": "pass",
     "chembl_sr141716a_6165332": "pass",
@@ -3859,7 +3762,7 @@
     "chembl_sr141716a_11019992": "pass",
     "chembl_sr141716a_12052737": "pass",
     "chembl_sr141716a_12052776": "pass",
-    "chembl_sr141716a_12057498": "pass",
+    "chembl_sr141716a_12057498": "reject",
     "chembl_sr141716a_12137506": "pass",
     "chembl_sr141716a_12137540": "pass",
     "chembl_sr141716a_12146263": "pass",
@@ -3874,49 +3777,49 @@
     "chembl_sr141716a_13893536": "pass",
     "chembl_sr141716a_13932891": "pass",
     "chembl_sr141716a_13932896": "reject",
-    "chembl_sr141716a_13932926": "pass",
+    "chembl_sr141716a_13932926": "reject",
     "chembl_sr141716a_14532542": "reject",
     "chembl_sr141716a_14532546": "reject",
     "chembl_sr141716a_14729940": "pass",
     "chembl_sr141716a_15038977": "pass",
     "chembl_sr141716a_15039046": "pass",
-    "chembl_sr141716a_15634337": "pass",
+    "chembl_sr141716a_15634337": "reject",
     "chembl_sr141716a_15634357": "reject",
     "chembl_sr141716a_16462003": "pass",
     "chembl_sr141716a_16462610": "pass",
     "chembl_sr141716a_16462622": "pass",
     "chembl_sr141716a_16741330": "reject",
     "chembl_sr141716a_18108731": "pass",
-    "chembl_sr141716a_18108801": "pass",
+    "chembl_sr141716a_18108801": "reject",
     "chembl_sr141716a_18428417": "pass",
-    "chembl_sr141716a_18487804": "pass",
+    "chembl_sr141716a_18487804": "reject",
     "chembl_sr141716a_18673988": "pass",
     "chembl_sr141716a_18673994": "pass",
     "chembl_sr141716a_18673995": "reject",
     "chembl_sr141716a_18812574": "pass",
-    "chembl_sr141716a_18812575": "pass",
-    "chembl_sr141716a_18812577": "pass",
+    "chembl_sr141716a_18812575": "reject",
+    "chembl_sr141716a_18812577": "reject",
     "chembl_sr141716a_19054555": "pass",
-    "chembl_sr141716a_19312210": "pass",
+    "chembl_sr141716a_19312210": "reject",
     "chembl_sr141716a_19404920": "pass",
     "chembl_sr141716a_22419912": "pass",
     "chembl_sr141716a_24419769": "pass",
     "chembl_sr141716a_24419843": "pass",
-    "chembl_sr141716a_24872446": "pass",
+    "chembl_sr141716a_24872446": "reject",
     "chembl_sr141716a_25462085": "pass",
-    "chembl_sr141716a_25598441": "pass",
-    "chembl_sr141716a_25598454": "pass",
-    "chembl_sr141716a_25598501": "pass",
+    "chembl_sr141716a_25598441": "reject",
+    "chembl_sr141716a_25598454": "reject",
+    "chembl_sr141716a_25598501": "reject",
     "chembl_sr141716a_25598535": "reject",
     "chembl_sr141716a_25861556": "pass",
     "chembl_sr141716a_25861560": "reject",
-    "chembl_sr141716a_29059574": "pass",
+    "chembl_sr141716a_29059574": "reject",
     "chembl_sr141716a_1674915": "pass",
     "chembl_sr141716a_1674935": "pass",
     "chembl_sr141716a_2986400": "pass",
     "chembl_sr141716a_2986404": "reject",
     "chembl_sr141716a_2986421": "pass",
-    "chembl_sr141716a_15197352": "pass",
+    "chembl_sr141716a_15197352": "reject",
     "chembl_sr141716a_15198699": "reject",
     "chembl_sr144528_10866717": "pass",
     "chembl_sr144528_10866738": "pass",
@@ -3930,12 +3833,12 @@
     "chembl_sr144528_16489942": "pass",
     "chembl_sr144528_16790006": "pass",
     "chembl_sr144528_16790062": "pass",
-    "chembl_sr144528_17981807": "pass",
+    "chembl_sr144528_17981807": "reject",
     "chembl_sr144528_18108732": "pass",
     "chembl_sr144528_18108735": "pass",
-    "chembl_sr144528_18108802": "pass",
+    "chembl_sr144528_18108802": "reject",
     "chembl_sr144528_18108829": "pass",
-    "chembl_sr144528_18108834": "pass",
+    "chembl_sr144528_18108834": "reject",
     "chembl_sr144528_18108842": "pass",
     "chembl_sr144528_18703191": "pass",
     "chembl_sr144528_18703226": "pass",
@@ -3943,7 +3846,7 @@
     "chembl_sr144528_18703228": "reject",
     "chembl_sr144528_18703229": "reject",
     "chembl_sr144528_18703257": "reject",
-    "chembl_sr144528_18703294": "pass",
+    "chembl_sr144528_18703294": "reject",
     "chembl_sr144528_18936370": "pass",
     "chembl_sr144528_18936412": "pass",
     "chembl_sr144528_19054539": "pass",
@@ -3962,7 +3865,7 @@
     "chembl_sr144528_22856406": "reject",
     "chembl_sr144528_1667517": "pass",
     "chembl_sr144528_1667650": "pass",
-    "chembl_sr144528_1691214": "pass",
+    "chembl_sr144528_1691214": "reject",
     "chembl_sr144528_2052303": "pass",
     "chembl_sr144528_2115220": "pass",
     "chembl_sr144528_2228989": "pass",
@@ -3992,8 +3895,8 @@
     "chembl_sr144528_12664939": "pass",
     "chembl_sr144528_12688375": "pass",
     "chembl_sr144528_12688452": "pass",
-    "chembl_sr144528_13912537": "pass",
-    "chembl_sr144528_13912542": "pass",
+    "chembl_sr144528_13912537": "reject",
+    "chembl_sr144528_13912542": "reject",
     "chembl_sr144528_13912568": "pass",
     "chembl_sr144528_13912596": "pass",
     "chembl_sr144528_13932893": "pass",
@@ -4031,8 +3934,8 @@
     "chembl_am630_18936413": "pass",
     "chembl_am630_20662804": "reject",
     "chembl_am630_25720174": "pass",
-    "chembl_am630_29059627": "pass",
-    "chembl_am630_29087698": "pass",
+    "chembl_am630_29059627": "reject",
+    "chembl_am630_29087698": "reject",
     "lit_b_caryophyllene_cnr2_2008": "pass",
     "lit_thca_a_cnr1_2017": "reject",
     "lit_thca_a_cnr2_2017": "reject",
@@ -4041,9 +3944,6 @@
     "cell_cbd_mcf7_2026": "reject",
     "cell_cbd_tnbc_3d_2024": "reject",
     "cell_thc_mcf7_2008": "reject",
-    "rescue_jwh133_brca_2009": "pass",
-    "rescue_cbd_paad_gpr55_2018": "pass",
-    "rescue_thc_paad_cb2_2006": "pass",
     "cell_cbd_lps_hepg2_paad_ref": "reject"
   }
 }
