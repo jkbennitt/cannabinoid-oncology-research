@@ -3,12 +3,12 @@
 # requires-python = ">=3.11"
 # dependencies = [
 #     "rdkit==2025.9.5",
-#     "numpy>=2.0.0",
-#     "pandas>=2.2.0",
-#     "pyarrow>=17.0.0",
-#     "scipy>=1.14.0",
-#     "scikit-learn>=1.5.0",
-#     "joblib>=1.4.0",
+#     "numpy==2.5.5",
+#     "pandas==3.1.2",
+#     "pyarrow==26.0.1",
+#     "scipy==1.18.1",
+#     "scikit-learn==1.9.1",
+#     "joblib==1.6.0",
 # ]
 # ///
 from __future__ import annotations

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T18:43:18Z",
+  "generated_utc": "2026-12-06T23:30:15Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_silico",
   "scope_guardrail": "In silico virtual screening predictions only. Not experimental potency, clinical efficacy, or treatment guidance; carries TCGA-GBM + TCGA-BRCA + TCGA-PAAD jointly to Phase 5.",
@@ -8,14 +8,24 @@
   "total_screened": 7019,
   "query_reference_count": 54,
   "elapsed_ms": 5,
-  "throughput_compounds_per_sec": 1231898.8618,
-  "deterministic_digest_sha256": "b76eb983ee6c32e6a867ef9a73918aed817a0f53568695a0c162208389fbf5c4",
+  "throughput_compounds_per_sec": 1177338.8686,
+  "deterministic_digest_sha256": "b1b28d243204368894581ca70029e6c81bc760c35528ffef7825285f9c4fb203",
   "gpr55_scoring_weight": 0.0,
+  "gpr55_model_status": "failed_disqualified_do_not_use_for_ranking",
+  "selectivity_uncertainty": {
+    "paired_holdout_rmse": 0.9335,
+    "delta_pki_cap": 2.8,
+    "tier_1x_rmse": 0.9,
+    "tier_2x_rmse": 1.9,
+    "tier_3x_rmse": 2.8,
+    "cap_rule": "floor(3 * paired_holdout_rmse * 10) / 10",
+    "tier_rule": "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap"
+  },
   "brca_paad_top20_overlap": 14,
   "context_summaries": [
     {
       "context": "TCGA-GBM",
-      "total_eligible": 1089,
+      "total_eligible": 1108,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
       "unique_parents_shortlisted": 12,
@@ -29,22 +39,22 @@
         "vcan_01408",
         "vcan_01409",
         "vcan_01344",
-        "vcan_01321",
         "vcan_00624",
-        "vcan_02854",
+        "vcan_01321",
         "vcan_05679",
+        "vcan_02854",
         "vcan_05933",
         "vcan_05934",
         "vcan_04971",
-        "vcan_05791",
         "vcan_01564",
-        "vcan_04254",
-        "vcan_05456"
+        "vcan_05791",
+        "vcan_05456",
+        "vcan_05350"
       ]
     },
     {
       "context": "TCGA-BRCA",
-      "total_eligible": 1203,
+      "total_eligible": 1216,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
       "unique_parents_shortlisted": 7,
@@ -60,23 +70,23 @@
         "vcan_06642",
         "vcan_04791",
         "vcan_01115",
-        "vcan_02459",
         "vcan_03482",
-        "vcan_02677",
         "vcan_01482",
+        "vcan_02459",
+        "vcan_02677",
         "vcan_05586",
-        "vcan_01576",
         "vcan_05243",
-        "vcan_00845",
-        "vcan_02940"
+        "vcan_01576",
+        "vcan_02940",
+        "vcan_00845"
       ]
     },
     {
       "context": "TCGA-PAAD",
-      "total_eligible": 1203,
+      "total_eligible": 1216,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
-      "unique_parents_shortlisted": 8,
+      "unique_parents_shortlisted": 7,
       "top_candidate_ids": [
         "vcan_02198",
         "vcan_01324",
@@ -88,16 +98,16 @@
         "vcan_00897",
         "vcan_06269",
         "vcan_04791",
-        "vcan_02459",
         "vcan_01115",
+        "vcan_02459",
         "vcan_02677",
         "vcan_03482",
+        "vcan_01315",
         "vcan_05586",
-        "vcan_01314",
         "vcan_00139",
-        "vcan_01576",
+        "vcan_04045",
         "vcan_05243",
-        "vcan_06192"
+        "vcan_02940"
       ]
     }
   ],
@@ -122,9 +132,9 @@
       "pred_cnr2_ki_nm": 0.21,
       "pred_cnr1_pki": 4.6413,
       "pred_cnr1_ki_nm": 23000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.0285,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.946,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9419,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -191,11 +201,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "9b96ae71f1dc1ccf19029895e43ff2a30cef75fd7fa7c8a5c04e8b81a2fae657",
+      "provenance_sha256": "0d55059bf67f214737529cfdbbe0e6c390378144fd78321287fa42c2e6bb34de",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -221,9 +231,9 @@
       "pred_cnr2_ki_nm": 0.19,
       "pred_cnr1_pki": 3.8706,
       "pred_cnr1_ki_nm": 130000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.8563,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9285,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.7738,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -290,11 +300,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c17b1d1fcdb1f528f298420b70445fcb8c8cb97193373db27c87ad072bdf3d21",
+      "provenance_sha256": "c4bc593662364c1ad03107b39bbb35f6c3145424adf5f17ccd2823a937517b09",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -320,9 +330,9 @@
       "pred_cnr2_ki_nm": 0.17,
       "pred_cnr1_pki": 3.8198,
       "pred_cnr1_ki_nm": 150000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.9586,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.8888,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.8042,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -389,11 +399,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e581627aa4233c652a70e35282ea655a265e3c4b2f71375b5998c34ab428a08c",
+      "provenance_sha256": "04d0800bef2393d843baf0ef2be77fe83d1a9ca82b636ad7209fa6b776a3680b",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -419,9 +429,9 @@
       "pred_cnr2_ki_nm": 0.31,
       "pred_cnr1_pki": 4.4243,
       "pred_cnr1_ki_nm": 38000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.0868,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0032,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.6422,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -488,11 +498,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "2dafe942e287f564901260a0c112df051e7d537d16f966742c71fe15b44bf049",
+      "provenance_sha256": "0162d8dc9f55667b253f0605e30430a751c5005e2f16b332617e7879fe80b8c8",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0122",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -518,9 +528,9 @@
       "pred_cnr2_ki_nm": 0.54,
       "pred_cnr1_pki": 4.9533,
       "pred_cnr1_ki_nm": 11000.0,
-      "pred_cb2_over_cb1_delta_pki": 4.3141,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.919,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.6978,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -587,11 +597,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6f57d74552ca2a5937961d40ece005887f1a9705b34f05a26db12f3622c802d4",
+      "provenance_sha256": "ef1a3822b7232e01ddcb913076294c64329c074beb5e287bcc37dc05c5b250d1",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -617,9 +627,9 @@
       "pred_cnr2_ki_nm": 1.0,
       "pred_cnr1_pki": 4.8268,
       "pred_cnr1_ki_nm": 15000.0,
-      "pred_cb2_over_cb1_delta_pki": 4.1642,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9434,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.891,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -686,11 +696,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ff675fffb80c52ce68eb8a11cbafe5c0c59963b70d08dd4bbe88958bcb61716f",
+      "provenance_sha256": "e65769b385d97f3ddee535c744916adc048174237092668bf9afe5e6d4568404",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -716,9 +726,9 @@
       "pred_cnr2_ki_nm": 0.92,
       "pred_cnr1_pki": 6.6799,
       "pred_cnr1_ki_nm": 210.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3553,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9852,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.0189,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -743,7 +753,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7477,
+        "composite_score": 0.7938,
         "rank": 7,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -785,11 +795,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5291b33cd9eeaa0bead946104ce0b019c4c58046a7dcebb0e4d3d032790bb733",
+      "provenance_sha256": "5e984e18aa8fae74b190a2e14a599cf91e8166f37da0d572ded8352ab0d17be7",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0032",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -815,9 +825,9 @@
       "pred_cnr2_ki_nm": 0.92,
       "pred_cnr1_pki": 6.6799,
       "pred_cnr1_ki_nm": 210.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3553,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9852,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.0189,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -842,7 +852,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7477,
+        "composite_score": 0.7938,
         "rank": 8,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -884,11 +894,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c2badc97c67e8aaf0ef5142a00b39e4b4be26c1a3e69634b348b8ad58fdc2c4e",
+      "provenance_sha256": "c8d68c44f0d7afe3a2d5d7f908d28d22f4f8af43ddd8f5ba7d19780d810c455b",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0049",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -914,9 +924,9 @@
       "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 6.3178,
       "pred_cnr1_ki_nm": 480.0,
-      "pred_cb2_over_cb1_delta_pki": 2.4906,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0967,
+      "pred_cb2_over_cb1_delta_pki": 2.5,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.6986,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -941,7 +951,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7335,
+        "composite_score": 0.7788,
         "rank": 9,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -983,112 +993,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "7281c1c59d0b121327ae9ba805bae7276f72aee161cbe4820c8eeec61464ca8f",
+      "provenance_sha256": "25b18f0ca277c1147edc0b283f11a0ef7322f3793202e3b0461654ab26cbe4c9",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_01321",
-      "inchikey": "FNYGNFQUTXAHPS-MAMSFEPMSA-N",
-      "isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
-      "murcko_scaffold_smiles": "O=C(NC12CC3CC(CC(C3)C1)C2)c1cn(-c2ccccc2)cn1",
-      "is_virtual_analogue": true,
-      "generation_mode": "curated_mmpa_rhs_recombination",
-      "parent_id": "CHEMBL599071",
-      "parent_name": "CHEMBL599071",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0040",
-      "mmpa_transform": "c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3",
-      "mmpa_n_pairs": 3,
-      "mmpa_mean_delta_selectivity": 0.7076,
-      "pred_cnr2_pki": 8.4947,
-      "pred_cnr2_ki_nm": 3.2,
-      "pred_cnr1_pki": 5.4685,
-      "pred_cnr1_ki_nm": 3400.0,
-      "pred_cb2_over_cb1_delta_pki": 3.0262,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.2315,
-      "pred_trpv1_pactivity": 5.6265,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 1.0,
-      "cnr1_max_tanimoto": 1.0,
-      "mw": 349.478,
-      "clogp": 4.19,
-      "tpsa": 46.9,
-      "hbd": 1,
-      "hba": 2,
-      "rotb": 3,
-      "cns_mpo": 4.24,
-      "sa_score": 3.59,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 1.0,
-      "morgan_best_query_id": "CHEMBL599071",
-      "pharmacophore_tanimoto_max": 1.0,
-      "pharmacophore_best_query_id": "CHEMBL599882",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": true,
-        "composite_score": 0.7298,
-        "rank": 10,
-        "eligibility_flags": [
-          "eligible_cns_gbm"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "tpsa_below_70"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "tpsa_below_70",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "74a45c5bb047cb98d24328a22353725593f59f445837afd758ae5355d99ee5c2",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1114,9 +1023,9 @@
       "pred_cnr2_ki_nm": 2.6,
       "pred_cnr1_pki": 5.9258,
       "pred_cnr1_ki_nm": 1200.0,
-      "pred_cb2_over_cb1_delta_pki": 2.6516,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9297,
+      "pred_cb2_over_cb1_delta_pki": 2.7,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.1793,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1141,8 +1050,8 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7257,
-        "rank": 11,
+        "composite_score": 0.7774,
+        "rank": 10,
         "eligibility_flags": [
           "eligible_cns_gbm"
         ],
@@ -1185,25 +1094,25 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8d2e0154981986cd5d186cc10f2f8e82916ae47e6f47dfad39b02702b5bf7510",
+      "provenance_sha256": "7f7734d5140aede1a5515596e09747d1f5f76d7bcecc952aebe602511752f977",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0065",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
       }
     },
     {
-      "candidate_id": "vcan_02854",
-      "inchikey": "LCKSZHZUOCEJKF-BRGRSMLUSA-N",
-      "isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "candidate_id": "vcan_01321",
+      "inchikey": "FNYGNFQUTXAHPS-MAMSFEPMSA-N",
+      "isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
       "murcko_scaffold_smiles": "O=C(NC12CC3CC(CC(C3)C1)C2)c1cn(-c2ccccc2)cn1",
       "is_virtual_analogue": true,
       "generation_mode": "curated_mmpa_rhs_recombination",
-      "parent_id": "CHEMBL599882",
-      "parent_name": "CHEMBL599882",
+      "parent_id": "CHEMBL599071",
+      "parent_name": "CHEMBL599071",
       "parent_has_pubchem_vendors": false,
       "parent_ord_hits": 0,
       "parent_patent_hits": 0,
@@ -1211,39 +1120,39 @@
       "mmpa_transform": "c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3",
       "mmpa_n_pairs": 3,
       "mmpa_mean_delta_selectivity": 0.7076,
-      "pred_cnr2_pki": 8.561,
-      "pred_cnr2_ki_nm": 2.7,
-      "pred_cnr1_pki": 5.6736,
-      "pred_cnr1_ki_nm": 2100.0,
-      "pred_cb2_over_cb1_delta_pki": 2.8874,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.339,
-      "pred_trpv1_pactivity": 5.8392,
+      "pred_cnr2_pki": 8.4947,
+      "pred_cnr2_ki_nm": 3.2,
+      "pred_cnr1_pki": 5.4685,
+      "pred_cnr1_ki_nm": 3400.0,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 5.6265,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
       "cnr2_max_tanimoto": 1.0,
       "cnr1_max_tanimoto": 1.0,
-      "mw": 363.505,
-      "clogp": 4.44,
+      "mw": 349.478,
+      "clogp": 4.19,
       "tpsa": 46.9,
       "hbd": 1,
       "hba": 2,
-      "rotb": 4,
-      "cns_mpo": 4.09,
-      "sa_score": 3.66,
+      "rotb": 3,
+      "cns_mpo": 4.24,
+      "sa_score": 3.59,
       "pains_alerts": 0,
       "brenk_alerts": 0,
       "ph74_formal_charge": 0,
       "ph74_ionization_class": "neutral",
       "morgan_tanimoto_max": 1.0,
-      "morgan_best_query_id": "CHEMBL599882",
+      "morgan_best_query_id": "CHEMBL599071",
       "pharmacophore_tanimoto_max": 1.0,
       "pharmacophore_best_query_id": "CHEMBL599882",
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7182,
-        "rank": 12,
+        "composite_score": 0.7637,
+        "rank": 11,
         "eligibility_flags": [
           "eligible_cns_gbm"
         ],
@@ -1282,15 +1191,15 @@
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
-      "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
+      "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "865ccb4f33623ca47a22cd792028fa3961fed0f9e62e520793925992240dcfc3",
+      "provenance_sha256": "88b0f7ba39a1a53d3c83ff59fb64d8e838b20c308ee7e88fdd114532a493ba5a",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1316,9 +1225,9 @@
       "pred_cnr2_ki_nm": 1.8,
       "pred_cnr1_pki": 6.145,
       "pred_cnr1_ki_nm": 720.0,
-      "pred_cb2_over_cb1_delta_pki": 2.6083,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0405,
+      "pred_cb2_over_cb1_delta_pki": 2.6,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.7087,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1343,8 +1252,8 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7179,
-        "rank": 13,
+        "composite_score": 0.7637,
+        "rank": 12,
         "eligibility_flags": [
           "eligible_cns_gbm"
         ],
@@ -1387,11 +1296,112 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "04beeaeb603c4d790b0d1c2ed3fe345329f3d3d6273b0464abbe44e7833befcb",
+      "provenance_sha256": "d2c2aee725635a3ff904501f21f04e1100a2f7839edaa0e09c419f4b3b70c71e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL584742|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02854",
+      "inchikey": "LCKSZHZUOCEJKF-BRGRSMLUSA-N",
+      "isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "murcko_scaffold_smiles": "O=C(NC12CC3CC(CC(C3)C1)C2)c1cn(-c2ccccc2)cn1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL599882",
+      "parent_name": "CHEMBL599882",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0040",
+      "mmpa_transform": "c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.7076,
+      "pred_cnr2_pki": 8.561,
+      "pred_cnr2_ki_nm": 2.7,
+      "pred_cnr1_pki": 5.6736,
+      "pred_cnr1_ki_nm": 2100.0,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 5.8392,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 1.0,
+      "cnr1_max_tanimoto": 1.0,
+      "mw": 363.505,
+      "clogp": 4.44,
+      "tpsa": 46.9,
+      "hbd": 1,
+      "hba": 2,
+      "rotb": 4,
+      "cns_mpo": 4.09,
+      "sa_score": 3.66,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 1.0,
+      "morgan_best_query_id": "CHEMBL599882",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL599882",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7619,
+        "rank": 13,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9ddf0594f1eca2519bc7e5f0b40616cac74205da4ac4f729e3d1f6d88ac1106c",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1417,9 +1427,9 @@
       "pred_cnr2_ki_nm": 1.9,
       "pred_cnr1_pki": 6.328,
       "pred_cnr1_ki_nm": 470.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3859,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.233,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.142,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1444,7 +1454,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.706,
+        "composite_score": 0.7499,
         "rank": 14,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -1486,11 +1496,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "33992581da4311687d7ba9c85167eb5374549feab174ec5d736fba246a050313",
+      "provenance_sha256": "30807acc319db63e68a3fdaf606d57f6f9f6e8c93e5691e33a9bfd587fc848e6",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353448|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1516,9 +1526,9 @@
       "pred_cnr2_ki_nm": 1.9,
       "pred_cnr1_pki": 6.328,
       "pred_cnr1_ki_nm": 470.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3859,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.233,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.142,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1543,7 +1553,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.706,
+        "composite_score": 0.7499,
         "rank": 15,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -1585,11 +1595,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "db883125c7e49fb2f54e81c0b4446f4f43adfa615aa17d4a8e13829190fa9f86",
+      "provenance_sha256": "ccd0dc3267912f9cf4cae6cc4e26561382605fe45585499b65efc0396cf10c27",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353441|CNR2_KI+mmpa_0113",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -1615,9 +1625,9 @@
       "pred_cnr2_ki_nm": 2.6,
       "pred_cnr1_pki": 6.2677,
       "pred_cnr1_ki_nm": 540.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3236,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0409,
+      "pred_cb2_over_cb1_delta_pki": 2.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.6289,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1642,7 +1652,7 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.7016,
+        "composite_score": 0.741,
         "rank": 16,
         "eligibility_flags": [
           "eligible_cns_gbm"
@@ -1684,11 +1694,110 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c252dd2ead2bbb2b4b2413dd2bb0090547fcb8b95c1aa041ad79f0a6cfa1596b",
+      "provenance_sha256": "e8ea17488f2a82ed7c03feff036efe3ba226bd886708e07f6442d5cc054008ea",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL584742|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01564",
+      "inchikey": "GLOSUSZAEZZNQW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(Cc2ccncc2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353423",
+      "parent_name": "CHEMBL3353423",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0065",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.5643,
+      "pred_cnr2_pki": 8.2467,
+      "pred_cnr2_ki_nm": 5.7,
+      "pred_cnr1_pki": 5.9765,
+      "pred_cnr1_ki_nm": 1100.0,
+      "pred_cb2_over_cb1_delta_pki": 2.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 5.6815,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.875,
+      "cnr1_max_tanimoto": 0.875,
+      "mw": 376.46,
+      "clogp": 3.15,
+      "tpsa": 76.9,
+      "hbd": 1,
+      "hba": 4,
+      "rotb": 4,
+      "cns_mpo": 5.07,
+      "sa_score": 2.35,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7213,
+      "morgan_best_query_id": "CHEMBL3353423",
+      "pharmacophore_tanimoto_max": 0.9526,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7312,
+        "rank": 17,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "16872380d5c57f65ddafd758a72254f5389d3960d47efae57358c11995e80ef9",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -1714,9 +1823,9 @@
       "pred_cnr2_ki_nm": 4.4,
       "pred_cnr1_pki": 5.8187,
       "pred_cnr1_ki_nm": 1500.0,
-      "pred_cb2_over_cb1_delta_pki": 2.5351,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.3273,
+      "pred_cb2_over_cb1_delta_pki": 2.5,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9475,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -1741,8 +1850,8 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.6885,
-        "rank": 17,
+        "composite_score": 0.7307,
+        "rank": 18,
         "eligibility_flags": [
           "eligible_cns_gbm"
         ],
@@ -1785,212 +1894,14 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a50409df76fe841552065253abc93e063bd6ec1cfd01649896391d54b418666d",
+      "provenance_sha256": "17d0d6255ccda8ae7d2d77833426a1471de4f7244d7b1327e3667c50c2f2e971",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL458142|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_01564",
-      "inchikey": "GLOSUSZAEZZNQW-UHFFFAOYSA-N",
-      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
-      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(Cc2ccncc2)c1=O",
-      "is_virtual_analogue": true,
-      "generation_mode": "curated_mmpa_rhs_recombination",
-      "parent_id": "CHEMBL3353423",
-      "parent_name": "CHEMBL3353423",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0065",
-      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
-      "mmpa_n_pairs": 4,
-      "mmpa_mean_delta_selectivity": 0.5643,
-      "pred_cnr2_pki": 8.2467,
-      "pred_cnr2_ki_nm": 5.7,
-      "pred_cnr1_pki": 5.9765,
-      "pred_cnr1_ki_nm": 1100.0,
-      "pred_cb2_over_cb1_delta_pki": 2.2702,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0586,
-      "pred_trpv1_pactivity": 5.6815,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.875,
-      "cnr1_max_tanimoto": 0.875,
-      "mw": 376.46,
-      "clogp": 3.15,
-      "tpsa": 76.9,
-      "hbd": 1,
-      "hba": 4,
-      "rotb": 4,
-      "cns_mpo": 5.07,
-      "sa_score": 2.35,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.7213,
-      "morgan_best_query_id": "CHEMBL3353423",
-      "pharmacophore_tanimoto_max": 0.9526,
-      "pharmacophore_best_query_id": "CHEMBL3353443",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": true,
-        "composite_score": 0.688,
-        "rank": 18,
-        "eligibility_flags": [
-          "eligible_cns_gbm"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "da031a694af9c3626391f298ffbfdf37012cb48d2132e9dc6e1bda8d9a78fb64",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_04254",
-      "inchikey": "PSLLBJOGXVNSJS-UHFFFAOYSA-N",
-      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCO)c1=O)CCCCCC2",
-      "murcko_scaffold_smiles": "O=c1ccc2c([nH]1)CCCCCC2",
-      "is_virtual_analogue": true,
-      "generation_mode": "exact_mmpa_transform",
-      "parent_id": "CHEMBL2387078",
-      "parent_name": "CHEMBL2387078",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0010",
-      "mmpa_transform": "c1ccc([*:1])cc1 >> OC[*:1]",
-      "mmpa_n_pairs": 3,
-      "mmpa_mean_delta_selectivity": 1.258,
-      "pred_cnr2_pki": 8.3873,
-      "pred_cnr2_ki_nm": 4.1,
-      "pred_cnr1_pki": 6.4716,
-      "pred_cnr1_ki_nm": 340.0,
-      "pred_cb2_over_cb1_delta_pki": 1.9157,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_selective_ge_10x",
-      "pred_gpr55_pactivity": 5.8766,
-      "pred_trpv1_pactivity": 5.4983,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.7593,
-      "cnr1_max_tanimoto": 0.7593,
-      "mw": 320.433,
-      "clogp": 2.03,
-      "tpsa": 71.3,
-      "hbd": 2,
-      "hba": 3,
-      "rotb": 6,
-      "cns_mpo": 5.49,
-      "sa_score": 2.34,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.7593,
-      "morgan_best_query_id": "CHEMBL2387186",
-      "pharmacophore_tanimoto_max": 0.7943,
-      "pharmacophore_best_query_id": "CHEMBL2387078",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": true,
-        "composite_score": 0.6814,
-        "rank": 19,
-        "eligibility_flags": [
-          "eligible_cns_gbm"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_not_peripherally_restricted_ge_3.5",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL2387078|CNR2_KI+mmpa_0010",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "0202696cc8df098a08c7e155095fe7520df8500126161148588ec76564fa2f47",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL2387078|CNR2_KI+mmpa_0010",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 exact_mmpa_transform"
       }
     },
     {
@@ -2013,9 +1924,9 @@
       "pred_cnr2_ki_nm": 9.9,
       "pred_cnr1_pki": 5.6468,
       "pred_cnr1_ki_nm": 2300.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3584,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.758,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.3137,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2040,8 +1951,8 @@
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": true,
-        "composite_score": 0.6804,
-        "rank": 20,
+        "composite_score": 0.7262,
+        "rank": 19,
         "eligibility_flags": [
           "eligible_cns_gbm"
         ],
@@ -2084,11 +1995,112 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "878954377602b3d15887ddd102069a29d78e2f94f01cc3ad352445bc2fb311e3",
+      "provenance_sha256": "1f5a55b1053160cf5f7a65858fd5a5c062cfca4e58b2d9d644dda57bc01ee90c",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05350",
+      "inchikey": "UGIOKKPZGSOEFY-UHFFFAOYSA-N",
+      "isomeric_smiles": "COC1(C)C(C(=O)c2cn(CC3CCOC3)c3ccccc23)C1(C)C",
+      "murcko_scaffold_smiles": "O=C(c1cn(CC2CCOC2)c2ccccc12)C1CC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL569994",
+      "parent_name": "CHEMBL569994",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.6493,
+      "pred_cnr2_ki_nm": 2.2,
+      "pred_cnr1_pki": 6.2615,
+      "pred_cnr1_ki_nm": 550.0,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 5.9105,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8113,
+      "cnr1_max_tanimoto": 0.8113,
+      "mw": 341.451,
+      "clogp": 3.92,
+      "tpsa": 40.5,
+      "hbd": 0,
+      "hba": 3,
+      "rotb": 5,
+      "cns_mpo": 4.58,
+      "sa_score": 3.81,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8113,
+      "morgan_best_query_id": "CHEMBL569994",
+      "pharmacophore_tanimoto_max": 0.9007,
+      "pharmacophore_best_query_id": "CHEMBL569994",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7225,
+        "rank": 20,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL569994|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4ab0ab4796768cb72f1db201678498c4ec306bcb2e253787fde86e31a9959412",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL569994|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2114,9 +2126,9 @@
       "pred_cnr2_ki_nm": 0.26,
       "pred_cnr1_pki": 3.4717,
       "pred_cnr1_ki_nm": 340000.0,
-      "pred_cb2_over_cb1_delta_pki": 6.1127,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.8628,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.0658,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2184,11 +2196,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "0f02201138e1ca85e075f0c47455282b97be37472c86e31172d01e501ff7fbc5",
+      "provenance_sha256": "984894473fc4f6417bd23af3f30915cb33d6cdac56999006146a7d037f9aeb14",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2214,9 +2226,9 @@
       "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.2228,
       "pred_cnr1_ki_nm": 600000.0,
-      "pred_cb2_over_cb1_delta_pki": 6.6868,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9174,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.8913,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2285,11 +2297,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5c430db5b44f98972039cd9f054fbd4bc98c10533c710470b169d1ff5ec28d99",
+      "provenance_sha256": "025159f647d446e4f07de38a5effcd656345904716ecad8471bae48c2097c645",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0002",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2315,9 +2327,9 @@
       "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.2228,
       "pred_cnr1_ki_nm": 600000.0,
-      "pred_cb2_over_cb1_delta_pki": 6.6868,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9174,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.8913,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2386,11 +2398,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "32f335c990324ab6480d95121f4039f98c962ca130d0977b11688e10a9024d00",
+      "provenance_sha256": "a1a06af2c3e24f8641311822c6d7116fe18fd9e5fcdfceb67d1c1d25b9e3cc0a",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0023",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2416,9 +2428,9 @@
       "pred_cnr2_ki_nm": 0.25,
       "pred_cnr1_pki": 3.8796,
       "pred_cnr1_ki_nm": 130000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.7209,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9001,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.0753,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2486,11 +2498,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "5474d6837ad1f0fc8da305095d69c94a83c88ba905f6141b96c3ca35abdafbc0",
+      "provenance_sha256": "28bc14cacbf10652fb0aab2bc1e3795aa0471836bd2d76cd3f7307626f578108",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2516,9 +2528,9 @@
       "pred_cnr2_ki_nm": 0.19,
       "pred_cnr1_pki": 3.9246,
       "pred_cnr1_ki_nm": 120000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.7924,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.8582,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.6808,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2586,11 +2598,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "8425d96fdd0842d6250b97e327b6e8dffc882a32ef13582419117041da54cd4b",
+      "provenance_sha256": "51a10b48c0b2771d7cc49aa90756406ecf58d229f02c24d9d954aa738c3cb522",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2616,9 +2628,9 @@
       "pred_cnr2_ki_nm": 0.27,
       "pred_cnr1_pki": 4.8058,
       "pred_cnr1_ki_nm": 16000.0,
-      "pred_cb2_over_cb1_delta_pki": 4.7701,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.8897,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.0019,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2686,11 +2698,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a2b98d38636b24aee66ce0af37b9e362638d0b7a9445ec26bccfd239c236f25e",
+      "provenance_sha256": "407576f05ddf108bc6b7c53a64898a34753cc5f7f4772d2b99a001a9406479fa",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2716,9 +2728,9 @@
       "pred_cnr2_ki_nm": 0.12,
       "pred_cnr1_pki": 3.6244,
       "pred_cnr1_ki_nm": 240000.0,
-      "pred_cb2_over_cb1_delta_pki": 6.2913,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.955,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9065,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2786,11 +2798,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "646d093f31594c9751ce6afe6840c43a0777516a491adb19e9d31d02de74fc5b",
+      "provenance_sha256": "e1ce2ec6861936cfb967de5ef05c9dc5ce2e80c142be1f03c84698e15ae805af",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0023",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2816,9 +2828,9 @@
       "pred_cnr2_ki_nm": 0.5,
       "pred_cnr1_pki": 5.0289,
       "pred_cnr1_ki_nm": 9400.0,
-      "pred_cb2_over_cb1_delta_pki": 4.276,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9319,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.7954,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2886,11 +2898,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c39bb58d92e93a20120eaa3d529fefcd65f92eb0e2d2f269b9cf7fc33093094e",
+      "provenance_sha256": "61206c6cb3f288be56b1106f7c9d8d71c875df352bb9f720726a987795b20414",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -2916,9 +2928,9 @@
       "pred_cnr2_ki_nm": 0.31,
       "pred_cnr1_pki": 5.0439,
       "pred_cnr1_ki_nm": 9000.0,
-      "pred_cb2_over_cb1_delta_pki": 4.4651,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0017,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.8731,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -2986,11 +2998,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "c84b98fd146e3475299260f8dd8904f09389492849cee27f48091895fdf23074",
+      "provenance_sha256": "ca8bb652ac842469aceaf0737e027438cb29c354e4ae7827e9d64138654cb2aa",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0002",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3016,9 +3028,9 @@
       "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 5.9686,
       "pred_cnr1_ki_nm": 1100.0,
-      "pred_cb2_over_cb1_delta_pki": 2.8176,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.1876,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.4392,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3057,7 +3069,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.7319,
+        "composite_score": 0.7904,
         "rank": 10,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -3070,7 +3082,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.7194,
+        "composite_score": 0.7681,
         "rank": 10,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -3086,11 +3098,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "b7ce651e529ba4cd8f681db043a57cd292b55808316e7793b49d1741046856bf",
+      "provenance_sha256": "d3bef22bac976a9b69d038c4ff43cbbf200c95e68da9a638318cfc1ee91b08bb",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596387|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
@@ -3116,9 +3128,9 @@
       "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.0696,
       "pred_cnr1_ki_nm": 850.0,
-      "pred_cb2_over_cb1_delta_pki": 2.7841,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0246,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.8565,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3157,7 +3169,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.7088,
+        "composite_score": 0.7702,
         "rank": 11,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -3170,8 +3182,8 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6969,
-        "rank": 12,
+        "composite_score": 0.748,
+        "rank": 11,
         "eligibility_flags": [
           "eligible_peripheral_paad",
           "gpr55_qsar_disqualified_zero_weight"
@@ -3186,111 +3198,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "6a93513f789666752598ef2ed312d47f840a62293c2ddcaf591db7822ea8fd04",
+      "provenance_sha256": "681ddbb7e44ca92e180d253c8555200f8b9ea9261b4089d25cbae8740fb648ec",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_02459",
-      "inchikey": "JTHXGFNTHBZDPW-UHFFFAOYSA-N",
-      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
-      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
-      "is_virtual_analogue": true,
-      "generation_mode": "curated_mmpa_rhs_recombination",
-      "parent_id": "CHEMBL3353442",
-      "parent_name": "CHEMBL3353442",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0005",
-      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
-      "mmpa_n_pairs": 4,
-      "mmpa_mean_delta_selectivity": 1.51,
-      "pred_cnr2_pki": 8.7725,
-      "pred_cnr2_ki_nm": 1.7,
-      "pred_cnr1_pki": 6.3862,
-      "pred_cnr1_ki_nm": 410.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3864,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.1651,
-      "pred_trpv1_pactivity": 6.2928,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.75,
-      "cnr1_max_tanimoto": 0.75,
-      "mw": 491.614,
-      "clogp": 1.41,
-      "tpsa": 122.6,
-      "hbd": 2,
-      "hba": 7,
-      "rotb": 7,
-      "cns_mpo": 2.81,
-      "sa_score": 2.71,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.75,
-      "morgan_best_query_id": "CHEMBL3353442",
-      "pharmacophore_tanimoto_max": 0.9803,
-      "pharmacophore_best_query_id": "CHEMBL3353442",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_below_4.0",
-          "tpsa_above_90"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": true,
-        "composite_score": 0.703,
-        "rank": 12,
-        "eligibility_flags": [
-          "eligible_peripheral_brca"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": true,
-        "composite_score": 0.6971,
-        "rank": 11,
-        "eligibility_flags": [
-          "eligible_peripheral_paad",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "eb45946c0a619cea91dc47c3ad31602f9f10320a41a04660af34fa727a3a6214",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3316,9 +3228,9 @@
       "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.1109,
       "pred_cnr1_ki_nm": 770.0,
-      "pred_cb2_over_cb1_delta_pki": 2.7367,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9687,
+      "pred_cb2_over_cb1_delta_pki": 2.7,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.7046,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3357,8 +3269,8 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.7029,
-        "rank": 13,
+        "composite_score": 0.7576,
+        "rank": 12,
         "eligibility_flags": [
           "eligible_peripheral_brca"
         ],
@@ -3370,7 +3282,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6941,
+        "composite_score": 0.7397,
         "rank": 14,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -3386,114 +3298,14 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "611537e3d0a019fcab5b1cdc2ac02cf0caf86678d99ba8379a819c399738e43c",
+      "provenance_sha256": "fab20306036c5430741c2d45e5a91cc6fc5d1bcd6988fa634f21cfa3399db3f2",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0007",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_02677",
-      "inchikey": "KMYXJIHKEITGNY-UHFFFAOYSA-N",
-      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
-      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCCCC1",
-      "is_virtual_analogue": true,
-      "generation_mode": "exact_mmpa_transform",
-      "parent_id": "CHEMBL596387",
-      "parent_name": "CHEMBL596387",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0094",
-      "mmpa_transform": "Cl[*:1] >> O[*:1]",
-      "mmpa_n_pairs": 6,
-      "mmpa_mean_delta_selectivity": 0.415,
-      "pred_cnr2_pki": 8.584,
-      "pred_cnr2_ki_nm": 2.6,
-      "pred_cnr1_pki": 6.0705,
-      "pred_cnr1_ki_nm": 850.0,
-      "pred_cb2_over_cb1_delta_pki": 2.5135,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.2126,
-      "pred_trpv1_pactivity": 6.4711,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.8,
-      "cnr1_max_tanimoto": 0.8,
-      "mw": 574.596,
-      "clogp": 2.59,
-      "tpsa": 137.9,
-      "hbd": 2,
-      "hba": 7,
-      "rotb": 7,
-      "cns_mpo": 3.2,
-      "sa_score": 3.02,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.8,
-      "morgan_best_query_id": "CHEMBL596387",
-      "pharmacophore_tanimoto_max": 0.8739,
-      "pharmacophore_best_query_id": "CHEMBL596579",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_below_4.0",
-          "tpsa_above_90"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": true,
-        "composite_score": 0.7016,
-        "rank": 14,
-        "eligibility_flags": [
-          "eligible_peripheral_brca"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": true,
-        "composite_score": 0.696,
-        "rank": 13,
-        "eligibility_flags": [
-          "eligible_peripheral_paad",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "b92dc7cc94e376f46d5b42b3de75bad048047ffbdf3c94a0da0eb96a3a206a20",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 exact_mmpa_transform"
       }
     },
     {
@@ -3516,9 +3328,9 @@
       "pred_cnr2_ki_nm": 1.3,
       "pred_cnr1_pki": 6.1689,
       "pred_cnr1_ki_nm": 680.0,
-      "pred_cb2_over_cb1_delta_pki": 2.7145,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0579,
+      "pred_cb2_over_cb1_delta_pki": 2.7,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.7671,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3557,8 +3369,8 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.7008,
-        "rank": 15,
+        "composite_score": 0.7574,
+        "rank": 13,
         "eligibility_flags": [
           "eligible_peripheral_brca"
         ],
@@ -3570,7 +3382,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6873,
+        "composite_score": 0.7345,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -3586,14 +3398,214 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e8d59b1cbfda77d49543607213106b07ffcecc0198cbd03ce245e6bed40113cf",
+      "provenance_sha256": "e6d172500dfbf4f6d3ab4cfd109c9247d9f5fa7197ecf85e32adc719b244471e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02459",
+      "inchikey": "JTHXGFNTHBZDPW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0005",
+      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.51,
+      "pred_cnr2_pki": 8.7725,
+      "pred_cnr2_ki_nm": 1.7,
+      "pred_cnr1_pki": 6.3862,
+      "pred_cnr1_ki_nm": 410.0,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.2928,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.75,
+      "cnr1_max_tanimoto": 0.75,
+      "mw": 491.614,
+      "clogp": 1.41,
+      "tpsa": 122.6,
+      "hbd": 2,
+      "hba": 7,
+      "rotb": 7,
+      "cns_mpo": 2.81,
+      "sa_score": 2.71,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.75,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 0.9803,
+      "pharmacophore_best_query_id": "CHEMBL3353442",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7556,
+        "rank": 14,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7409,
+        "rank": 12,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8c2243469bdbab872b8e105bbc7691cd10110ee7b38ff783b0f8f34edbb0a723",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02677",
+      "inchikey": "KMYXJIHKEITGNY-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCCCC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL596387",
+      "parent_name": "CHEMBL596387",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0094",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "mmpa_n_pairs": 6,
+      "mmpa_mean_delta_selectivity": 0.415,
+      "pred_cnr2_pki": 8.584,
+      "pred_cnr2_ki_nm": 2.6,
+      "pred_cnr1_pki": 6.0705,
+      "pred_cnr1_ki_nm": 850.0,
+      "pred_cb2_over_cb1_delta_pki": 2.5,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.4711,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8,
+      "cnr1_max_tanimoto": 0.8,
+      "mw": 574.596,
+      "clogp": 2.59,
+      "tpsa": 137.9,
+      "hbd": 2,
+      "hba": 7,
+      "rotb": 7,
+      "cns_mpo": 3.2,
+      "sa_score": 3.02,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8,
+      "morgan_best_query_id": "CHEMBL596387",
+      "pharmacophore_tanimoto_max": 0.8739,
+      "pharmacophore_best_query_id": "CHEMBL596579",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7541,
+        "rank": 15,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7397,
+        "rank": 13,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fa9610df96d8d0a9086c890000749a96e9615dfc7f17d6831b3565667b0502c0",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
       }
     },
     {
@@ -3616,9 +3628,9 @@
       "pred_cnr2_ki_nm": 1.6,
       "pred_cnr1_pki": 6.4995,
       "pred_cnr1_ki_nm": 320.0,
-      "pred_cb2_over_cb1_delta_pki": 2.2997,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.3175,
+      "pred_cb2_over_cb1_delta_pki": 2.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.7453,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3657,7 +3669,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6996,
+        "composite_score": 0.7489,
         "rank": 16,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -3670,8 +3682,8 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6941,
-        "rank": 15,
+        "composite_score": 0.7352,
+        "rank": 16,
         "eligibility_flags": [
           "eligible_peripheral_paad",
           "gpr55_qsar_disqualified_zero_weight"
@@ -3686,111 +3698,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "03c121e910cb83d51849a526ac701f6fa200a634da51a441c67737ca18bc2f56",
+      "provenance_sha256": "da699e830c5188208fac8b2f858ef78a6ec6060648aa35bb40a6c5aae307f056",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0016",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
-        "license_lane": "permissive_core",
-        "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
-      }
-    },
-    {
-      "candidate_id": "vcan_01576",
-      "inchikey": "GMQNPQKYSJXFKE-SFHVURJKSA-N",
-      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
-      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
-      "is_virtual_analogue": true,
-      "generation_mode": "curated_mmpa_rhs_recombination",
-      "parent_id": "CHEMBL180465",
-      "parent_name": "CHEMBL180465",
-      "parent_has_pubchem_vendors": false,
-      "parent_ord_hits": 0,
-      "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0031",
-      "mmpa_transform": "C1CCC(C[*:1])CC1 >> CC(C)[*:1]",
-      "mmpa_n_pairs": 3,
-      "mmpa_mean_delta_selectivity": 0.893,
-      "pred_cnr2_pki": 8.5964,
-      "pred_cnr2_ki_nm": 2.5,
-      "pred_cnr1_pki": 6.3927,
-      "pred_cnr1_ki_nm": 400.0,
-      "pred_cb2_over_cb1_delta_pki": 2.2037,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.1782,
-      "pred_trpv1_pactivity": 6.9236,
-      "gpr55_in_ad": false,
-      "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.8636,
-      "cnr1_max_tanimoto": 0.8636,
-      "mw": 567.707,
-      "clogp": 3.76,
-      "tpsa": 132.9,
-      "hbd": 1,
-      "hba": 8,
-      "rotb": 10,
-      "cns_mpo": 2.58,
-      "sa_score": 2.96,
-      "pains_alerts": 0,
-      "brenk_alerts": 0,
-      "ph74_formal_charge": 0,
-      "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.8636,
-      "morgan_best_query_id": "CHEMBL180465",
-      "pharmacophore_tanimoto_max": 1.0,
-      "pharmacophore_best_query_id": "CHEMBL180465",
-      "gbm_context": {
-        "context": "TCGA-GBM",
-        "eligible": false,
-        "composite_score": 0.0,
-        "rank": null,
-        "eligibility_flags": [
-          "cns_mpo_below_4.0",
-          "tpsa_above_90"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
-        ]
-      },
-      "brca_context": {
-        "context": "TCGA-BRCA",
-        "eligible": true,
-        "composite_score": 0.6932,
-        "rank": 17,
-        "eligibility_flags": [
-          "eligible_peripheral_brca"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
-        ]
-      },
-      "paad_context": {
-        "context": "TCGA-PAAD",
-        "eligible": true,
-        "composite_score": 0.6886,
-        "rank": 18,
-        "eligibility_flags": [
-          "eligible_peripheral_paad",
-          "gpr55_qsar_disqualified_zero_weight"
-        ],
-        "context_caveats": [
-          "in_silico_prediction_only",
-          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
-          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
-        ]
-      },
-      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
-      "evidence_tier": "in_silico",
-      "endpoint_class": null,
-      "license_lane": "permissive_core",
-      "provenance_sha256": "2e72e71f181855394837744790cf89ae1e9f0ae850603fa5568ff00cc2eb6bc3",
-      "provenance": {
-        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -3816,9 +3728,9 @@
       "pred_cnr2_ki_nm": 2.1,
       "pred_cnr1_pki": 6.3015,
       "pred_cnr1_ki_nm": 500.0,
-      "pred_cb2_over_cb1_delta_pki": 2.3791,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.2481,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.7746,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -3857,8 +3769,8 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6907,
-        "rank": 18,
+        "composite_score": 0.7439,
+        "rank": 17,
         "eligibility_flags": [
           "eligible_peripheral_brca"
         ],
@@ -3870,7 +3782,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6826,
+        "composite_score": 0.727,
         "rank": 19,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -3886,20 +3798,20 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "a9dbe4e37e223159d1bb4a40b60334462613ab7207a92f6a53b2b4b8ad2640cf",
+      "provenance_sha256": "75192fea65150d5daa631efdbc258c91082865162562da072e5390a55b9b0e8f",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL596387|CNR2_KI+mmpa_0083",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 exact_mmpa_transform"
       }
     },
     {
-      "candidate_id": "vcan_00845",
-      "inchikey": "CWUQQILEUBHVIS-KRWDZBQOSA-N",
-      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "candidate_id": "vcan_01576",
+      "inchikey": "GMQNPQKYSJXFKE-SFHVURJKSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
       "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
       "is_virtual_analogue": true,
       "generation_mode": "curated_mmpa_rhs_recombination",
@@ -3908,37 +3820,37 @@
       "parent_has_pubchem_vendors": false,
       "parent_ord_hits": 0,
       "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0019",
-      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
-      "mmpa_n_pairs": 4,
-      "mmpa_mean_delta_selectivity": 1.1232,
-      "pred_cnr2_pki": 8.6108,
+      "mmpa_transform_id": "mmpa_0031",
+      "mmpa_transform": "C1CCC(C[*:1])CC1 >> CC(C)[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.893,
+      "pred_cnr2_pki": 8.5964,
       "pred_cnr2_ki_nm": 2.5,
-      "pred_cnr1_pki": 6.3159,
-      "pred_cnr1_ki_nm": 480.0,
-      "pred_cb2_over_cb1_delta_pki": 2.2949,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.214,
-      "pred_trpv1_pactivity": 6.6354,
+      "pred_cnr1_pki": 6.3927,
+      "pred_cnr1_ki_nm": 400.0,
+      "pred_cb2_over_cb1_delta_pki": 2.2,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.9236,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.8837,
-      "cnr1_max_tanimoto": 0.8837,
-      "mw": 523.654,
-      "clogp": 3.28,
-      "tpsa": 123.7,
+      "cnr2_max_tanimoto": 0.8636,
+      "cnr1_max_tanimoto": 0.8636,
+      "mw": 567.707,
+      "clogp": 3.76,
+      "tpsa": 132.9,
       "hbd": 1,
-      "hba": 7,
-      "rotb": 8,
-      "cns_mpo": 3.05,
-      "sa_score": 2.83,
+      "hba": 8,
+      "rotb": 10,
+      "cns_mpo": 2.58,
+      "sa_score": 2.96,
       "pains_alerts": 0,
       "brenk_alerts": 0,
       "ph74_formal_charge": 0,
       "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.8837,
+      "morgan_tanimoto_max": 0.8636,
       "morgan_best_query_id": "CHEMBL180465",
-      "pharmacophore_tanimoto_max": 0.9448,
+      "pharmacophore_tanimoto_max": 1.0,
       "pharmacophore_best_query_id": "CHEMBL180465",
       "gbm_context": {
         "context": "TCGA-GBM",
@@ -3957,8 +3869,8 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6881,
-        "rank": 19,
+        "composite_score": 0.74,
+        "rank": 18,
         "eligibility_flags": [
           "eligible_peripheral_brca"
         ],
@@ -3970,7 +3882,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6776,
+        "composite_score": 0.7276,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -3982,15 +3894,15 @@
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
-      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e316132e4d466d5fddf27d29c036e679d2b6c7e78485dc620eda1ecb8ff38e67",
+      "provenance_sha256": "5adf4dbf790fc556e7abb127798367eb3fdb638ec7fdb6c5065fbf62c39f59b6",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4016,9 +3928,9 @@
       "pred_cnr2_ki_nm": 2.5,
       "pred_cnr1_pki": 6.2164,
       "pred_cnr1_ki_nm": 610.0,
-      "pred_cb2_over_cb1_delta_pki": 2.393,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.1377,
+      "pred_cb2_over_cb1_delta_pki": 2.4,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.2808,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -4057,8 +3969,8 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6874,
-        "rank": 20,
+        "composite_score": 0.7394,
+        "rank": 19,
         "eligibility_flags": [
           "eligible_peripheral_brca"
         ],
@@ -4070,8 +3982,8 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6798,
-        "rank": null,
+        "composite_score": 0.7231,
+        "rank": 20,
         "eligibility_flags": [
           "eligible_peripheral_paad",
           "gpr55_qsar_disqualified_zero_weight"
@@ -4086,11 +3998,111 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "f29d166008c1000f0d4eed0c143ca6e3f2e50260bea6ae99d1f59410f9a7aab3",
+      "provenance_sha256": "4ae7191d0be834667a6847a05d27144d385b7633d5eb5c6fa2780ea82b05f258",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00845",
+      "inchikey": "CWUQQILEUBHVIS-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 8.6108,
+      "pred_cnr2_ki_nm": 2.5,
+      "pred_cnr1_pki": 6.3159,
+      "pred_cnr1_ki_nm": 480.0,
+      "pred_cb2_over_cb1_delta_pki": 2.3,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.6354,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8837,
+      "cnr1_max_tanimoto": 0.8837,
+      "mw": 523.654,
+      "clogp": 3.28,
+      "tpsa": 123.7,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 8,
+      "cns_mpo": 3.05,
+      "sa_score": 2.83,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8837,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 0.9448,
+      "pharmacophore_best_query_id": "CHEMBL180465",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7378,
+        "rank": 20,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Pérez-Gómez et al. 2015, PMID: 25855725); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.719,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_disqualified_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "PAAD composite scores are within-context only: GPR55 QSAR failed 2023 chronological baseline & y-scramble controls (0/44 test in-AD) and is assigned 0.0 weight globally across all 7,019 virtual analogues; GPR55 binding is deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "45860cf4eea700bc4136fbcddccaa79a88862f8b7badea9272b0266bc8275c25",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4116,9 +4128,9 @@
       "pred_cnr2_ki_nm": 0.35,
       "pred_cnr1_pki": 3.6838,
       "pred_cnr1_ki_nm": 210000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.775,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.8844,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9332,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -4186,11 +4198,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "62d1dc8fc28df6ae4611f268a1607cfc5dd3d8ab94977de48d89c28562550da7",
+      "provenance_sha256": "481c7b889a5bb50179381afb10036ec555f11c84f686c1724b44a7ebae561406",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4216,9 +4228,9 @@
       "pred_cnr2_ki_nm": 0.31,
       "pred_cnr1_pki": 3.8527,
       "pred_cnr1_ki_nm": 140000.0,
-      "pred_cb2_over_cb1_delta_pki": 5.6568,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9169,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9001,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -4286,11 +4298,11 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "e7787451f5ff16efe8f56a7da5b7c6ff4d5065844e6be9f5c2edad426c243261",
+      "provenance_sha256": "6ffa323908cb55ea982c5a31cb2d0d0f26d28bf1021e4349138894d338cca4f1",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4316,9 +4328,9 @@
       "pred_cnr2_ki_nm": 0.7,
       "pred_cnr1_pki": 4.7659,
       "pred_cnr1_ki_nm": 17000.0,
-      "pred_cb2_over_cb1_delta_pki": 4.3894,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 5.9032,
+      "pred_cb2_over_cb1_delta_pki": 2.8,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_3x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 5.9574,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -4386,20 +4398,20 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "07a5283553b49f4fd93a094e01546de01023722ecf9899f2c0e8b512b5830da5",
+      "provenance_sha256": "2032f8af7cc619e6a315be507f610407427b089cd42a0fb20452dc01e127c413",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
       }
     },
     {
-      "candidate_id": "vcan_01314",
-      "inchikey": "FNGJGZGLOOYIGJ-UHFFFAOYSA-N",
-      "isomeric_smiles": "CS(=O)(=O)Nc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "candidate_id": "vcan_01315",
+      "inchikey": "FNIKCNOVAWOQIC-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
       "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCC2(CC1)CC2",
       "is_virtual_analogue": true,
       "generation_mode": "curated_mmpa_rhs_recombination",
@@ -4408,38 +4420,38 @@
       "parent_has_pubchem_vendors": false,
       "parent_ord_hits": 0,
       "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0005",
-      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_transform_id": "mmpa_0053",
+      "mmpa_transform": "Br[*:1] >> COc1ccc([*:1])cc1",
       "mmpa_n_pairs": 4,
-      "mmpa_mean_delta_selectivity": 1.51,
-      "pred_cnr2_pki": 8.4699,
-      "pred_cnr2_ki_nm": 3.4,
-      "pred_cnr1_pki": 5.9362,
-      "pred_cnr1_ki_nm": 1200.0,
-      "pred_cb2_over_cb1_delta_pki": 2.5337,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.0597,
-      "pred_trpv1_pactivity": 7.1263,
+      "mmpa_mean_delta_selectivity": 0.6002,
+      "pred_cnr2_pki": 8.8386,
+      "pred_cnr2_ki_nm": 1.5,
+      "pred_cnr1_pki": 6.1195,
+      "pred_cnr1_ki_nm": 760.0,
+      "pred_cb2_over_cb1_delta_pki": 2.7,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.7467,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.7538,
-      "cnr1_max_tanimoto": 0.7538,
-      "mw": 649.688,
-      "clogp": 2.01,
-      "tpsa": 163.9,
-      "hbd": 2,
-      "hba": 8,
-      "rotb": 8,
-      "cns_mpo": 3.49,
-      "sa_score": 4.05,
+      "cnr2_max_tanimoto": 0.9333,
+      "cnr1_max_tanimoto": 0.6866,
+      "mw": 603.062,
+      "clogp": 3.16,
+      "tpsa": 126.9,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 7,
+      "cns_mpo": 3.17,
+      "sa_score": 3.84,
       "pains_alerts": 0,
       "brenk_alerts": 0,
       "ph74_formal_charge": 0,
       "ph74_ionization_class": "neutral",
-      "morgan_tanimoto_max": 0.7538,
+      "morgan_tanimoto_max": 0.6866,
       "morgan_best_query_id": "CHEMBL596579",
-      "pharmacophore_tanimoto_max": 0.9055,
-      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "pharmacophore_tanimoto_max": 0.8507,
+      "pharmacophore_best_query_id": "CHEMBL596579",
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": false,
@@ -4457,7 +4469,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.691,
+        "composite_score": 0.7511,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -4470,8 +4482,8 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6926,
-        "rank": 16,
+        "composite_score": 0.7364,
+        "rank": 15,
         "eligibility_flags": [
           "eligible_peripheral_paad",
           "gpr55_qsar_disqualified_zero_weight"
@@ -4482,15 +4494,15 @@
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
-      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0005",
+      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0053",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "ef74e5b135f397fb4cd5afd96273b85685d9f959e1be1906dbcfdf62c3aef083",
+      "provenance_sha256": "c25e55df0e68a4843b388912b5df7bb9e38465819e1d8a53a06f5713e6bf99a3",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0005",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0053",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
@@ -4516,9 +4528,9 @@
       "pred_cnr2_ki_nm": 1.4,
       "pred_cnr1_pki": 6.6623,
       "pred_cnr1_ki_nm": 220.0,
-      "pred_cb2_over_cb1_delta_pki": 2.1897,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_high_selectivity_ge_100x",
-      "pred_gpr55_pactivity": 6.2169,
+      "pred_cb2_over_cb1_delta_pki": 2.2,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
       "pred_trpv1_pactivity": 6.8486,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
@@ -4558,7 +4570,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6877,
+        "composite_score": 0.7358,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -4571,7 +4583,7 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6913,
+        "composite_score": 0.7313,
         "rank": 17,
         "eligibility_flags": [
           "eligible_peripheral_paad",
@@ -4587,60 +4599,60 @@
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "16d55f218cab77209f5d7e5206aafb1e00828e96d6f41173f7a82cc419b9b7ef",
+      "provenance_sha256": "2906a99ade70806913c694043f170d5ad81e02abba114c49de8dadbeec10939d",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
         "source_id": "CHEMBL180465|CNR2_KI+mmpa_0007",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
         "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
       }
     },
     {
-      "candidate_id": "vcan_06192",
-      "inchikey": "XEGYBOXELHJNHG-HNNXBMFYSA-N",
-      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccccc2F)c1",
+      "candidate_id": "vcan_04045",
+      "inchikey": "PBPBLSZDVYKMKU-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
       "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
       "is_virtual_analogue": true,
-      "generation_mode": "exact_mmpa_transform",
-      "parent_id": "CHEMBL382728",
-      "parent_name": "CHEMBL382728",
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
       "parent_has_pubchem_vendors": false,
       "parent_ord_hits": 0,
       "parent_patent_hits": 0,
-      "mmpa_transform_id": "mmpa_0147",
-      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
-      "mmpa_n_pairs": 14,
-      "mmpa_mean_delta_selectivity": 0.2564,
-      "pred_cnr2_pki": 9.0516,
-      "pred_cnr2_ki_nm": 0.89,
-      "pred_cnr1_pki": 7.0698,
-      "pred_cnr1_ki_nm": 85.0,
-      "pred_cb2_over_cb1_delta_pki": 1.9818,
-      "pred_cb2_over_cb1_selectivity_tier": "predicted_selective_ge_10x",
-      "pred_gpr55_pactivity": 6.2514,
-      "pred_trpv1_pactivity": 6.6794,
+      "mmpa_transform_id": "mmpa_0011",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> OCC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.2338,
+      "pred_cnr2_pki": 8.67,
+      "pred_cnr2_ki_nm": 2.1,
+      "pred_cnr1_pki": 6.4893,
+      "pred_cnr1_ki_nm": 320.0,
+      "pred_cb2_over_cb1_delta_pki": 2.2,
+      "pred_cb2_over_cb1_selectivity_tier": "predicted_selectivity_ge_2x_heldout_rmse",
+      "pred_gpr55_pactivity": null,
+      "pred_trpv1_pactivity": 6.557,
       "gpr55_in_ad": false,
       "in_applicability_domain": true,
-      "cnr2_max_tanimoto": 0.8,
+      "cnr2_max_tanimoto": 0.7755,
       "cnr1_max_tanimoto": 0.7755,
-      "mw": 527.617,
-      "clogp": 3.11,
-      "tpsa": 123.7,
-      "hbd": 1,
-      "hba": 7,
-      "rotb": 8,
-      "cns_mpo": 3.22,
-      "sa_score": 2.92,
+      "mw": 553.68,
+      "clogp": 2.51,
+      "tpsa": 143.9,
+      "hbd": 2,
+      "hba": 8,
+      "rotb": 10,
+      "cns_mpo": 3.25,
+      "sa_score": 2.96,
       "pains_alerts": 0,
       "brenk_alerts": 0,
       "ph74_formal_charge": 0,
       "ph74_ionization_class": "neutral",
       "morgan_tanimoto_max": 0.7755,
       "morgan_best_query_id": "CHEMBL180465",
-      "pharmacophore_tanimoto_max": 0.906,
-      "pharmacophore_best_query_id": "CHEMBL382728",
+      "pharmacophore_tanimoto_max": 0.8606,
+      "pharmacophore_best_query_id": "CHEMBL180465",
       "gbm_context": {
         "context": "TCGA-GBM",
         "eligible": false,
@@ -4658,7 +4670,7 @@
       "brca_context": {
         "context": "TCGA-BRCA",
         "eligible": true,
-        "composite_score": 0.6779,
+        "composite_score": 0.7327,
         "rank": null,
         "eligibility_flags": [
           "eligible_peripheral_brca"
@@ -4671,8 +4683,8 @@
       "paad_context": {
         "context": "TCGA-PAAD",
         "eligible": true,
-        "composite_score": 0.6807,
-        "rank": 20,
+        "composite_score": 0.7277,
+        "rank": 18,
         "eligibility_flags": [
           "eligible_peripheral_paad",
           "gpr55_qsar_disqualified_zero_weight"
@@ -4683,18 +4695,18 @@
           "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
         ]
       },
-      "source_id": "CHEMBL382728|CNR2_KI+mmpa_0147",
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0011",
       "evidence_tier": "in_silico",
       "endpoint_class": null,
       "license_lane": "permissive_core",
-      "provenance_sha256": "fa45c3b449fa95b599ddf4ec99c260dec9fb5872abd2f80530b13d672166713c",
+      "provenance_sha256": "9f4b0e3fd452b5ed5afcbae670aea77a940bcd3d38d496b62d9fe680fc08f17e",
       "provenance": {
         "source_db": "Phase4_QSAR_MMPA_RustSIMD",
-        "source_id": "CHEMBL382728|CNR2_KI+mmpa_0147",
-        "retrieved_utc": "2026-12-06T18:43:18Z",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0011",
+        "retrieved_utc": "2026-12-06T23:30:15Z",
         "license_lane": "permissive_core",
         "upstream_license": "Apache-2.0",
-        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
       }
     }
   ]

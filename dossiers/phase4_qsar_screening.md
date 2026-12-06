@@ -58,7 +58,7 @@ Evaluated across `N = 343` strict time-held-out compounds (`CNR2` & `CNR1` `docu
 
 Single-cut Hussain-Rea MMPA across `2113` paired CB2/CB1 compounds (`evidence_tier = in_vitro`) extracted `6007` matched pairs (`1337` with `>= 10x` selectivity shift) and `297` recurring selectivity-enhancing transforms (`n_pairs >= 3`): `95` CNS-compatible (`TCGA-GBM`) and `66` peripherally-restricted (`TCGA-BRCA` / `TCGA-PAAD`).
 
-- **Positive Control (Cross-Assay Caveat):** Verified real ChEMBL pair `CHEMBL5763183` (CB2 `Ki=1200.0 nM`, CB1 `Ki=3.8 nM`) → `CHEMBL5863557` (CB2 `Ki=3.8 nM`, CB1 `Ki=1200.0 nM`) via `CC(C)(C)[C@H](OCC(N)=O)[*:1] >> CONC(=O)[C@H](C(C)(C)C)[*:1]` (`Δlog10 selectivity = +4.9988`). **Mixed-Assay Caveat:** This pair draws on mixed assay formats (HTRF functional cAMP / binding and radioligand binding across two separate papers, ChEMBL docs `CHEMBL5728912` [2022] and `CHEMBL5726959` [2018]), so the ~5-log selectivity flip is a cross-assay comparison rather than an intra-assay matched pair.
+- **Positive Control (Patent / Mixed-Assay Caveat):** Verified real ChEMBL pair `CHEMBL5763183` (CB2 `Ki=1200.0 nM`, CB1 `Ki=3.8 nM`) → `CHEMBL5863557` (CB2 `Ki=3.8 nM`, CB1 `Ki=1200.0 nM`) via `CC(C)(C)[C@H](OCC(N)=O)[*:1] >> CONC(=O)[C@H](C(C)(C)C)[*:1]` (`Δlog10 selectivity = +4.9988`). **Patent / Mixed-Assay Caveat:** ChEMBL docs `CHEMBL5728912` (2022, US-11214548-B2) and `CHEMBL5726959` (2018, US-9944606-B2) both carry ChEMBL `doc_type = PATENT` and the title *Cannabinoid receptor modulators*; they are not papers. The from-compound already mixes HTRF functional CB2 and radioligand CB1 measurements inside one document, and the two documents report exactly mirrored `1200/3.8 ↔ 3.8/1200` values, consistent with rounded patent representative values across mixed assay formats rather than an independent experimental SAR result.
 
 ### Top CNS-Compatible Selectivity Transforms (`TCGA-GBM` Track)
 
@@ -93,66 +93,69 @@ Single-cut Hussain-Rea MMPA across `2113` paired CB2/CB1 compounds (`evidence_ti
 ## 4. Virtual Analogue Enumeration & Rust `rayon` + SIMD Screening (`4d`–`4e`)
 
 - **Enumeration Funnel (`4d`):** `62` Gate-2 advancing parents × `42` curated MMPA RHS fragments (`10855` attempts) → `9414` novel non-ChEMBL InChIKeys → `7019` PAINS-clean, `SA <= 5.0` virtual analogues (`461` exact MMPA + `6558` curated RHS recombinations; `6891` inside combined CB2/CB1 AD).
-- **Rust SIMD Screening (`4e`):** `cannabis-onc screen-phase4` (`rayon` + 4-wide `u64` SIMD chunked Morgan-2048 & Gobbi-256 pharmacophore Tanimoto) screened `7019` virtual analogues against `54` advancing CB2 references in `5 ms` (`1231898.9 compounds/s`, seed `20261206`, `gpr55_scoring_weight = 0.0`, deterministic digest `b76eb983ee6c32e6a867ef9a73918aed817a0f53568695a0c162208389fbf5c4`), selecting `46` deduplicated shortlist candidates (`max_per_parent = 3` per context).
+- **Rust SIMD Screening (`4e`):** `cannabis-onc screen-phase4` (`rayon` + 4-wide `u64` SIMD chunked Morgan-2048 & Gobbi-256 pharmacophore Tanimoto) screened `7019` virtual analogues against `54` advancing CB2 references in `5 ms` (`1177338.9 compounds/s`, seed `20261206`, `gpr55_scoring_weight = 0.0`, deterministic digest `b1b28d243204368894581ca70029e6c81bc760c35528ffef7825285f9c4fb203`), selecting `46` deduplicated shortlist candidates (`max_per_parent = 3` per context).
 
 | Phase 5 Context | Disposition | Total Eligible | Shortlisted | Unique Parents | Primary Ranking Criteria |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| `TCGA-GBM` | Hard CNS Lock (Gate 1); `CNS MPO >= 4.0`, `cLogP <= 4.5`, `TPSA <= 90`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel | 1089 | 20 | 12 | Top 20 (cap 3/parent) |
-| `TCGA-BRCA` | Peripheral Joint Carry-Forward (Gate 2); `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + HER2-CB2 stratification caveat (Pérez-Gómez et al. 2015, PMID: 25855725) | 1203 | 20 | 7 | Top 20 (cap 3/parent) |
-| `TCGA-PAAD` | Peripheral Joint Carry-Forward (Gate 2); within-context score only (`GPR55` weight = 0.0 globally across all 7,019 candidates), `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + Boltz-2 GPR55 & FOLFIRINOX DDI caveats | 1203 | 20 | 8 | Top 20 (cap 3/parent) |
+| `TCGA-GBM` | Hard CNS Lock (Gate 1); `CNS MPO >= 4.0`, `cLogP <= 4.5`, `TPSA <= 90`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel | 1108 | 20 | 12 | Top 20 (cap 3/parent) |
+| `TCGA-BRCA` | Peripheral Joint Carry-Forward (Gate 2); `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + HER2-CB2 stratification caveat (Pérez-Gómez et al. 2015, PMID: 25855725) | 1216 | 20 | 7 | Top 20 (cap 3/parent) |
+| `TCGA-PAAD` | Peripheral Joint Carry-Forward (Gate 2); within-context score only (`GPR55` weight = 0.0 globally across all 7,019 candidates), `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + Boltz-2 GPR55 & FOLFIRINOX DDI caveats | 1216 | 20 | 7 | Top 20 (cap 3/parent) |
 
 ## 5. Joint Phase-5 Shortlist Across `TCGA-GBM`, `TCGA-BRCA`, and `TCGA-PAAD` (`in_silico`)
 
-- **Prediction Uncertainty Caveat:** Because per-target chronological held-out RMSE is `~1.0 log` (`CNR2` `1.02`, `CNR1` `0.99`) and the paired selectivity holdout RMSE is `0.933 log`, a predicted `ΔpKi (CB2 - CB1)` carries roughly `±1.4 log` (`~±25x`) independent uncertainty. Accordingly, point fold-selectivity ratios are omitted in favor of `Pred ΔpKi` and qualitative selectivity tiers (`>=100x (high)` for `ΔpKi >= 2.0`; `>=10x` for `1.0 <= ΔpKi < 2.0`), and all predicted `Ki` values are rounded to 2 significant figures.
+- **Prediction Uncertainty & Cap Caveat:** Per-target chronological held-out RMSE is `~1.0 log` (`CNR2` `1.02`, `CNR1` `0.99`), and the paired selectivity holdout RMSE is `0.9335 log`. `Pred ΔpKi` (`pred_cb2_over_cb1_delta_pki`) is capped at `±2.8` (derived as `floor(3 × 0.9335 × 10) / 10`), rounded to 1 decimal place, and tiered by held-out RMSE multiples rather than fold-selectivity claims. All predicted `Ki` values are rounded to 2 significant figures.
+- **Selectivity-Tier Resolution Limitation:** The shortlist contains `22` rows at the `>=3x RMSE` cap and `24` in the `>=2x RMSE` band; no shortlist row falls below `2x RMSE`. These bands are uncertainty-scaled labels, not resolved experimental selectivity differences.
 - **Peripheral Context Independence & Score Scope Caveat:** `TCGA-PAAD` composite scores are **within-context only** — `GPR55` QSAR is disqualified and contributes **0.0 weight across all 7,019 candidates** (`gpr55_scoring_weight = 0.0`), leaving `TCGA-BRCA` and `TCGA-PAAD` sharing the same peripheral physicochemical filter (`CNS MPO < 3.5`, `TPSA >= 70`) with slightly shifted CB2 potency vs. selectivity weights. Consequently, the `TCGA-BRCA` and `TCGA-PAAD` top-20 shortlists **overlap `14/20`** identical candidates and are **not independent selections**.
+- **GPR55 Prediction Suppression:** `pred_gpr55_pactivity` is **`null` in the shortlist JSON and Parquet** because the GPR55 model is `failed_disqualified_do_not_use_for_ranking`; `gpr55_in_ad` is `False` on every shortlist row and scoring weight is `0.0`.
 - Every candidate below carries **`evidence_tier = in_silico`** and explicit columns for all three indication contexts (`GBM`, `BRCA`, `PAAD`).
 
 ### Top 10 `TCGA-GBM` (CNS-Penetrant Track)
 
 | GBM Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |
 | ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |
-| 1 | `vcan_03892` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.21 | +5.03 | >=100x (high) | 4.78 | 3.05 | 80.4 | 2.17 | True | #1 (0.893) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
-| 2 | `vcan_01391` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +5.86 | >=100x (high) | 4.76 | 2.93 | 80.6 | 2.50 | True | #2 (0.877) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
-| 3 | `vcan_02660` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.17 | +5.96 | >=100x (high) | 4.31 | 3.32 | 80.6 | 2.53 | True | #3 (0.868) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
-| 4 | `vcan_03444` | `CHEMBL1822942` | `exact_mmpa_transform` | 0.31 | +5.09 | >=100x (high) | 5.13 | 2.74 | 80.6 | 2.61 | True | #4 (0.865) | inelig | inelig | `Fc1ccc(C[*:1])cc1 >> C[*:1]` |
-| 5 | `vcan_02769` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.54 | +4.31 | >=100x (high) | 4.77 | 2.67 | 89.7 | 2.26 | True | #5 (0.859) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
-| 6 | `vcan_02285` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 1 | +4.16 | >=100x (high) | 4.90 | 2.63 | 89.7 | 2.30 | True | #6 (0.836) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
-| 7 | `vcan_01408` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 0.92 | +2.36 | >=100x (high) | 4.24 | 2.80 | 76.5 | 2.58 | True | #7 (0.748) | inelig | inelig | `C1CCC([*:1])CC1 >> C[C@H]1CC[C@@H]([*:1])CC1` |
-| 8 | `vcan_01409` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 0.92 | +2.36 | >=100x (high) | 4.24 | 2.80 | 76.5 | 2.58 | True | #8 (0.748) | inelig | inelig | `C1CCC([*:1])CC1 >> C[C@H]1CC[C@H]([*:1])CC1` |
-| 9 | `vcan_01344` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 1.6 | +2.49 | >=100x (high) | 4.59 | 2.05 | 85.7 | 2.56 | True | #9 (0.734) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
-| 10 | `vcan_01321` | `CHEMBL599071` | `curated_mmpa_rhs_recombination` | 3.2 | +3.03 | >=100x (high) | 4.24 | 4.19 | 46.9 | 3.59 | True | #10 (0.730) | inelig | inelig | `c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3` |
+| 1 | `vcan_03892` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.21 | +2.8 | >=3x RMSE (capped) | 4.78 | 3.05 | 80.4 | 2.17 | True | #1 (0.893) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
+| 2 | `vcan_01391` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +2.8 | >=3x RMSE (capped) | 4.76 | 2.93 | 80.6 | 2.50 | True | #2 (0.877) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
+| 3 | `vcan_02660` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.17 | +2.8 | >=3x RMSE (capped) | 4.31 | 3.32 | 80.6 | 2.53 | True | #3 (0.868) | inelig | inelig | `C1CC1[*:1] >> C[*:1]` |
+| 4 | `vcan_03444` | `CHEMBL1822942` | `exact_mmpa_transform` | 0.31 | +2.8 | >=3x RMSE (capped) | 5.13 | 2.74 | 80.6 | 2.61 | True | #4 (0.865) | inelig | inelig | `Fc1ccc(C[*:1])cc1 >> C[*:1]` |
+| 5 | `vcan_02769` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.54 | +2.8 | >=3x RMSE (capped) | 4.77 | 2.67 | 89.7 | 2.26 | True | #5 (0.859) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
+| 6 | `vcan_02285` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 1 | +2.8 | >=3x RMSE (capped) | 4.90 | 2.63 | 89.7 | 2.30 | True | #6 (0.836) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
+| 7 | `vcan_01408` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 0.92 | +2.4 | >=2x RMSE | 4.24 | 2.80 | 76.5 | 2.58 | True | #7 (0.794) | inelig | inelig | `C1CCC([*:1])CC1 >> C[C@H]1CC[C@@H]([*:1])CC1` |
+| 8 | `vcan_01409` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 0.92 | +2.4 | >=2x RMSE | 4.24 | 2.80 | 76.5 | 2.58 | True | #8 (0.794) | inelig | inelig | `C1CCC([*:1])CC1 >> C[C@H]1CC[C@H]([*:1])CC1` |
+| 9 | `vcan_01344` | `CHEMBL3353442` | `curated_mmpa_rhs_recombination` | 1.6 | +2.5 | >=2x RMSE | 4.59 | 2.05 | 85.7 | 2.56 | True | #9 (0.779) | inelig | inelig | `Cl[*:1] >> CO[*:1]` |
+| 10 | `vcan_00624` | `CHEMBL2387186` | `exact_mmpa_transform` | 2.6 | +2.7 | >=2x RMSE | 4.50 | 3.67 | 64.0 | 2.37 | True | #10 (0.777) | inelig | inelig | `c1ccc([*:1])cc1 >> c1cc([*:1])ccn1` |
 
 ### Top 10 `TCGA-BRCA` (Peripherally-Restricted Track — HER2-CB2 Stratification per Pérez-Gómez et al. 2015, PMID: 25855725)
 
 | BRCA Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |
 | ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |
-| 1 | `vcan_02198` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.26 | +6.11 | >=100x (high) | 2.11 | 3.39 | 132.6 | 2.67 | True | inelig | #1 (0.889) | #1 (0.881) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 2 | `vcan_05897` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +6.69 | >=100x (high) | 2.14 | 6.04 | 91.4 | 2.57 | True | inelig | #2 (0.883) | #5 (0.860) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
-| 3 | `vcan_00450` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +6.69 | >=100x (high) | 2.24 | 5.65 | 91.4 | 2.55 | True | inelig | #3 (0.882) | elig (0.859) | `c1ccc([*:1])cc1 >> CCCCC[*:1]` |
-| 4 | `vcan_01324` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.25 | +5.72 | >=100x (high) | 2.10 | 3.40 | 121.7 | 2.74 | True | inelig | #4 (0.877) | #2 (0.865) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 5 | `vcan_01801` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +5.79 | >=100x (high) | 2.70 | 2.62 | 121.7 | 2.69 | True | inelig | #5 (0.872) | #3 (0.861) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 6 | `vcan_04352` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.27 | +4.77 | >=100x (high) | 2.74 | 2.74 | 121.6 | 2.44 | True | inelig | #6 (0.866) | #6 (0.854) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 7 | `vcan_02580` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.12 | +6.29 | >=100x (high) | 2.52 | 5.66 | 80.6 | 2.63 | True | inelig | #7 (0.866) | elig (0.838) | `c1ccc([*:1])cc1 >> CCCCC[*:1]` |
-| 8 | `vcan_00897` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.5 | +4.28 | >=100x (high) | 3.33 | 1.58 | 126.6 | 2.44 | True | inelig | #8 (0.841) | #8 (0.826) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
-| 9 | `vcan_06642` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.31 | +4.47 | >=100x (high) | 2.72 | 5.39 | 80.4 | 2.32 | True | inelig | #9 (0.830) | elig (0.799) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
-| 10 | `vcan_04791` | `CHEMBL596387` | `exact_mmpa_transform` | 1.6 | +2.82 | >=100x (high) | 3.38 | 2.90 | 126.9 | 2.95 | True | inelig | #10 (0.732) | #10 (0.719) | `Cl[*:1] >> CO[*:1]` |
+| 1 | `vcan_02198` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.26 | +2.8 | >=3x RMSE (capped) | 2.11 | 3.39 | 132.6 | 2.67 | True | inelig | #1 (0.889) | #1 (0.881) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 2 | `vcan_05897` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +2.8 | >=3x RMSE (capped) | 2.14 | 6.04 | 91.4 | 2.57 | True | inelig | #2 (0.883) | #5 (0.860) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
+| 3 | `vcan_00450` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +2.8 | >=3x RMSE (capped) | 2.24 | 5.65 | 91.4 | 2.55 | True | inelig | #3 (0.882) | elig (0.859) | `c1ccc([*:1])cc1 >> CCCCC[*:1]` |
+| 4 | `vcan_01324` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.25 | +2.8 | >=3x RMSE (capped) | 2.10 | 3.40 | 121.7 | 2.74 | True | inelig | #4 (0.877) | #2 (0.865) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 5 | `vcan_01801` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +2.8 | >=3x RMSE (capped) | 2.70 | 2.62 | 121.7 | 2.69 | True | inelig | #5 (0.872) | #3 (0.861) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 6 | `vcan_04352` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.27 | +2.8 | >=3x RMSE (capped) | 2.74 | 2.74 | 121.6 | 2.44 | True | inelig | #6 (0.866) | #6 (0.854) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 7 | `vcan_02580` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.12 | +2.8 | >=3x RMSE (capped) | 2.52 | 5.66 | 80.6 | 2.63 | True | inelig | #7 (0.866) | elig (0.838) | `c1ccc([*:1])cc1 >> CCCCC[*:1]` |
+| 8 | `vcan_00897` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.5 | +2.8 | >=3x RMSE (capped) | 3.33 | 1.58 | 126.6 | 2.44 | True | inelig | #8 (0.841) | #8 (0.826) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
+| 9 | `vcan_06642` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.31 | +2.8 | >=3x RMSE (capped) | 2.72 | 5.39 | 80.4 | 2.32 | True | inelig | #9 (0.830) | elig (0.799) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
+| 10 | `vcan_04791` | `CHEMBL596387` | `exact_mmpa_transform` | 1.6 | +2.8 | >=3x RMSE (capped) | 3.38 | 2.90 | 126.9 | 2.95 | True | inelig | #10 (0.790) | #10 (0.768) | `Cl[*:1] >> CO[*:1]` |
 
 ### Top 10 `TCGA-PAAD` (Peripherally-Restricted Track — Within-Context Only, Zero GPR55 Weight; `14/20` Overlap with BRCA)
 
 | PAAD Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |
 | ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |
-| 1 | `vcan_02198` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.26 | +6.11 | >=100x (high) | 2.11 | 3.39 | 132.6 | 2.67 | True | inelig | #1 (0.889) | #1 (0.881) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 2 | `vcan_01324` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.25 | +5.72 | >=100x (high) | 2.10 | 3.40 | 121.7 | 2.74 | True | inelig | #4 (0.877) | #2 (0.865) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 3 | `vcan_01801` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +5.79 | >=100x (high) | 2.70 | 2.62 | 121.7 | 2.69 | True | inelig | #5 (0.872) | #3 (0.861) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 4 | `vcan_00619` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.35 | +5.78 | >=100x (high) | 2.89 | 2.23 | 137.6 | 2.68 | True | inelig | elig (0.870) | #4 (0.860) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
-| 5 | `vcan_05897` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +6.69 | >=100x (high) | 2.14 | 6.04 | 91.4 | 2.57 | True | inelig | #2 (0.883) | #5 (0.860) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
-| 6 | `vcan_04352` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.27 | +4.77 | >=100x (high) | 2.74 | 2.74 | 121.6 | 2.44 | True | inelig | #6 (0.866) | #6 (0.854) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 7 | `vcan_02377` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.31 | +5.66 | >=100x (high) | 2.49 | 3.01 | 121.7 | 2.72 | True | inelig | elig (0.860) | #7 (0.847) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 8 | `vcan_00897` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.5 | +4.28 | >=100x (high) | 3.33 | 1.58 | 126.6 | 2.44 | True | inelig | #8 (0.841) | #8 (0.826) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
-| 9 | `vcan_06269` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.7 | +4.39 | >=100x (high) | 2.86 | 2.69 | 121.6 | 2.55 | True | inelig | elig (0.827) | #9 (0.810) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
-| 10 | `vcan_04791` | `CHEMBL596387` | `exact_mmpa_transform` | 1.6 | +2.82 | >=100x (high) | 3.38 | 2.90 | 126.9 | 2.95 | True | inelig | #10 (0.732) | #10 (0.719) | `Cl[*:1] >> CO[*:1]` |
+| 1 | `vcan_02198` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.26 | +2.8 | >=3x RMSE (capped) | 2.11 | 3.39 | 132.6 | 2.67 | True | inelig | #1 (0.889) | #1 (0.881) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 2 | `vcan_01324` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.25 | +2.8 | >=3x RMSE (capped) | 2.10 | 3.40 | 121.7 | 2.74 | True | inelig | #4 (0.877) | #2 (0.865) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 3 | `vcan_01801` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.19 | +2.8 | >=3x RMSE (capped) | 2.70 | 2.62 | 121.7 | 2.69 | True | inelig | #5 (0.872) | #3 (0.861) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 4 | `vcan_00619` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.35 | +2.8 | >=3x RMSE (capped) | 2.89 | 2.23 | 137.6 | 2.68 | True | inelig | elig (0.870) | #4 (0.860) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
+| 5 | `vcan_05897` | `CHEMBL1822941` | `curated_mmpa_rhs_recombination` | 0.12 | +2.8 | >=3x RMSE (capped) | 2.14 | 6.04 | 91.4 | 2.57 | True | inelig | #2 (0.883) | #5 (0.860) | `Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]` |
+| 6 | `vcan_04352` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.27 | +2.8 | >=3x RMSE (capped) | 2.74 | 2.74 | 121.6 | 2.44 | True | inelig | #6 (0.866) | #6 (0.854) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 7 | `vcan_02377` | `CHEMBL1822942` | `curated_mmpa_rhs_recombination` | 0.31 | +2.8 | >=3x RMSE (capped) | 2.49 | 3.01 | 121.7 | 2.72 | True | inelig | elig (0.860) | #7 (0.847) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 8 | `vcan_00897` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.5 | +2.8 | >=3x RMSE (capped) | 3.33 | 1.58 | 126.6 | 2.44 | True | inelig | #8 (0.841) | #8 (0.826) | `NC(=O)[*:1] >> CS(=O)(=O)N[*:1]` |
+| 9 | `vcan_06269` | `CHEMBL1822940` | `curated_mmpa_rhs_recombination` | 0.7 | +2.8 | >=3x RMSE (capped) | 2.86 | 2.69 | 121.6 | 2.55 | True | inelig | elig (0.827) | #9 (0.810) | `CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]` |
+| 10 | `vcan_04791` | `CHEMBL596387` | `exact_mmpa_transform` | 1.6 | +2.8 | >=3x RMSE (capped) | 3.38 | 2.90 | 126.9 | 2.95 | True | inelig | #10 (0.790) | #10 (0.768) | `Cl[*:1] >> CO[*:1]` |
 
 ## 6. Reproducibility & Handoff to Phase 5
 
+- Hermetic regeneration: see `docs/PHASE4_REGENERATION.md`; Phase 4a–e use repo-vendored chemistry code under `kernels/vendor/chemistry/` (Apache-2.0) and exact PEP 723 dependency pins, with no `~/.gemini` path.
 - Curated outputs: `data/curated/4a_qsar_datasets.parquet`, `data/curated/4a_qsar_dataset_summary.json`, `data/curated/4b_qsar_models_and_metrics.json`, `data/curated/4b_qsar_holdout_predictions.parquet`, `data/curated/4c_selectivity_mmpa.json`, `data/curated/4c_selectivity_mmpa_pairs.parquet`, `data/curated/4d_enumerated_analogues.parquet`, `data/curated/4d_enumeration_summary.json`, `data/curated/4e_rust_screened_shortlist.json`, `data/curated/4e_rust_screened_shortlist.parquet`.
 - Next step (Phase 5): Structure-based pocket conservation (`CB2` `6PT0` vs `CB1` `5XR8`/`5U09` vs `GPR55`), pH 7.4 Vina/smina docking with native redocking RMSD control (`< 2.0 A`), Boltz-2 co-folding, and OpenMM/OpenFF Sage dynamics across the joint `TCGA-GBM` + `TCGA-BRCA` + `TCGA-PAAD` shortlist.

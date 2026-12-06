@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T18:43:18Z",
+  "generated_utc": "2026-12-06T23:30:15Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_silico",
   "deterministic_seed": 20261206,
@@ -27,8 +27,8 @@
     "extrapolated_beyond_train": 0
   },
   "context_precheck_eligible_counts": {
-    "gbm_cns_eligible": 1089,
-    "peripheral_brca_paad_eligible": 1203
+    "gbm_cns_eligible": 1108,
+    "peripheral_brca_paad_eligible": 1216
   },
   "descriptor_summary": {
     "sa_score_median": 2.67,
@@ -37,9 +37,26 @@
     "tpsa_median": 59.8
   },
   "query_reference_count": 54,
+  "selectivity_uncertainty": {
+    "paired_holdout_rmse": 0.9335,
+    "delta_pki_cap": 2.8,
+    "tier_1x_rmse": 0.9,
+    "tier_2x_rmse": 1.9,
+    "tier_3x_rmse": 2.8,
+    "cap_rule": "floor(3 * paired_holdout_rmse * 10) / 10",
+    "tier_rule": "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap"
+  },
+  "selectivity_tier_counts": {
+    "predicted_selectivity_ge_1x_heldout_rmse": 3578,
+    "predicted_selectivity_ge_2x_heldout_rmse": 1584,
+    "predicted_selectivity_below_1x_heldout_rmse": 1385,
+    "predicted_selectivity_ge_3x_heldout_rmse": 472
+  },
+  "gpr55_model_status": "failed_disqualified_do_not_use_for_ranking",
+  "gpr55_prediction_suppressed_in_shortlist": true,
   "skill_predict_potency_crosscheck": {
     "executed": true,
     "n_top_checked": 50,
-    "spearman_corr_tanimoto_kr_vs_512bit_svr": 0.5187
+    "spearman_corr_tanimoto_kr_vs_512bit_svr": 0.7991
   }
 }

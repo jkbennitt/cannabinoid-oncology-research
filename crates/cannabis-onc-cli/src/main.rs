@@ -1,7 +1,7 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
-    VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest, load_and_verify_manifest,
-    round_sigfigs_2, screen_virtual_library, selectivity_tier,
+    GPR55_MODEL_STATUS, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
+    load_and_verify_manifest, round1, round_sigfigs_2, screen_virtual_library, selectivity_tier,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -301,6 +301,17 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
     if report.gpr55_scoring_weight != 0.0 {
         bail!("Shortlist report must enforce gpr55_scoring_weight = 0.0");
     }
+    if report.gpr55_model_status != GPR55_MODEL_STATUS {
+        bail!("Shortlist report must mark GPR55 as failed_disqualified_do_not_use_for_ranking");
+    }
+    report.selectivity_uncertainty.validate()?;
+    if (report.selectivity_uncertainty.paired_holdout_rmse
+        - paired.regression_metrics.rmse)
+        .abs()
+        > 1e-12
+    {
+        bail!("Shortlist selectivity uncertainty RMSE does not match the paired holdout model card");
+    }
 
     let expected_digest = compute_shortlist_digest(report.seed, &report.shortlist);
     if expected_digest != report.deterministic_digest_sha256 {
@@ -327,7 +338,27 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
 
     let mut predicted = PredictedDataset::new_permissive();
     for cand in report.shortlist {
-        let expected_tier = selectivity_tier(cand.pred_cb2_over_cb1_delta_pki);
+        if cand.pred_gpr55_pactivity.is_some() {
+            bail!(
+                "Candidate {} must not publish a disqualified GPR55 prediction",
+                cand.candidate_id
+            );
+        }
+        if cand.pred_cb2_over_cb1_delta_pki.abs()
+            > report.selectivity_uncertainty.delta_pki_cap + 1e-12
+            || (cand.pred_cb2_over_cb1_delta_pki - round1(cand.pred_cb2_over_cb1_delta_pki))
+                .abs()
+                > 1e-12
+        {
+            bail!(
+                "Candidate {} delta_pki must be capped and rounded to one decimal place",
+                cand.candidate_id
+            );
+        }
+        let expected_tier = selectivity_tier(
+            cand.pred_cb2_over_cb1_delta_pki,
+            &report.selectivity_uncertainty,
+        );
         if cand.pred_cb2_over_cb1_selectivity_tier != expected_tier {
             bail!(
                 "Candidate {} selectivity tier mismatch: {} != {expected_tier}",

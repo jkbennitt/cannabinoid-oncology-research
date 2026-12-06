@@ -19,6 +19,9 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.curated = REPO_ROOT / "data" / "curated"
         cls.progress, cls.loaded = v4.verify_phase4_manifest_and_progress(cls.curated)
+        cls.paired_rmse = float(
+            cls.loaded["4b_qsar_models_and_metrics.json"]["cb2_over_cb1_paired_holdout"]["regression_metrics"]["rmse"]
+        )
         cls.dossier_text = (REPO_ROOT / "dossiers" / "phase4_qsar_screening.md").read_text(encoding="utf-8")
 
     def test_phase4_integrity_passes_end_to_end(self) -> None:
@@ -28,7 +31,7 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
             self.loaded["4b_qsar_models_and_metrics.json"],
         )
         v4.verify_mmpa(self.loaded["4c_selectivity_mmpa.json"])
-        v4.verify_shortlist(self.loaded["4e_rust_screened_shortlist.json"])
+        v4.verify_shortlist(self.loaded["4e_rust_screened_shortlist.json"], self.paired_rmse)
         v4.verify_dossier(
             self.loaded["4b_qsar_models_and_metrics.json"],
             self.loaded["4c_selectivity_mmpa.json"],
@@ -92,18 +95,18 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
         d4e_fold = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
         d4e_fold["shortlist"][0]["pred_cb2_over_cb1_fold"] = 1000000.0
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_fold)
+            v4.verify_shortlist(d4e_fold, self.paired_rmse)
 
         d4e_sigfig = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
         d4e_sigfig["shortlist"][0]["pred_cnr2_ki_nm"] = 0.2143
         d4e_sigfig["shortlist"][0]["provenance_sha256"] = cp.canonical_row_sha256(d4e_sigfig["shortlist"][0])
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_sigfig)
+            v4.verify_shortlist(d4e_sigfig, self.paired_rmse)
 
         d4e_gpr = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
         d4e_gpr["gpr55_scoring_weight"] = 0.10
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_gpr)
+            v4.verify_shortlist(d4e_gpr, self.paired_rmse)
 
     def test_rejects_missing_peripheral_context_or_in_vitro_tier_on_predictions(self) -> None:
         d4e_ctx = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
@@ -111,20 +114,79 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
             s for s in d4e_ctx["context_summaries"] if s["context"] != "TCGA-PAAD"
         ]
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_ctx)
+            v4.verify_shortlist(d4e_ctx, self.paired_rmse)
 
         d4e_tier = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
         d4e_tier["shortlist"][0]["evidence_tier"] = "in_vitro"
         d4e_tier["shortlist"][0]["provenance_sha256"] = cp.canonical_row_sha256(d4e_tier["shortlist"][0])
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_tier)
+            v4.verify_shortlist(d4e_tier, self.paired_rmse)
 
     def test_rejects_noncommercial_license_lane(self) -> None:
         d4e_lane = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
         d4e_lane["shortlist"][0]["license_lane"] = "non_commercial_exploratory"
         d4e_lane["shortlist"][0]["provenance_sha256"] = cp.canonical_row_sha256(d4e_lane["shortlist"][0])
         with self.assertRaises(AssertionError):
-            v4.verify_shortlist(d4e_lane)
+            v4.verify_shortlist(d4e_lane, self.paired_rmse)
+
+    def test_delta_cap_and_error_scaled_tiers_recompute(self) -> None:
+        d4e = self.loaded["4e_rust_screened_shortlist.json"]
+        uncertainty = v4.build_selectivity_uncertainty(self.paired_rmse)
+        self.assertEqual(uncertainty, d4e["selectivity_uncertainty"])
+        self.assertAlmostEqual(uncertainty["delta_pki_cap"], 2.8)
+        tiers = set()
+        for row in d4e["shortlist"]:
+            delta = float(row["pred_cb2_over_cb1_delta_pki"])
+            self.assertLessEqual(abs(delta), uncertainty["delta_pki_cap"])
+            self.assertEqual(delta, round(delta, 1))
+            expected = v4.expected_selectivity_tier(delta, uncertainty)
+            self.assertEqual(row["pred_cb2_over_cb1_selectivity_tier"], expected)
+            tiers.add(expected)
+            self.assertIsNone(row["pred_gpr55_pactivity"])
+        self.assertEqual(
+            tiers,
+            {
+                "predicted_selectivity_ge_3x_heldout_rmse",
+                "predicted_selectivity_ge_2x_heldout_rmse",
+            },
+        )
+
+    def test_rejects_uncapped_delta_or_published_gpr55(self) -> None:
+        d4e_delta = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
+        d4e_delta["shortlist"][0]["pred_cb2_over_cb1_delta_pki"] = 6.7
+        with self.assertRaises(AssertionError):
+            v4.verify_shortlist(d4e_delta, self.paired_rmse)
+
+        d4e_gpr = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
+        d4e_gpr["shortlist"][0]["pred_gpr55_pactivity"] = 6.2
+        d4e_gpr["shortlist"][0]["provenance_sha256"] = cp.canonical_row_sha256(d4e_gpr["shortlist"][0])
+        with self.assertRaises(AssertionError):
+            v4.verify_shortlist(d4e_gpr, self.paired_rmse)
+
+    def test_vendored_phase4_dependency_graph_is_hermetic(self) -> None:
+        v4.verify_vendored_phase4_dependencies()
+        predictor = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills" / "cheminformatics_ml" / "scripts" / "predict_potency.py"
+        self.assertTrue(predictor.is_file())
+        for rel in (
+            "kernels/phase4a_dataset_assembly.py",
+            "kernels/phase4b_qsar_train.py",
+            "kernels/phase4c_selectivity_mmpa.py",
+            "kernels/phase4d_analogue_enumeration.py",
+            "scripts/pipeline_4b_qsar_train.py",
+        ):
+            self.assertNotIn(".gemini", (REPO_ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_mmpa_positive_control_sources_are_patents(self) -> None:
+        pc = self.loaded["4c_selectivity_mmpa.json"]["positive_control"]
+        docs = pc["source_documents"]
+        self.assertEqual([d["doc_type"] for d in docs], ["PATENT", "PATENT"])
+        self.assertEqual([d["patent_id"] for d in docs], ["US-11214548-B2", "US-9944606-B2"])
+        self.assertIn("mirrored_patent_representative_values", pc["assay_format_caveat"])
+
+    def test_cheminformatics_ml_license_has_no_process_note(self) -> None:
+        text = (REPO_ROOT / ".licenses" / "cheminformatics_ml_LICENSE.txt").read_text(encoding="utf-8")
+        self.assertFalse(text.startswith("Notified user"))
+        self.assertIn("BSD 3-Clause License", text)
 
 
 if __name__ == "__main__":

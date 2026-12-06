@@ -31,12 +31,51 @@ def round_sigfigs(val: float, sig: int = 2) -> float:
     return float(f"{float(val):.{sig}g}")
 
 
-def expected_selectivity_tier(delta_pki: float) -> str:
-    if delta_pki >= 2.0:
-        return "predicted_high_selectivity_ge_100x"
-    if delta_pki >= 1.0:
-        return "predicted_selective_ge_10x"
-    return "unselective_or_cb1_biased"
+def build_selectivity_uncertainty(paired_holdout_rmse: float) -> dict[str, Any]:
+    cap = math.floor(3.0 * paired_holdout_rmse * 10.0) / 10.0
+    return {
+        "paired_holdout_rmse": round(paired_holdout_rmse, 4),
+        "delta_pki_cap": cap,
+        "tier_1x_rmse": round(paired_holdout_rmse, 1),
+        "tier_2x_rmse": round(2.0 * paired_holdout_rmse, 1),
+        "tier_3x_rmse": cap,
+        "cap_rule": "floor(3 * paired_holdout_rmse * 10) / 10",
+        "tier_rule": "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap",
+    }
+
+
+def expected_selectivity_tier(delta_pki: float, uncertainty: dict[str, Any]) -> str:
+    if delta_pki >= float(uncertainty["tier_3x_rmse"]):
+        return "predicted_selectivity_ge_3x_heldout_rmse"
+    if delta_pki >= float(uncertainty["tier_2x_rmse"]):
+        return "predicted_selectivity_ge_2x_heldout_rmse"
+    if delta_pki >= float(uncertainty["tier_1x_rmse"]):
+        return "predicted_selectivity_ge_1x_heldout_rmse"
+    return "predicted_selectivity_below_1x_heldout_rmse"
+
+
+def verify_vendored_phase4_dependencies() -> None:
+    required = (
+        "kernels/vendor/chemistry/LICENSE",
+        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py",
+        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py",
+        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py",
+        "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/descriptors.py",
+        ".licenses/antigravity_chemistry_plugin_LICENSE.txt",
+    )
+    for rel in required:
+        if not (REPO_ROOT / rel).is_file():
+            raise AssertionError(f"Missing vendored Phase 4 dependency: {rel}")
+    for rel in (
+        "kernels/phase4a_dataset_assembly.py",
+        "kernels/phase4b_qsar_train.py",
+        "kernels/phase4c_selectivity_mmpa.py",
+        "kernels/phase4d_analogue_enumeration.py",
+        "scripts/pipeline_4b_qsar_train.py",
+    ):
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        if ".gemini" in text or "AGY_PLUGINS_DIR" in text:
+            raise AssertionError(f"Machine-local plugin dependency remains in {rel}")
 
 
 def verify_phase4_baseline_unmodified(progress: dict[str, Any]) -> None:
@@ -236,13 +275,18 @@ def verify_mmpa(d4c: dict[str, Any]) -> None:
             raise AssertionError(f"4c transform[{idx}] provenance_sha256 mismatch")
 
 
-def verify_shortlist(d4e: dict[str, Any]) -> None:
+def verify_shortlist(d4e: dict[str, Any], paired_holdout_rmse: float) -> None:
     if d4e.get("license_lane") != LICENSE_LANE_PERMISSIVE:
         raise AssertionError("4e shortlist must use permissive_core")
     if d4e.get("evidence_tier") != "in_silico":
         raise AssertionError("4e shortlist must carry evidence_tier = in_silico")
     if float(d4e.get("gpr55_scoring_weight", -1.0)) != 0.0:
         raise AssertionError("4e shortlist must enforce gpr55_scoring_weight = 0.0")
+    if d4e.get("gpr55_model_status") != "failed_disqualified_do_not_use_for_ranking":
+        raise AssertionError("4e shortlist must mark GPR55 as failed_disqualified_do_not_use_for_ranking")
+    expected_uncertainty = build_selectivity_uncertainty(paired_holdout_rmse)
+    if d4e.get("selectivity_uncertainty") != expected_uncertainty:
+        raise AssertionError("4e selectivity_uncertainty does not match the paired holdout RMSE")
 
     ctx_map = {s["context"]: s for s in d4e.get("context_summaries", [])}
     for ctx in REQUIRED_CONTEXTS:
@@ -270,7 +314,14 @@ def verify_shortlist(d4e: dict[str, Any]) -> None:
             raise AssertionError(f"4e shortlist[{idx}] license_lane must be permissive_core")
         if int(row.get("pains_alerts", 1)) != 0:
             raise AssertionError(f"4e shortlist[{idx}] has PAINS alerts")
-        expected_tier = expected_selectivity_tier(float(row["pred_cb2_over_cb1_delta_pki"]))
+        delta_pki = float(row["pred_cb2_over_cb1_delta_pki"])
+        if abs(delta_pki) > float(expected_uncertainty["delta_pki_cap"]) + 1e-12:
+            raise AssertionError(f"4e shortlist[{idx}] delta_pki exceeds the held-out-error cap")
+        if delta_pki != round(delta_pki, 1):
+            raise AssertionError(f"4e shortlist[{idx}] delta_pki must be rounded to one decimal place")
+        if row.get("pred_gpr55_pactivity") is not None:
+            raise AssertionError(f"4e shortlist[{idx}] must not publish a disqualified GPR55 prediction")
+        expected_tier = expected_selectivity_tier(delta_pki, expected_uncertainty)
         if row.get("pred_cb2_over_cb1_selectivity_tier") != expected_tier:
             raise AssertionError(f"4e shortlist[{idx}] selectivity tier mismatch")
         if float(row["pred_cnr2_ki_nm"]) != round_sigfigs(float(row["pred_cnr2_ki_nm"]), 2):
@@ -311,6 +362,15 @@ def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any]
         overlap_token,
         "2 significant figures",
         "DISQUALIFIED",
+        "PATENT",
+        "US-11214548-B2",
+        "US-9944606-B2",
+        "mirrored",
+        "rather than an independent experimental SAR result",
+        "delta_pki",
+        "held-out RMSE",
+        "pred_gpr55_pactivity",
+        "null",
         d4e["deterministic_digest_sha256"],
         pc["from_chembl_id"],
         pc["to_chembl_id"],
@@ -323,9 +383,13 @@ def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any]
 def main() -> int:
     progress, loaded = verify_phase4_manifest_and_progress(CURATED_DIR)
     verify_phase4_baseline_unmodified(progress)
+    verify_vendored_phase4_dependencies()
     verify_model_cards(loaded["4a_qsar_dataset_summary.json"], loaded["4b_qsar_models_and_metrics.json"])
     verify_mmpa(loaded["4c_selectivity_mmpa.json"])
-    verify_shortlist(loaded["4e_rust_screened_shortlist.json"])
+    paired_rmse = float(
+        loaded["4b_qsar_models_and_metrics.json"]["cb2_over_cb1_paired_holdout"]["regression_metrics"]["rmse"]
+    )
+    verify_shortlist(loaded["4e_rust_screened_shortlist.json"], paired_rmse)
     dossier_text = (REPO_ROOT / "dossiers" / "phase4_qsar_screening.md").read_text(encoding="utf-8")
     verify_dossier(
         loaded["4b_qsar_models_and_metrics.json"],

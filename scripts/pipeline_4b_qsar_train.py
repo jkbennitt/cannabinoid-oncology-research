@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,15 +15,13 @@ TARGET_CUTOFFS: dict[str, int] = {
     "TRPV1": 2016,
 }
 
-PLUGINS_ROOT = Path(os.environ.get("AGY_PLUGINS_DIR", str(Path.home() / ".gemini" / "config" / "plugins")))
-SKILL_ML_SCRIPT = (
-    PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_ml" / "scripts" / "congeneric_series_ml.py"
-)
+VENDOR_SKILLS_ROOT = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills"
+SKILL_ML_SCRIPT = VENDOR_SKILLS_ROOT / "cheminformatics_ml" / "scripts" / "congeneric_series_ml.py"
 
 
 def run(scratch_dir: Path, curated_dir: Path = CURATED_DIR, run_skill_benchmark: bool = True) -> None:
     if run_skill_benchmark:
-        datasets_dir = scratch_dir / "datasets"
+        datasets_dir = scratch_dir
         skill_dir = scratch_dir / "skill_models"
         skill_dir.mkdir(parents=True, exist_ok=True)
         for target, cutoff in TARGET_CUTOFFS.items():

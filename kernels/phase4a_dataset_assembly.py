@@ -3,18 +3,17 @@
 # requires-python = ">=3.11"
 # dependencies = [
 #     "rdkit==2025.9.5",
-#     "numpy>=2.0.0",
-#     "pandas>=2.2.0",
-#     "pyarrow>=17.0.0",
-#     "scipy>=1.14.0",
-#     "scikit-learn>=1.5.0",
+#     "numpy==2.5.5",
+#     "pandas==3.1.2",
+#     "pyarrow==26.0.1",
+#     "scipy==1.18.1",
+#     "scikit-learn==1.9.1",
 # ]
 # ///
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import random
 import sys
 from pathlib import Path
@@ -36,9 +35,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
 
-PLUGINS_ROOT = Path(os.environ.get("AGY_PLUGINS_DIR", str(Path.home() / ".gemini" / "config" / "plugins")))
-CHEM_CORE_SCRIPTS = PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_core" / "scripts"
-CHEM_ML_SCRIPTS = PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_ml" / "scripts"
+VENDOR_SKILLS_ROOT = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills"
+CHEM_CORE_SCRIPTS = VENDOR_SKILLS_ROOT / "cheminformatics_core" / "scripts"
+CHEM_ML_SCRIPTS = VENDOR_SKILLS_ROOT / "cheminformatics_ml" / "scripts"
 
 CANONICAL_2D_COLS: tuple[str, ...] = (
     "MW",

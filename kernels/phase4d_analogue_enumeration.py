@@ -3,19 +3,19 @@
 # requires-python = ">=3.11"
 # dependencies = [
 #     "rdkit==2025.9.5",
-#     "numpy>=2.0.0",
-#     "pandas>=2.2.0",
-#     "pyarrow>=17.0.0",
-#     "scipy>=1.14.0",
-#     "scikit-learn>=1.5.0",
-#     "joblib>=1.4.0",
+#     "numpy==2.5.5",
+#     "pandas==3.1.2",
+#     "pyarrow==26.0.1",
+#     "scipy==1.18.1",
+#     "scikit-learn==1.9.1",
+#     "joblib==1.6.0",
 # ]
 # ///
 from __future__ import annotations
 
 import argparse
 import json
-import os
+import math
 import random
 import subprocess
 import sys
@@ -31,6 +31,7 @@ from rdkit.Chem.Pharm2D import Generate, Gobbi_Pharm2D
 from rdkit.Chem.Scaffolds import MurckoScaffold
 
 DETERMINISTIC_SEED = 20261206
+GPR55_MODEL_STATUS = "failed_disqualified_do_not_use_for_ranking"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -41,11 +42,9 @@ for p in (SCRIPTS_DIR, KERNELS_DIR):
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
 
-PLUGINS_ROOT = Path(os.environ.get("AGY_PLUGINS_DIR", str(Path.home() / ".gemini" / "config" / "plugins")))
-CHEM_CORE_SCRIPTS = PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_core" / "scripts"
-PREDICT_POTENCY_SCRIPT = (
-    PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_ml" / "scripts" / "predict_potency.py"
-)
+VENDOR_SKILLS_ROOT = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills"
+CHEM_CORE_SCRIPTS = VENDOR_SKILLS_ROOT / "cheminformatics_core" / "scripts"
+PREDICT_POTENCY_SCRIPT = VENDOR_SKILLS_ROOT / "cheminformatics_ml" / "scripts" / "predict_potency.py"
 
 CANONICAL_2D_COLS: tuple[str, ...] = (
     "MW",
@@ -75,12 +74,32 @@ def round_sigfigs(val: float, sig: int = 2) -> float:
     return float(f"{float(val):.{sig}g}")
 
 
-def selectivity_tier(delta_pki: float) -> str:
-    if delta_pki >= 2.0:
-        return "predicted_high_selectivity_ge_100x"
-    if delta_pki >= 1.0:
-        return "predicted_selective_ge_10x"
-    return "unselective_or_cb1_biased"
+def build_selectivity_uncertainty(paired_holdout_rmse: float) -> dict[str, Any]:
+    cap = math.floor(3.0 * paired_holdout_rmse * 10.0) / 10.0
+    return {
+        "paired_holdout_rmse": round(paired_holdout_rmse, 4),
+        "delta_pki_cap": cap,
+        "tier_1x_rmse": round(paired_holdout_rmse, 1),
+        "tier_2x_rmse": round(2.0 * paired_holdout_rmse, 1),
+        "tier_3x_rmse": cap,
+        "cap_rule": "floor(3 * paired_holdout_rmse * 10) / 10",
+        "tier_rule": "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap",
+    }
+
+
+def cap_delta_pki(delta_pki: float, uncertainty: dict[str, Any]) -> float:
+    cap = float(uncertainty["delta_pki_cap"])
+    return round(min(max(float(delta_pki), -cap), cap), 1)
+
+
+def selectivity_tier(delta_pki: float, uncertainty: dict[str, Any]) -> str:
+    if delta_pki >= float(uncertainty["tier_3x_rmse"]):
+        return "predicted_selectivity_ge_3x_heldout_rmse"
+    if delta_pki >= float(uncertainty["tier_2x_rmse"]):
+        return "predicted_selectivity_ge_2x_heldout_rmse"
+    if delta_pki >= float(uncertainty["tier_1x_rmse"]):
+        return "predicted_selectivity_ge_1x_heldout_rmse"
+    return "predicted_selectivity_below_1x_heldout_rmse"
 
 
 def load_core_helpers() -> tuple[Any, Any, Any]:
@@ -313,6 +332,12 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
 
     parents = load_advancing_parents(curated_dir)
     d4c = json.loads((curated_dir / "4c_selectivity_mmpa.json").read_text(encoding="utf-8"))
+    d4b = json.loads((curated_dir / "4b_qsar_models_and_metrics.json").read_text(encoding="utf-8"))
+    if d4b["models"]["GPR55"]["model_validation_status"] != GPR55_MODEL_STATUS:
+        raise ValueError("GPR55 model status changed; review shortlist suppression before regeneration")
+    uncertainty = build_selectivity_uncertainty(
+        float(d4b["cb2_over_cb1_paired_holdout"]["regression_metrics"]["rmse"])
+    )
 
     all_transforms = [
         t for t in d4c["all_recurring_transforms"] if t["mean_delta_selectivity_log"] >= 0.25
@@ -513,10 +538,14 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
     cand_df["pred_cnr1_ki_nm"] = [
         round_sigfigs(10.0 ** (9.0 - float(v)), 2) for v in scores["CNR1"]["pred"]
     ]
-    delta_pki_arr = np.round(scores["CNR2"]["pred"] - scores["CNR1"]["pred"], 4)
+    delta_pki_arr = [
+        cap_delta_pki(float(cb2) - float(cb1), uncertainty)
+        for cb2, cb1 in zip(scores["CNR2"]["pred"], scores["CNR1"]["pred"], strict=True)
+    ]
     cand_df["pred_cb2_over_cb1_delta_pki"] = delta_pki_arr
+    cand_df["pred_cb2_over_cb1_delta_pki_capped"] = True
     cand_df["pred_cb2_over_cb1_selectivity_tier"] = [
-        selectivity_tier(float(d)) for d in delta_pki_arr
+        selectivity_tier(float(d), uncertainty) for d in delta_pki_arr
     ]
     cand_df["pred_gpr55_pactivity"] = np.round(scores["GPR55"]["pred"], 4)
     cand_df["pred_trpv1_pactivity"] = np.round(scores["TRPV1"]["pred"], 4)
@@ -548,10 +577,6 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
             [
                 "uv",
                 "run",
-                "--with",
-                "matplotlib",
-                "--with",
-                "seaborn",
                 str(PREDICT_POTENCY_SCRIPT),
                 "--model_path",
                 str(skill_cnr2_bundle),
@@ -620,7 +645,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
                 "pred_cnr1_ki_nm": rec["pred_cnr1_ki_nm"],
                 "pred_cb2_over_cb1_delta_pki": rec["pred_cb2_over_cb1_delta_pki"],
                 "pred_cb2_over_cb1_selectivity_tier": rec["pred_cb2_over_cb1_selectivity_tier"],
-                "pred_gpr55_pactivity": rec["pred_gpr55_pactivity"],
+                "pred_gpr55_pactivity": None,
                 "pred_trpv1_pactivity": rec["pred_trpv1_pactivity"],
                 "gpr55_in_ad": bool(rec["gpr55_in_ad"]),
                 "in_applicability_domain": bool(rec["in_applicability_domain"]),
@@ -649,6 +674,8 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
         "generated_utc": utc_now_iso(),
         "license_lane": LICENSE_LANE_PERMISSIVE,
         "evidence_tier": "in_silico",
+        "selectivity_uncertainty": uncertainty,
+        "gpr55_model_status": GPR55_MODEL_STATUS,
         "query_references": query_refs,
         "candidates": rust_candidates,
     }
@@ -715,6 +742,10 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
             "tpsa_median": round(float(final_df["TPSA"].median()), 3),
         },
         "query_reference_count": int(len(query_refs)),
+        "selectivity_uncertainty": uncertainty,
+        "selectivity_tier_counts": final_df["pred_cb2_over_cb1_selectivity_tier"].value_counts().to_dict(),
+        "gpr55_model_status": GPR55_MODEL_STATUS,
+        "gpr55_prediction_suppressed_in_shortlist": True,
         "skill_predict_potency_crosscheck": skill_crosscheck_summary,
     }
     (curated_dir / "4d_enumeration_summary.json").write_text(

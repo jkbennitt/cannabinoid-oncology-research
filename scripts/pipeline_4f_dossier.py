@@ -32,11 +32,13 @@ def fmt_ctx_badge(ctx_obj: dict[str, Any]) -> str:
 
 
 def fmt_sel_tier(tier: str) -> str:
-    if tier == "predicted_high_selectivity_ge_100x":
-        return ">=100x (high)"
-    if tier == "predicted_selective_ge_10x":
-        return ">=10x"
-    return "<10x"
+    if tier == "predicted_selectivity_ge_3x_heldout_rmse":
+        return ">=3x RMSE (capped)"
+    if tier == "predicted_selectivity_ge_2x_heldout_rmse":
+        return ">=2x RMSE"
+    if tier == "predicted_selectivity_ge_1x_heldout_rmse":
+        return ">=1x RMSE"
+    return "<1x RMSE"
 
 
 def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
@@ -160,7 +162,7 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
             "",
             f"Single-cut Hussain-Rea MMPA across `{d4c['summary']['paired_cb2_cb1_input_compounds']}` paired CB2/CB1 compounds (`evidence_tier = in_vitro`) extracted `{d4c['summary']['single_cut_matched_pairs_extracted']}` matched pairs (`{d4c['summary']['pairs_with_ge_10x_selectivity_gain']}` with `>= 10x` selectivity shift) and `{d4c['summary']['unique_directional_transforms_n_ge_3_positive']}` recurring selectivity-enhancing transforms (`n_pairs >= 3`): `{d4c['summary']['cns_compatible_selectivity_transforms']}` CNS-compatible (`TCGA-GBM`) and `{d4c['summary']['peripheral_restricted_selectivity_transforms']}` peripherally-restricted (`TCGA-BRCA` / `TCGA-PAAD`).",
             "",
-            f"- **Positive Control (Cross-Assay Caveat):** Verified real ChEMBL pair `{pc['from_chembl_id']}` (CB2 `Ki={pc['from_cb2_ki_nm']} nM`, CB1 `Ki={pc['from_cb1_ki_nm']} nM`) → `{pc['to_chembl_id']}` (CB2 `Ki={pc['to_cb2_ki_nm']} nM`, CB1 `Ki={pc['to_cb1_ki_nm']} nM`) via `{pc['transform']}` (`Δlog10 selectivity = +{pc['delta_selectivity_log']:.4f}`). **Mixed-Assay Caveat:** This pair draws on mixed assay formats (HTRF functional cAMP / binding and radioligand binding across two separate papers, ChEMBL docs `CHEMBL5728912` [2022] and `CHEMBL5726959` [2018]), so the ~5-log selectivity flip is a cross-assay comparison rather than an intra-assay matched pair.",
+            f"- **Positive Control (Patent / Mixed-Assay Caveat):** Verified real ChEMBL pair `{pc['from_chembl_id']}` (CB2 `Ki={pc['from_cb2_ki_nm']} nM`, CB1 `Ki={pc['from_cb1_ki_nm']} nM`) → `{pc['to_chembl_id']}` (CB2 `Ki={pc['to_cb2_ki_nm']} nM`, CB1 `Ki={pc['to_cb1_ki_nm']} nM`) via `{pc['transform']}` (`Δlog10 selectivity = +{pc['delta_selectivity_log']:.4f}`). **Patent / Mixed-Assay Caveat:** ChEMBL docs `CHEMBL5728912` (2022, US-11214548-B2) and `CHEMBL5726959` (2018, US-9944606-B2) both carry ChEMBL `doc_type = PATENT` and the title *Cannabinoid receptor modulators*; they are not papers. The from-compound already mixes HTRF functional CB2 and radioligand CB1 measurements inside one document, and the two documents report exactly mirrored `1200/3.8 ↔ 3.8/1200` values, consistent with rounded patent representative values across mixed assay formats rather than an independent experimental SAR result.",
             "",
             "### Top CNS-Compatible Selectivity Transforms (`TCGA-GBM` Track)",
             "",
@@ -227,8 +229,10 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
             "",
             "## 5. Joint Phase-5 Shortlist Across `TCGA-GBM`, `TCGA-BRCA`, and `TCGA-PAAD` (`in_silico`)",
             "",
-            f"- **Prediction Uncertainty Caveat:** Because per-target chronological held-out RMSE is `~1.0 log` (`CNR2` `{d4b['models']['CNR2']['winning_held_out_test_all']['rmse']:.2f}`, `CNR1` `{d4b['models']['CNR1']['winning_held_out_test_all']['rmse']:.2f}`) and the paired selectivity holdout RMSE is `{pm['rmse']:.3f} log`, a predicted `ΔpKi (CB2 - CB1)` carries roughly `±1.4 log` (`~±25x`) independent uncertainty. Accordingly, point fold-selectivity ratios are omitted in favor of `Pred ΔpKi` and qualitative selectivity tiers (`>=100x (high)` for `ΔpKi >= 2.0`; `>=10x` for `1.0 <= ΔpKi < 2.0`), and all predicted `Ki` values are rounded to 2 significant figures.",
+            f"- **Prediction Uncertainty & Cap Caveat:** Per-target chronological held-out RMSE is `~1.0 log` (`CNR2` `{d4b['models']['CNR2']['winning_held_out_test_all']['rmse']:.2f}`, `CNR1` `{d4b['models']['CNR1']['winning_held_out_test_all']['rmse']:.2f}`), and the paired selectivity holdout RMSE is `{pm['rmse']:.4f} log`. `Pred ΔpKi` (`pred_cb2_over_cb1_delta_pki`) is capped at `±{d4e['selectivity_uncertainty']['delta_pki_cap']:.1f}` (derived as `floor(3 × {pm['rmse']:.4f} × 10) / 10`), rounded to 1 decimal place, and tiered by held-out RMSE multiples rather than fold-selectivity claims. All predicted `Ki` values are rounded to 2 significant figures.",
+            f"- **Selectivity-Tier Resolution Limitation:** The shortlist contains `{sum(1 for r in d4e['shortlist'] if r['pred_cb2_over_cb1_selectivity_tier'] == 'predicted_selectivity_ge_3x_heldout_rmse')}` rows at the `>=3x RMSE` cap and `{sum(1 for r in d4e['shortlist'] if r['pred_cb2_over_cb1_selectivity_tier'] == 'predicted_selectivity_ge_2x_heldout_rmse')}` in the `>=2x RMSE` band; no shortlist row falls below `2x RMSE`. These bands are uncertainty-scaled labels, not resolved experimental selectivity differences.",
             f"- **Peripheral Context Independence & Score Scope Caveat:** `TCGA-PAAD` composite scores are **within-context only** — `GPR55` QSAR is disqualified and contributes **0.0 weight across all 7,019 candidates** (`gpr55_scoring_weight = 0.0`), leaving `TCGA-BRCA` and `TCGA-PAAD` sharing the same peripheral physicochemical filter (`CNS MPO < 3.5`, `TPSA >= 70`) with slightly shifted CB2 potency vs. selectivity weights. Consequently, the `TCGA-BRCA` and `TCGA-PAAD` top-20 shortlists **overlap `{d4e['brca_paad_top20_overlap']}/20`** identical candidates and are **not independent selections**.",
+            "- **GPR55 Prediction Suppression:** `pred_gpr55_pactivity` is **`null` in the shortlist JSON and Parquet** because the GPR55 model is `failed_disqualified_do_not_use_for_ranking`; `gpr55_in_ad` is `False` on every shortlist row and scoring weight is `0.0`.",
             "- Every candidate below carries **`evidence_tier = in_silico`** and explicit columns for all three indication contexts (`GBM`, `BRCA`, `PAAD`).",
             "",
             "### Top 10 `TCGA-GBM` (CNS-Penetrant Track)",
@@ -245,7 +249,7 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
     for r in gbm_rows:
         lines.append(
             f"| {r['gbm_context']['rank']} | `{r['candidate_id']}` | `{r['parent_name']}` | `{r['generation_mode']}` | "
-            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.2f} | "
+            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.1f} | "
             f"{fmt_sel_tier(r['pred_cb2_over_cb1_selectivity_tier'])} | {r['cns_mpo']:.2f} | "
             f"{r['clogp']:.2f} | {r['tpsa']:.1f} | {r['sa_score']:.2f} | {r['in_applicability_domain']} | "
             f"{fmt_ctx_badge(r['gbm_context'])} | {fmt_ctx_badge(r['brca_context'])} | {fmt_ctx_badge(r['paad_context'])} | "
@@ -269,7 +273,7 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
     for r in brca_rows:
         lines.append(
             f"| {r['brca_context']['rank']} | `{r['candidate_id']}` | `{r['parent_name']}` | `{r['generation_mode']}` | "
-            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.2f} | "
+            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.1f} | "
             f"{fmt_sel_tier(r['pred_cb2_over_cb1_selectivity_tier'])} | {r['cns_mpo']:.2f} | "
             f"{r['clogp']:.2f} | {r['tpsa']:.1f} | {r['sa_score']:.2f} | {r['in_applicability_domain']} | "
             f"{fmt_ctx_badge(r['gbm_context'])} | {fmt_ctx_badge(r['brca_context'])} | {fmt_ctx_badge(r['paad_context'])} | "
@@ -293,7 +297,7 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
     for r in paad_rows:
         lines.append(
             f"| {r['paad_context']['rank']} | `{r['candidate_id']}` | `{r['parent_name']}` | `{r['generation_mode']}` | "
-            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.2f} | "
+            f"{fmt_sigfigs(r['pred_cnr2_ki_nm'], 2)} | {r['pred_cb2_over_cb1_delta_pki']:+.1f} | "
             f"{fmt_sel_tier(r['pred_cb2_over_cb1_selectivity_tier'])} | {r['cns_mpo']:.2f} | "
             f"{r['clogp']:.2f} | {r['tpsa']:.1f} | {r['sa_score']:.2f} | {r['in_applicability_domain']} | "
             f"{fmt_ctx_badge(r['gbm_context'])} | {fmt_ctx_badge(r['brca_context'])} | {fmt_ctx_badge(r['paad_context'])} | "
@@ -305,6 +309,7 @@ def build_dossier(curated_dir: Path = CURATED_DIR) -> str:
             "",
             "## 6. Reproducibility & Handoff to Phase 5",
             "",
+            "- Hermetic regeneration: see `docs/PHASE4_REGENERATION.md`; Phase 4a–e use repo-vendored chemistry code under `kernels/vendor/chemistry/` (Apache-2.0) and exact PEP 723 dependency pins, with no `~/.gemini` path.",
             "- Curated outputs: `data/curated/4a_qsar_datasets.parquet`, `data/curated/4a_qsar_dataset_summary.json`, `data/curated/4b_qsar_models_and_metrics.json`, `data/curated/4b_qsar_holdout_predictions.parquet`, `data/curated/4c_selectivity_mmpa.json`, `data/curated/4c_selectivity_mmpa_pairs.parquet`, `data/curated/4d_enumerated_analogues.parquet`, `data/curated/4d_enumeration_summary.json`, `data/curated/4e_rust_screened_shortlist.json`, `data/curated/4e_rust_screened_shortlist.parquet`.",
             "- Next step (Phase 5): Structure-based pocket conservation (`CB2` `6PT0` vs `CB1` `5XR8`/`5U09` vs `GPR55`), pH 7.4 Vina/smina docking with native redocking RMSD control (`< 2.0 A`), Boltz-2 co-folding, and OpenMM/OpenFF Sage dynamics across the joint `TCGA-GBM` + `TCGA-BRCA` + `TCGA-PAAD` shortlist.",
             "",

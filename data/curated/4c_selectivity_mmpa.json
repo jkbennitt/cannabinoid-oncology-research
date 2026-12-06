@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T12:53:44Z",
+  "generated_utc": "2026-12-06T23:28:52Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_vitro",
   "deterministic_seed": 20261206,
   "source_dataset": "data/curated/3b_chembl_congeneric_series.parquet",
   "pairs_parquet": "data/curated/4c_selectivity_mmpa_pairs.parquet",
-  "mmpa_engine": "cheminformatics_ml/scripts/mmpa_sar_analysis.py (single-cut Hussain-Rea)",
+  "mmpa_engine": "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py (single-cut Hussain-Rea)",
   "summary": {
     "paired_cb2_cb1_input_compounds": 2113,
     "single_cut_matched_pairs_extracted": 6007,
@@ -24,7 +24,24 @@
     "to_cb2_ki_nm": 3.8,
     "from_cb1_ki_nm": 3.8,
     "to_cb1_ki_nm": 1200.0,
-    "delta_selectivity_log": 4.9988
+    "delta_selectivity_log": 4.9988,
+    "source_documents": [
+      {
+        "document_chembl_id": "CHEMBL5728912",
+        "doc_type": "PATENT",
+        "patent_id": "US-11214548-B2",
+        "year": 2022,
+        "title": "Cannabinoid receptor modulators"
+      },
+      {
+        "document_chembl_id": "CHEMBL5726959",
+        "doc_type": "PATENT",
+        "patent_id": "US-9944606-B2",
+        "year": 2018,
+        "title": "Cannabinoid receptor modulators"
+      }
+    ],
+    "assay_format_caveat": "from_compound_mixed_htrf_cb2_and_radioligand_cb1; to_compound_radioligand_cb1_cb2; mirrored_patent_representative_values_not_independent_experimental_sar"
   },
   "top_cns_compatible_transforms": [
     {

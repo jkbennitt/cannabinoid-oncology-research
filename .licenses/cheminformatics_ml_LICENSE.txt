@@ -1,5 +1,3 @@
-Notified user to review the full BSD 3-Clause license terms for RDKit and scikit-learn on 2026-12-06T12:46:00Z (updated with verbatim upstream texts on 2026-12-06T18:38:00Z).
-
 ================================================================================
 RDKit (https://raw.githubusercontent.com/rdkit/rdkit/master/license.txt)
 ================================================================================

@@ -3,17 +3,16 @@
 # requires-python = ">=3.11"
 # dependencies = [
 #     "rdkit==2025.9.5",
-#     "numpy>=2.0.0",
-#     "pandas>=2.2.0",
-#     "pyarrow>=17.0.0",
-#     "scipy>=1.14.0",
+#     "numpy==2.5.5",
+#     "pandas==3.1.2",
+#     "pyarrow==26.0.1",
+#     "scipy==1.18.1",
 # ]
 # ///
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import random
 import subprocess
 import sys
@@ -35,9 +34,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
 
-PLUGINS_ROOT = Path(os.environ.get("AGY_PLUGINS_DIR", str(Path.home() / ".gemini" / "config" / "plugins")))
-CHEM_CORE_SCRIPTS = PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_core" / "scripts"
-CHEM_ML_MMPA_SCRIPT = PLUGINS_ROOT / "chemistry" / "skills" / "cheminformatics_ml" / "scripts" / "mmpa_sar_analysis.py"
+VENDOR_SKILLS_ROOT = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills"
+CHEM_CORE_SCRIPTS = VENDOR_SKILLS_ROOT / "cheminformatics_core" / "scripts"
+CHEM_ML_MMPA_SCRIPT = VENDOR_SKILLS_ROOT / "cheminformatics_ml" / "scripts" / "mmpa_sar_analysis.py"
 
 
 def seed_determinism(seed: int = DETERMINISTIC_SEED) -> None:
@@ -364,7 +363,7 @@ def run_mmpa(scratch_dir: Path, curated_dir: Path) -> None:
         "deterministic_seed": DETERMINISTIC_SEED,
         "source_dataset": "data/curated/3b_chembl_congeneric_series.parquet",
         "pairs_parquet": "data/curated/4c_selectivity_mmpa_pairs.parquet",
-        "mmpa_engine": "cheminformatics_ml/scripts/mmpa_sar_analysis.py (single-cut Hussain-Rea)",
+        "mmpa_engine": "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py (single-cut Hussain-Rea)",
         "summary": {
             "paired_cb2_cb1_input_compounds": int(len(paired_df)),
             "single_cut_matched_pairs_extracted": int(len(pair_records)),
@@ -387,6 +386,23 @@ def run_mmpa(scratch_dir: Path, curated_dir: Path) -> None:
             "from_cb1_ki_nm": pos_ctrl["from_cb1_ki_nm"],
             "to_cb1_ki_nm": pos_ctrl["to_cb1_ki_nm"],
             "delta_selectivity_log": pos_ctrl["delta_selectivity_log"],
+            "source_documents": [
+                {
+                    "document_chembl_id": "CHEMBL5728912",
+                    "doc_type": "PATENT",
+                    "patent_id": "US-11214548-B2",
+                    "year": 2022,
+                    "title": "Cannabinoid receptor modulators",
+                },
+                {
+                    "document_chembl_id": "CHEMBL5726959",
+                    "doc_type": "PATENT",
+                    "patent_id": "US-9944606-B2",
+                    "year": 2018,
+                    "title": "Cannabinoid receptor modulators",
+                },
+            ],
+            "assay_format_caveat": "from_compound_mixed_htrf_cb2_and_radioligand_cb1; to_compound_radioligand_cb1_cb2; mirrored_patent_representative_values_not_independent_experimental_sar",
         },
         "top_cns_compatible_transforms": cns_transforms,
         "top_peripheral_restricted_transforms": periph_transforms,
