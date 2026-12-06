@@ -127,6 +127,7 @@ dependencies = [
  "cannabis-onc-core",
  "cannabis-onc-ingest",
  "clap",
+ "serde",
  "serde_json",
  "tokio",
 ]
