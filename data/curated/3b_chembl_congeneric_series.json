@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-06T09:16:50Z",
+  "generated_utc": "2026-12-06T10:32:54Z",
   "license_lane": "permissive_core",
   "parquet_file": "data/curated/3b_chembl_congeneric_series.parquet",
   "total_curated_measurements": 10947,
