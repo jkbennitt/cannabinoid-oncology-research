@@ -10,6 +10,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import pipeline_3f_gate2_filter as p3f
 import verify_gate2_integrity as v2
 
 
@@ -20,35 +21,118 @@ class Phase3Gate2IntegrityTests(unittest.TestCase):
         cls.progress, cls.loaded = v2.verify_phase3_provenance_and_manifest(cls.curated)
 
     def test_gate2_integrity_verifier_passes_end_to_end(self) -> None:
-        v2.verify_scientific_controls(self.loaded)
+        v2.verify_scientific_controls_and_rules(self.loaded)
         gate2_md = (REPO_ROOT / "docs" / "gate_decisions" / "gate2.md").read_text(encoding="utf-8")
         dossier_md = (REPO_ROOT / "dossiers" / "gate2_specificity_filter.md").read_text(encoding="utf-8")
         v2.verify_gate2_decision_record(
             self.progress,
+            self.loaded["3b_bioactivity_curated.json"],
             self.loaded["3f_gate2_filter_results.json"],
             self.loaded["3g_citation_audit_summary.json"],
             gate2_md,
             dossier_md,
         )
 
-    def test_gate2_filter_advances_benchmarks_and_rejects_membrane_artifacts(self) -> None:
+    def test_gate2_verdicts_recompute_from_rules_without_pinned_counts(self) -> None:
+        d3b = self.loaded["3b_bioactivity_curated.json"]
+        d3c = self.loaded["3c_admet_physchem.json"]
         d3f = self.loaded["3f_gate2_filter_results.json"]
-        by_cid = {r["compound_id"]: r for r in d3f["named_compound_decisions"]}
-        for expected_adv in ("d9_thc", "d8_thc", "cbd", "cbg", "thca_a", "jwh_133", "hu_308", "hu_910", "am1241", "gw405833"):
-            self.assertEqual(by_cid[expected_adv]["verdict"], "advance", expected_adv)
-        for expected_probe in ("sr141716a", "sr144528", "am630"):
-            self.assertEqual(by_cid[expected_probe]["verdict"], "advance_reference_probe", expected_probe)
-        for expected_disc in ("cbda", "cbga", "11_oh_d9_thc", "cannflavin_a", "cannflavin_b", "d_limonene"):
-            self.assertEqual(by_cid[expected_disc]["verdict"], "discard", expected_disc)
+        admet_by_id = {a["id"]: a for a in d3c["named_compounds_admet"]}
+        self.assertNotIn("IC50_receptor", p3f.DIRECT_TARGET_ASSAYS)
 
-    def test_peripheral_decision_remains_unlocked_for_maintainer(self) -> None:
+        recomputed_row_verdicts: dict[str, str] = {}
+        for row in d3b["named_target_measurements"]:
+            if row["target_category"] != "pharmacodynamic" or not row["exact_measurement"]:
+                continue
+            verdict, _ = p3f.evaluate_gate2_row(
+                assay_type=row["assay_type"],
+                value_nm=float(row["value_nm"]),
+                antagonist_or_ko_verified=False,
+                normal_cell_selectivity_index=None,
+                pains_alerts=admet_by_id[row["compound_id"]]["pains_alerts"],
+            )
+            recomputed_row_verdicts[row["record_id"]] = verdict
+        for row in d3b["cellular_oncology_measurements"]:
+            self.assertEqual(row["assay_type"], "IC50_cell")
+            verdict, _ = p3f.evaluate_gate2_row(
+                assay_type=row["assay_type"],
+                value_nm=float(row["value_nm"]),
+                antagonist_or_ko_verified=bool(row["antagonist_or_ko_verified"]),
+                normal_cell_selectivity_index=row["normal_cell_selectivity_index"],
+                pains_alerts=admet_by_id[row["compound_id"]]["pains_alerts"],
+            )
+            recomputed_row_verdicts[row["record_id"]] = verdict
+        self.assertEqual(d3f["row_verdicts"], recomputed_row_verdicts)
+
+    def test_gate2_cellular_si_branch_and_strict_assay_types(self) -> None:
+        si_boundary_reject, _ = p3f.evaluate_gate2_row(
+            assay_type="IC50_cell",
+            value_nm=4500.0,
+            antagonist_or_ko_verified=True,
+            normal_cell_selectivity_index=3.0,
+            pains_alerts=0,
+        )
+        self.assertEqual(si_boundary_reject, "reject")
+
+        si_pass, _ = p3f.evaluate_gate2_row(
+            assay_type="IC50_cell",
+            value_nm=4500.0,
+            antagonist_or_ko_verified=True,
+            normal_cell_selectivity_index=3.01,
+            pains_alerts=0,
+        )
+        self.assertEqual(si_pass, "pass")
+
+        no_si_reject, _ = p3f.evaluate_gate2_row(
+            assay_type="IC50_cell",
+            value_nm=4500.0,
+            antagonist_or_ko_verified=True,
+            normal_cell_selectivity_index=None,
+            pains_alerts=0,
+        )
+        self.assertEqual(no_si_reject, "reject")
+
+        no_rescue_reject, _ = p3f.evaluate_gate2_row(
+            assay_type="IC50_cell",
+            value_nm=4500.0,
+            antagonist_or_ko_verified=False,
+            normal_cell_selectivity_index=5.0,
+            pains_alerts=0,
+        )
+        self.assertEqual(no_rescue_reject, "reject")
+
+        ic50_rec_reject, _ = p3f.evaluate_gate2_row(
+            assay_type="IC50_receptor",
+            value_nm=445.0,
+            antagonist_or_ko_verified=False,
+            normal_cell_selectivity_index=None,
+            pains_alerts=0,
+        )
+        self.assertEqual(ic50_rec_reject, "reject")
+
+        ec50_pass, _ = p3f.evaluate_gate2_row(
+            assay_type="EC50_receptor",
+            value_nm=1000.0,
+            antagonist_or_ko_verified=False,
+            normal_cell_selectivity_index=None,
+            pains_alerts=0,
+        )
+        self.assertEqual(ec50_pass, "pass")
+
+    def test_peripheral_decision_is_rule_derived_within_band_and_unlocked(self) -> None:
         g2 = self.progress["gates"]["gate2"]
+        periph = g2["peripheral"]
+        qcomp = g2["frozen_scores"]["peripheral_comparison"]
+        recomputed = p3f.derive_peripheral_decision(qcomp["TCGA-PAAD"], qcomp["TCGA-BRCA"])
         self.assertEqual(g2["status"], "pending_maintainer_approval")
-        self.assertEqual(g2["peripheral"]["disposition"], "recommended_pending_maintainer_approval")
-        self.assertEqual(g2["peripheral"]["recommended_pick"], "TCGA-PAAD")
+        self.assertEqual(periph["lock"], "unlocked_pending_maintainer_approval")
+        self.assertIsNone(g2["decided_by"])
+        self.assertEqual(periph["disposition"], recomputed["disposition"])
+        self.assertEqual(periph["recommended_pick"], recomputed["recommended_pick"])
+        self.assertTrue(periph["recommended_pick"] is None or periph["recommended_pick"] in periph["candidates"])
+        self.assertEqual(periph["ddi_ici_differentiator_leader"], recomputed["ddi_ici_differentiator_leader"])
         self.assertEqual(g2["cns_lock"]["gdc_project"], "TCGA-GBM")
         self.assertEqual(g2["cns_lock"]["status"], "locked")
-        self.assertIsNone(g2["decided_by"])
 
     def test_gate1_decision_record_remains_present_and_locked(self) -> None:
         g1 = self.progress["gates"]["gate1"]

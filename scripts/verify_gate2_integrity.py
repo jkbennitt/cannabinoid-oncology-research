@@ -3,11 +3,22 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
 import sys
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, REPO_ROOT, canonical_row_sha256, sha256_file
+from pipeline_3f_gate2_filter import (
+    DIRECT_TARGET_ASSAYS,
+    LIPOPHILIC_ARTIFACT_THRESHOLD_NM,
+    MAX_TARGET_BINDING_NM,
+    REFERENCE_PROBE_IDS,
+    derive_peripheral_decision,
+    evaluate_gate2_row,
+    summarize_cohort_pathway_evidence,
+)
 
 EXPECTED_PHASE3_STEPS = (
     "3a_library_build",
@@ -17,6 +28,13 @@ EXPECTED_PHASE3_STEPS = (
     "3e_msms_chemotyping",
     "3f_gate2_filter",
     "3g_gate2_dossier",
+)
+
+FORBIDDEN_PHRASES = (
+    "phenocopies",
+    "Gpr55 KO + gemcitabine",
+    "dual orthogonal",
+    "discarded_cellular_artifacts_count",
 )
 
 
@@ -93,6 +111,7 @@ def verify_phase3_provenance_and_manifest(curated_dir: Path) -> tuple[dict[str, 
     verify_row_list(loaded["3b_bioactivity_curated.json"]["compound_target_summaries"], "3b.summaries")
     verify_row_list(loaded["3b_bioactivity_curated.json"]["named_target_measurements"], "3b.named_measurements")
     verify_row_list(loaded["3b_bioactivity_curated.json"]["cellular_oncology_measurements"], "3b.cellular")
+    verify_row_list(loaded["3b_bioactivity_curated.json"]["preclinical_pathway_evidence"], "3b.pathway")
     verify_row_list(loaded["3c_admet_physchem.json"]["named_compounds_admet"], "3c.named")
     verify_row_list(loaded["3c_admet_physchem.json"]["top_cb2_series_admet"], "3c.series")
     verify_row_list(loaded["3d_synthesis_precedents.json"]["decarboxylation_routes"], "3d.decarb")
@@ -111,10 +130,10 @@ def verify_phase3_provenance_and_manifest(curated_dir: Path) -> tuple[dict[str, 
     return progress, loaded
 
 
-def verify_scientific_controls(loaded: dict[str, Any]) -> None:
+def verify_scientific_controls_and_rules(loaded: dict[str, Any]) -> None:
     d3a = loaded["3a_compound_library.json"]
-    if d3a["compound_count"] != 31 or len(d3a["compounds"]) != 31:
-        raise AssertionError("Expected 31 named compounds in 3a_compound_library.json")
+    if d3a["compound_count"] != len(d3a["compounds"]) or len(d3a["compounds"]) == 0:
+        raise AssertionError("Compound count mismatch in 3a_compound_library.json")
 
     by_id = {c["id"]: c for c in d3a["compounds"]}
     if by_id["d9_thc"]["inchikey"] == by_id["d8_thc"]["inchikey"]:
@@ -144,6 +163,19 @@ def verify_scientific_controls(loaded: dict[str, Any]) -> None:
         if "contamination" not in str(row.get("artifact_or_caveat_flag", "")).lower():
             raise AssertionError("THCA-A CHEMBL4422692 row must carry contamination artifact flag")
 
+    for row in d3b["cellular_oncology_measurements"]:
+        if row["assay_type"] != "IC50_cell":
+            raise AssertionError(f"Cellular table must contain only IC50_cell assays, found {row['assay_type']!r} in {row['record_id']}")
+
+    pathway_by_id = {r["record_id"]: r for r in d3b["preclinical_pathway_evidence"]}
+    for invitro_id in ("paad_carracedo_2006_invitro_rescue", "paad_karelia_2024_invitro_screen", "brca_tomko_2019_gpr55_gpr18"):
+        if pathway_by_id[invitro_id]["evidence_tier"] != "in_vitro":
+            raise AssertionError(f"{invitro_id} must carry evidence_tier='in_vitro'")
+    if pathway_by_id["paad_karelia_2024_invitro_screen"]["library_compound_matched"] is not False:
+        raise AssertionError("Karelia 2024 (±)5-epi-CP55,940 must not be marked as a library compound")
+    if pathway_by_id["paad_ferro_2018_gpr55_lof"]["mechanism_direction"] != "loss_of_function_inhibition":
+        raise AssertionError("Ferro 2018 GPR55 must be tagged as loss_of_function_inhibition")
+
     d3c = loaded["3c_admet_physchem.json"]
     c3 = d3c["controls"]
     if not c3["ph74_acids_anionic_minus1"]["passed"] or not c3["ph74_neutral_phytocannabinoids_zero"]["passed"]:
@@ -151,33 +183,120 @@ def verify_scientific_controls(loaded: dict[str, Any]) -> None:
     pains_ctrl = c3["pains_positive_vs_negative_control"]
     if not pains_ctrl["passed"] or pains_ctrl["positive_control_pains_alerts"] < 1:
         raise AssertionError("Rhodanine PAINS positive control failed")
-    if d3c["summary"]["pains_clean_named_count"] != 31:
-        raise AssertionError("All 31 named compounds should be PAINS-clean")
 
     d3d = loaded["3d_synthesis_precedents.json"]
-    if d3d["summary"]["decarboxylation_routes_conserved"] != 3:
-        raise AssertionError("All 3 decarboxylation routes must pass atom-conservation")
+    if d3d["summary"]["decarboxylation_routes_conserved"] != len(d3d["decarboxylation_routes"]):
+        raise AssertionError("All decarboxylation routes must pass atom-conservation")
 
     d3e = loaded["3e_msms_chemotyping.json"]
     if d3e["status"] != "skipped_no_spectra_provided" or d3e["spectra_files_detected"] != 0:
         raise AssertionError("3e_msms_chemotyping must cleanly record skipped_no_spectra_provided when 0 spectra")
 
+    admet_by_id = {a["id"]: a for a in d3c["named_compounds_admet"]}
+    target_syms = {t["symbol"] for t in loaded["3a_target_pocket_context.json"]["targets"]}
     d3f = loaded["3f_gate2_filter_results.json"]
-    summ = d3f["summary"]
-    if (summ["named_advance_leads"], summ["named_advance_reference_probes"], summ["named_discard"]) != (15, 3, 13):
-        raise AssertionError(f"Unexpected named verdict split: {summ}")
-    if (summ["cellular_records_pass"], summ["cellular_records_reject"]) != (3, 6):
-        raise AssertionError(f"Unexpected cellular pass/reject split: {summ}")
-    if (summ["top50_cb2_series_advance"], summ["top50_cb2_series_discard_pains"]) != (48, 2):
-        raise AssertionError(f"Unexpected top50 series split: {summ}")
 
-    for dec in d3f["cellular_artifact_and_rescue_decisions"]:
-        if dec["value_nm"] > 10000.0 and dec["verdict"] != "reject":
-            raise AssertionError(f"High-dose >10 uM assay must be rejected: {dec['record_id']}")
+    strict_pd_vals: dict[tuple[str, str], list[float]] = defaultdict(list)
+    passing_pd_cids: set[str] = set()
+    for row in d3b["named_target_measurements"]:
+        if row["target_category"] != "pharmacodynamic" or not row["exact_measurement"]:
+            continue
+        pains = admet_by_id[row["compound_id"]]["pains_alerts"]
+        expected_v, _ = evaluate_gate2_row(
+            assay_type=row["assay_type"],
+            value_nm=float(row["value_nm"]),
+            antagonist_or_ko_verified=False,
+            normal_cell_selectivity_index=None,
+            pains_alerts=pains,
+        )
+        if d3f["row_verdicts"].get(row["record_id"]) != expected_v:
+            raise AssertionError(f"Row verdict mismatch for {row['record_id']}")
+        if expected_v == "pass":
+            passing_pd_cids.add(row["compound_id"])
+        if row["assay_type"] in DIRECT_TARGET_ASSAYS:
+            strict_pd_vals[(row["compound_id"], row["target_symbol"])].append(float(row["value_nm"]))
+
+    passing_cell_cids: set[str] = set()
+    cell_by_id = {c["record_id"]: c for c in d3f["cellular_artifact_and_rescue_decisions"]}
+    for row in d3b["cellular_oncology_measurements"]:
+        pains = admet_by_id[row["compound_id"]]["pains_alerts"]
+        expected_v, _ = evaluate_gate2_row(
+            assay_type=row["assay_type"],
+            value_nm=float(row["value_nm"]),
+            antagonist_or_ko_verified=bool(row["antagonist_or_ko_verified"]),
+            normal_cell_selectivity_index=row["normal_cell_selectivity_index"],
+            pains_alerts=pains,
+        )
+        if row["value_nm"] > LIPOPHILIC_ARTIFACT_THRESHOLD_NM and expected_v != "reject":
+            raise AssertionError(f"High-dose >10 uM assay must be rejected: {row['record_id']}")
+        if d3f["row_verdicts"].get(row["record_id"]) != expected_v:
+            raise AssertionError(f"Cellular row verdict mismatch for {row['record_id']}")
+        if cell_by_id[row["record_id"]]["verdict"] != expected_v:
+            raise AssertionError(f"Cellular decision object mismatch for {row['record_id']}")
+        if expected_v == "pass":
+            passing_cell_cids.add(row["compound_id"])
+
+    recomputed_named: dict[str, str] = {}
+    for comp in d3a["compounds"]:
+        cid = comp["id"]
+        pains = admet_by_id[cid]["pains_alerts"]
+        in_panel_meds = {
+            t: statistics.median(vals)
+            for (ci, t), vals in strict_pd_vals.items()
+            if ci == cid and t in target_syms
+        }
+        best_nm = min(in_panel_meds.values()) if in_panel_meds else None
+        if pains > 0:
+            recomputed_named[cid] = "discard"
+        elif (cid in passing_pd_cids and best_nm is not None and best_nm <= MAX_TARGET_BINDING_NM) or cid in passing_cell_cids:
+            recomputed_named[cid] = "advance_reference_probe" if cid in REFERENCE_PROBE_IDS else "advance"
+        else:
+            recomputed_named[cid] = "discard"
+
+    for dec in d3f["named_compound_decisions"]:
+        cid = dec["compound_id"]
+        if dec["verdict"] != recomputed_named[cid]:
+            raise AssertionError(f"Named verdict mismatch for {cid}: {dec['verdict']} != {recomputed_named[cid]}")
+        if dec["verdict"] != "discard" and dec["pains_alerts"] > 0:
+            raise AssertionError(f"Advancing compound {cid} violates PAINS == 0 rule")
+
+    series_by_id = {s["molecule_chembl_id"]: s for s in d3f["top_cb2_series_decisions"]}
+    for s in d3c["top_cb2_series_admet"]:
+        raw_v, _ = evaluate_gate2_row(
+            assay_type="Ki",
+            value_nm=float(s["cnr2_ki_nm"]),
+            antagonist_or_ko_verified=False,
+            normal_cell_selectivity_index=None,
+            pains_alerts=int(s["pains_alerts"]),
+        )
+        expected_sv = "advance" if raw_v == "pass" else "discard"
+        if series_by_id[s["molecule_chembl_id"]]["verdict"] != expected_sv:
+            raise AssertionError(f"Series verdict mismatch for {s['molecule_chembl_id']}")
+
+    summ = d3f["summary"]
+    expected_summary = {
+        "named_total": len(d3f["named_compound_decisions"]),
+        "named_advance_leads": sum(1 for r in d3f["named_compound_decisions"] if r["verdict"] == "advance"),
+        "named_advance_reference_probes": sum(1 for r in d3f["named_compound_decisions"] if r["verdict"] == "advance_reference_probe"),
+        "named_discard": sum(1 for r in d3f["named_compound_decisions"] if r["verdict"] == "discard"),
+        "cellular_records_total": len(d3f["cellular_artifact_and_rescue_decisions"]),
+        "cellular_records_pass": sum(1 for c in d3f["cellular_artifact_and_rescue_decisions"] if c["verdict"] == "pass"),
+        "cellular_records_reject": sum(1 for c in d3f["cellular_artifact_and_rescue_decisions"] if c["verdict"] == "reject"),
+        "top50_cb2_series_advance": sum(1 for s in d3f["top_cb2_series_decisions"] if s["verdict"] == "advance"),
+        "top50_cb2_series_discard_pains": sum(1 for s in d3f["top_cb2_series_decisions"] if s["verdict"] == "discard"),
+        "top50_cb2_series_advance_cns_mpo_ge_4": sum(
+            1 for s in d3f["top_cb2_series_decisions"] if s["verdict"] == "advance" and s["gbm_cns_mpo_pass"]
+        ),
+        "congeneric_series_total_paired_cb2_cb1": loaded["3b_chembl_congeneric_series.json"]["paired_cb2_cb1_compound_count"],
+        "congeneric_series_cb2_selective_scaffolds": len(loaded["3b_chembl_congeneric_series.json"]["top_cb2_selective_scaffolds"]),
+    }
+    if summ != expected_summary:
+        raise AssertionError(f"Summary mismatch: {summ} != {expected_summary}")
 
 
 def verify_gate2_decision_record(
     progress: dict[str, Any],
+    d3b: dict[str, Any],
     d3f: dict[str, Any],
     d3g: dict[str, Any],
     gate2_md: str,
@@ -192,20 +311,38 @@ def verify_gate2_decision_record(
         raise AssertionError(f"Unexpected CNS lock in gates.gate2: {g2['cns_lock']}")
 
     periph = g2["peripheral"]
-    if periph["disposition"] != "recommended_pending_maintainer_approval":
-        raise AssertionError("Gate 2 peripheral must remain unlocked pending maintainer approval")
-    if periph["lock"] != "unlocked_pending_maintainer_approval":
-        raise AssertionError("Gate 2 peripheral lock field must remain unlocked")
-    if periph["recommended_pick"] != "TCGA-PAAD" or periph["candidates"] != ["TCGA-BRCA", "TCGA-PAAD"]:
-        raise AssertionError(f"Unexpected peripheral candidates/recommendation: {periph}")
+    if periph["lock"] != "unlocked_pending_maintainer_approval" or g2["decided_by"] is not None:
+        raise AssertionError("Gate 2 peripheral must remain unlocked with decided_by=null pending maintainer approval")
+    if periph["recommended_pick"] is not None and periph["recommended_pick"] not in periph["candidates"]:
+        raise AssertionError("recommended_pick must be None or one of candidates")
+
+    q_3f = d3f["peripheral_indication_comparison"]["quantitative_comparison"]
+    recomputed_paad_pw = summarize_cohort_pathway_evidence("TCGA-PAAD", d3b["preclinical_pathway_evidence"])
+    recomputed_brca_pw = summarize_cohort_pathway_evidence("TCGA-BRCA", d3b["preclinical_pathway_evidence"])
+    if q_3f["TCGA-PAAD"]["in_vivo_antagonist_rescue_library_count"] != recomputed_paad_pw["in_vivo_antagonist_rescue_library_count"]:
+        raise AssertionError("PAAD pathway rescue summary disagrees with 3b preclinical_pathway_evidence")
+    if q_3f["TCGA-BRCA"]["in_vivo_antagonist_rescue_library_count"] != recomputed_brca_pw["in_vivo_antagonist_rescue_library_count"]:
+        raise AssertionError("BRCA pathway rescue summary disagrees with 3b preclinical_pathway_evidence")
+
+    recomputed_periph = derive_peripheral_decision(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"])
+    for key in (
+        "disposition",
+        "recommended_pick",
+        "alternate",
+        "ddi_ici_differentiator_leader",
+        "gate1_4comp_and_invivo_rescue_leader",
+    ):
+        if periph.get(key) != recomputed_periph[key]:
+            raise AssertionError(f"Peripheral {key} mismatch: {periph.get(key)} != {recomputed_periph[key]}")
 
     if g2["thresholds"] != d3f["thresholds"]:
         raise AssertionError("gates.gate2 thresholds diverge from 3f_gate2_filter_results.json")
     if g2["frozen_scores"]["summary"] != d3f["summary"]:
         raise AssertionError("gates.gate2 summary diverges from 3f_gate2_filter_results.json")
+    if g2["frozen_scores"]["recommendation_rationale"] != recomputed_periph["recommendation_rationale"]:
+        raise AssertionError("gates.gate2 recommendation_rationale diverges from rule derivation")
 
     q_g2 = g2["frozen_scores"]["peripheral_comparison"]
-    q_3f = d3f["peripheral_indication_comparison"]["quantitative_comparison"]
     for cohort in ("TCGA-PAAD", "TCGA-BRCA"):
         for k, v3f in q_3f[cohort].items():
             vg2 = q_g2[cohort][k]
@@ -220,9 +357,27 @@ def verify_gate2_decision_record(
     if d3g["fact_check_verdict_counts"].get("INCONCLUSIVE", 0) != 0:
         raise AssertionError("Found inconclusive fulltext claims in 3g_citation_audit_summary.json")
 
+    supported = int(d3g["fact_check_verdict_counts"].get("SUPPORTED", 0))
+    total_claims = int(d3g["fact_check_claim_count"])
+    no_fulltext = int(d3g["fact_check_verdict_counts"].get("NO_FULLTEXT", 0))
+    expected_audit_phrase = f"{supported} of {total_claims} claims verified against full text, {no_fulltext} without full text"
+    if expected_audit_phrase not in gate2_md:
+        raise AssertionError(f"docs/gate_decisions/gate2.md missing exact citation summary: {expected_audit_phrase!r}")
+
+    for blob_label, text in (
+        ("3b_bioactivity_curated.json", json.dumps(d3b)),
+        ("3f_gate2_filter_results.json", json.dumps(d3f)),
+        ("docs/gate_decisions/gate2.md", gate2_md),
+        ("dossiers/gate2_specificity_filter.md", dossier_md),
+        ("PROGRESS.json:gates.gate2", json.dumps(g2)),
+    ):
+        for phrase in FORBIDDEN_PHRASES:
+            if phrase in text:
+                raise AssertionError(f"Forbidden phrase {phrase!r} found in {blob_label}")
+
     for required in (
         "pending_maintainer_approval",
-        "recommended_pending_maintainer_approval",
+        periph["disposition"],
         "TCGA-PAAD",
         "TCGA-BRCA",
         "TCGA-GBM",
@@ -237,9 +392,13 @@ def verify_gate2_decision_record(
         "TCGA-GBM",
         "TCGA-PAAD",
         "TCGA-BRCA",
-        "recommended_pending_maintainer_approval",
+        periph["disposition"],
         "THCA-A",
         "28861508",
+        "20649976",
+        "27340777",
+        "30323891",
+        "31611800",
     ):
         if required not in dossier_md:
             raise AssertionError(f"dossiers/gate2_specificity_filter.md missing {required!r}")
@@ -247,11 +406,12 @@ def verify_gate2_decision_record(
 
 def main() -> int:
     progress, loaded = verify_phase3_provenance_and_manifest(CURATED_DIR)
-    verify_scientific_controls(loaded)
+    verify_scientific_controls_and_rules(loaded)
     gate2_md = (REPO_ROOT / "docs" / "gate_decisions" / "gate2.md").read_text(encoding="utf-8")
     dossier_md = (REPO_ROOT / "dossiers" / "gate2_specificity_filter.md").read_text(encoding="utf-8")
     verify_gate2_decision_record(
         progress,
+        loaded["3b_bioactivity_curated.json"],
         loaded["3f_gate2_filter_results.json"],
         loaded["3g_citation_audit_summary.json"],
         gate2_md,

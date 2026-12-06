@@ -237,7 +237,7 @@ PRECLINICAL_PATHWAY_EVIDENCE: list[dict[str, Any]] = [
         "source_id": "PMID:30061636",
         "doi": "10.1038/s41388-018-0390-1",
         "year": 2018,
-        "notes": "Ferro et al. 2018 Oncogene: loss-of-function axis (GPR55 is pro-tumorigenic; inhibition is antitumor, opposite to CB2 agonism). Gpr55 KO survival extension and CBD + gemcitabine ~3x survival extension are separate in vivo experiments (no Gpr55 KO + gemcitabine arm).",
+        "notes": "Ferro et al. 2018 Oncogene: loss-of-function axis (GPR55 is pro-tumorigenic; inhibition is antitumor, opposite to CB2 agonism). Gpr55 genetic ablation survival extension and pharmacological CBD + gemcitabine ~3x survival extension are separate in vivo experiments without a knockout-plus-gemcitabine combination arm.",
     },
     {
         "record_id": "paad_karelia_2024_invitro_screen",

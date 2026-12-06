@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T10:38:46Z",
+  "updated_utc": "2026-12-06T10:39:50Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T10:38:46Z",
+      "generated_utc": "2026-12-06T10:39:50Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -445,19 +445,19 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:33:05Z",
+      "completed_utc": "2026-12-06T10:39:50Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
-          "sha256": "12cc7793a0d4884a7eb818d246c51b25a8e50cb8ea4a376ba780db4e54390ff4"
+          "sha256": "af42700a0d81e6a0e829fd31f70577c924e9edcac704b069ae287c3f93eda2e6"
         },
         {
           "path": "data/curated/3b_chembl_congeneric_series.json",
-          "sha256": "594ea91529e1141cb56cce17b44d0efedd27a0ef50ee0f35812820b49e6422ca"
+          "sha256": "239642ae9b629755858998edafb1b36a1d0d8e4585b99663c690526b76bd53e1"
         },
         {
           "path": "data/curated/3b_chembl_congeneric_series.parquet",
-          "sha256": "0933fbdb2f58da73a3befa16facea3676c3e8a178df02ff9e9ba3c6974409648"
+          "sha256": "2473b7ff4ee55863cc42855adb37e0c9e2e8bae3efa2b7a62862079f69c03c40"
         }
       ]
     },
@@ -493,17 +493,17 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:34:07Z",
+      "completed_utc": "2026-12-06T10:39:50Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "62253b8743ce3315250af6b3eef3675b407dd9f780a3225b580cd6be09d14da0"
+          "sha256": "6949171c407c72417861b06db7d9693559245b4f70c951da8baf65be64b01ca2"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:38:46Z",
+      "completed_utc": "2026-12-06T10:39:50Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
@@ -515,7 +515,7 @@
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "6a54f75abda5b9a9bae08b68a562ab788f79cdd756ea0708308fed41acf4411f"
+          "sha256": "9520ba04a3449470e4c10d4df1413280e311dfffa29e48402b9ef5df95b5b62a"
         }
       ]
     }
