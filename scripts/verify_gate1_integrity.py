@@ -11,6 +11,22 @@ from common_provenance import (
     LICENSE_LANE_SHARE_ALIKE_CC_BY_SA,
     REPO_ROOT,
     canonical_row_sha256,
+    sha256_file,
+)
+from pipeline_2e_gate1_score import (
+    DISPLAY_BREAK_EVEN_PLACES,
+    DISPLAY_MARGIN_PLACES,
+    DISPLAY_SUBSCORE_PLACES,
+    DISPLAY_TOTAL_PLACES,
+    PERIPHERAL_PAIR,
+    PERIPHERAL_STATUS_PROVISIONAL,
+    REQUIRED_SENSITIVITY_CASES,
+    SEPARATION_WITHIN_SENSITIVITY_BAND,
+    SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+    build_ranking_document,
+    display_rounded,
+    peripheral_leaders_in_record,
+    separation_from_leaders,
 )
 
 REQUIRED_FIELDS = {"source_id", "evidence_tier", "endpoint_class", "license_lane", "provenance_sha256"}
@@ -34,6 +50,16 @@ def verify_row_list(name: str, rows: list[dict], expected_lane: str) -> None:
         expected_hash = canonical_row_sha256(row)
         if row["provenance_sha256"] != expected_hash:
             raise AssertionError(f"{name}[{idx}] row content hash mismatch")
+
+
+def table_lines(lines: list[str]) -> list[str]:
+    return [ln for ln in lines if ln.lstrip().startswith("|")]
+
+
+def require_substrings(line: str, pieces: list[str], label: str) -> None:
+    missing = [piece for piece in pieces if piece not in line]
+    if missing:
+        raise AssertionError(f"{label} missing {missing} in {line}")
 
 
 def find_table_row(lines: list[str], token_a: str, token_b: str) -> str:
@@ -85,12 +111,55 @@ def main() -> int:
     for row in d2a["pan_cancer_tumor_matrix"]:
         if "direct_sum_official_therapeutic_ot_score" not in row or "direct_official_scores_by_gene" not in row:
             raise AssertionError(f"2a direct-association sensitivity missing for {row['tumor_name']}")
+    recomputed = build_ranking_document(out, d2e["generated_utc"])
+    if json.loads(json.dumps(recomputed)) != d2e:
+        raise AssertionError("Recomputed Gate 1 ranking does not match 2e_gate1_ranking_table.json")
     if "breast_with_tnbc_mondo_0005494_addon" in d2e.get("sensitivity_cases", {}):
         raise AssertionError("TNBC add-on must be removed because ontology descendants are already included")
-    if d2e["gate1_decision"]["peripheral"]["status"] != "provisional_no_hard_lock":
+    rankings = {row["gdc_project"]: row for row in d2e["rankings"]}
+    if rankings["TCGA-GBM"]["rank_4comp_no_safety"] != 1 or rankings["TCGA-GBM"]["rank_5comp_with_safety"] != 1:
+        raise AssertionError("GBM must remain rank 1 on both primary scores")
+    peripheral = d2e["gate1_decision"]["peripheral"]
+    if peripheral["status"] != PERIPHERAL_STATUS_PROVISIONAL:
         raise AssertionError("Peripheral hard lock must remain deferred")
-    if d2e["gate1_decision"]["peripheral"]["working_pick"] != "TCGA-PAAD":
-        raise AssertionError("Corrected primary ranking should have PDAC as provisional peripheral working pick")
+    if peripheral["separation"] != SEPARATION_WITHIN_SENSITIVITY_BAND:
+        raise AssertionError("Peripheral separation must be marked within the sensitivity band")
+    if separation_from_leaders(peripheral_leaders_in_record(d2e)) != SEPARATION_WITHIN_SENSITIVITY_BAND:
+        raise AssertionError("Peripheral within-band flag is not justified by the stored sensitivity leaders")
+    ordered = sorted(d2e["rankings"], key=lambda row: row["rank_4comp_no_safety"])
+    peripheral_rows = [row for row in ordered if row["compartment"] == "peripheral"]
+    if peripheral["working_pick"] != peripheral_rows[0]["gdc_project"]:
+        raise AssertionError("working_pick must match the primary 4-component peripheral order")
+    if peripheral["alternate"] != peripheral_rows[1]["gdc_project"]:
+        raise AssertionError("alternate must match the second primary 4-component peripheral cohort")
+    if peripheral["leader_4comp"] not in PERIPHERAL_PAIR or peripheral["leader_5comp"] not in PERIPHERAL_PAIR:
+        raise AssertionError("Peripheral leaders must stay inside the Breast/PDAC pair")
+    missing_cases = [key for key in REQUIRED_SENSITIVITY_CASES if key not in d2e["sensitivity_cases"]]
+    if missing_cases:
+        raise AssertionError(f"Missing sensitivity cases: {missing_cases}")
+    ferro = d2e["sensitivity_cases"][SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD]
+    if ferro["rescue_bonus_applied"] or ferro["classification"] != "concordant_target_validation" or not ferro["applied_in_primary_score"]:
+        raise AssertionError("Ferro 2018 sensitivity case must withhold the rescue bonus inside the primary score")
+    for proj in ("TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD"):
+        tracked = ferro["tracked_scores"][proj]
+        if tracked["score_4comp_no_safety"] != rankings[proj]["gate1_score_4comp_no_safety"]:
+            raise AssertionError(f"Ferro withheld-bonus 4-component score drifted for {proj}")
+        if tracked["score_5comp_with_safety"] != rankings[proj]["gate1_score_5comp_with_safety"]:
+            raise AssertionError(f"Ferro withheld-bonus 5-component score drifted for {proj}")
+        if proj == "TCGA-GBM" and (tracked["rank_4comp_no_safety"] != 1 or tracked["rank_5comp_with_safety"] != 1):
+            raise AssertionError("GBM must remain rank 1 when the Ferro rescue bonus is withheld")
+    for key in (
+        "including_preprints",
+        "direct_opentargets_only",
+        "including_preprints_and_direct_opentargets",
+        SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+    ):
+        case = d2e["sensitivity_cases"][key]
+        gbm_case = case["tracked_scores"]["TCGA-GBM"]
+        if gbm_case["rank_4comp_no_safety"] != 1 or gbm_case["rank_5comp_with_safety"] != 1:
+            raise AssertionError(f"GBM must remain rank 1 in sensitivity case {key}")
+        if case["peripheral_leader_4comp"] not in PERIPHERAL_PAIR or case["peripheral_leader_5comp"] not in PERIPHERAL_PAIR:
+            raise AssertionError(f"Sensitivity leaders left the Breast/PDAC pair in {key}")
 
     for rec in d1c:
         if "abstract_excerpt" in rec:
@@ -139,16 +208,39 @@ def main() -> int:
 
     for r in d2e["rankings"]:
         proj = r["gdc_project"]
-        s4 = f"{r['gate1_score_4comp_no_safety']:.1f}"
-        s5 = f"{r['gate1_score_5comp_with_safety']:.1f}"
+        s4 = display_rounded(r["gate1_score_4comp_no_safety"], DISPLAY_TOTAL_PLACES)
+        s5 = display_rounded(r["gate1_score_5comp_with_safety"], DISPLAY_TOTAL_PLACES)
         ot4 = f"{r['opentargets_official_therap_sum']:.4f}"
         lit = f"{r['experimental_antitumor_lit_count']} ({r['verified_receptor_rescue_ko_count']})"
+        subscore_text = [
+            display_rounded(r["subscores"][name], DISPLAY_SUBSCORE_PLACES)
+            for name in (
+                "antitumor_intent_trial_activity",
+                "peer_reviewed_experimental_literature",
+                "opentargets_official_with_indirect",
+                "bulk_tcga_rna_expression",
+                "regimen_ddi_compatibility",
+            )
+        ]
 
-        dos_rank = find_table_row(dos_lines, f"`{proj}`", r["mondo_id"])
-        doc_rank = find_table_row(doc_lines, f"`{proj}`", r["mondo_id"])
-        for label, line in (("dossier", dos_rank), ("GATE1_SCORING", doc_rank)):
-            if not (s4 in line and s5 in line and ot4 in line and lit in line):
-                raise AssertionError(f"Ranking drift in {label} for {proj}: {line}")
+        for label, lines in (("dossier", dos_lines), ("GATE1_SCORING", doc_lines)):
+            matches = [ln for ln in table_lines(lines) if f"`{proj}`" in ln and r["mondo_id"] in ln]
+            if not matches:
+                raise AssertionError(f"Missing ranking row in {label} for {proj}")
+            for line in matches:
+                require_substrings(line, [s4, s5], f"{label} score row {proj}")
+            detail = [ln for ln in matches if lit in ln and ot4 in ln]
+            if not detail:
+                raise AssertionError(f"Ranking detail drift in {label} for {proj}")
+            if label == "GATE1_SCORING":
+                require_substrings(detail[-1], subscore_text, f"GATE1_SCORING subscores {proj}")
+            if label == "dossier":
+                support_cell = (
+                    f"| {r['antitumor_distinct_studies_count']} | "
+                    f"{r['supportive_care_trials_count_excluded_from_score']} | {lit} |"
+                )
+                if not any(support_cell in ln for ln in detail):
+                    raise AssertionError(f"Dossier supportive/literature drift for {proj}")
 
         dos_som = find_table_row(dos_lines, f"| `{proj}` | {r['tcga_n']} |", f"({r['tcga_cnr2_p90_rsem']:.2f})")
         expected_cells = [
@@ -166,7 +258,53 @@ def main() -> int:
             if cell not in dos_som:
                 raise AssertionError(f"Somatic table drift in dossier for {proj}: missing {cell} in {dos_som}")
 
-    print("GATE1_INTEGRITY_VERIFIED: row hashes, review-scope/tier regressions, direct OT sensitivity, provisional gate decision, HPA isolation, and 0.0 drift across JSON, somatic table, dossier, and GATE1_SCORING.md.")
+    scenario_keys = (
+        "including_preprints",
+        "direct_opentargets_only",
+        "including_preprints_and_direct_opentargets",
+        SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+    )
+    for label, lines in (("dossier", dos_lines), ("GATE1_SCORING", doc_lines)):
+        text = "\n".join(lines)
+        if PERIPHERAL_STATUS_PROVISIONAL not in text or SEPARATION_WITHIN_SENSITIVITY_BAND not in text:
+            raise AssertionError(f"{label} does not record the provisional within-band peripheral decision")
+        for key in scenario_keys:
+            case = d2e["sensitivity_cases"][key]
+            pieces = [key]
+            for proj in ("TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD"):
+                tracked = case["tracked_scores"][proj]
+                pieces.append(display_rounded(tracked["score_4comp_no_safety"], DISPLAY_TOTAL_PLACES))
+                pieces.append(display_rounded(tracked["score_5comp_with_safety"], DISPLAY_TOTAL_PLACES))
+            rows = [ln for ln in table_lines(lines) if key in ln]
+            if not rows:
+                raise AssertionError(f"{label} missing sensitivity row {key}")
+            if not any(all(piece in ln for piece in pieces) for ln in rows):
+                raise AssertionError(f"{label} sensitivity scores drifted for {key}")
+            margin_4 = display_rounded(case["breast_minus_pdac_4comp"], DISPLAY_MARGIN_PLACES)
+            margin_5 = display_rounded(case["breast_minus_pdac_5comp"], DISPLAY_MARGIN_PLACES)
+            if margin_4 not in text or margin_5 not in text:
+                raise AssertionError(f"{label} missing Breast-minus-PDAC margins for {key}: {margin_4}, {margin_5}")
+        break_even = d2e["sensitivity_cases"]["opentargets_weight_break_even"]
+        for scheme in ("four_component", "five_component"):
+            shown = display_rounded(break_even[scheme]["break_even_ot_weight"], DISPLAY_BREAK_EVEN_PLACES)
+            if shown not in text:
+                raise AssertionError(f"{label} missing break-even display {shown}")
+
+    for line in (CURATED_DIR / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        digest, name = line.split()
+        actual = sha256_file(CURATED_DIR / name)
+        if actual != digest:
+            raise AssertionError(f"MANIFEST.sha256 mismatch for {name}")
+    progress = json.loads((CURATED_DIR / "PROGRESS.json").read_text(encoding="utf-8"))
+    for step in progress["steps"].values():
+        for output in step["outputs"]:
+            actual = sha256_file(REPO_ROOT / output["path"])
+            if actual != output["sha256"]:
+                raise AssertionError(f"PROGRESS.json hash mismatch for {output['path']}")
+
+    print("GATE1_INTEGRITY_VERIFIED: row hashes, recomputed ranking, review regressions, provisional within-band decision, sensitivity cases, manifest/provenance hashes, and display-rounded agreement across JSON, dossier, and GATE1_SCORING.md.")
     return 0
 
 

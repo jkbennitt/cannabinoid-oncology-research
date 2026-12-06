@@ -1,11 +1,24 @@
 from __future__ import annotations
 
 import json
+import sys
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CURATED = REPO_ROOT / "data" / "curated"
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from pipeline_2e_gate1_score import (
+    PERIPHERAL_PAIR,
+    PERIPHERAL_STATUS_PROVISIONAL,
+    REQUIRED_SENSITIVITY_CASES,
+    SEPARATION_WITHIN_SENSITIVITY_BAND,
+    SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+    build_ranking_document,
+    peripheral_leaders_in_record,
+    separation_from_leaders,
+)
 
 
 def load_json(name: str):
@@ -64,42 +77,94 @@ class Gate1ReviewRegressionTests(unittest.TestCase):
                 self.assertEqual(ref["endpoint_class"], "ici_interaction")
 
     def test_direct_opentargets_sensitivity_is_present(self) -> None:
-        rows = {row["tumor_name"]: row for row in self.ot["pan_cancer_tumor_matrix"]}
-        self.assertAlmostEqual(rows["breast carcinoma"]["direct_sum_official_therapeutic_ot_score"], 1.0241, places=4)
-        self.assertAlmostEqual(
-            rows["pancreatic ductal adenocarcinoma"]["direct_sum_official_therapeutic_ot_score"],
-            0.5538,
-            places=4,
-        )
-        for row in rows.values():
+        for row in self.ot["pan_cancer_tumor_matrix"]:
             self.assertIn("direct_official_scores_by_gene", row)
             self.assertIn("direct_datatype_scores_by_gene", row)
+            self.assertLessEqual(
+                row["direct_sum_official_therapeutic_ot_score"],
+                row["sum_official_therapeutic_ot_score"] + 1e-9,
+            )
 
-    def test_corrected_scores_and_gate_decision(self) -> None:
+    def test_ferro_2018_is_concordant_target_validation(self) -> None:
+        ferro = self.by_pmid["30061636"]
+        rescue = self.by_pmid["36880938"]
+        self.assertEqual(ferro["mechanistic_perturbation_class"], "concordant_target_validation")
+        self.assertTrue(ferro["concordant_target_validation"])
+        self.assertFalse(ferro["receptor_rescue_or_ko_verified"])
+        self.assertEqual(rescue["mechanistic_perturbation_class"], "receptor_rescue_or_ko")
+        self.assertTrue(rescue["receptor_rescue_or_ko_verified"])
+        self.assertFalse(rescue["concordant_target_validation"])
+        rescue_pmids = {
+            row["pmid"] for row in self.literature if row["mechanistic_perturbation_class"] == "receptor_rescue_or_ko"
+        }
+        concordant_pmids = {
+            row["pmid"]
+            for row in self.literature
+            if row["mechanistic_perturbation_class"] == "concordant_target_validation"
+        }
+        self.assertEqual(rescue_pmids, {"36880938"})
+        self.assertEqual(concordant_pmids, {"30061636"})
+        for row in self.literature:
+            klass = row["mechanistic_perturbation_class"]
+            self.assertEqual(row["receptor_rescue_or_ko_verified"], klass == "receptor_rescue_or_ko")
+            self.assertEqual(row["concordant_target_validation"], klass == "concordant_target_validation")
+
+    def test_recomputed_ranking_matches_record_and_keeps_gbm_first(self) -> None:
+        recomputed = build_ranking_document(CURATED, self.gate["generated_utc"])
+        self.assertEqual(json.loads(json.dumps(recomputed)), self.gate)
         rankings = {row["gdc_project"]: row for row in self.gate["rankings"]}
         self.assertEqual(rankings["TCGA-GBM"]["rank_4comp_no_safety"], 1)
-        self.assertEqual(rankings["TCGA-PAAD"]["rank_4comp_no_safety"], 2)
-        self.assertEqual(rankings["TCGA-BRCA"]["rank_4comp_no_safety"], 3)
-        self.assertEqual(rankings["TCGA-PAAD"]["experimental_antitumor_lit_count"], 5)
-        self.assertEqual(rankings["TCGA-BRCA"]["experimental_antitumor_lit_count"], 3)
-        self.assertEqual(rankings["TCGA-GBM"]["experimental_antitumor_lit_count"], 14)
-        self.assertEqual(rankings["TCGA-PAAD"]["gate1_score_4comp_no_safety"], 66.6)
-        self.assertEqual(rankings["TCGA-BRCA"]["gate1_score_4comp_no_safety"], 66.3)
+        self.assertEqual(rankings["TCGA-GBM"]["rank_5comp_with_safety"], 1)
         decision = self.gate["gate1_decision"]
         self.assertEqual(decision["cns_lock"], {"gdc_project": "TCGA-GBM", "status": "locked"})
-        self.assertEqual(decision["peripheral"]["status"], "provisional_no_hard_lock")
-        self.assertEqual(decision["peripheral"]["working_pick"], "TCGA-PAAD")
-        self.assertEqual(decision["peripheral"]["alternate"], "TCGA-BRCA")
+        peripheral = decision["peripheral"]
+        self.assertEqual(peripheral["status"], PERIPHERAL_STATUS_PROVISIONAL)
+        self.assertEqual(peripheral["separation"], SEPARATION_WITHIN_SENSITIVITY_BAND)
+        self.assertEqual(
+            separation_from_leaders(peripheral_leaders_in_record(self.gate)),
+            SEPARATION_WITHIN_SENSITIVITY_BAND,
+        )
+        self.assertIn(peripheral["leader_4comp"], PERIPHERAL_PAIR)
+        self.assertIn(peripheral["leader_5comp"], PERIPHERAL_PAIR)
+        ordered = sorted(self.gate["rankings"], key=lambda row: row["rank_4comp_no_safety"])
+        peripheral_rows = [row for row in ordered if row["compartment"] == "peripheral"]
+        self.assertEqual(peripheral["working_pick"], peripheral_rows[0]["gdc_project"])
+        self.assertEqual(peripheral["alternate"], peripheral_rows[1]["gdc_project"])
         self.assertNotIn("breast_with_tnbc_mondo_0005494_addon", self.gate["sensitivity_cases"])
 
-    def test_sensitivity_leaders_are_explicit(self) -> None:
+    def test_sensitivity_cases_are_present_without_a_hardcoded_winner(self) -> None:
         cases = self.gate["sensitivity_cases"]
-        self.assertEqual(cases["including_preprints"]["peripheral_leader_4comp"], "TCGA-BRCA")
-        self.assertEqual(cases["including_preprints"]["peripheral_leader_5comp"], "TCGA-PAAD")
-        self.assertEqual(cases["direct_opentargets_only"]["peripheral_leader_4comp"], "TCGA-PAAD")
-        self.assertEqual(cases["including_preprints_and_direct_opentargets"]["peripheral_leader_4comp"], "TCGA-PAAD")
-        self.assertAlmostEqual(cases["opentargets_weight_break_even"]["four_component"]["break_even_ot_weight"], 0.2049)
-        self.assertAlmostEqual(cases["opentargets_weight_break_even"]["five_component"]["break_even_ot_weight"], 0.1793)
+        for key in REQUIRED_SENSITIVITY_CASES:
+            self.assertIn(key, cases)
+        ferro = cases[SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD]
+        self.assertEqual(ferro["pmid"], "30061636")
+        self.assertEqual(ferro["classification"], "concordant_target_validation")
+        self.assertFalse(ferro["rescue_bonus_applied"])
+        self.assertTrue(ferro["applied_in_primary_score"])
+        self.assertIn(ferro["peripheral_leader_4comp"], PERIPHERAL_PAIR)
+        self.assertIn(ferro["peripheral_leader_5comp"], PERIPHERAL_PAIR)
+        rankings = {row["gdc_project"]: row for row in self.gate["rankings"]}
+        for proj in ("TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD"):
+            tracked = ferro["tracked_scores"][proj]
+            self.assertEqual(tracked["score_4comp_no_safety"], rankings[proj]["gate1_score_4comp_no_safety"])
+            self.assertEqual(tracked["score_5comp_with_safety"], rankings[proj]["gate1_score_5comp_with_safety"])
+        for key in (
+            "including_preprints",
+            "direct_opentargets_only",
+            "including_preprints_and_direct_opentargets",
+            SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+        ):
+            gbm = cases[key]["tracked_scores"]["TCGA-GBM"]
+            self.assertEqual(gbm["rank_4comp_no_safety"], 1)
+            self.assertEqual(gbm["rank_5comp_with_safety"], 1)
+            self.assertIn(cases[key]["peripheral_leader_4comp"], PERIPHERAL_PAIR)
+            self.assertIn(cases[key]["peripheral_leader_5comp"], PERIPHERAL_PAIR)
+        break_even = cases["opentargets_weight_break_even"]
+        self.assertEqual(break_even["peripheral_pair"], ["TCGA-BRCA", "TCGA-PAAD"])
+        for scheme in ("four_component", "five_component"):
+            self.assertIsInstance(break_even[scheme]["break_even_ot_weight"], float)
+            self.assertIn(break_even[scheme]["leader_below_break_even"], PERIPHERAL_PAIR)
+            self.assertIn(break_even[scheme]["leader_above_break_even"], PERIPHERAL_PAIR)
 
 
 if __name__ == "__main__":

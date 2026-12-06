@@ -84,7 +84,17 @@ MANUAL_REVIEW_OR_COMMENTARY_PMIDS = frozenset(
     }
 )
 
-VERIFIED_RECEPTOR_RESCUE_PMIDS = frozenset({"30061636", "36880938"})
+PERTURBATION_NONE = "none"
+PERTURBATION_RESCUE = "receptor_rescue_or_ko"
+PERTURBATION_CONCORDANT = "concordant_target_validation"
+RECEPTOR_RESCUE_OR_KO_PMIDS = frozenset({"36880938"})
+CONCORDANT_TARGET_VALIDATION_PMIDS = frozenset({"30061636"})
+RESCUE_KO_DEFINITION = (
+    "receptor_rescue_or_ko means a receptor antagonist or knockout reverses a cannabinoid effect and receives the 2x literature bonus. "
+    "concordant_target_validation means antagonist or knockout acts in the same direction as the cannabinoid and does not receive that bonus. "
+    "PMID:30061636 (Ferro 2018) is concordant GPR55 target validation with CBD plus gemcitabine, not a rescue. "
+    "PMID:36880938 is the SR144528 CB2 antagonist rescue."
+)
 
 OUT_OF_SCOPE_PMIDS: dict[str, str] = {
     "37062216": "CellDex encapsulated engineered-cell study without a cannabinoid intervention.",
@@ -278,6 +288,21 @@ def derive_scope_status(row: dict[str, Any]) -> str:
     return "bibliographic_or_unclassified"
 
 
+def perturbation_fields(pmid: str | None) -> dict[str, Any]:
+    pm = str(pmid or "")
+    if pm in RECEPTOR_RESCUE_OR_KO_PMIDS:
+        klass = PERTURBATION_RESCUE
+    elif pm in CONCORDANT_TARGET_VALIDATION_PMIDS:
+        klass = PERTURBATION_CONCORDANT
+    else:
+        klass = PERTURBATION_NONE
+    return {
+        "mechanistic_perturbation_class": klass,
+        "receptor_rescue_or_ko_verified": klass == PERTURBATION_RESCUE,
+        "concordant_target_validation": klass == PERTURBATION_CONCORDANT,
+    }
+
+
 def derive_evidence_direction(row: dict[str, Any]) -> str:
     pmid = str(row.get("pmid") or "")
     if pmid in CURATED_DIRECTION_OVERRIDES:
@@ -359,7 +384,7 @@ def build_summary(records: list[dict[str, Any]], now: str) -> dict[str, Any]:
         return dict(Counter(tumor for row in rows for tumor in row["tumor_attributions"]))
 
     return {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "generated_utc": now,
         "total_curated_records": len(records),
         "primary_scored_experimental_records_count": len(exp_antitumor),
@@ -382,8 +407,19 @@ def build_summary(records: list[dict[str, Any]], now: str) -> dict[str, Any]:
         "primary_scored_by_attributed_tumor": attributed_counts(exp_antitumor),
         "preprint_sensitivity_by_attributed_tumor": attributed_counts(preprint_sensitivity),
         "experimental_antitumor_by_primary_tumor": dict(Counter(r["primary_tumor"] for r in exp_antitumor)),
-        "verified_receptor_rescue_or_ko_count": sum(1 for r in exp_antitumor if r["receptor_rescue_or_ko_verified"]),
-        "verified_receptor_rescue_pmids": sorted(VERIFIED_RECEPTOR_RESCUE_PMIDS),
+        "verified_receptor_rescue_or_ko_count": sum(
+            1 for r in exp_antitumor if r["mechanistic_perturbation_class"] == PERTURBATION_RESCUE
+        ),
+        "verified_receptor_rescue_pmids": sorted(
+            r["pmid"] for r in exp_antitumor if r["mechanistic_perturbation_class"] == PERTURBATION_RESCUE
+        ),
+        "concordant_target_validation_count": sum(
+            1 for r in exp_antitumor if r["mechanistic_perturbation_class"] == PERTURBATION_CONCORDANT
+        ),
+        "concordant_target_validation_pmids": sorted(
+            r["pmid"] for r in exp_antitumor if r["mechanistic_perturbation_class"] == PERTURBATION_CONCORDANT
+        ),
+        "mechanistic_perturbation_definition": RESCUE_KO_DEFINITION,
         "counts_by_ici_signal": dict(Counter(r["ici_interaction_signal"] for r in records)),
         "primary_scoring_policy": "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only; preprints are retained in a separate sensitivity case.",
         "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only.",
@@ -563,7 +599,7 @@ def main() -> int:
             "all_tumors_mentioned": all_tumors,
             "mechanisms": mechs,
             "targets_mentioned": targets,
-            "receptor_rescue_or_ko_verified": pm in VERIFIED_RECEPTOR_RESCUE_PMIDS,
+            **perturbation_fields(pm),
             "concentrations_mentioned": concs,
             "ici_interaction_signal": classify_ici_signal(pm, mechs, blob),
             "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pm}/",
@@ -636,7 +672,7 @@ def main() -> int:
             "all_tumors_mentioned": all_tumors,
             "mechanisms": mechs,
             "targets_mentioned": sorted({m.group(0).upper() for m in TARGET_RE.finditer(title)}),
-            "receptor_rescue_or_ko_verified": False,
+            **perturbation_fields(pmid_num or None),
             "concentrations_mentioned": [],
             "ici_interaction_signal": classify_ici_signal(pmid_num or None, mechs, title),
             "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid_num}/" if pmid_num else None,
@@ -689,7 +725,7 @@ def main() -> int:
             "all_tumors_mentioned": all_tumors,
             "mechanisms": mechs,
             "targets_mentioned": sorted({m.group(0).upper() for m in TARGET_RE.finditer(blob)}),
-            "receptor_rescue_or_ko_verified": False,
+            **perturbation_fields(None),
             "concentrations_mentioned": [f"{m.group(1)} {m.group(2)}" for m in CONC_RE.finditer(blob)][:6],
             "ici_interaction_signal": classify_ici_signal(None, mechs, blob),
             "pubmed_url": None,
@@ -713,7 +749,10 @@ def main() -> int:
 
     (args.output_dir / "1c_literature_mechanisms_ici.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
     (args.output_dir / "1c_literature_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"1c complete: {len(records)} total | {summary['primary_scored_experimental_records_count']} primary-scored | rescue={summary['verified_receptor_rescue_or_ko_count']}")
+    print(
+        f"1c complete: {len(records)} total | {summary['primary_scored_experimental_records_count']} primary-scored | "
+        f"rescue={summary['verified_receptor_rescue_or_ko_count']} | concordant={summary['concordant_target_validation_count']}"
+    )
     return 0
 
 

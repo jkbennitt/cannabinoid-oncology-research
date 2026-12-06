@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T07:09:58Z",
+  "updated_utc": "2026-12-06T07:37:28Z",
   "steps": {
     "1a_ontologies": {
       "status": "done",
@@ -35,11 +35,11 @@
       "outputs": [
         {
           "path": "data/curated/1c_literature_mechanisms_ici.json",
-          "sha256": "0cbe95c3cd4adcb5228f74af10691892e148d3115cb76ca5dd56ed8fff3525a7"
+          "sha256": "9cd9062599e481c7ef288d5d44d6a415f07e2aa47d3df0288ad064285e01a96a"
         },
         {
           "path": "data/curated/1c_literature_summary.json",
-          "sha256": "f4124195c46a59b05982b804deab3179ad4693cb67309681982b507fae1a2919"
+          "sha256": "e203c0784d0523caeaaca29e044605e3b53624ab6cc7df35c1a8358ff739a5b0"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "outputs": [
         {
           "path": "data/curated/2e_gate1_ranking_table.json",
-          "sha256": "0dc03f90afcf3132a430443e3851938f16f31816eee6f4b8ce983469c60bade5"
+          "sha256": "1d78af5eea487e96c9121fdeaf320ab72c9484795e394c1fb7757ad14c941b2e"
         },
         {
           "path": "dossiers/gate1_pancancer_ranking.md",
-          "sha256": "d2abdf5969ced439514ef231a77ec2a2f56b5af9a6accb16e945d836009b01cd"
+          "sha256": "b884a4941cf4e7391280d894e91b20f4f7d4528a1e0021685c27fd34e322bbca"
         }
       ]
     }

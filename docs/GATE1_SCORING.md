@@ -15,7 +15,7 @@
 | 2c | `scripts/pipeline_2c_pathways_ppi.py` | `2c_pathways_ppi_go.json` |
 | 2d | `cannabis-onc ingest-somatic` | `2d_somatic_tcga_cbioportal.json`, `2d_somatic_tcga_cbioportal.sha256` |
 | 2e | `scripts/pipeline_2e_gate1_score.py` | `2e_gate1_ranking_table.json` |
-| QC | `scripts/verify_gate1_integrity.py` | Row hashes, review regressions, license isolation, sensitivity presence, and JSON/Markdown drift |
+| QC | `scripts/verify_gate1_integrity.py` | Row hashes, review regressions, license isolation, recomputed-ranking agreement, sensitivity presence, provisional within-band decision, manifest/provenance hashes, and JSON/Markdown drift |
 
 The primary literature policy is deliberately conservative:
 
@@ -35,14 +35,14 @@ S^{(4)}_i = 100(0.25s_{trial,i}+0.25s_{lit,i}+0.20s_{OT,i}+0.30s_{bulkRNA,i})
 S^{(5)}_i = 100(0.20s_{trial,i}+0.20s_{lit,i}+0.15s_{OT,i}+0.25s_{bulkRNA,i}+0.20s_{safety,i})
 \]
 
-Scores are displayed to **0.1** to avoid false precision. Ranks use unrounded values. The 4-component score remains primary because the safety rubric is not compound-specific.
+JSON stores full-precision scores. Human-readable tables round totals to 1 decimal, subscores to 3 decimals, Breast-minus-PDAC margins to 3 decimals, and OT-weight break-evens to 4 decimals through `display_rounded` in `scripts/pipeline_2e_gate1_score.py`. Ranks use full-precision scores. The 4-component score remains the primary sort because the safety rubric is not compound-specific. That sort is not a hard peripheral lock.
 
 ### Component Definitions and Limits
 
 | Component | 4c / 5c weight | Formula and source | Interpretation limit |
 | :--- | :---: | :--- | :--- |
 | Antitumor-intent trial activity | 0.25 / 0.20 | `ln(1+N_distinct_antitumor_studies)/ln(1+7)` from `1b_clinical_trials.json`; multi-tumor studies credit every matched cohort and `NCT01812603` + `NCT01812616` collapse to `GWCA1208`. | Measures research activity, **not clinical benefit**. Safety-endpoint, unknown-status, terminated, and not-yet-recruiting studies remain in the activity count. Supportive-care trials have weight 0. |
-| Peer-reviewed experimental literature | 0.25 / 0.20 | `ln(1+N_lit+2N_rescue)/ln(1+14)` from `1c_literature_mechanisms_ici.json` where `include_in_primary_score=true`; multi-tumor attribution uses `tumor_attributions`. | Search results are not a systematic-review prevalence estimate. The rescue bonus is a mechanistic-quality heuristic, not a measured effect size. |
+| Peer-reviewed experimental literature | 0.25 / 0.20 | `ln(1+N_lit+2N_rescue)/ln(1+14)` from `1c_literature_mechanisms_ici.json` where `include_in_primary_score=true`; multi-tumor attribution uses `tumor_attributions`. `N_rescue` counts `mechanistic_perturbation_class=receptor_rescue_or_ko` only. | Search results are not a systematic-review prevalence estimate. The rescue bonus is a mechanistic-quality heuristic, not a measured effect size. Concordant target validation does not receive it. `PMID:30061636` (Ferro 2018, GPR55 knockout/antagonism with CBD plus gemcitabine) is concordant target validation. `PMID:36880938` (SR144528 CB2 antagonist rescue) is the only rescue/KO record. |
 | Open Targets association | 0.20 / 0.15 | Sum of official overall scores over 12 therapeutic targets divided by the cohort maximum, 1.2953 (`TCGA-PRAD`), from `2a_opentargets_pancancer.json`. | This is a repository-defined gene-set statistic, not an OT disease score, a confidence score, a direction-of-effect measurement, or cannabinoid-specific evidence. Default disease-side associations include ontology descendants. Literature, somatic, and expression evidence overlap the other components. |
 | Bulk TCGA RNA expression | 0.30 / 0.25 | `min(1, 0.55*mean_log2_9/8 + 0.25*K_median_ge10/9 + 0.20*mean_log2_immune3/8)` from `2d_somatic_tcga_cbioportal.json`. | Absolute bulk-tumor RNA only. It is not somatic mutation, tumor-versus-normal overexpression, tumor-cell-intrinsic expression, or functional dependency. Immune/stromal admixture can contribute. |
 | Regimen/DDI compatibility | 0.00 / 0.20 | `max(0, 1-P_CYP-P_ICI-P_hepatic)` from the source-informed rubric in `pipeline_2e_gate1_score.py`. | Numeric penalties are analyst-assigned rubric points, not measured safety differences. No compound-specific DDI conclusion is available at Gate 1. |
@@ -54,8 +54,8 @@ Normalization maxima are cohort-relative: 7 distinct antitumor-intent studies, w
 | 4c | 5c | Cohort | Indication | Studies | Lit (rescue) | OT default | OT direct | s_trial | s_lit | s_OT | s_bulk | s_safety | **4c** | **5c** |
 |---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 1 | `TCGA-GBM` | glioblastoma (`MONDO:0018177`) | 7 | 14 (0) | 0.9356 | 0.6919 | 1.000 | 1.000 | 0.722 | 0.718 | 0.900 | **86.0** | **86.8** |
-| 2 | 2 | `TCGA-PAAD` | pancreatic ductal adenocarcinoma (`MONDO:0005184`) | 2 | 5 (2) | 0.5541 | 0.5538 | 0.528 | 0.850 | 0.428 | 0.786 | 0.650 | **66.6** | **66.6** |
-| 3 | 3 | `TCGA-BRCA` | breast carcinoma (`MONDO:0004989`) | 2 | 3 (0) | 1.2214 | 1.0241 | 0.528 | 0.512 | 0.943 | 0.713 | 0.600 | **66.3** | **64.8** |
+| 2 | 3 | `TCGA-BRCA` | breast carcinoma (`MONDO:0004989`) | 2 | 3 (0) | 1.2214 | 1.0241 | 0.528 | 0.512 | 0.943 | 0.713 | 0.600 | **66.3** | **64.8** |
+| 3 | 2 | `TCGA-PAAD` | pancreatic ductal adenocarcinoma (`MONDO:0005184`) | 2 | 5 (1) | 0.5541 | 0.5538 | 0.528 | 0.768 | 0.428 | 0.786 | 0.650 | **64.5** | **65.0** |
 | 4 | 4 | `TCGA-PRAD` | prostate carcinoma (`MONDO:0005159`) | 1 | 2 (1) | 1.2953 | 1.1082 | 0.333 | 0.594 | 1.000 | 0.658 | 0.700 | **62.9** | **64.0** |
 | 5 | 5 | `TCGA-COAD` | colorectal carcinoma (`MONDO:0024331`) | 1 | 3 (0) | 0.9265 | 0.4171 | 0.333 | 0.512 | 0.715 | 0.695 | 0.650 | **56.3** | **58.0** |
 | 6 | 7 | `TCGA-SKCM` | melanoma (`MONDO:0005105`) | 0 | 4 (0) | 1.1670 | 0.8141 | 0.000 | 0.594 | 0.901 | 0.760 | 0.350 | **55.7** | **51.4** |
@@ -73,27 +73,27 @@ Normalization maxima are cohort-relative: 7 distinct antitumor-intent studies, w
 
 | Scenario | GBM 4c / 5c | PDAC 4c / 5c | Breast 4c / 5c | Peripheral leader 4c / 5c |
 | :--- | :---: | :---: | :---: | :--- |
-| Primary: peer-reviewed, default OT | 86.0 / 86.8 | 66.6 / 66.6 | 66.3 / 64.8 | PDAC / PDAC |
-| Include preprints | 86.0 / 86.8 | 66.6 / 66.6 | 68.3 / 66.4 | Breast / PDAC |
-| Direct OT only | 84.0 / 85.3 | 68.0 / 67.7 | 65.9 / 64.5 | PDAC / PDAC |
-| Include preprints + direct OT | 84.0 / 85.3 | 68.0 / 67.7 | 68.0 / 66.2 | PDAC / PDAC |
+| Primary (`ferro_2018_rescue_bonus_withheld`) | 86.0 / 86.8 | 64.5 / 65.0 | 66.3 / 64.8 | Breast / PDAC |
+| Include preprints (`including_preprints`) | 86.0 / 86.8 | 64.5 / 65.0 | 68.3 / 66.4 | Breast / Breast |
+| Direct OT only (`direct_opentargets_only`) | 84.0 / 85.3 | 66.0 / 66.1 | 65.9 / 64.5 | PDAC / PDAC |
+| Include preprints + direct OT (`including_preprints_and_direct_opentargets`) | 84.0 / 85.3 | 66.0 / 66.1 | 68.0 / 66.2 | Breast / Breast |
 
-In the combined scenario, PDAC and Breast both display as 68.0 in the 4-component score; PDAC leads by 0.072 on the unrounded values. The 4-component Breast-minus-PDAC margins are +1.744 when preprints are included, -2.132 with direct OT only, and -0.072 in the combined case. The 5-component margins are respectively -0.192, -3.202, and -1.554.
+`ferro_2018_rescue_bonus_withheld` is the primary score. Ferro 2018 is concordant target validation, so the rescue/KO bonus is not applied. Under that scoring Breast leads the 4-component score and PDAC leads the 5-component score. Direct-OT 4-component scores display as 66.0 (PDAC) and 65.9 (Breast); the full-precision Breast-minus-PDAC margin is -0.072. Breast-minus-PDAC margins (4-component / 5-component): `ferro_2018_rescue_bonus_withheld` 1.744 / -0.192; `including_preprints` 3.804 / 1.456; `direct_opentargets_only` -0.072 / -1.554; `including_preprints_and_direct_opentargets` 1.988 / 0.094.
 
 The OT-weight break-even analysis keeps the other components' relative weights unchanged and renormalizes them:
 
 | Score | Current OT weight | Break-even OT weight | Leader below break-even | Leader above break-even |
 | :--- | :---: | :---: | :--- | :--- |
-| 4-component | 0.20 | 0.2049 | PDAC | Breast |
-| 5-component | 0.15 | 0.1793 | PDAC | Breast |
+| 4-component (`opentargets_weight_break_even`) | 0.20 | 0.1720 | PDAC | Breast |
+| 5-component (`opentargets_weight_break_even`) | 0.15 | 0.1532 | PDAC | Breast |
 
 The former `breast carcinoma + 0.5 * TNBC` add-on was removed. Default disease-side OT associations can already include evidence propagated from TNBC and other descendants, so the add-on was not independent and risked double counting.
 
 ### Gate 1 Disposition
 
 - **CNS:** lock `TCGA-GBM`.
-- **Peripheral:** `TCGA-PAAD` is the provisional working pick under the corrected primary ranking; `TCGA-BRCA` is the explicit alternate.
-- **No hard peripheral lock:** publication policy, direct-ontology handling, and plausible OT weights still change the leader or reduce the margin to near zero.
+- **Peripheral:** `provisional_no_hard_lock` with separation `within_sensitivity_band`. The primary 4-component leader is `TCGA-BRCA`; the primary 5-component leader is `TCGA-PAAD`. `working_pick` follows the 4-component sort and is not a hard lock.
+- **Ferro 2018:** `PMID:30061636` is concordant target validation. Without the rescue/KO bonus, Breast leads the 4-component score and PDAC leads the 5-component score.
 - **Gate 2 requirement:** run both peripheral candidates through the same prespecified Phase 3 / Gate 2 comparison before a hard peripheral lock. Do not change weights or publication policy after seeing Gate 2 outcomes.
 
 ## 5. Evidence QC Changes Applied
@@ -105,7 +105,9 @@ The former `breast carcinoma + 0.5 * TNBC` add-on was removed. Default disease-s
 - Marked `PMID:40766353` as a preprint, excluded it from the primary score, and retained it in the preprint sensitivity.
 - Credited `PMID:36254639` to pancreatic and breast cohorts and `PMID:36880938` to pancreatic and prostate cohorts.
 - Reclassified `PMID:30670598` and `PMID:32872248` as `ici_interaction`, not antitumor efficacy.
-- Retained the Ferro 2018 `in_vivo` and Likar 2021 `clinical` calls, which were supportable from their abstracts.
+- Classified `PMID:30061636` (Ferro 2018) as `concordant_target_validation`. GPR55 knockout or antagonism with CBD plus gemcitabine acts in the same direction as target inhibition; it does not reverse a cannabinoid effect and does not receive the rescue/KO bonus. The `in_vivo` call is unchanged.
+- Left `PMID:36880938` as the only `receptor_rescue_or_ko` record: SR144528 abolished `(±)5-epi-CP55,940` apoptosis.
+- Retained the Likar 2021 `clinical` call, which was supportable from its abstract.
 
 ## 6. Provenance and License Hygiene
 

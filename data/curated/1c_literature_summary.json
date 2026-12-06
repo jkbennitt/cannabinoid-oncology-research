@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.0",
-  "generated_utc": "2026-12-06T07:04:38Z",
+  "schema_version": "2.1",
+  "generated_utc": "2026-12-06T07:33:52Z",
   "total_curated_records": 154,
   "primary_scored_experimental_records_count": 38,
   "experimental_antitumor_records_count": 38,
@@ -87,9 +87,8 @@
     "breast_cancer": 3,
     "prostate_cancer": 1
   },
-  "verified_receptor_rescue_or_ko_count": 2,
+  "verified_receptor_rescue_or_ko_count": 1,
   "verified_receptor_rescue_pmids": [
-    "30061636",
     "36880938"
   ],
   "counts_by_ici_signal": {
@@ -100,5 +99,10 @@
     "no_clinical_benefit_and_cb2_immunosuppression_concern": 1
   },
   "primary_scoring_policy": "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only; preprints are retained in a separate sensitivity case.",
-  "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only."
+  "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only.",
+  "concordant_target_validation_count": 1,
+  "concordant_target_validation_pmids": [
+    "30061636"
+  ],
+  "mechanistic_perturbation_definition": "receptor_rescue_or_ko means a receptor antagonist or knockout reverses a cannabinoid effect and receives the 2x literature bonus. concordant_target_validation means antagonist or knockout acts in the same direction as the cannabinoid and does not receive that bonus. PMID:30061636 (Ferro 2018) is concordant GPR55 target validation with CBD plus gemcitabine, not a rescue. PMID:36880938 is the SR144528 CB2 antagonist rescue."
 }

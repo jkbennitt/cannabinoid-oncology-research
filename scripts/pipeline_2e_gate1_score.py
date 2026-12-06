@@ -5,13 +5,41 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from common_provenance import (
     CURATED_DIR,
     LICENSE_LANE_PERMISSIVE,
     stamp_row_provenance,
     utc_now_iso,
+)
+
+DISPLAY_TOTAL_PLACES = 1
+DISPLAY_SUBSCORE_PLACES = 3
+DISPLAY_MARGIN_PLACES = 3
+DISPLAY_BREAK_EVEN_PLACES = 4
+PERIPHERAL_PAIR = ("TCGA-BRCA", "TCGA-PAAD")
+PERIPHERAL_STATUS_PROVISIONAL = "provisional_no_hard_lock"
+SEPARATION_WITHIN_SENSITIVITY_BAND = "within_sensitivity_band"
+SEPARATION_OUTSIDE_SENSITIVITY_BAND = "outside_sensitivity_band"
+FERRO_2018_PMID = "30061636"
+PERTURBATION_RESCUE = "receptor_rescue_or_ko"
+PERTURBATION_CONCORDANT = "concordant_target_validation"
+SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD = "ferro_2018_rescue_bonus_withheld"
+REQUIRED_SENSITIVITY_CASES = (
+    "including_preprints",
+    "direct_opentargets_only",
+    "including_preprints_and_direct_opentargets",
+    "opentargets_weight_break_even",
+    SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+)
+SCORE_DISPLAY_POLICY = (
+    "JSON stores full-precision floating-point scores. "
+    f"Human-readable tables round totals with display_rounded(..., {DISPLAY_TOTAL_PLACES}), "
+    f"subscores with display_rounded(..., {DISPLAY_SUBSCORE_PLACES}), "
+    f"Breast-minus-PDAC margins with display_rounded(..., {DISPLAY_MARGIN_PLACES}), "
+    f"and OT-weight break-even values with display_rounded(..., {DISPLAY_BREAK_EVEN_PLACES}). "
+    "Ranks use full-precision scores."
 )
 
 ACTIONABLE_GENES = ("CNR1", "CNR2", "GPR55", "GPR18", "TRPV1", "TRPV2", "PPARG", "FAAH", "MGLL")
@@ -128,13 +156,23 @@ REGIMEN_COMPATIBILITY_RUBRIC: dict[str, dict[str, Any]] = {
 }
 
 
+def display_rounded(value: float, places: int) -> str:
+    return f"{value:.{places}f}"
+
+
+class LiteratureCounts(NamedTuple):
+    records: int
+    rescue: int
+    concordant: int
+
+
 def compute_regimen_safety_score(proj: str) -> float:
     r = REGIMEN_COMPATIBILITY_RUBRIC[proj]
     score = 1.0 - r["cyp_transporter_penalty"] - r["ici_1l_overlap_penalty"] - r["hepatic_baseline_penalty"]
     return round(max(0.0, min(1.0, score)), 3)
 
 
-def literature_metrics(records: list[dict[str, Any]], proj: str, bucket: str, include_field: str) -> tuple[int, int]:
+def literature_metrics(records: list[dict[str, Any]], proj: str, bucket: str, include_field: str) -> LiteratureCounts:
     eligible = [r for r in records if r.get(include_field)]
     if proj == "TCGA-LGG":
         selected = [
@@ -144,7 +182,19 @@ def literature_metrics(records: list[dict[str, Any]], proj: str, bucket: str, in
         ]
     else:
         selected = [r for r in eligible if bucket in (r.get("tumor_attributions") or [])]
-    return len(selected), sum(1 for r in selected if r.get("receptor_rescue_or_ko_verified"))
+    return LiteratureCounts(
+        records=len(selected),
+        rescue=sum(1 for r in selected if r.get("mechanistic_perturbation_class") == PERTURBATION_RESCUE),
+        concordant=sum(1 for r in selected if r.get("mechanistic_perturbation_class") == PERTURBATION_CONCORDANT),
+    )
+
+
+def peripheral_leader(brca_score: float, paad_score: float) -> str:
+    if brca_score > paad_score:
+        return "TCGA-BRCA"
+    if paad_score > brca_score:
+        return "TCGA-PAAD"
+    return "tie"
 
 
 def score_row(
@@ -212,8 +262,8 @@ def scenario_snapshot(
     by5 = sorted(scored, key=lambda x: x["raw5"], reverse=True)
     tracked = {
         row["gdc_project"]: {
-            "score_4comp_no_safety": round(row["raw4"], 1),
-            "score_5comp_with_safety": round(row["raw5"], 1),
+            "score_4comp_no_safety": row["raw4"],
+            "score_5comp_with_safety": row["raw5"],
             "rank_4comp_no_safety": next(i for i, x in enumerate(by4, 1) if x["gdc_project"] == row["gdc_project"]),
             "rank_5comp_with_safety": next(i for i, x in enumerate(by5, 1) if x["gdc_project"] == row["gdc_project"]),
         }
@@ -224,26 +274,66 @@ def scenario_snapshot(
     paad = next(x for x in scored if x["gdc_project"] == "TCGA-PAAD")
     return {
         "tracked_scores": tracked,
-        "breast_minus_pdac_4comp": round(brca["raw4"] - paad["raw4"], 3),
-        "breast_minus_pdac_5comp": round(brca["raw5"] - paad["raw5"], 3),
-        "peripheral_leader_4comp": "TCGA-BRCA" if brca["raw4"] > paad["raw4"] else "TCGA-PAAD",
-        "peripheral_leader_5comp": "TCGA-BRCA" if brca["raw5"] > paad["raw5"] else "TCGA-PAAD",
-        "top5_4comp": [{"gdc_project": x["gdc_project"], "score": round(x["raw4"], 1)} for x in by4[:5]],
-        "top5_5comp": [{"gdc_project": x["gdc_project"], "score": round(x["raw5"], 1)} for x in by5[:5]],
+        "breast_minus_pdac_4comp": brca["raw4"] - paad["raw4"],
+        "breast_minus_pdac_5comp": brca["raw5"] - paad["raw5"],
+        "peripheral_leader_4comp": peripheral_leader(brca["raw4"], paad["raw4"]),
+        "peripheral_leader_5comp": peripheral_leader(brca["raw5"], paad["raw5"]),
+        "top5_4comp": [{"gdc_project": x["gdc_project"], "score": x["raw4"]} for x in by4[:5]],
+        "top5_5comp": [{"gdc_project": x["gdc_project"], "score": x["raw5"]} for x in by5[:5]],
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Compute reproducible Gate 1 rankings (objective 4-component primary + 5-component safety sensitivity).")
-    parser.add_argument("--output-dir", type=Path, default=CURATED_DIR)
-    args = parser.parse_args()
+def assert_mechanistic_perturbation_classes(records: list[dict[str, Any]]) -> None:
+    ferro = [row for row in records if row.get("pmid") == FERRO_2018_PMID]
+    if len(ferro) != 1 or ferro[0].get("mechanistic_perturbation_class") != PERTURBATION_CONCORDANT:
+        raise AssertionError("PMID 30061636 must be concordant target validation")
+    if ferro[0].get("receptor_rescue_or_ko_verified"):
+        raise AssertionError("PMID 30061636 must not receive the rescue/KO bonus")
+    rescue_pmids = sorted(
+        {row.get("pmid") for row in records if row.get("mechanistic_perturbation_class") == PERTURBATION_RESCUE}
+    )
+    if rescue_pmids != ["36880938"]:
+        raise AssertionError(f"Rescue/KO records must be only PMID 36880938, found {rescue_pmids}")
+    for row in records:
+        klass = row.get("mechanistic_perturbation_class")
+        if row.get("receptor_rescue_or_ko_verified") != (klass == PERTURBATION_RESCUE):
+            raise AssertionError(f"{row.get('record_id')} rescue flag does not match perturbation class")
+        if row.get("concordant_target_validation") != (klass == PERTURBATION_CONCORDANT):
+            raise AssertionError(f"{row.get('record_id')} concordant flag does not match perturbation class")
 
-    out = args.output_dir
-    now = utc_now_iso()
 
+def separation_from_leaders(leaders: set[str]) -> str:
+    if len(leaders) > 1 and leaders <= set(PERIPHERAL_PAIR):
+        return SEPARATION_WITHIN_SENSITIVITY_BAND
+    return SEPARATION_OUTSIDE_SENSITIVITY_BAND
+
+
+def peripheral_leaders_in_record(doc: dict[str, Any]) -> set[str]:
+    rankings = {row["gdc_project"]: row for row in doc["rankings"]}
+    brca = rankings["TCGA-BRCA"]
+    paad = rankings["TCGA-PAAD"]
+    leaders = {
+        peripheral_leader(brca["gate1_score_4comp_no_safety"], paad["gate1_score_4comp_no_safety"]),
+        peripheral_leader(brca["gate1_score_5comp_with_safety"], paad["gate1_score_5comp_with_safety"]),
+    }
+    cases = doc["sensitivity_cases"]
+    for key in (
+        "including_preprints",
+        "direct_opentargets_only",
+        "including_preprints_and_direct_opentargets",
+        SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD,
+    ):
+        leaders.add(cases[key]["peripheral_leader_4comp"])
+        leaders.add(cases[key]["peripheral_leader_5comp"])
+    leaders.discard("tie")
+    return leaders
+
+
+def build_ranking_document(out: Path, generated_utc: str) -> dict[str, Any]:
     t1a = json.loads((out / "1a_tumor_tissue_ontologies.json").read_text(encoding="utf-8"))
     t1b = json.loads((out / "1b_clinical_trials.json").read_text(encoding="utf-8"))
     t1c = json.loads((out / "1c_literature_mechanisms_ici.json").read_text(encoding="utf-8"))
+    assert_mechanistic_perturbation_classes(t1c)
     t2a = json.loads((out / "2a_opentargets_pancancer.json").read_text(encoding="utf-8"))
     t2d = json.loads((out / "2d_somatic_tcga_cbioportal.json").read_text(encoding="utf-8"))
 
@@ -277,8 +367,8 @@ def main() -> int:
         antitumor_ncts = sorted(antitumor_ncts_by_proj.get(proj, set()))
         supportive_ncts = sorted(supportive_ncts_by_proj.get(proj, set()))
 
-        lit_count, lit_rescue = literature_metrics(primary_lit_records, proj, bucket, "include_in_primary_score")
-        lit_count_with_preprints, lit_rescue_with_preprints = literature_metrics(
+        primary_lit = literature_metrics(primary_lit_records, proj, bucket, "include_in_primary_score")
+        preprint_lit = literature_metrics(
             preprint_sensitivity_records, proj, bucket, "include_in_preprint_sensitivity"
         )
 
@@ -307,10 +397,12 @@ def main() -> int:
                 "antitumor_study_group_ids": distinct_studies,
                 "antitumor_trial_ncts": antitumor_ncts,
                 "supportive_care_trials_count_excluded_from_score": len(supportive_ncts),
-                "experimental_antitumor_lit_count": lit_count,
-                "verified_receptor_rescue_ko_count": lit_rescue,
-                "experimental_antitumor_lit_count_with_preprints": lit_count_with_preprints,
-                "verified_receptor_rescue_ko_count_with_preprints": lit_rescue_with_preprints,
+                "experimental_antitumor_lit_count": primary_lit.records,
+                "verified_receptor_rescue_ko_count": primary_lit.rescue,
+                "concordant_target_validation_count": primary_lit.concordant,
+                "experimental_antitumor_lit_count_with_preprints": preprint_lit.records,
+                "verified_receptor_rescue_ko_count_with_preprints": preprint_lit.rescue,
+                "concordant_target_validation_count_with_preprints": preprint_lit.concordant,
                 "opentargets_official_therap_sum": round(ot_sum, 4),
                 "opentargets_therap_n": ot_n,
                 "opentargets_datatype_sums": ot_row["therapeutic_datatype_sums"],
@@ -354,9 +446,9 @@ def main() -> int:
             ot_field="opentargets_official_therap_sum",
             max_ot=max_ot,
         )
-        r["subscores"] = {k: round(v, 3) for k, v in result["subscores"].items()}
-        r["gate1_score_4comp_no_safety"] = round(result["raw4"], 1)
-        r["gate1_score_5comp_with_safety"] = round(result["raw5"], 1)
+        r["subscores"] = result["subscores"]
+        r["gate1_score_4comp_no_safety"] = result["raw4"]
+        r["gate1_score_5comp_with_safety"] = result["raw5"]
         r["_sort_score_4comp"] = result["raw4"]
         r["_sort_score_5comp"] = result["raw5"]
         ranked.append(r)
@@ -404,6 +496,27 @@ def main() -> int:
         ot_field="opentargets_direct_official_therap_sum",
         max_ot=max_direct_ot,
     )
+    primary_snapshot = scenario_snapshot(
+        raw_rows,
+        lit_field="experimental_antitumor_lit_count",
+        rescue_field="verified_receptor_rescue_ko_count",
+        max_studies=max_studies,
+        max_lit_weighted=max_lit_weighted,
+        ot_field="opentargets_official_therap_sum",
+        max_ot=max_ot,
+    )
+    ferro_case = {
+        "pmid": FERRO_2018_PMID,
+        "classification": PERTURBATION_CONCORDANT,
+        "rescue_bonus_applied": False,
+        "applied_in_primary_score": True,
+        "definition": (
+            "GPR55 knockout or antagonism together with CBD and gemcitabine is concordant target validation, "
+            "not a knockout that reverses a cannabinoid effect, and it does not receive the rescue/KO bonus. "
+            "The scores in this case are the primary scores."
+        ),
+        **primary_snapshot,
+    }
 
     brca_raw = next(r for r in raw_rows if r["gdc_project"] == "TCGA-BRCA")
     paad_raw = next(r for r in raw_rows if r["gdc_project"] == "TCGA-PAAD")
@@ -449,7 +562,7 @@ def main() -> int:
         threshold = -normalized_non_ot / (ot_delta - normalized_non_ot)
         return {
             "current_ot_weight": current_weight,
-            "break_even_ot_weight": round(threshold, 4),
+            "break_even_ot_weight": threshold,
             "leader_below_break_even": "TCGA-PAAD" if normalized_non_ot < 0 else "TCGA-BRCA",
             "leader_above_break_even": "TCGA-BRCA" if ot_delta > normalized_non_ot else "TCGA-PAAD",
         }
@@ -457,14 +570,38 @@ def main() -> int:
     peripheral_ranked = [r for r in ranked if r["compartment"] == "peripheral"]
     working_pick = peripheral_ranked[0]
     alternate = peripheral_ranked[1]
+    scenario_leaders = {
+        primary_snapshot["peripheral_leader_4comp"],
+        primary_snapshot["peripheral_leader_5comp"],
+        preprint_snapshot["peripheral_leader_4comp"],
+        preprint_snapshot["peripheral_leader_5comp"],
+        direct_snapshot["peripheral_leader_4comp"],
+        direct_snapshot["peripheral_leader_5comp"],
+        combined_snapshot["peripheral_leader_4comp"],
+        combined_snapshot["peripheral_leader_5comp"],
+        ferro_case["peripheral_leader_4comp"],
+        ferro_case["peripheral_leader_5comp"],
+    }
+    scenario_leaders.discard("tie")
+    separation = separation_from_leaders(scenario_leaders)
+    if separation == SEPARATION_WITHIN_SENSITIVITY_BAND:
+        peripheral_reason = (
+            "The Breast/PDAC pair does not keep one leader across the primary 4-component score, "
+            "the 5-component score, and the prespecified sensitivity cases, so the separation stays inside the sensitivity band."
+        )
+    else:
+        peripheral_reason = "Prespecified sensitivities keep a single peripheral leader."
     gate1_decision = {
         "cns_lock": {"gdc_project": "TCGA-GBM", "status": "locked"},
         "peripheral": {
-            "status": "provisional_no_hard_lock",
+            "status": PERIPHERAL_STATUS_PROVISIONAL,
+            "separation": separation,
+            "leader_4comp": primary_snapshot["peripheral_leader_4comp"],
+            "leader_5comp": primary_snapshot["peripheral_leader_5comp"],
             "working_pick": working_pick["gdc_project"],
             "alternate": alternate["gdc_project"],
-            "basis": "Corrected primary peer-reviewed 4-component ranking.",
-            "reason": "Publication-policy, direct-ontology, and OT-weight sensitivities still change the peripheral leader or materially shrink the margin.",
+            "basis": "4-component order is the primary sort. It is not a hard peripheral lock.",
+            "reason": peripheral_reason,
         },
         "gate2_requirement": "Run both peripheral candidates through the same prespecified Phase 3 / Gate 2 comparison before a hard peripheral lock.",
         "sensitivity_leaders": {
@@ -480,13 +617,17 @@ def main() -> int:
                 "leader_4comp": combined_snapshot["peripheral_leader_4comp"],
                 "leader_5comp": combined_snapshot["peripheral_leader_5comp"],
             },
+            SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD: {
+                "leader_4comp": ferro_case["peripheral_leader_4comp"],
+                "leader_5comp": ferro_case["peripheral_leader_5comp"],
+            },
         },
     }
 
     doc = {
-        "schema_version": "3.0",
-        "generated_utc": now,
-        "score_display_policy": "Totals are displayed to 0.1 to avoid false precision; ranks use unrounded scores.",
+        "schema_version": "3.1",
+        "generated_utc": generated_utc,
+        "score_display_policy": SCORE_DISPLAY_POLICY,
         "primary_scoring_policy": (
             "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only. Preprints are retained in a separate sensitivity case. "
             "Multi-tumor papers credit every explicitly studied cohort. Out-of-scope, indirect-only, supportive-care, and ICI-interaction records are excluded."
@@ -525,6 +666,7 @@ def main() -> int:
             "including_preprints": preprint_snapshot,
             "direct_opentargets_only": direct_snapshot,
             "including_preprints_and_direct_opentargets": combined_snapshot,
+            SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD: ferro_case,
             "opentargets_weight_break_even": {
                 "peripheral_pair": ["TCGA-BRCA", "TCGA-PAAD"],
                 "four_component": ot_break_even(4),
@@ -534,17 +676,27 @@ def main() -> int:
         "gate1_decision": gate1_decision,
         "rankings": stamped_ranked,
     }
+    return doc
 
-    (out / "2e_gate1_ranking_table.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
-    print("2e complete: corrected Gate 1 rankings with direct-OT, preprint, and OT-weight sensitivities:")
-    for r in stamped_ranked:
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Compute reproducible Gate 1 rankings (objective 4-component primary + 5-component safety sensitivity).")
+    parser.add_argument("--output-dir", type=Path, default=CURATED_DIR)
+    args = parser.parse_args()
+    doc = build_ranking_document(args.output_dir, utc_now_iso())
+    (args.output_dir / "2e_gate1_ranking_table.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    ferro = doc["sensitivity_cases"][SENSITIVITY_FERRO_RESCUE_BONUS_WITHHELD]
+    print(
+        "2e complete: full-precision Gate 1 rankings; "
+        f"ferro rescue bonus withheld leaders {ferro['peripheral_leader_4comp']} / {ferro['peripheral_leader_5comp']}"
+    )
+    for row in doc["rankings"]:
         print(
-            f"  4c#{r['rank_4comp_no_safety']:2d} ({r['gate1_score_4comp_no_safety']:5.1f}) | "
-            f"5c#{r['rank_5comp_with_safety']:2d} ({r['gate1_score_5comp_with_safety']:5.1f}) | "
-            f"{r['gdc_project']:9s} | CT={r['antitumor_distinct_studies_count']} | "
-            f"Lit={r['experimental_antitumor_lit_count']:2d}({r['verified_receptor_rescue_ko_count']}) | "
-            f"OT={r['opentargets_official_therap_sum']:.4f} | DirectOT={r['opentargets_direct_official_therap_sum']:.4f} | "
-            f"Safe={r['subscores']['regimen_ddi_compatibility']:.2f}"
+            f"  4c#{row['rank_4comp_no_safety']:2d} ({display_rounded(row['gate1_score_4comp_no_safety'], DISPLAY_TOTAL_PLACES):>5}) | "
+            f"5c#{row['rank_5comp_with_safety']:2d} ({display_rounded(row['gate1_score_5comp_with_safety'], DISPLAY_TOTAL_PLACES):>5}) | "
+            f"{row['gdc_project']:9s} | CT={row['antitumor_distinct_studies_count']} | "
+            f"Lit={row['experimental_antitumor_lit_count']:2d}({row['verified_receptor_rescue_ko_count']}) | "
+            f"full4={row['gate1_score_4comp_no_safety']!r} full5={row['gate1_score_5comp_with_safety']!r}"
         )
     return 0
 
