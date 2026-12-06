@@ -1,0 +1,1444 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-06T09:11:30Z",
+  "license_lane": "permissive_core",
+  "species": "Homo sapiens",
+  "target_count": 17,
+  "pocket_targets": [
+    "CNR2",
+    "CNR1",
+    "GPR55",
+    "TRPV1"
+  ],
+  "targets": [
+    {
+      "symbol": "CNR1",
+      "panel_category": "receptor_channel",
+      "panel_description": "Cannabinoid receptor 1 (CB1)",
+      "ensembl_gene_id": "ENSG00000118432",
+      "uniprot_accession": "P21554",
+      "protein_length_aa": 472,
+      "chembl_target_id": "CHEMBL218",
+      "chembl_target_pref_name": "Cannabinoid receptor 1",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": true,
+      "pdb_total_entries": 35,
+      "pdb_sample_entries": [
+        {
+          "pdb_id": "1LVQ",
+          "title": "IC3 of CB1 Bound to G(alpha)i",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "1LVR",
+          "title": "IC3 of CB1 (L431A,A432L) Bound to G(alpha)i",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "23IV",
+          "title": "Cannabinoid Receptor 1-Gi Complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.42,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1E5S",
+              "name": "methyl 1-[[1-[(4-fluorophenyl)methyl]indazol-3-yl]carbonylamino]cyclopropane-1-carboxylate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "23IW",
+          "title": "Cannabinoid Receptor 1-Gi Complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.42,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1E5T",
+              "name": "methyl (2~{S},3~{R})-2-[[1-[(4-fluorophenyl)methyl]indazol-3-yl]carbonylamino]-3-oxidanyl-butanoate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "2B0Y",
+          "title": "Solution Structure of a peptide mimetic of the fourth cytoplasmic loop of the G-protein coupled CB1 cannabinoid receptor",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "2KOE",
+          "title": "Human cannabinoid receptor 1 - helix 7/8 peptide",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "2MZ2",
+          "title": "Phosphorylation of CB1Cannabinoid Receptor Fourth Intracellular Loop Peptides: Effects on Structure and Function",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "2MZ3",
+          "title": "Phosphorylation of CB1Cannabinoid Receptor Fourth Intracellular Loop Pepducins: Effects on Structure and Function",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "2MZA",
+          "title": "Phosphorylation of CB1 Cannabinoid Receptor Fourth Intracellular Loop pepducins: Effects on Structure and Function",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "5TGZ",
+          "title": "Crystal Structure of the Human Cannabinoid Receptor CB1",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.8,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "FMN",
+              "name": "FLAVIN MONONUCLEOTIDE"
+            },
+            {
+              "comp_id": "OLA",
+              "name": "OLEIC ACID"
+            },
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            },
+            {
+              "comp_id": "OLC",
+              "name": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+            },
+            {
+              "comp_id": "ZDG",
+              "name": "4-[4-[2-(2,4-dichlorophenyl)-4-methyl-5-(piperidin-1-ylcarbamoyl)pyrazol-3-yl]phenyl]but-3-ynyl nitrate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "5U09",
+          "title": "High-resolution crystal structure of the human CB1 cannabinoid receptor",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.6,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            },
+            {
+              "comp_id": "SO4",
+              "name": "SULFATE ION"
+            },
+            {
+              "comp_id": "7DY",
+              "name": "N-[(2S,3S)-4-(4-chlorophenyl)-3-(3-cyanophenyl)butan-2-yl]-2-methyl-2-{[5-(trifluoromethyl)pyridin-2-yl]oxy}propanamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "5XR8",
+          "title": "Crystal structure of the human CB1 in complex with agonist AM841",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.95,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "8D0",
+              "name": "(6~{a}~{R},9~{R},10~{a}~{R})-9-(hydroxymethyl)-3-(8-isothiocyanato-2-methyl-octan-2-yl)-6,6-dimethyl-6~{a},7,8,9,10,10~{a}-hexahydrobenzo[c]chromen-1-ol"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            },
+            {
+              "comp_id": "FMN",
+              "name": "FLAVIN MONONUCLEOTIDE"
+            }
+          ]
+        },
+        {
+          "pdb_id": "5XRA",
+          "title": "Crystal structure of the human CB1 in complex with agonist AM11542",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.8,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "OLC",
+              "name": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+            },
+            {
+              "comp_id": "OLA",
+              "name": "OLEIC ACID"
+            },
+            {
+              "comp_id": "8D3",
+              "name": "(6aR,10aR)-3-(8-bromanyl-2-methyl-octan-2-yl)-6,6,9-trimethyl-6a,7,10,10a-tetrahydrobenzo[c]chromen-1-ol"
+            },
+            {
+              "comp_id": "FMN",
+              "name": "FLAVIN MONONUCLEOTIDE"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6KPG",
+          "title": "Cryo-EM structure of CB1-G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.0,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "8D0",
+              "name": "(6~{a}~{R},9~{R},10~{a}~{R})-9-(hydroxymethyl)-3-(8-isothiocyanato-2-methyl-octan-2-yl)-6,6-dimethyl-6~{a},7,8,9,10,10~{a}-hexahydrobenzo[c]chromen-1-ol"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6KQI",
+          "title": "Structure of an allosteric modulator bound to the CB1 cannabinoid receptor",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 3.245,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            },
+            {
+              "comp_id": "9GL",
+              "name": "5-chloro-3-ethyl-N-{2-[4-(piperidin-1-yl)phenyl]ethyl}-1H-indole-2-carboxamide"
+            },
+            {
+              "comp_id": "OLA",
+              "name": "OLEIC ACID"
+            },
+            {
+              "comp_id": "OLC",
+              "name": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+            },
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6N4B",
+          "title": "Cannabinoid Receptor 1-G Protein Complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.0,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "KCA",
+              "name": "methyl N-{1-[(4-fluorophenyl)methyl]-1H-indazole-3-carbonyl}-3-methyl-L-valinate"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            }
+          ]
+        },
+        {
+          "pdb_id": "7FEE",
+          "title": "Crystal structure of the allosteric modulator ZCZ011 binding to CP55940-bound cannabinoid receptor 1",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.7,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            },
+            {
+              "comp_id": "7IC",
+              "name": "6-methyl-3-[(1S)-2-nitro-1-thiophen-2-yl-ethyl]-2-phenyl-1H-indole"
+            },
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            },
+            {
+              "comp_id": "GOL",
+              "name": "GLYCEROL"
+            },
+            {
+              "comp_id": "OLC",
+              "name": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+            },
+            {
+              "comp_id": "OLA",
+              "name": "OLEIC ACID"
+            }
+          ]
+        },
+        {
+          "pdb_id": "7V3Z",
+          "title": "Structure of cannabinoid receptor type 1(CB1)",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 3.29,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            },
+            {
+              "comp_id": "FMN",
+              "name": "FLAVIN MONONUCLEOTIDE"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            }
+          ]
+        },
+        {
+          "pdb_id": "7WV9",
+          "title": "Allosteric modulator ZCZ011 binding to CP55940-bound cannabinoid receptor 1 in complex with Gi protein",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.36,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "7IC",
+              "name": "6-methyl-3-[(1S)-2-nitro-1-thiophen-2-yl-ethyl]-2-phenyl-1H-indole"
+            },
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GAG",
+          "title": "Cannabinoid receptor 1-Gi complex with novel ligand",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.3,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "YVF",
+              "name": "methyl (2R)-2-({(1M)-5-methyl-1-[3-(trifluoromethyl)phenyl]-1H-pyrazole-3-carbonyl}amino)-2-(thiophen-2-yl)propanoate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GHV",
+          "title": "Cannabinoid Receptor 1-G Protein Complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.8,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "ZI5",
+              "name": "(5Z,8Z,11Z,13S,14Z)-N-[(2R)-1-hydroxypropan-2-yl]-13-methylicosa-5,8,11,14-tetraenamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8IKG",
+          "title": "Cryo-EM structure of human receptor with G proteins",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.4,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "Q2B",
+              "name": "3-[(1S)-1-(furan-2-yl)-2-nitro-ethyl]-2-phenyl-1H-indole"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8IKH",
+          "title": "Cryo-EM structure of human receptor with G proteins",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.3,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "Q2L",
+              "name": "3-[(1R)-1-(2-methoxyphenyl)-2-nitro-ethyl]-2-phenyl-1H-indole"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8K8J",
+          "title": "Cannabinoid Receptor 1 bound to Fenofibrate coupling MiniGsq and Nb35 Complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.88,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "J3O",
+              "name": "Fenofibrate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8WRZ",
+          "title": "Cry-EM structure of cannabinoid receptor-beta-arrestin-1 complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.6,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "8D0",
+              "name": "(6~{a}~{R},9~{R},10~{a}~{R})-9-(hydroxymethyl)-3-(8-isothiocyanato-2-methyl-octan-2-yl)-6,6-dimethyl-6~{a},7,8,9,10,10~{a}-hexahydrobenzo[c]chromen-1-ol"
+            }
+          ]
+        }
+      ],
+      "interpro_domains": [
+        {
+          "accession": "IPR000276",
+          "name": "G protein-coupled receptor, rhodopsin-like",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR000810",
+          "name": "Cannabinoid receptor type 1",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR002230",
+          "name": "Cannabinoid receptor family",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR017452",
+          "name": "GPCR, rhodopsin-like, 7TM",
+          "type": "domain",
+          "source_database": "interpro"
+        }
+      ],
+      "source_id": "ENSG00000118432|P21554|CHEMBL218",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fe1be4a937f5c93a2052026556892010bf0e09bc5c7012b25a58a3809f95ce3f"
+    },
+    {
+      "symbol": "CNR2",
+      "panel_category": "receptor_channel",
+      "panel_description": "Cannabinoid receptor 2 (CB2)",
+      "ensembl_gene_id": "ENSG00000188822",
+      "uniprot_accession": "P34972",
+      "protein_length_aa": 360,
+      "chembl_target_id": "CHEMBL253",
+      "chembl_target_pref_name": "Cannabinoid receptor 2",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": true,
+      "pdb_total_entries": 14,
+      "pdb_sample_entries": [
+        {
+          "pdb_id": "12IY",
+          "title": "Locally refined cryo-EM structure of human cannabinoid receptor 2 with agonist '5249",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.94,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1DB5",
+              "name": "(3R)-3-{2-oxo-2-[7-(trifluoromethyl)-3,4-dihydro-1,5-benzoxazepin-5(2H)-yl]ethyl}-2-benzofuran-1(3H)-one"
+            }
+          ]
+        },
+        {
+          "pdb_id": "12IZ",
+          "title": "Cryo-EM structure of human cannabinoid receptor 2-Gi complex with agonist '5249",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.72,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1DB5",
+              "name": "(3R)-3-{2-oxo-2-[7-(trifluoromethyl)-3,4-dihydro-1,5-benzoxazepin-5(2H)-yl]ethyl}-2-benzofuran-1(3H)-one"
+            }
+          ]
+        },
+        {
+          "pdb_id": "12JA",
+          "title": "Cryo-EM structure of human cannabinoid receptor 2-Gi complex with agonist '1029",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.9,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1DB6",
+              "name": "methyl N-[4-ethyl-3-(morpholine-4-sulfonyl)benzoyl]-N-hexylglycinate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "2KI9",
+          "title": "Human cannabinoid receptor-2 helix 6",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "5ZTY",
+          "title": "Crystal structure of human G protein coupled receptor",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.8,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "9JU",
+              "name": "N-(adamantan-1-yl)-1-(5-hydroxypentyl)-4-methyl-5-phenyl-1H-pyrazole-3-carboxamide"
+            },
+            {
+              "comp_id": "OLA",
+              "name": "OLEIC ACID"
+            },
+            {
+              "comp_id": "OLC",
+              "name": "(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate"
+            },
+            {
+              "comp_id": "EPE",
+              "name": "4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID"
+            },
+            {
+              "comp_id": "PG4",
+              "name": "TETRAETHYLENE GLYCOL"
+            },
+            {
+              "comp_id": "SO4",
+              "name": "SULFATE ION"
+            },
+            {
+              "comp_id": "PEG",
+              "name": "DI(HYDROXYETHYL)ETHER"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6KPC",
+          "title": "Crystal structure of an agonist bound GPCR",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 3.2,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "E3R",
+              "name": "7-[(6aR,9R,10aR)-1-Hydroxy-9-(hydroxymethyl)-6,6-dimethyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromen-3-yl]- 7-methyloctanenitrile"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6KPF",
+          "title": "Cryo-EM structure of a class A GPCR with G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.9,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "E3R",
+              "name": "7-[(6aR,9R,10aR)-1-Hydroxy-9-(hydroxymethyl)-6,6-dimethyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromen-3-yl]- 7-methyloctanenitrile"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6PT0",
+          "title": "Cryo-EM structure of human cannabinoid receptor 2-Gi protein in complex with agonist WIN 55,212-2",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.2,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "WI5",
+              "name": "{(3R)-5-methyl-3-[(morpholin-4-yl)methyl]-2,3-dihydro[1,4]oxazino[2,3,4-hi]indol-6-yl}(naphthalen-1-yl)methanone"
+            },
+            {
+              "comp_id": "PLM",
+              "name": "PALMITIC ACID"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GUQ",
+          "title": "Cryo-EM structure of CB2-G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.08,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "KNF",
+              "name": "Olorinab"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GUR",
+          "title": "Cryo-EM structure of CP-CB2-G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.84,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GUS",
+          "title": "Cryo-EM structure of HU-CB2-G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.97,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "KO3",
+              "name": "[(1~{S},4~{S},5~{S})-4-[2,6-dimethoxy-4-(2-methyloctan-2-yl)phenyl]-6,6-dimethyl-2-bicyclo[3.1.1]hept-2-enyl]methanol"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8X3L",
+          "title": "Cryo-EM structure of CB2-G protein complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.13,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "XWD",
+              "name": "4-[3-(4-fluoranyl-2~{H}-indazol-7-yl)-1,2,4-oxadiazol-5-yl]-1-(4-fluorophenyl)azepan-2-one"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9U7L",
+          "title": "G protein-coupled receptor complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.2,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "9GF",
+              "name": "2-[(1R,2R,5R)-5-hydroxy-2-(3-hydroxypropyl)cyclohexyl]-5-(2-methyloctan-2-yl)phenol"
+            },
+            {
+              "comp_id": "A1EOL",
+              "name": "~{N}-[5-bromanyl-1-[(4-fluorophenyl)methyl]-4-methyl-2-oxidanylidene-pyridin-3-yl]cycloheptanecarboxamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GUT",
+          "title": "Cryo-EM structure of LEI-CB2-Gi complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.98,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "KO8",
+              "name": "1-[[4-[5-fluoranyl-6-[(oxan-4-ylamino)methyl]pyridin-2-yl]phenyl]methyl]-3-(2-methylpropyl)imidazolidine-2,4-dione"
+            }
+          ]
+        }
+      ],
+      "interpro_domains": [
+        {
+          "accession": "IPR000276",
+          "name": "G protein-coupled receptor, rhodopsin-like",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR001551",
+          "name": "Cannabinoid receptor type 2",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR002230",
+          "name": "Cannabinoid receptor family",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR017452",
+          "name": "GPCR, rhodopsin-like, 7TM",
+          "type": "domain",
+          "source_database": "interpro"
+        }
+      ],
+      "source_id": "ENSG00000188822|P34972|CHEMBL253",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f0b0bc922ab0a1fedb7f20795cb27328257b47bd625c0658a73af14556d5493b"
+    },
+    {
+      "symbol": "GPR55",
+      "panel_category": "receptor_channel",
+      "panel_description": "G protein-coupled receptor 55",
+      "ensembl_gene_id": "ENSG00000135898",
+      "uniprot_accession": "Q9Y2T6",
+      "protein_length_aa": 319,
+      "chembl_target_id": "CHEMBL1075322",
+      "chembl_target_pref_name": "G-protein coupled receptor 55",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": true,
+      "pdb_total_entries": 9,
+      "pdb_sample_entries": [
+        {
+          "pdb_id": "8ZX4",
+          "title": "LPI-bound GPR55 in complex with G13",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.85,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1D9E",
+              "name": "[(2~{R})-2-oxidanyl-3-[oxidanyl-[(2~{S},3~{R},5~{R},6~{R})-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] hexadecanoate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8ZX5",
+          "title": "AM251-bound GPR55 in complex with G13",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.03,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1D9D",
+              "name": "1-(2,4-dichlorophenyl)-5-(4-iodophenyl)-4-methyl-~{N}-piperidin-1-yl-pyrazole-3-carboxamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9GE2",
+          "title": "Structure of GPR55 in complex with G13 and synthetic agonist ML184",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.51,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "A1IKH",
+              "name": "3-[4-(2,3-dimethylphenyl)piperazin-1-yl]carbonyl-N,N-dimethyl-4-pyrrolidin-1-yl-benzenesulfonamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9GE3",
+          "title": "Structure of GPR55 in complex with G13 and endogenous lipid agonist lysophosphatidylinositol",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.87,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1IKT",
+              "name": "[(2R)-2-oxidanyl-3-[oxidanyl-[(2R,3S,5R,6R)-2,3,4,5,6-pentakis(oxidanyl)cyclohexyl]oxy-phosphoryl]oxy-propyl] hexadecanoate"
+            },
+            {
+              "comp_id": "NAG",
+              "name": "2-acetamido-2-deoxy-beta-D-glucopyranose"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9IY8",
+          "title": "Cryo-EM structure of apo-GPR55-G13 complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.01,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "9IYA",
+          "title": "Cryo-EM structure of GPR55-Fab-Nb-ONO-9710531 complex",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.04,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1L3E",
+              "name": "4-(3-bromanyl-5-ethoxy-4-oxidanyl-phenyl)-~{N}-(2-methoxyphenyl)-2-methyl-5-oxidanylidene-4,6,7,8-tetrahydro-1~{H}-quinoline-3-carboxamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9TC7",
+          "title": "Inactive-state structure of GPR55 in complex with BI-6229",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.57,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "A1JU1",
+              "name": "4-[(4~{S})-4-(3-hydroxyphenyl)-3-(4-methylphenyl)-6-oxidanylidene-1,4-dihydropyrrolo[3,4-c]pyrazol-5-yl]benzoic acid"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9TC8",
+          "title": "Inactive-state structure of GPR55 in complex with BI-8310",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.76,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "A1JU4",
+              "name": "5-[(4~{S})-4-(4-hydroxyphenyl)-6-oxidanylidene-3-phenyl-1,4-dihydropyrrolo[3,4-c]pyrazol-5-yl]-~{N},~{N}-dimethyl-pyridine-2-carboxamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9TC9",
+          "title": "Active-state structure of the GPR55-N171Q mutant in complex with G13 and BI-6229",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.88,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1JU1",
+              "name": "4-[(4~{S})-4-(3-hydroxyphenyl)-3-(4-methylphenyl)-6-oxidanylidene-1,4-dihydropyrrolo[3,4-c]pyrazol-5-yl]benzoic acid"
+            }
+          ]
+        }
+      ],
+      "interpro_domains": [
+        {
+          "accession": "IPR000276",
+          "name": "G protein-coupled receptor, rhodopsin-like",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR017452",
+          "name": "GPCR, rhodopsin-like, 7TM",
+          "type": "domain",
+          "source_database": "interpro"
+        }
+      ],
+      "source_id": "ENSG00000135898|Q9Y2T6|CHEMBL1075322",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4e6e53551606e5146f0db39bd978442250fc4dcf79c0bfa5cf603fb4fa4e3cba"
+    },
+    {
+      "symbol": "GPR18",
+      "panel_category": "receptor_channel",
+      "panel_description": "G protein-coupled receptor 18",
+      "ensembl_gene_id": "ENSG00000125245",
+      "uniprot_accession": "Q14330",
+      "protein_length_aa": 331,
+      "chembl_target_id": "CHEMBL2384898",
+      "chembl_target_pref_name": "N-arachidonyl glycine receptor",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000125245|Q14330|CHEMBL2384898",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a225e8dadb619b0c926b17978074ca3eda44171d6e87f6c9197d9e67a8171b6b"
+    },
+    {
+      "symbol": "GPR119",
+      "panel_category": "receptor_channel",
+      "panel_description": "G protein-coupled receptor 119",
+      "ensembl_gene_id": "ENSG00000147262",
+      "uniprot_accession": "Q8TDV5",
+      "protein_length_aa": 335,
+      "chembl_target_id": "CHEMBL5652",
+      "chembl_target_pref_name": "Glucose-dependent insulinotropic receptor",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000147262|Q8TDV5|CHEMBL5652",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1c16731df832252f18ff7ce5cb30332259a6032b2c100d101e0ff74019a4e5a7"
+    },
+    {
+      "symbol": "TRPV1",
+      "panel_category": "receptor_channel",
+      "panel_description": "Transient receptor potential vanilloid 1",
+      "ensembl_gene_id": "ENSG00000196689",
+      "uniprot_accession": "Q8NER1",
+      "protein_length_aa": 839,
+      "chembl_target_id": "CHEMBL4794",
+      "chembl_target_pref_name": "Transient receptor potential cation channel subfamily V member 1",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": true,
+      "pdb_total_entries": 16,
+      "pdb_sample_entries": [
+        {
+          "pdb_id": "11CJ",
+          "title": "Structure of human TRPV1 in Apo state",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.52,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "8IJ",
+              "name": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+            },
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "11CK",
+          "title": "Structure of human TRPV1 in complex with 6-Iodo-CAP (CAY10448)",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.9,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1C8K",
+              "name": "N-[(4-hydroxy-2-iodo-5-methoxyphenyl)methyl]-8-methylnonanamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "11CL",
+          "title": "Structure of human TRPV1 in complex with Asivatrep",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.1,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "LFA",
+              "name": "EICOSANE"
+            },
+            {
+              "comp_id": "A1C8J",
+              "name": "(2E)-N-{(1R)-1-[3,5-difluoro-4-(methanesulfonamido)phenyl]ethyl}-3-[2-propyl-6-(trifluoromethyl)pyridin-3-yl]prop-2-enamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "11CN",
+          "title": "Structure of human TRPV1 in complex with Mavatrep",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.37,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1C8I",
+              "name": "2-[(2P)-2-(2-{(E)-2-[4-(trifluoromethyl)phenyl]ethen-1-yl}-1H-1,3-benzimidazol-5-yl)phenyl]propan-2-ol"
+            }
+          ]
+        },
+        {
+          "pdb_id": "11CO",
+          "title": "Structure of human TRPV1 in Complex with JNJ-17203212",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.49,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1C8H",
+              "name": "4-[3-(trifluoromethyl)pyridin-2-yl]-N-[5-(trifluoromethyl)pyridin-2-yl]piperazine-1-carboxamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "6L93",
+          "title": "X-ray structure of the ligand-free human TRPV1 ankyrin repeat domain",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 4.47,
+          "nonpolymer_ligands": []
+        },
+        {
+          "pdb_id": "8GF8",
+          "title": "Cryo-EM structure of human TRPV1 in cNW11 nanodisc and soybean lipids",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.9,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "8IJ",
+              "name": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GF9",
+          "title": "Cryo-EM structure of human TRPV1 in cNW11 nanodisc and POPC:POPE:POPG lipids",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.58,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "8IJ",
+              "name": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8GFA",
+          "title": "Cryo-EM structure of human TRPV1 in complex with the analgesic drug SB-366791",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.29,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "ZEI",
+              "name": "(2E)-3-(4-chlorophenyl)-N-(3-methoxyphenyl)prop-2-enamide"
+            },
+            {
+              "comp_id": "DU0",
+              "name": "2-[2-[(1~{S},2~{S},4~{S},5'~{R},6~{R},7~{S},8~{R},9~{S},12~{S},13~{R},16~{S})-5',7,9,13-tetramethylspiro[5-oxapentacyclo[10.8.0.0^{2,9}.0^{4,8}.0^{13,18}]icos-18-ene-6,2'-oxane]-16-yl]oxyethyl]propane-1,3-diol"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8JQR",
+          "title": "Structure of human TRPV1 in complex with antagonist",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.75,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "EZI",
+              "name": "4-(7-Hydroxy-2-isopropyl-4-oxoquinazolin-3(4H)-yl)benzonitrile"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8X94",
+          "title": "Structure of human TRPV1 in complex with antagonist --protein purified without CHS",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.55,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "EZI",
+              "name": "4-(7-Hydroxy-2-isopropyl-4-oxoquinazolin-3(4H)-yl)benzonitrile"
+            },
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            }
+          ]
+        },
+        {
+          "pdb_id": "8YCP",
+          "title": "structure of human trpv1 in complex with BC5",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.87,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "A1LZ2",
+              "name": "(1~{R},2~{S})-1-butyl-~{N}-(2,6-dimethylphenyl)-1-[5-[(2~{S})-2-[(2,6-dimethylphenyl)carbamoyl]piperidin-1-yl]pentyl]piperidin-1-ium-2-carboxamide"
+            },
+            {
+              "comp_id": "6OU",
+              "name": "[(2~{R})-1-[2-azanylethoxy(oxidanyl)phosphoryl]oxy-3-hexadecanoyloxy-propan-2-yl] (~{Z})-octadec-9-enoate"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9P6B",
+          "title": "Cryo-EM structure of full-length human TRPV1 in the presence of alpha-humulene",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.74,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "8IJ",
+              "name": "(2R)-3-{[(R)-hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl]oxy}propane-1,2-diyl dioctadecanoate"
+            },
+            {
+              "comp_id": "TRD",
+              "name": "TRIDECANE"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            },
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9PEA",
+          "title": "Cryo-EM structure of full-length human TRPV1 in complex with analgesic MSP20",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.6,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "CLR",
+              "name": "CHOLESTEROL"
+            },
+            {
+              "comp_id": "NA",
+              "name": "SODIUM ION"
+            },
+            {
+              "comp_id": "TRD",
+              "name": "TRIDECANE"
+            },
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "A1CHV",
+              "name": "3-(1-benzothiophen-2-yl)-N-[(4-hydroxy-3-methoxyphenyl)methyl]propanamide"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9VTZ",
+          "title": "Structure of hTRPV1 complexed with LIQ",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 3.26,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "YBG",
+              "name": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphoinositol"
+            },
+            {
+              "comp_id": "A1ETR",
+              "name": "Liquiritin"
+            }
+          ]
+        },
+        {
+          "pdb_id": "9VU0",
+          "title": "Structure of hTRPV1 in apo state",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.63,
+          "nonpolymer_ligands": [
+            {
+              "comp_id": "POV",
+              "name": "(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate"
+            },
+            {
+              "comp_id": "YBG",
+              "name": "1-palmitoyl-2-oleoyl-sn-glycero-3-phosphoinositol"
+            }
+          ]
+        }
+      ],
+      "interpro_domains": [
+        {
+          "accession": "IPR002110",
+          "name": "Ankyrin repeat",
+          "type": "repeat",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR005821",
+          "name": "Ion transport domain",
+          "type": "domain",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR008347",
+          "name": "Transient receptor potential cation channel subfamily V member 1-4",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR024862",
+          "name": "Transient receptor potential cation channel subfamily V",
+          "type": "family",
+          "source_database": "interpro"
+        },
+        {
+          "accession": "IPR036770",
+          "name": "Ankyrin repeat-containing domain superfamily",
+          "type": "homologous_superfamily",
+          "source_database": "interpro"
+        }
+      ],
+      "source_id": "ENSG00000196689|Q8NER1|CHEMBL4794",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "95af7ca3a4756a1b5db030f8f74ece2213d3f557d75eb115732efa4892f614df"
+    },
+    {
+      "symbol": "TRPV2",
+      "panel_category": "receptor_channel",
+      "panel_description": "Transient receptor potential vanilloid 2",
+      "ensembl_gene_id": "ENSG00000187688",
+      "uniprot_accession": "Q9Y5S1",
+      "protein_length_aa": 764,
+      "chembl_target_id": "CHEMBL5051",
+      "chembl_target_pref_name": "Transient receptor potential cation channel subfamily V member 2",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000187688|Q9Y5S1|CHEMBL5051",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0f358deda6d441e90b6735873c9f564475a6701ccfac01d074cd184dc686760b"
+    },
+    {
+      "symbol": "TRPA1",
+      "panel_category": "receptor_channel",
+      "panel_description": "Transient receptor potential ankyrin 1",
+      "ensembl_gene_id": "ENSG00000104321",
+      "uniprot_accession": "O75762",
+      "protein_length_aa": 1119,
+      "chembl_target_id": "CHEMBL6007",
+      "chembl_target_pref_name": "Transient receptor potential cation channel subfamily A member 1",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000104321|O75762|CHEMBL6007",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "dcf53aa16e15c2d846575d4ea4abb30c56d66b19162170ba071da67a31806f4d"
+    },
+    {
+      "symbol": "TRPM8",
+      "panel_category": "receptor_channel",
+      "panel_description": "Transient receptor potential melastatin 8",
+      "ensembl_gene_id": "ENSG00000144481",
+      "uniprot_accession": "Q7Z2W7",
+      "protein_length_aa": 1104,
+      "chembl_target_id": "CHEMBL1075319",
+      "chembl_target_pref_name": "Transient receptor potential cation channel subfamily M member 8",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000144481|Q7Z2W7|CHEMBL1075319",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "640f79921663d581543528ca3fa7d9eab38d8679c6fd3d2c25702eae37a70c50"
+    },
+    {
+      "symbol": "PPARG",
+      "panel_category": "receptor_channel",
+      "panel_description": "Peroxisome proliferator-activated receptor gamma",
+      "ensembl_gene_id": "ENSG00000132170",
+      "uniprot_accession": "P37231",
+      "protein_length_aa": 505,
+      "chembl_target_id": "CHEMBL235",
+      "chembl_target_pref_name": "Peroxisome proliferator-activated receptor gamma",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000132170|P37231|CHEMBL235",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3530a18e303865c97612eea1332f41a670230aba2268332b4b6691e5004bf3e9"
+    },
+    {
+      "symbol": "FAAH",
+      "panel_category": "endocannabinoid_enzyme",
+      "panel_description": "Fatty acid amide hydrolase",
+      "ensembl_gene_id": "ENSG00000117480",
+      "uniprot_accession": "O00519",
+      "protein_length_aa": 579,
+      "chembl_target_id": "CHEMBL2243",
+      "chembl_target_pref_name": "Fatty-acid amide hydrolase 1",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000117480|O00519|CHEMBL2243",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1273d6acfbb5703d31b2ce40fabba9f136213b748d67b8262bb85560fee2fbb3"
+    },
+    {
+      "symbol": "MGLL",
+      "panel_category": "endocannabinoid_enzyme",
+      "panel_description": "Monoglyceride lipase",
+      "ensembl_gene_id": "ENSG00000074416",
+      "uniprot_accession": "Q99685",
+      "protein_length_aa": 303,
+      "chembl_target_id": "CHEMBL4191",
+      "chembl_target_pref_name": "Monoglyceride lipase",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000074416|Q99685|CHEMBL4191",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5c442ed361cd7ad49cb67ed965e397103a80bf4c700237a6f03308d1732ccf75"
+    },
+    {
+      "symbol": "ABCB1",
+      "panel_category": "efflux_transporter",
+      "panel_description": "P-glycoprotein multidrug efflux transporter",
+      "ensembl_gene_id": "ENSG00000085563",
+      "uniprot_accession": "P08183",
+      "protein_length_aa": 1280,
+      "chembl_target_id": "CHEMBL4302",
+      "chembl_target_pref_name": "ATP-dependent translocase ABCB1",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000085563|P08183|CHEMBL4302",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2e8d9fcbd9499d018feaf4ec1ae5cdd7965e4c38ea8a0c9eedef2cb618f92300"
+    },
+    {
+      "symbol": "ABCG2",
+      "panel_category": "efflux_transporter",
+      "panel_description": "Breast cancer resistance protein (BCRP)",
+      "ensembl_gene_id": "ENSG00000118777",
+      "uniprot_accession": "Q9UNQ0",
+      "protein_length_aa": 655,
+      "chembl_target_id": "CHEMBL5393",
+      "chembl_target_pref_name": "Broad substrate specificity ATP-binding cassette transporter ABCG2",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000118777|Q9UNQ0|CHEMBL5393",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2b7bf9ffdc0a8b6bd531250877f057ab45f649a540dae8954f792ca79a6f1a93"
+    },
+    {
+      "symbol": "CYP2C9",
+      "panel_category": "cyp450_enzyme",
+      "panel_description": "Cytochrome P450 2C9",
+      "ensembl_gene_id": "ENSG00000138109",
+      "uniprot_accession": "P11712",
+      "protein_length_aa": 490,
+      "chembl_target_id": "CHEMBL3397",
+      "chembl_target_pref_name": "Cytochrome P450 2C9",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000138109|P11712|CHEMBL3397",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2431bb038a812a7289d94eddfe3471237bf6d0c8cbdcfc81d029914e91c79687"
+    },
+    {
+      "symbol": "CYP2C19",
+      "panel_category": "cyp450_enzyme",
+      "panel_description": "Cytochrome P450 2C19",
+      "ensembl_gene_id": "ENSG00000165841",
+      "uniprot_accession": "P33261",
+      "protein_length_aa": 490,
+      "chembl_target_id": "CHEMBL3622",
+      "chembl_target_pref_name": "Cytochrome P450 2C19",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000165841|P33261|CHEMBL3622",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "28fc22617cf6e82accdaedf5644f1d0aa2612bfacf76a1329fc7a1b47df8dcf0"
+    },
+    {
+      "symbol": "CYP3A4",
+      "panel_category": "cyp450_enzyme",
+      "panel_description": "Cytochrome P450 3A4",
+      "ensembl_gene_id": "ENSG00000160868",
+      "uniprot_accession": "P08684",
+      "protein_length_aa": 503,
+      "chembl_target_id": "CHEMBL340",
+      "chembl_target_pref_name": "Cytochrome P450 3A4",
+      "chembl_target_organism": "Homo sapiens",
+      "chembl_target_type": "SINGLE PROTEIN",
+      "pocket_context_queried": false,
+      "pdb_total_entries": 0,
+      "pdb_sample_entries": [],
+      "interpro_domains": [],
+      "source_id": "ENSG00000160868|P08684|CHEMBL340",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4d0900358d78a75fe5a6b8779d731282d82cea39934be30b81a79341d12bc9ed"
+    }
+  ]
+}

@@ -1,0 +1,1630 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-06T09:11:30Z",
+  "license_lane": "permissive_core",
+  "compound_count": 31,
+  "tier_counts": {
+    "neutral_phytocannabinoid": 8,
+    "acidic_precursor_or_metabolite": 7,
+    "terpene_or_cannflavin": 8,
+    "cb2_selective_analogue": 5,
+    "reference_antagonist": 3
+  },
+  "stereochemical_controls": {
+    "delta9_vs_delta8_distinct_inchikey": {
+      "passed": true,
+      "d9_inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "d8_inchikey": "HCAWPGARWVBULJ-IAGOWNOFSA-N"
+    },
+    "enantiomer_stereo_block_distinct": {
+      "passed": true,
+      "natural_minus_d9_thc": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "synthetic_plus_d9_thc": "CYQFCXCEBYINGO-IRXDYDNUSA-N"
+    },
+    "acid_neutral_decarboxylation_deltas_da": {
+      "passed": true,
+      "thca_a_minus_d9_thc": 43.989829,
+      "cbda_minus_cbd": 43.989829,
+      "cbga_minus_cbg": 43.98983
+    }
+  },
+  "compounds": [
+    {
+      "id": "d9_thc",
+      "name": "(-)-trans-Δ9-THC",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C)=CC21",
+      "inchi": "InChI=1S/C21H30O2/c1-5-6-7-8-15-12-18(22)20-16-11-14(2)9-10-17(16)21(3,4)23-19(20)13-15/h11-13,16-17,22H,5-10H2,1-4H3/t16-,17-/m1/s1",
+      "inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "inchikey_connectivity": "CYQFCXCEBYINGO",
+      "inchikey_stereo": "IAGOWNOFSA",
+      "molecular_formula": "C21H30O2",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 9,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 14,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2c3ccccc3OCC2CC1",
+      "pubchem_cid": 16078,
+      "chembl_id": "CHEMBL465",
+      "alternate_chembl_ids": [
+        "CHEMBL465"
+      ],
+      "chembl_pref_name": "DRONABINOL",
+      "chembl_inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "acid_neutral_pair": "thca_a",
+      "stereochemistry_note": "(6aR,10aR)-trans phytocannabinoid isomer (dronabinol)",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:16078|CHEMBL465",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR)-trans phytocannabinoid isomer (dronabinol)"
+      },
+      "source_id": "CID:16078|CHEMBL465",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8ba6e336bc77602799dbfab572ebf5d4edd3ae650139ede44c37f989ca10a93e"
+    },
+    {
+      "id": "d8_thc",
+      "name": "(-)-trans-Δ8-THC",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CC=C(C)C[C@@H]21",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CC=C(C)CC21",
+      "inchi": "InChI=1S/C21H30O2/c1-5-6-7-8-15-12-18(22)20-16-11-14(2)9-10-17(16)21(3,4)23-19(20)13-15/h9,12-13,16-17,22H,5-8,10-11H2,1-4H3/t16-,17-/m1/s1",
+      "inchikey": "HCAWPGARWVBULJ-IAGOWNOFSA-N",
+      "inchikey_connectivity": "HCAWPGARWVBULJ",
+      "inchikey_stereo": "IAGOWNOFSA",
+      "molecular_formula": "C21H30O2",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 9,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 14,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CCC2c3ccccc3OCC2C1",
+      "pubchem_cid": 638026,
+      "chembl_id": "CHEMBL267227",
+      "alternate_chembl_ids": [
+        "CHEMBL267227"
+      ],
+      "chembl_pref_name": "DELTA-8-TETRAHYDROCANNABINOL",
+      "chembl_inchikey": "HCAWPGARWVBULJ-IAGOWNOFSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(6aR,10aR)-trans Δ8 regioisomer",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:638026|CHEMBL267227",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR)-trans Δ8 regioisomer"
+      },
+      "source_id": "CID:638026|CHEMBL267227",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "cddaaa09e03758c20add2f4f13babf6027e7d2eee35addc2a722adc7d030bd79"
+    },
+    {
+      "id": "cbd",
+      "name": "(-)-CBD",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "canonical_flat_smiles": "C=C(C)C1CCC(C)=CC1c1c(O)cc(CCCCC)cc1O",
+      "inchi": "InChI=1S/C21H30O2/c1-5-6-7-8-16-12-19(22)21(20(23)13-16)18-11-15(4)9-10-17(18)14(2)3/h11-13,17-18,22-23H,2,5-10H2,1,3-4H3/t17-,18+/m0/s1",
+      "inchikey": "QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+      "inchikey_connectivity": "QHMBSVQNZZTUGM",
+      "inchikey_stereo": "ZWKOTPCHSA",
+      "molecular_formula": "C21H30O2",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 12,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 17,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)CCC1",
+      "pubchem_cid": 644019,
+      "chembl_id": "CHEMBL190461",
+      "alternate_chembl_ids": [
+        "CHEMBL190461"
+      ],
+      "chembl_pref_name": "CANNABIDIOL",
+      "chembl_inchikey": "QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+      "acid_neutral_pair": "cbda",
+      "stereochemistry_note": "(1'R,2'R)-trans cannabidiol",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:644019|CHEMBL190461",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1'R,2'R)-trans cannabidiol"
+      },
+      "source_id": "CID:644019|CHEMBL190461",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "afcbe71525bb940dedece8af8e56d3422fb631eab12992017375dea1aa622d89"
+    },
+    {
+      "id": "cbg",
+      "name": "CBG",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c(CC=C(C)CCC=C(C)C)c(O)c1",
+      "inchi": "InChI=1S/C21H32O2/c1-5-6-7-11-18-14-20(22)19(21(23)15-18)13-12-17(4)10-8-9-16(2)3/h9,12,14-15,22-23H,5-8,10-11,13H2,1-4H3/b17-12+",
+      "inchikey": "QXACEHWTBCFNSA-SFQUDFHCSA-N",
+      "inchikey_connectivity": "QXACEHWTBCFNSA",
+      "inchikey_stereo": "SFQUDFHCSA",
+      "molecular_formula": "C21H32O2",
+      "exact_monoisotopic_mass": 316.24023,
+      "theoretical_mh_plus_mz": 317.24751,
+      "theoretical_mh_minus_mz": 315.23295,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 13,
+          "end_atom": 14,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "c1ccccc1",
+      "pubchem_cid": 5315659,
+      "chembl_id": "CHEMBL497318",
+      "alternate_chembl_ids": [
+        "CHEMBL497318"
+      ],
+      "chembl_pref_name": "CANNABIGEROL",
+      "chembl_inchikey": "QXACEHWTBCFNSA-SFQUDFHCSA-N",
+      "acid_neutral_pair": "cbga",
+      "stereochemistry_note": "(E)-geranyl geometry",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:5315659|CHEMBL497318",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(E)-geranyl geometry"
+      },
+      "source_id": "CID:5315659|CHEMBL497318",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3046740ae9879b7d6014c395f6cd5ddfbe52e62e45ef7c42b56669ca02a45578"
+    },
+    {
+      "id": "cbc",
+      "name": "CBC",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(CCC=C(C)C)C=C2",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(CCC=C(C)C)C=C2",
+      "inchi": "InChI=1S/C21H30O2/c1-5-6-7-10-17-14-19(22)18-11-13-21(4,23-20(18)15-17)12-8-9-16(2)3/h9,11,13-15,22H,5-8,10,12H2,1-4H3",
+      "inchikey": "UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+      "inchikey_connectivity": "UVOLYTDXHDXWJU",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C21H30O2",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [
+        11
+      ],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=Cc2ccccc2OC1",
+      "pubchem_cid": 30219,
+      "chembl_id": "CHEMBL422704",
+      "alternate_chembl_ids": [
+        "CHEMBL422704",
+        "CHEMBL5409297",
+        "CHEMBL5427635"
+      ],
+      "chembl_pref_name": "CANNABICHROMENE",
+      "chembl_inchikey": "UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Natural Cannabis cannabichromene isolated as scalemic/racemic mixture at C2; stereodefined enantiomers CHEMBL5409297 (R) and CHEMBL5427635 (S) linked in alternate_chembl_ids",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:30219|CHEMBL422704",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Natural Cannabis cannabichromene isolated as scalemic/racemic mixture at C2; stereodefined enantiomers CHEMBL5409297 (R) and CHEMBL5427635 (S) linked in alternate_chembl_ids"
+      },
+      "source_id": "CID:30219|CHEMBL422704",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d97fb45da8e449cdf1f53f17d512c7b67b7e1eb2ac181094b7317f5970b57559"
+    },
+    {
+      "id": "cbn",
+      "name": "CBN",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)c1ccc(C)cc1-2",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)c1ccc(C)cc1-2",
+      "inchi": "InChI=1S/C21H26O2/c1-5-6-7-8-15-12-18(22)20-16-11-14(2)9-10-17(16)21(3,4)23-19(20)13-15/h9-13,22H,5-8H2,1-4H3",
+      "inchikey": "VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+      "inchikey_connectivity": "VBGLYOIFKLUMQG",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C21H26O2",
+      "exact_monoisotopic_mass": 310.19328,
+      "theoretical_mh_plus_mz": 311.20056,
+      "theoretical_mh_minus_mz": 309.186,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "c1ccc2c(c1)COc1ccccc1-2",
+      "pubchem_cid": 2543,
+      "chembl_id": "CHEMBL74415",
+      "alternate_chembl_ids": [
+        "CHEMBL74415"
+      ],
+      "chembl_pref_name": "CANNABINOL",
+      "chembl_inchikey": "VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Achiral aromatized dibenzopyran",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:2543|CHEMBL74415",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Achiral aromatized dibenzopyran"
+      },
+      "source_id": "CID:2543|CHEMBL74415",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6227c3a49d51c25259dfe2f9fec75219bb53c8f86f9a6fbcb7af5c37d1c86f0c"
+    },
+    {
+      "id": "d9_thcv",
+      "name": "(-)-trans-Δ9-THCV",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "CCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+      "canonical_flat_smiles": "CCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C)=CC21",
+      "inchi": "InChI=1S/C19H26O2/c1-5-6-13-10-16(20)18-14-9-12(2)7-8-15(14)19(3,4)21-17(18)11-13/h9-11,14-15,20H,5-8H2,1-4H3/t14-,15-/m1/s1",
+      "inchikey": "ZROLHBHDLIHEMS-HUUCEWRRSA-N",
+      "inchikey_connectivity": "ZROLHBHDLIHEMS",
+      "inchikey_stereo": "HUUCEWRRSA",
+      "molecular_formula": "C19H26O2",
+      "exact_monoisotopic_mass": 286.19328,
+      "theoretical_mh_plus_mz": 287.20056,
+      "theoretical_mh_minus_mz": 285.186,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 7,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 12,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2c3ccccc3OCC2CC1",
+      "pubchem_cid": 93147,
+      "chembl_id": "CHEMBL2387541",
+      "alternate_chembl_ids": [
+        "CHEMBL2387541"
+      ],
+      "chembl_pref_name": "TETRAHYDROCANNABIVARIN",
+      "chembl_inchikey": "ZROLHBHDLIHEMS-HUUCEWRRSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(6aR,10aR)-trans propyl homologue",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:93147|CHEMBL2387541",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR)-trans propyl homologue"
+      },
+      "source_id": "CID:93147|CHEMBL2387541",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "afdeeb0d35f2a6fe37a50fcad1cbf636a6b3726447cc6c669c8d361daee358a3"
+    },
+    {
+      "id": "cbdv",
+      "name": "(-)-CBDV",
+      "tier": "neutral_phytocannabinoid",
+      "isomeric_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCC)cc1O",
+      "canonical_flat_smiles": "C=C(C)C1CCC(C)=CC1c1c(O)cc(CCC)cc1O",
+      "inchi": "InChI=1S/C19H26O2/c1-5-6-14-10-17(20)19(18(21)11-14)16-9-13(4)7-8-15(16)12(2)3/h9-11,15-16,20-21H,2,5-8H2,1,3-4H3/t15-,16+/m0/s1",
+      "inchikey": "REOZWEGFPHTFEI-JKSUJKDBSA-N",
+      "inchikey_connectivity": "REOZWEGFPHTFEI",
+      "inchikey_stereo": "JKSUJKDBSA",
+      "molecular_formula": "C19H26O2",
+      "exact_monoisotopic_mass": 286.19328,
+      "theoretical_mh_plus_mz": 287.20056,
+      "theoretical_mh_minus_mz": 285.186,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 10,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 15,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)CCC1",
+      "pubchem_cid": 11601669,
+      "chembl_id": "CHEMBL2387742",
+      "alternate_chembl_ids": [
+        "CHEMBL2387742"
+      ],
+      "chembl_pref_name": "CANNABIDIVARIN",
+      "chembl_inchikey": "REOZWEGFPHTFEI-JKSUJKDBSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1'R,2'R)-trans propyl homologue",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:11601669|CHEMBL2387742",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1'R,2'R)-trans propyl homologue"
+      },
+      "source_id": "CID:11601669|CHEMBL2387742",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b387813b95ac237ea7c72a636dfc35c877f34a26985575660bec4e45c132f6be"
+    },
+    {
+      "id": "thca_a",
+      "name": "THCA-A",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "CCCCCc1cc2c(c(O)c1C(=O)O)[C@@H]1C=C(C)CC[C@H]1C(C)(C)O2",
+      "canonical_flat_smiles": "CCCCCc1cc2c(c(O)c1C(=O)O)C1C=C(C)CCC1C(C)(C)O2",
+      "inchi": "InChI=1S/C22H30O4/c1-5-6-7-8-14-12-17-19(20(23)18(14)21(24)25)15-11-13(2)9-10-16(15)22(3,4)26-17/h11-12,15-16,23H,5-10H2,1-4H3,(H,24,25)/t15-,16-/m1/s1",
+      "inchikey": "UCONUSSAWGCZMV-HZPDHXFCSA-N",
+      "inchikey_connectivity": "UCONUSSAWGCZMV",
+      "inchikey_stereo": "HZPDHXFCSA",
+      "molecular_formula": "C22H30O4",
+      "exact_monoisotopic_mass": 358.214409,
+      "theoretical_mh_plus_mz": 359.22169,
+      "theoretical_mh_minus_mz": 357.20713,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 9,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 14,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2c3ccccc3OCC2CC1",
+      "pubchem_cid": 98523,
+      "chembl_id": "CHEMBL465718",
+      "alternate_chembl_ids": [
+        "CHEMBL465718"
+      ],
+      "chembl_pref_name": "DELTA9-TETRAHYDROCANNABINOLIC ACID A",
+      "chembl_inchikey": "UCONUSSAWGCZMV-HZPDHXFCSA-N",
+      "acid_neutral_pair": "d9_thc",
+      "stereochemistry_note": "(6aR,10aR)-2-carboxylic acid regioisomer A",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:98523|CHEMBL465718",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR)-2-carboxylic acid regioisomer A"
+      },
+      "source_id": "CID:98523|CHEMBL465718",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8dc43053e9968e5395b136c036b03a137c6db0ef0f0a84fbeaa0727f7b577779"
+    },
+    {
+      "id": "cbda",
+      "name": "CBDA",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)c(C(=O)O)c1O",
+      "canonical_flat_smiles": "C=C(C)C1CCC(C)=CC1c1c(O)cc(CCCCC)c(C(=O)O)c1O",
+      "inchi": "InChI=1S/C22H30O4/c1-5-6-7-8-15-12-18(23)20(21(24)19(15)22(25)26)17-11-14(4)9-10-16(17)13(2)3/h11-12,16-17,23-24H,2,5-10H2,1,3-4H3,(H,25,26)/t16-,17+/m0/s1",
+      "inchikey": "WVOLTBSCXRRQFR-DLBZAZTESA-N",
+      "inchikey_connectivity": "WVOLTBSCXRRQFR",
+      "inchikey_stereo": "DLBZAZTESA",
+      "molecular_formula": "C22H30O4",
+      "exact_monoisotopic_mass": 358.214409,
+      "theoretical_mh_plus_mz": 359.22169,
+      "theoretical_mh_minus_mz": 357.20713,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 15,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 20,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)CCC1",
+      "pubchem_cid": 160570,
+      "chembl_id": "CHEMBL498672",
+      "alternate_chembl_ids": [
+        "CHEMBL498672"
+      ],
+      "chembl_pref_name": "CANNABIDIOLIC ACID",
+      "chembl_inchikey": "WVOLTBSCXRRQFR-DLBZAZTESA-N",
+      "acid_neutral_pair": "cbd",
+      "stereochemistry_note": "(1'R,2'R)-trans cannabidiolic acid",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:160570|CHEMBL498672",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1'R,2'R)-trans cannabidiolic acid"
+      },
+      "source_id": "CID:160570|CHEMBL498672",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fccbbabaf587ba2dd8a4db0232af3171f26701b9a386e723b899553857878478"
+    },
+    {
+      "id": "cbga",
+      "name": "CBGA",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1C(=O)O",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c(CC=C(C)CCC=C(C)C)c(O)c1C(=O)O",
+      "inchi": "InChI=1S/C22H32O4/c1-5-6-7-11-17-14-19(23)18(21(24)20(17)22(25)26)13-12-16(4)10-8-9-15(2)3/h9,12,14,23-24H,5-8,10-11,13H2,1-4H3,(H,25,26)/b16-12+",
+      "inchikey": "SEEZIOZEUUMJME-FOWTUZBSSA-N",
+      "inchikey_connectivity": "SEEZIOZEUUMJME",
+      "inchikey_stereo": "FOWTUZBSSA",
+      "molecular_formula": "C22H32O4",
+      "exact_monoisotopic_mass": 360.23006,
+      "theoretical_mh_plus_mz": 361.23734,
+      "theoretical_mh_minus_mz": 359.22278,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 16,
+          "end_atom": 17,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "c1ccccc1",
+      "pubchem_cid": 6449999,
+      "chembl_id": "CHEMBL463843",
+      "alternate_chembl_ids": [
+        "CHEMBL463843"
+      ],
+      "chembl_pref_name": "CANNABIGEROLIC ACID",
+      "chembl_inchikey": "SEEZIOZEUUMJME-FOWTUZBSSA-N",
+      "acid_neutral_pair": "cbg",
+      "stereochemistry_note": "(E)-geranyl cannabigerolic acid",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:6449999|CHEMBL463843",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(E)-geranyl cannabigerolic acid"
+      },
+      "source_id": "CID:6449999|CHEMBL463843",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f237bffe7e710dba561449e057b67b0321cbbaf089da91779d546a75de0e7410"
+    },
+    {
+      "id": "11_oh_d9_thc",
+      "name": "11-OH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(CO)=C[C@@H]21",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(CO)=CC21",
+      "inchi": "InChI=1S/C21H30O3/c1-4-5-6-7-14-11-18(23)20-16-10-15(13-22)8-9-17(16)21(2,3)24-19(20)12-14/h10-12,16-17,22-23H,4-9,13H2,1-3H3/t16-,17-/m1/s1",
+      "inchikey": "YCBKSSAWEUDACY-IAGOWNOFSA-N",
+      "inchikey_connectivity": "YCBKSSAWEUDACY",
+      "inchikey_stereo": "IAGOWNOFSA",
+      "molecular_formula": "C21H30O3",
+      "exact_monoisotopic_mass": 330.219495,
+      "theoretical_mh_plus_mz": 331.22677,
+      "theoretical_mh_minus_mz": 329.21222,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 9,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 14,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2c3ccccc3OCC2CC1",
+      "pubchem_cid": 644022,
+      "chembl_id": "CHEMBL3229459",
+      "alternate_chembl_ids": [
+        "CHEMBL3229459"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "YCBKSSAWEUDACY-IAGOWNOFSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(6aR,10aR) active human CYP2C9 primary metabolite",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:644022|CHEMBL3229459",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR) active human CYP2C9 primary metabolite"
+      },
+      "source_id": "CID:644022|CHEMBL3229459",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4980a4ad95663f20589ad6a8325f269e100ae3a5f2caea581ca94d1e5a9204f6"
+    },
+    {
+      "id": "11_cooh_d9_thc",
+      "name": "11-COOH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C(=O)O)=C[C@@H]21",
+      "canonical_flat_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C(=O)O)=CC21",
+      "inchi": "InChI=1S/C21H28O4/c1-4-5-6-7-13-10-17(22)19-15-12-14(20(23)24)8-9-16(15)21(2,3)25-18(19)11-13/h10-12,15-16,22H,4-9H2,1-3H3,(H,23,24)/t15-,16-/m1/s1",
+      "inchikey": "YOVRGSHRZRJTLZ-HZPDHXFCSA-N",
+      "inchikey_connectivity": "YOVRGSHRZRJTLZ",
+      "inchikey_stereo": "HZPDHXFCSA",
+      "molecular_formula": "C21H28O4",
+      "exact_monoisotopic_mass": 344.198759,
+      "theoretical_mh_plus_mz": 345.20604,
+      "theoretical_mh_minus_mz": 343.19148,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 9,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 14,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2c3ccccc3OCC2CC1",
+      "pubchem_cid": 108207,
+      "chembl_id": "CHEMBL3263381",
+      "alternate_chembl_ids": [
+        "CHEMBL3263381"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "YOVRGSHRZRJTLZ-HZPDHXFCSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(6aR,10aR) terminal oxidized human metabolite",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:108207|CHEMBL3263381",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR) terminal oxidized human metabolite"
+      },
+      "source_id": "CID:108207|CHEMBL3263381",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d58202869ff5730613fc1b85205f8ee13366205ae808528411130bb936ad23b7"
+    },
+    {
+      "id": "7_oh_cbd",
+      "name": "7-OH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "C=C(C)[C@@H]1CCC(CO)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "canonical_flat_smiles": "C=C(C)C1CCC(CO)=CC1c1c(O)cc(CCCCC)cc1O",
+      "inchi": "InChI=1S/C21H30O3/c1-4-5-6-7-15-11-19(23)21(20(24)12-15)18-10-16(13-22)8-9-17(18)14(2)3/h10-12,17-18,22-24H,2,4-9,13H2,1,3H3/t17-,18+/m0/s1",
+      "inchikey": "ZELUXPWDPVXUEI-ZWKOTPCHSA-N",
+      "inchikey_connectivity": "ZELUXPWDPVXUEI",
+      "inchikey_stereo": "ZWKOTPCHSA",
+      "molecular_formula": "C21H30O3",
+      "exact_monoisotopic_mass": 330.219495,
+      "theoretical_mh_plus_mz": 331.22677,
+      "theoretical_mh_minus_mz": 329.21222,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 12,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 17,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)CCC1",
+      "pubchem_cid": 11301963,
+      "chembl_id": "CHEMBL5275502",
+      "alternate_chembl_ids": [
+        "CHEMBL5275502"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "ZELUXPWDPVXUEI-ZWKOTPCHSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1'R,2'R) active human CYP2C19 primary metabolite",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:11301963|CHEMBL5275502",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1'R,2'R) active human CYP2C19 primary metabolite"
+      },
+      "source_id": "CID:11301963|CHEMBL5275502",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ec8fba7f83676f69a3a489494cb4bf41b95000237c7f8bbcfa41a5af4923fc2f"
+    },
+    {
+      "id": "7_cooh_cbd",
+      "name": "7-COOH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "isomeric_smiles": "C=C(C)[C@@H]1CCC(C(=O)O)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "canonical_flat_smiles": "C=C(C)C1CCC(C(=O)O)=CC1c1c(O)cc(CCCCC)cc1O",
+      "inchi": "InChI=1S/C21H28O4/c1-4-5-6-7-14-10-18(22)20(19(23)11-14)17-12-15(21(24)25)8-9-16(17)13(2)3/h10-12,16-17,22-23H,2,4-9H2,1,3H3,(H,24,25)/t16-,17+/m0/s1",
+      "inchikey": "LQHAPFLIUQWVJR-DLBZAZTESA-N",
+      "inchikey_connectivity": "LQHAPFLIUQWVJR",
+      "inchikey_stereo": "DLBZAZTESA",
+      "molecular_formula": "C21H28O4",
+      "exact_monoisotopic_mass": 344.198759,
+      "theoretical_mh_plus_mz": 345.20604,
+      "theoretical_mh_minus_mz": 343.19148,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 12,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 17,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)CCC1",
+      "pubchem_cid": 146592489,
+      "chembl_id": "CHEMBL6144591",
+      "alternate_chembl_ids": [
+        "CHEMBL6144591"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "LQHAPFLIUQWVJR-DLBZAZTESA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1'R,2'R) major circulating human metabolite",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:146592489|CHEMBL6144591",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1'R,2'R) major circulating human metabolite"
+      },
+      "source_id": "CID:146592489|CHEMBL6144591",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "313e1726d043045686376920d17e211c80874539220abd6d93a806344946d4c9"
+    },
+    {
+      "id": "b_caryophyllene",
+      "name": "(E)-β-caryophyllene",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "C=C1CC/C=C(\\C)CC[C@@H]2[C@@H]1CC2(C)C",
+      "canonical_flat_smiles": "C=C1CCC=C(C)CCC2C1CC2(C)C",
+      "inchi": "InChI=1S/C15H24/c1-11-6-5-7-12(2)13-10-15(3,4)14(13)9-8-11/h6,13-14H,2,5,7-10H2,1,3-4H3/b11-6+/t13-,14-/m1/s1",
+      "inchikey": "NPNUFJAVOOONJE-GFUGXAQUSA-N",
+      "inchikey_connectivity": "NPNUFJAVOOONJE",
+      "inchikey_stereo": "GFUGXAQUSA",
+      "molecular_formula": "C15H24",
+      "exact_monoisotopic_mass": 204.187801,
+      "theoretical_mh_plus_mz": 205.19508,
+      "theoretical_mh_minus_mz": 203.18052,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 7,
+          "cip": "S"
+        },
+        {
+          "atom_idx": 10,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 1,
+          "end_atom": 2,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "C=C1CCC=CCCC2CCC12",
+      "pubchem_cid": 5281515,
+      "chembl_id": "CHEMBL445740",
+      "alternate_chembl_ids": [
+        "CHEMBL445740",
+        "CHEMBL448700"
+      ],
+      "chembl_pref_name": "BETA-CARYOPHYLLENE",
+      "chembl_inchikey": "NPNUFJAVOOONJE-GFUGXAQUSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1R,4E,9S) sesquiterpene",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:5281515|CHEMBL445740",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1R,4E,9S) sesquiterpene"
+      },
+      "source_id": "CID:5281515|CHEMBL445740",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ec260e8a1ece50c6186ae9552eb51c76a7197fd9ef728e55597bc56a90fb9331"
+    },
+    {
+      "id": "a_humulene",
+      "name": "α-humulene",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "C/C1=C\\CC/C(C)=C/CC(C)(C)/C=C/C1",
+      "canonical_flat_smiles": "CC1=CCCC(C)=CCC(C)(C)C=CC1",
+      "inchi": "InChI=1S/C15H24/c1-13-7-5-8-14(2)10-12-15(3,4)11-6-9-13/h6-7,10-11H,5,8-9,12H2,1-4H3/b11-6+,13-7+,14-10+",
+      "inchikey": "FAMPSKZZVDUYOS-HRGUGZIWSA-N",
+      "inchikey_connectivity": "FAMPSKZZVDUYOS",
+      "inchikey_stereo": "HRGUGZIWSA",
+      "molecular_formula": "C15H24",
+      "exact_monoisotopic_mass": 204.187801,
+      "theoretical_mh_plus_mz": 205.19508,
+      "theoretical_mh_minus_mz": 203.18052,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 1,
+          "end_atom": 2,
+          "stereo": "STEREOE"
+        },
+        {
+          "begin_atom": 5,
+          "end_atom": 6,
+          "stereo": "STEREOE"
+        },
+        {
+          "begin_atom": 8,
+          "end_atom": 9,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "C1=CCCC=CCCC=CC1",
+      "pubchem_cid": 5281520,
+      "chembl_id": "CHEMBL251280",
+      "alternate_chembl_ids": [
+        "CHEMBL251280"
+      ],
+      "chembl_pref_name": "ALPHA-HUMULONE",
+      "chembl_inchikey": "FAMPSKZZVDUYOS-HRGUGZIWSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1E,4E,8E) macrocyclic sesquiterpene",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:5281520|CHEMBL251280",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1E,4E,8E) macrocyclic sesquiterpene"
+      },
+      "source_id": "CID:5281520|CHEMBL251280",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9466e4cad1aa015881434ac59bf0783867be7b1c869e16f5d6de6a9c02dc307c"
+    },
+    {
+      "id": "d_limonene",
+      "name": "D-limonene",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "C=C(C)[C@H]1CC=C(C)CC1",
+      "canonical_flat_smiles": "C=C(C)C1CC=C(C)CC1",
+      "inchi": "InChI=1S/C10H16/c1-8(2)10-6-4-9(3)5-7-10/h4,10H,1,5-7H2,2-3H3/t10-/m0/s1",
+      "inchikey": "XMGQYMWWDOXHJM-JTQLQIEISA-N",
+      "inchikey_connectivity": "XMGQYMWWDOXHJM",
+      "inchikey_stereo": "JTQLQIEISA",
+      "molecular_formula": "C10H16",
+      "exact_monoisotopic_mass": 136.125201,
+      "theoretical_mh_plus_mz": 137.13248,
+      "theoretical_mh_minus_mz": 135.11792,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 4,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CCCCC1",
+      "pubchem_cid": 440917,
+      "chembl_id": "CHEMBL449062",
+      "alternate_chembl_ids": [
+        "CHEMBL449062",
+        "CHEMBL15799"
+      ],
+      "chembl_pref_name": "D-LIMONENE",
+      "chembl_inchikey": "XMGQYMWWDOXHJM-JTQLQIEISA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(4R)-(+)-limonene monoterpene",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:440917|CHEMBL449062",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(4R)-(+)-limonene monoterpene"
+      },
+      "source_id": "CID:440917|CHEMBL449062",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "059df04e3c287d4324835cb91b47d306d911becf00d6c543262c68a1c003b71a"
+    },
+    {
+      "id": "linalool",
+      "name": "(R)-(-)-linalool",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "C=C[C@](C)(O)CCC=C(C)C",
+      "canonical_flat_smiles": "C=CC(C)(O)CCC=C(C)C",
+      "inchi": "InChI=1S/C10H18O/c1-5-10(4,11)8-6-7-9(2)3/h5,7,11H,1,6,8H2,2-4H3/t10-/m0/s1",
+      "inchikey": "CDOSHBSSFJOMGT-JTQLQIEISA-N",
+      "inchikey_connectivity": "CDOSHBSSFJOMGT",
+      "inchikey_stereo": "JTQLQIEISA",
+      "molecular_formula": "C10H18O",
+      "exact_monoisotopic_mass": 154.135765,
+      "theoretical_mh_plus_mz": 155.14304,
+      "theoretical_mh_minus_mz": 153.12849,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 5,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "",
+      "pubchem_cid": 443158,
+      "chembl_id": "CHEMBL235672",
+      "alternate_chembl_ids": [
+        "CHEMBL235672",
+        "CHEMBL25306"
+      ],
+      "chembl_pref_name": "LINALOOL (+)",
+      "chembl_inchikey": "CDOSHBSSFJOMGT-JTQLQIEISA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(3R)-(-)-linalool (licareol, major natural Cannabis enantiomer)",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:443158|CHEMBL235672",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(3R)-(-)-linalool (licareol, major natural Cannabis enantiomer)"
+      },
+      "source_id": "CID:443158|CHEMBL235672",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e67df63e8c6db08ee32aae846aa68178f62656a2ac1210b2ad6e5760b64818bc"
+    },
+    {
+      "id": "a_pinene",
+      "name": "(+)-α-pinene",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "CC1=CC[C@@H]2C[C@H]1C2(C)C",
+      "canonical_flat_smiles": "CC1=CCC2CC1C2(C)C",
+      "inchi": "InChI=1S/C10H16/c1-7-4-5-8-6-9(7)10(8,2)3/h4,8-9H,5-6H2,1-3H3/t8-,9-/m1/s1",
+      "inchikey": "GRWFGVWFFZKLTI-RKDXNWHRSA-N",
+      "inchikey_connectivity": "GRWFGVWFFZKLTI",
+      "inchikey_stereo": "RKDXNWHRSA",
+      "molecular_formula": "C10H16",
+      "exact_monoisotopic_mass": 136.125201,
+      "theoretical_mh_plus_mz": 137.13248,
+      "theoretical_mh_minus_mz": 135.11792,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 4,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 6,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC2CC(C1)C2",
+      "pubchem_cid": 82227,
+      "chembl_id": "CHEMBL1236329",
+      "alternate_chembl_ids": [
+        "CHEMBL1236329",
+        "CHEMBL442565"
+      ],
+      "chembl_pref_name": "1R-(+)-ALPHA-PINENE",
+      "chembl_inchikey": "GRWFGVWFFZKLTI-RKDXNWHRSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1R,5R)-(+)-α-pinene bicyclic monoterpene",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:82227|CHEMBL1236329",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1R,5R)-(+)-α-pinene bicyclic monoterpene"
+      },
+      "source_id": "CID:82227|CHEMBL1236329",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "474dfe791ed34eedf51cee9d9b198e757e7bf761e5e373ea6239819a9e21816b"
+    },
+    {
+      "id": "cannflavin_a",
+      "name": "Cannflavin A",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "COc1cc(-c2cc(=O)c3c(O)c(C/C=C(\\C)CCC=C(C)C)c(O)cc3o2)ccc1O",
+      "canonical_flat_smiles": "COc1cc(-c2cc(=O)c3c(O)c(CC=C(C)CCC=C(C)C)c(O)cc3o2)ccc1O",
+      "inchi": "InChI=1S/C26H28O6/c1-15(2)6-5-7-16(3)8-10-18-20(28)13-24-25(26(18)30)21(29)14-22(32-24)17-9-11-19(27)23(12-17)31-4/h6,8-9,11-14,27-28,30H,5,7,10H2,1-4H3/b16-8+",
+      "inchikey": "MWGFICMOCSIQMV-LZYBPNLTSA-N",
+      "inchikey_connectivity": "MWGFICMOCSIQMV",
+      "inchikey_stereo": "LZYBPNLTSA",
+      "molecular_formula": "C26H28O6",
+      "exact_monoisotopic_mass": 436.188589,
+      "theoretical_mh_plus_mz": 437.19587,
+      "theoretical_mh_minus_mz": 435.18131,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 5,
+          "end_atom": 6,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "O=c1cc(-c2ccccc2)oc2ccccc12",
+      "pubchem_cid": 10071695,
+      "chembl_id": "CHEMBL4098732",
+      "alternate_chembl_ids": [
+        "CHEMBL4098732"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "MWGFICMOCSIQMV-LZYBPNLTSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(E)-6-geranyl prenylated flavone",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:10071695|CHEMBL4098732",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(E)-6-geranyl prenylated flavone"
+      },
+      "source_id": "CID:10071695|CHEMBL4098732",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "35b253433ef0f6f9d568f0858ce01851f2537c63471fe5785128c91b0c2c5f5d"
+    },
+    {
+      "id": "cannflavin_b",
+      "name": "Cannflavin B",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "COc1cc(-c2cc(=O)c3c(O)c(CC=C(C)C)c(O)cc3o2)ccc1O",
+      "canonical_flat_smiles": "COc1cc(-c2cc(=O)c3c(O)c(CC=C(C)C)c(O)cc3o2)ccc1O",
+      "inchi": "InChI=1S/C21H20O6/c1-11(2)4-6-13-15(23)9-19-20(21(13)25)16(24)10-17(27-19)12-5-7-14(22)18(8-12)26-3/h4-5,7-10,22-23,25H,6H2,1-3H3",
+      "inchikey": "IXCUTZUASDSIJO-UHFFFAOYSA-N",
+      "inchikey_connectivity": "IXCUTZUASDSIJO",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C21H20O6",
+      "exact_monoisotopic_mass": 368.125988,
+      "theoretical_mh_plus_mz": 369.13326,
+      "theoretical_mh_minus_mz": 367.11871,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=c1cc(-c2ccccc2)oc2ccccc12",
+      "pubchem_cid": 403815,
+      "chembl_id": "CHEMBL1985794",
+      "alternate_chembl_ids": [
+        "CHEMBL1985794"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "IXCUTZUASDSIJO-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "6-prenyl flavone (achiral)",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:403815|CHEMBL1985794",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "6-prenyl flavone (achiral)"
+      },
+      "source_id": "CID:403815|CHEMBL1985794",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "40d907ca23b4e30cc55e715aa99d8895fc5fdc9c6159ef0db1e04eacd5f9e592"
+    },
+    {
+      "id": "cannflavin_c",
+      "name": "Cannflavin C",
+      "tier": "terpene_or_cannflavin",
+      "isomeric_smiles": "COc1cc(-c2cc(=O)c3c(O)cc(O)c(C/C=C(\\C)CCC=C(C)C)c3o2)ccc1O",
+      "canonical_flat_smiles": "COc1cc(-c2cc(=O)c3c(O)cc(O)c(CC=C(C)CCC=C(C)C)c3o2)ccc1O",
+      "inchi": "InChI=1S/C26H28O6/c1-15(2)6-5-7-16(3)8-10-18-20(28)13-21(29)25-22(30)14-23(32-26(18)25)17-9-11-19(27)24(12-17)31-4/h6,8-9,11-14,27-29H,5,7,10H2,1-4H3/b16-8+",
+      "inchikey": "PPYVSZXPYMTRKN-LZYBPNLTSA-N",
+      "inchikey_connectivity": "PPYVSZXPYMTRKN",
+      "inchikey_stereo": "LZYBPNLTSA",
+      "molecular_formula": "C26H28O6",
+      "exact_monoisotopic_mass": 436.188589,
+      "theoretical_mh_plus_mz": 437.19587,
+      "theoretical_mh_minus_mz": 435.18131,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [
+        {
+          "begin_atom": 5,
+          "end_atom": 6,
+          "stereo": "STEREOE"
+        }
+      ],
+      "murcko_scaffold_smiles": "O=c1cc(-c2ccccc2)oc2ccccc12",
+      "pubchem_cid": 25141335,
+      "chembl_id": "CHEMBL4293650",
+      "alternate_chembl_ids": [
+        "CHEMBL4293650"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "PPYVSZXPYMTRKN-LZYBPNLTSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(E)-8-geranyl prenylated flavone",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:25141335|CHEMBL4293650",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(E)-8-geranyl prenylated flavone"
+      },
+      "source_id": "CID:25141335|CHEMBL4293650",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f64562c800ad557e23e37458cc0494d64ee69e0a2ae3becb29e4e3927a7179d0"
+    },
+    {
+      "id": "jwh_133",
+      "name": "JWH-133",
+      "tier": "cb2_selective_analogue",
+      "isomeric_smiles": "CCCC(C)(C)c1ccc2c(c1)OC(C)(C)[C@@H]1CC=C(C)C[C@@H]21",
+      "canonical_flat_smiles": "CCCC(C)(C)c1ccc2c(c1)OC(C)(C)C1CC=C(C)CC21",
+      "inchi": "InChI=1S/C22H32O/c1-7-12-21(3,4)16-9-10-17-18-13-15(2)8-11-19(18)22(5,6)23-20(17)14-16/h8-10,14,18-19H,7,11-13H2,1-6H3/t18-,19+/m0/s1",
+      "inchikey": "YSBFLLZNALVODA-RBUKOAKNSA-N",
+      "inchikey_connectivity": "YSBFLLZNALVODA",
+      "inchikey_stereo": "RBUKOAKNSA",
+      "molecular_formula": "C22H32O",
+      "exact_monoisotopic_mass": 312.245316,
+      "theoretical_mh_plus_mz": 313.25259,
+      "theoretical_mh_minus_mz": 311.23804,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 12,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 17,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CCC2c3ccccc3OCC2C1",
+      "pubchem_cid": 6918505,
+      "chembl_id": "CHEMBL371214",
+      "alternate_chembl_ids": [
+        "CHEMBL371214"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "YSBFLLZNALVODA-RBUKOAKNSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(6aR,10aR)-3-(1,1-dimethylbutyl)-1-deoxy-Δ8-THC",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:6918505|CHEMBL371214",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(6aR,10aR)-3-(1,1-dimethylbutyl)-1-deoxy-Δ8-THC"
+      },
+      "source_id": "CID:6918505|CHEMBL371214",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e8820f53898e33f0f82e970ceb1a139fc2711810dfe157cae9199e045fbe214b"
+    },
+    {
+      "id": "hu_308",
+      "name": "HU-308",
+      "tier": "cb2_selective_analogue",
+      "isomeric_smiles": "CCCCCCC(C)(C)c1cc(OC)c([C@H]2C=C(CO)[C@H]3C[C@@H]2C3(C)C)c(OC)c1",
+      "canonical_flat_smiles": "CCCCCCC(C)(C)c1cc(OC)c(C2C=C(CO)C3CC2C3(C)C)c(OC)c1",
+      "inchi": "InChI=1S/C27H42O3/c1-8-9-10-11-12-26(2,3)19-14-23(29-6)25(24(15-19)30-7)20-13-18(17-28)21-16-22(20)27(21,4)5/h13-15,20-22,28H,8-12,16-17H2,1-7H3/t20-,21+,22-/m0/s1",
+      "inchikey": "CFMRIVODIXTERW-BDTNDASRSA-N",
+      "inchikey_connectivity": "CFMRIVODIXTERW",
+      "inchikey_stereo": "BDTNDASRSA",
+      "molecular_formula": "C27H42O3",
+      "exact_monoisotopic_mass": 414.313395,
+      "theoretical_mh_plus_mz": 415.32067,
+      "theoretical_mh_minus_mz": 413.30612,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 17,
+          "cip": "S"
+        },
+        {
+          "atom_idx": 20,
+          "cip": "S"
+        },
+        {
+          "atom_idx": 22,
+          "cip": "S"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=CC(c2ccccc2)C2CC1C2",
+      "pubchem_cid": 11553430,
+      "chembl_id": "CHEMBL2179724",
+      "alternate_chembl_ids": [
+        "CHEMBL2179724"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "CFMRIVODIXTERW-BDTNDASRSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1R,2R,5R)-bicyclic pinene dimethoxy CB2 agonist",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:11553430|CHEMBL2179724",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1R,2R,5R)-bicyclic pinene dimethoxy CB2 agonist"
+      },
+      "source_id": "CID:11553430|CHEMBL2179724",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3b299e05d55ca5be70b0f16380e10f5c4c303af52623c16ac0d29831c0cc12d1"
+    },
+    {
+      "id": "hu_910",
+      "name": "HU-910",
+      "tier": "cb2_selective_analogue",
+      "isomeric_smiles": "CCCCCCC(C)(C)c1cc(OC)c(C2=C[C@H]3CC[C@]2(CO)C3(C)C)c(OC)c1",
+      "canonical_flat_smiles": "CCCCCCC(C)(C)c1cc(OC)c(C2=CC3CCC2(CO)C3(C)C)c(OC)c1",
+      "inchi": "InChI=1S/C27H42O3/c1-8-9-10-11-13-25(2,3)20-16-22(29-6)24(23(17-20)30-7)21-15-19-12-14-27(21,18-28)26(19,4)5/h15-17,19,28H,8-14,18H2,1-7H3/t19-,27-/m1/s1",
+      "inchikey": "ORJLSGKGXZBYAI-XHCCPWGMSA-N",
+      "inchikey_connectivity": "ORJLSGKGXZBYAI",
+      "inchikey_stereo": "XHCCPWGMSA",
+      "molecular_formula": "C27H42O3",
+      "exact_monoisotopic_mass": 414.313395,
+      "theoretical_mh_plus_mz": 415.32067,
+      "theoretical_mh_minus_mz": 413.30612,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 19,
+          "cip": "R"
+        },
+        {
+          "atom_idx": 22,
+          "cip": "S"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "C1=C(c2ccccc2)C2CCC1C2",
+      "pubchem_cid": 67207173,
+      "chembl_id": "CHEMBL3921607",
+      "alternate_chembl_ids": [
+        "CHEMBL3921607"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "ORJLSGKGXZBYAI-XHCCPWGMSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1S,4R)-bornene dimethoxy CB2 agonist",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:67207173|CHEMBL3921607",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1S,4R)-bornene dimethoxy CB2 agonist"
+      },
+      "source_id": "CID:67207173|CHEMBL3921607",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d99c726826e5d101f84fe18fe163cb0f33ce84281720a850684e3e953733912f"
+    },
+    {
+      "id": "am1241",
+      "name": "(R)-AM1241",
+      "tier": "cb2_selective_analogue",
+      "isomeric_smiles": "CN1CCCC[C@@H]1Cn1cc(C(=O)c2cc([N+](=O)[O-])ccc2I)c2ccccc21",
+      "canonical_flat_smiles": "CN1CCCCC1Cn1cc(C(=O)c2cc([N+](=O)[O-])ccc2I)c2ccccc21",
+      "inchi": "InChI=1S/C22H22IN3O3/c1-24-11-5-4-6-16(24)13-25-14-19(17-7-2-3-8-21(17)25)22(27)18-12-15(26(28)29)9-10-20(18)23/h2-3,7-10,12,14,16H,4-6,11,13H2,1H3/t16-/m1/s1",
+      "inchikey": "ZUHIXXCLLBMBDW-MRXNPFEDSA-N",
+      "inchikey_connectivity": "ZUHIXXCLLBMBDW",
+      "inchikey_stereo": "MRXNPFEDSA",
+      "molecular_formula": "C22H22IN3O3",
+      "exact_monoisotopic_mass": 503.07059,
+      "theoretical_mh_plus_mz": 504.07787,
+      "theoretical_mh_minus_mz": 502.06331,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 6,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=C(c1ccccc1)c1cn(CC2CCCCN2)c2ccccc12",
+      "pubchem_cid": 23583507,
+      "chembl_id": "CHEMBL408430",
+      "alternate_chembl_ids": [
+        "CHEMBL408430",
+        "CHEMBL3234670"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "ZUHIXXCLLBMBDW-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Active (2R)-enantiomer CID 23583507; ChEMBL bioactivities primarily indexed under racemate CHEMBL408430 and S-isomer CHEMBL3234670",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:23583507|CHEMBL408430",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Active (2R)-enantiomer CID 23583507; ChEMBL bioactivities primarily indexed under racemate CHEMBL408430 and S-isomer CHEMBL3234670"
+      },
+      "source_id": "CID:23583507|CHEMBL408430",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "88e98f432b6aa325faa75d3bd53ddedb4a7aeffd8d487ba6394650191a1fe7fa"
+    },
+    {
+      "id": "gw405833",
+      "name": "GW405833",
+      "tier": "cb2_selective_analogue",
+      "isomeric_smiles": "COc1ccc2c(c1)c(CCN1CCOCC1)c(C)n2C(=O)c1cccc(Cl)c1Cl",
+      "canonical_flat_smiles": "COc1ccc2c(c1)c(CCN1CCOCC1)c(C)n2C(=O)c1cccc(Cl)c1Cl",
+      "inchi": "InChI=1S/C23H24Cl2N2O3/c1-15-17(8-9-26-10-12-30-13-11-26)19-14-16(29-2)6-7-21(19)27(15)23(28)18-4-3-5-20(24)22(18)25/h3-7,14H,8-13H2,1-2H3",
+      "inchikey": "FSFZRNZSZYDVLI-UHFFFAOYSA-N",
+      "inchikey_connectivity": "FSFZRNZSZYDVLI",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C23H24Cl2N2O3",
+      "exact_monoisotopic_mass": 446.116398,
+      "theoretical_mh_plus_mz": 447.12367,
+      "theoretical_mh_minus_mz": 445.10912,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=C(c1ccccc1)n1cc(CCN2CCOCC2)c2ccccc21",
+      "pubchem_cid": 9911463,
+      "chembl_id": "CHEMBL73711",
+      "alternate_chembl_ids": [
+        "CHEMBL73711"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "FSFZRNZSZYDVLI-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Achiral 2,3-dichlorobenzoyl indole CB2 partial agonist",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:9911463|CHEMBL73711",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Achiral 2,3-dichlorobenzoyl indole CB2 partial agonist"
+      },
+      "source_id": "CID:9911463|CHEMBL73711",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "db969734d37f427d1284bae27e48509420233bb69f7502e501b49e3e834e2ba1"
+    },
+    {
+      "id": "sr141716a",
+      "name": "SR141716A (Rimonabant)",
+      "tier": "reference_antagonist",
+      "isomeric_smiles": "Cc1c(C(=O)NN2CCCCC2)nn(-c2ccc(Cl)cc2Cl)c1-c1ccc(Cl)cc1",
+      "canonical_flat_smiles": "Cc1c(C(=O)NN2CCCCC2)nn(-c2ccc(Cl)cc2Cl)c1-c1ccc(Cl)cc1",
+      "inchi": "InChI=1S/C22H21Cl3N4O/c1-14-20(22(30)27-28-11-3-2-4-12-28)26-29(19-10-9-17(24)13-18(19)25)21(14)15-5-7-16(23)8-6-15/h5-10,13H,2-4,11-12H2,1H3,(H,27,30)",
+      "inchikey": "JZCPYUJPEARBJL-UHFFFAOYSA-N",
+      "inchikey_connectivity": "JZCPYUJPEARBJL",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C22H21Cl3N4O",
+      "exact_monoisotopic_mass": 462.078094,
+      "theoretical_mh_plus_mz": 463.08537,
+      "theoretical_mh_minus_mz": 461.07082,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=C(NN1CCCCC1)c1cc(-c2ccccc2)n(-c2ccccc2)n1",
+      "pubchem_cid": 104850,
+      "chembl_id": "CHEMBL111",
+      "alternate_chembl_ids": [
+        "CHEMBL111",
+        "CHEMBL558598"
+      ],
+      "chembl_pref_name": "RIMONABANT",
+      "chembl_inchikey": "JZCPYUJPEARBJL-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Free base Rimonabant (SR141716A is HCl salt CHEMBL558598)",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:104850|CHEMBL111",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Free base Rimonabant (SR141716A is HCl salt CHEMBL558598)"
+      },
+      "source_id": "CID:104850|CHEMBL111",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "92e43e668577042ac7332b11c68b810d9d042218be8b6f25a6129624b2a26dd6"
+    },
+    {
+      "id": "sr144528",
+      "name": "SR144528",
+      "tier": "reference_antagonist",
+      "isomeric_smiles": "Cc1ccc(Cn2nc(C(=O)N[C@@H]3C(C)(C)[C@@H]4CC[C@@]3(C)C4)cc2-c2ccc(Cl)c(C)c2)cc1",
+      "canonical_flat_smiles": "Cc1ccc(Cn2nc(C(=O)NC3C4(C)CCC(C4)C3(C)C)cc2-c2ccc(Cl)c(C)c2)cc1",
+      "inchi": "InChI=1S/C29H34ClN3O/c1-18-6-8-20(9-7-18)17-33-25(21-10-11-23(30)19(2)14-21)15-24(32-33)26(34)31-27-28(3,4)22-12-13-29(27,5)16-22/h6-11,14-15,22,27H,12-13,16-17H2,1-5H3,(H,31,34)/t22-,27-,29+/m1/s1",
+      "inchikey": "SUGVYNSRNKFXQM-XRHWURSXSA-N",
+      "inchikey_connectivity": "SUGVYNSRNKFXQM",
+      "inchikey_stereo": "XRHWURSXSA",
+      "molecular_formula": "C29H34ClN3O",
+      "exact_monoisotopic_mass": 475.23904,
+      "theoretical_mh_plus_mz": 476.24632,
+      "theoretical_mh_minus_mz": 474.23176,
+      "assigned_chiral_centers": [
+        {
+          "atom_idx": 16,
+          "cip": "S"
+        },
+        {
+          "atom_idx": 17,
+          "cip": "S"
+        },
+        {
+          "atom_idx": 20,
+          "cip": "R"
+        }
+      ],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=C(NC1CC2CCC1C2)c1cc(-c2ccccc2)n(Cc2ccccc2)n1",
+      "pubchem_cid": 3081355,
+      "chembl_id": "CHEMBL381791",
+      "alternate_chembl_ids": [
+        "CHEMBL381791",
+        "CHEMBL381689"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "SUGVYNSRNKFXQM-XRHWURSXSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "(1S,2S,3S,5R) endo-fenchyl pyrazole CB2 inverse agonist",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:3081355|CHEMBL381791",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "(1S,2S,3S,5R) endo-fenchyl pyrazole CB2 inverse agonist"
+      },
+      "source_id": "CID:3081355|CHEMBL381791",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f809491f2d5dd05af67a71f0778d7356dfb96361bf582d226e7cd3b10f73fdc2"
+    },
+    {
+      "id": "am630",
+      "name": "AM630",
+      "tier": "reference_antagonist",
+      "isomeric_smiles": "COc1ccc(C(=O)c2c(C)n(CCN3CCOCC3)c3cc(I)ccc23)cc1",
+      "canonical_flat_smiles": "COc1ccc(C(=O)c2c(C)n(CCN3CCOCC3)c3cc(I)ccc23)cc1",
+      "inchi": "InChI=1S/C23H25IN2O3/c1-16-22(23(27)17-3-6-19(28-2)7-4-17)20-8-5-18(24)15-21(20)26(16)10-9-25-11-13-29-14-12-25/h3-8,15H,9-14H2,1-2H3",
+      "inchikey": "JHOTYHDSLIUKCJ-UHFFFAOYSA-N",
+      "inchikey_connectivity": "JHOTYHDSLIUKCJ",
+      "inchikey_stereo": "UHFFFAOYSA",
+      "molecular_formula": "C23H25IN2O3",
+      "exact_monoisotopic_mass": 504.090991,
+      "theoretical_mh_plus_mz": 505.09827,
+      "theoretical_mh_minus_mz": 503.08371,
+      "assigned_chiral_centers": [],
+      "unassigned_chiral_centers": [],
+      "ez_double_bonds": [],
+      "murcko_scaffold_smiles": "O=C(c1ccccc1)c1cn(CCN2CCOCC2)c2ccccc12",
+      "pubchem_cid": 4302963,
+      "chembl_id": "CHEMBL181633",
+      "alternate_chembl_ids": [
+        "CHEMBL181633"
+      ],
+      "chembl_pref_name": null,
+      "chembl_inchikey": "JHOTYHDSLIUKCJ-UHFFFAOYSA-N",
+      "acid_neutral_pair": null,
+      "stereochemistry_note": "Achiral 6-iodo-pravadoline CB2 inverse agonist",
+      "clogp": null,
+      "cns_mpo": null,
+      "pains_alerts": 0,
+      "provenance": {
+        "source_db": "PubChem+ChEMBL+RDKit",
+        "source_id": "CID:4302963|CHEMBL181633",
+        "retrieved_utc": "2026-12-06T09:11:30Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "PubChem_PublicDomain+ChEMBL_CC-BY-SA-3.0+RDKit_BSD-3",
+        "notes": "Achiral 6-iodo-pravadoline CB2 inverse agonist"
+      },
+      "source_id": "CID:4302963|CHEMBL181633",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "584a16e099d0a49e42a16e430bec9e3f69492c9c5b769cd7b6a3310ae0cd1f81"
+    }
+  ]
+}
