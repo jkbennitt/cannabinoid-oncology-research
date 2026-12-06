@@ -47,7 +47,7 @@ def build_dossier(curated_dir: Path) -> str:
         "",
         "> **Research-Use-Only Guardrail:** This dossier is a computational pharmacology, cheminformatics, and medicinal-chemistry evidence synthesis for preclinical hypothesis generation and wet-lab collaborator planning. It does not establish clinical efficacy or provide clinical care guidance. All tables strictly separate **(1) direct antitumor mechanisms vs. supportive/palliative care** and **(2) in vitro / animal preclinical findings vs. human clinical or pharmacovigilance data**. All `PermissiveCore` artifacts reside under Apache-2.0 (code) / CC-BY 4.0 (curated data); zero `exploratory_noncommercial/` outputs or copyrighted PDFs are committed.",
         "",
-        "## 1. Executive Gate 2 Summary & Balanced Peripheral Indication Comparison",
+        "## 1. Executive Gate 2 Summary & Peripheral Indication Comparison",
         "",
         "- **CNS Track (Hard-Locked at Gate 1):** `TCGA-GBM` (`MONDO:0018177`), carried forward unchanged (`status: locked`).",
         f"- **Peripheral Track (Unlocked — Within Band):** `disposition: {periph['disposition']}`, `recommended_pick: {pick_label}`. `TCGA-PAAD` and `TCGA-BRCA` remain within +/-{periph['sensitivity_band_5comp_points']:.1f} points on Gate 1 safety-adjusted score (`{paad['gate1_5comp_with_safety']:.2f}` vs. `{brca['gate1_5comp_with_safety']:.2f}`), with Regimen DDI / 1L ICI compatibility (`{paad['regimen_ddi_compatibility']:.2f}` vs. `{brca['regimen_ddi_compatibility']:.2f}`) and bulk TCGA target RNA (`{paad['bulk_tcga_rna_subscore']:.4f}` vs. `{brca['bulk_tcga_rna_subscore']:.4f}`) differentiating `{periph['ddi_ici_differentiator_leader']}`, while `{periph['gate1_4comp_and_invivo_rescue_leader']}` leads Gate 1 4-component (`{brca['gate1_4comp_no_safety']:.2f}` vs. `{paad['gate1_4comp_no_safety']:.2f}`) and carries an in vivo antagonist-rescued library compound study (`PMID:19887554`).",
@@ -62,11 +62,11 @@ def build_dossier(curated_dir: Path) -> str:
         f"| Gate 1 Score (4-comp / 5-comp w/ Safety) | {paad['gate1_4comp_no_safety']:.2f} / **{paad['gate1_5comp_with_safety']:.2f}** | **{brca['gate1_4comp_no_safety']:.2f}** / {brca['gate1_5comp_with_safety']:.2f} | `2e_gate1_ranking_table.json` |",
         f"| Regimen DDI & 1L ICI Compatibility (Primary Differentiator) | **{paad['regimen_ddi_compatibility']:.2f}** (non-CYP gemcitabine clearance; 1L ICI MSI-H/dMMR subset only) | {brca['regimen_ddi_compatibility']:.2f} (paclitaxel/tamoxifen/everolimus CYP/P-gp DDI; higher 1L PD-L1+ TNBC ICI overlap) | `1d_openfda_*`, `1c_literature_*` |",
         f"| Bulk TCGA Target RNA Subscore (`CNR2` p90 / `GPR55` / `TRPV2` / `PPARG` RSEM) | **{paad['bulk_tcga_rna_subscore']:.4f}** (**{paad['tcga_cnr2_p90_rsem']:.2f}** / **{paad['tcga_gpr55_med_rsem']:.2f}** / **{paad['tcga_trpv2_med_rsem']:.2f}** / **{paad['tcga_pparg_med_rsem']:.2f}**) | {brca['bulk_tcga_rna_subscore']:.4f} ({brca['tcga_cnr2_p90_rsem']:.2f} / {brca['tcga_gpr55_med_rsem']:.2f} / {brca['tcga_trpv2_med_rsem']:.2f} / {brca['tcga_pparg_med_rsem']:.2f}) | `2d_somatic_tcga_cbioportal.json` |",
-        f"| Evidenced Pathway Axes (Excluding Caveats) | `{', '.join(paad['target_axes_evidenced'])}` (`in_vivo` LOF GPR55 + `in_vitro` CB2 rescue) | `{', '.join(brca['target_axes_evidenced'])}` (`in_vivo` CB2 rescue + LOF GPR55 + TRPV2/DOX sensitization + GPR55/GPR18) | `3b_bioactivity_curated.json` |",
+        "| Pathway/Axis Count Use | Curated coverage only; no cohort axis-count comparison | Curated coverage only; no cohort axis-count comparison | Not a systematic review; see per-study audit below |",
         f"| In Vivo Antagonist-Rescued Library Compound Studies | {paad['in_vivo_antagonist_rescue_library_count']} | **{brca['in_vivo_antagonist_rescue_library_count']}** (`PMID:19887554`: JWH-133 + SR144528) | `3b_bioactivity_curated.json` |",
         "| Subtype & Mechanistic Caveats | `PMID:30061636` GPR55 is pro-tumorigenic LOF (opposite direction to CB2 agonism); FOLFIRINOX irinotecan CYP3A4/ABCG2 DDI note | Scoped to **HER2+ breast cancer** only: `PMID:25855725` HER2–CB2 pro-oncogenic crosstalk & heteromers, whereas `PMID:20649976` shows THC/JWH-133 agonist inhibition in `MMTV-neu` | `PMID:30061636`, `PMID:25855725`, `PMID:20649976` |",
         "",
-        "### B. Balanced Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`)",
+        "### B. Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`; Curated Studies, Not a Systematic Review)",
         "",
         "| Cohort | Study (`PMID`) | Evidence Tier | Axis & Direction | In Vitro / In Vivo Rescue | Library Compound | Key Experimental Finding |",
         "| :--- | :--- | :---: | :--- | :---: | :---: | :--- |",
@@ -83,6 +83,8 @@ def build_dossier(curated_dir: Path) -> str:
 
     lines.extend(
         [
+            "",
+            "**Count interpretation:** `target_axes_evidenced`, `in_vivo_pathway_studies_count`, and `in_vitro_rescue_studies_count` are curation-coverage metadata, not systematic-review effect estimates, and are not used as comparative evidence in the peripheral decision. The specific antagonist-rescued library-study count remains a separate, study-level field.",
             "",
             "---",
             "",

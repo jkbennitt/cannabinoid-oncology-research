@@ -355,6 +355,12 @@ def verify_gate2_decision_record(
     ):
         if periph.get(key) != recomputed_periph[key]:
             raise AssertionError(f"Peripheral {key} mismatch: {periph.get(key)} != {recomputed_periph[key]}")
+    rationale = g2["frozen_scores"]["recommendation_rationale"]
+    if "spans [" in rationale or "target_axes_evidenced" in rationale:
+        raise AssertionError("Curation-coverage axis counts must not be used as comparative evidence")
+    for label, text in (("docs/gate_decisions/gate2.md", gate2_md), ("dossiers/gate2_specificity_filter.md", dossier_md)):
+        if "curation-coverage metadata" not in text:
+            raise AssertionError(f"{label} must qualify pathway-count interpretation")
 
     if g2["thresholds"] != d3f["thresholds"]:
         raise AssertionError("gates.gate2 thresholds diverge from 3f_gate2_filter_results.json")

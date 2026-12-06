@@ -2,7 +2,7 @@
 
 > **Research-Use-Only Guardrail:** This dossier is a computational pharmacology, cheminformatics, and medicinal-chemistry evidence synthesis for preclinical hypothesis generation and wet-lab collaborator planning. It does not establish clinical efficacy or provide clinical care guidance. All tables strictly separate **(1) direct antitumor mechanisms vs. supportive/palliative care** and **(2) in vitro / animal preclinical findings vs. human clinical or pharmacovigilance data**. All `PermissiveCore` artifacts reside under Apache-2.0 (code) / CC-BY 4.0 (curated data); zero `exploratory_noncommercial/` outputs or copyrighted PDFs are committed.
 
-## 1. Executive Gate 2 Summary & Balanced Peripheral Indication Comparison
+## 1. Executive Gate 2 Summary & Peripheral Indication Comparison
 
 - **CNS Track (Hard-Locked at Gate 1):** `TCGA-GBM` (`MONDO:0018177`), carried forward unchanged (`status: locked`).
 - **Peripheral Track (Unlocked — Within Band):** `disposition: within_band_pending_maintainer_approval`, `recommended_pick: None (within sensitivity band — maintainer decides)`. `TCGA-PAAD` and `TCGA-BRCA` remain within +/-2.0 points on Gate 1 safety-adjusted score (`64.98` vs. `64.79`), with Regimen DDI / 1L ICI compatibility (`0.65` vs. `0.60`) and bulk TCGA target RNA (`0.7855` vs. `0.7135`) differentiating `TCGA-PAAD`, while `TCGA-BRCA` leads Gate 1 4-component (`66.27` vs. `64.53`) and carries an in vivo antagonist-rescued library compound study (`PMID:19887554`).
@@ -17,11 +17,11 @@
 | Gate 1 Score (4-comp / 5-comp w/ Safety) | 64.53 / **64.98** | **66.27** / 64.79 | `2e_gate1_ranking_table.json` |
 | Regimen DDI & 1L ICI Compatibility (Primary Differentiator) | **0.65** (non-CYP gemcitabine clearance; 1L ICI MSI-H/dMMR subset only) | 0.60 (paclitaxel/tamoxifen/everolimus CYP/P-gp DDI; higher 1L PD-L1+ TNBC ICI overlap) | `1d_openfda_*`, `1c_literature_*` |
 | Bulk TCGA Target RNA Subscore (`CNR2` p90 / `GPR55` / `TRPV2` / `PPARG` RSEM) | **0.7855** (**39.11** / **13.58** / **493.23** / **607.05**) | 0.7135 (12.97 / 8.13 / 200.18 / 118.76) | `2d_somatic_tcga_cbioportal.json` |
-| Evidenced Pathway Axes (Excluding Caveats) | `CNR2, GPR55` (`in_vivo` LOF GPR55 + `in_vitro` CB2 rescue) | `CNR2, GPR55, GPR55+GPR18, TRPV2` (`in_vivo` CB2 rescue + LOF GPR55 + TRPV2/DOX sensitization + GPR55/GPR18) | `3b_bioactivity_curated.json` |
+| Pathway/Axis Count Use | Curated coverage only; no cohort axis-count comparison | Curated coverage only; no cohort axis-count comparison | Not a systematic review; see per-study audit below |
 | In Vivo Antagonist-Rescued Library Compound Studies | 0 | **1** (`PMID:19887554`: JWH-133 + SR144528) | `3b_bioactivity_curated.json` |
 | Subtype & Mechanistic Caveats | `PMID:30061636` GPR55 is pro-tumorigenic LOF (opposite direction to CB2 agonism); FOLFIRINOX irinotecan CYP3A4/ABCG2 DDI note | Scoped to **HER2+ breast cancer** only: `PMID:25855725` HER2–CB2 pro-oncogenic crosstalk & heteromers, whereas `PMID:20649976` shows THC/JWH-133 agonist inhibition in `MMTV-neu` | `PMID:30061636`, `PMID:25855725`, `PMID:20649976` |
 
-### B. Balanced Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`)
+### B. Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`; Curated Studies, Not a Systematic Review)
 
 | Cohort | Study (`PMID`) | Evidence Tier | Axis & Direction | In Vitro / In Vivo Rescue | Library Compound | Key Experimental Finding |
 | :--- | :--- | :---: | :--- | :---: | :---: | :--- |
@@ -34,6 +34,8 @@
 | `TCGA-BRCA` | `PMID:27340777` (2016) | `in_vivo` | `GPR55` (`loss_of_function_inhibition`) | False / False | None (non-library) | Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3 |
 | `TCGA-BRCA` | `PMID:30323891` (2018) | `in_vivo` | `TRPV2` (`ion_channel_sensitizer`) | True / False | cbd | TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo |
 | `TCGA-BRCA` | `PMID:31611800` (2019) | `in_vitro` | `GPR55+GPR18` (`receptor_agonist`) | True / False | None (non-library) | Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD |
+
+**Count interpretation:** `target_axes_evidenced`, `in_vivo_pathway_studies_count`, and `in_vitro_rescue_studies_count` are curation-coverage metadata, not systematic-review effect estimates, and are not used as comparative evidence in the peripheral decision. The specific antagonist-rescued library-study count remains a separate, study-level field.
 
 ---
 

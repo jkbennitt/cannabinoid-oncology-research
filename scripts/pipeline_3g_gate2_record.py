@@ -133,6 +133,8 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
         f"| `TCGA-PAAD` | {paad_role} | {paad['gate1_4comp_no_safety']} | {paad['gate1_5comp_with_safety']} | {paad['regimen_ddi_compatibility']} | {paad['bulk_tcga_rna_subscore']} | {paad['tcga_cnr2_p90_rsem']} | {paad['tcga_gpr55_med_rsem']} | {paad['tcga_trpv2_med_rsem']} | {paad['tcga_pparg_med_rsem']} | {paad['in_vivo_antagonist_rescue_library_count']} |",
         f"| `TCGA-BRCA` | {brca_role} | {brca['gate1_4comp_no_safety']} | {brca['gate1_5comp_with_safety']} | {brca['regimen_ddi_compatibility']} | {brca['bulk_tcga_rna_subscore']} | {brca['tcga_cnr2_p90_rsem']} | {brca['tcga_gpr55_med_rsem']} | {brca['tcga_trpv2_med_rsem']} | {brca['tcga_pparg_med_rsem']} | {brca['in_vivo_antagonist_rescue_library_count']} |",
         "",
+        "Pathway/axis and total in-vivo study counts in `frozen_scores.peripheral_comparison` are curation-coverage metadata, not systematic-review effect estimates. They are not used as comparative evidence in the peripheral decision; the specific antagonist-rescued library-study count remains a separate study-level field.",
+        "",
         "## Disposition",
         "",
         "| Track | Record |",

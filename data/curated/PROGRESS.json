@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T10:57:39Z",
+  "updated_utc": "2026-12-06T10:58:31Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T10:57:39Z",
+      "generated_utc": "2026-12-06T10:58:31Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -112,6 +112,7 @@
             "tcga_pparg_med_rsem": 607.055,
             "gate2_advancing_cb2_ligands": 14,
             "gate2_advancing_gpr55_ligands": 3,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
             "curated_pathway_rows_count": 3,
             "antitumor_pathway_studies_count": 3,
             "excluded_from_antitumor_pathway_counts": [],
@@ -180,6 +181,7 @@
             "tcga_pparg_med_rsem": 118.7645,
             "gate2_advancing_cb2_ligands": 14,
             "gate2_advancing_gpr55_ligands": 3,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
             "curated_pathway_rows_count": 6,
             "antitumor_pathway_studies_count": 5,
             "excluded_from_antitumor_pathway_counts": [
@@ -286,7 +288,7 @@
             "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
           }
         },
-        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53), holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [CNR2, GPR55, GPR55+GPR18, TRPV2] axes (vs [CNR2, GPR55] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
+        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53) and holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
         "advancing_lead_ids": [
           "d9_thc",
           "d8_thc",
@@ -471,7 +473,7 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:39Z",
+      "completed_utc": "2026-12-06T10:58:31Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
@@ -519,29 +521,29 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:39Z",
+      "completed_utc": "2026-12-06T10:58:31Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "9bb931c3e58ffe604a6529666dc25ba032e1b35d0b3109a6e426fadfa3788d8f"
+          "sha256": "6dec7082a35aff6cee78136794ecc2d4bfa670c872bd1cae3eb72f72110e2fab"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:57:39Z",
+      "completed_utc": "2026-12-06T10:58:31Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
-          "sha256": "d562146926b239831b0cd0e0b3e590c239755d7b2079af81b4d20e54b15a8c65"
+          "sha256": "370223dbdd0c3df706ecdf62fe7e1c1ec661aa3e50033ccfe81c84402eb6da80"
         },
         {
           "path": "dossiers/gate2_specificity_filter.md",
-          "sha256": "efe1c14d8999c3819303ddbe262c2fac6e3c4ee5f89525517e094957a03ebe37"
+          "sha256": "65dcb44d1a3198dbfb1e8f2e3386886c97095b37ddb0d437578f752b443685e1"
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "1ee86ba406a50490a3b095c5ab99cc390958336121f86b2b025d0c5576e0d432"
+          "sha256": "98e6dc7ed82971783abb82f5aad1ab88af50a7b22d03698438bd358a734840e8"
         }
       ]
     }

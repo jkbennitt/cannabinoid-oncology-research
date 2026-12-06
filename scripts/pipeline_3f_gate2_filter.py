@@ -106,6 +106,7 @@ def summarize_cohort_pathway_evidence(
         for r in rows
     ]
     return {
+        "count_interpretation": "curated_rows_only_not_systematic_review",
         "curated_pathway_rows_count": len(rows),
         "antitumor_pathway_studies_count": len(countable_rows),
         "excluded_from_antitumor_pathway_counts": [
@@ -163,8 +164,6 @@ def derive_peripheral_decision(
         recommended_pick = None
         alternate = None
 
-    paad_axes = ", ".join(paad_metrics["target_axes_evidenced"])
-    brca_axes = ", ".join(brca_metrics["target_axes_evidenced"])
     rationale = (
         f"TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap "
         f"{diff_5c:+.2f} pts: {paad_5c:.2f} vs {brca_5c:.2f} within +/-{SENSITIVITY_BAND_5COMP_POINTS:.1f} pts; "
@@ -173,9 +172,11 @@ def derive_peripheral_decision(
         f"and bulk TCGA target expression ({paad_rna:.4f} vs {brca_rna:.4f}; CNR2 p90 {paad_metrics['tcga_cnr2_p90_rsem']:.2f} vs {brca_metrics['tcga_cnr2_p90_rsem']:.2f}, "
         f"GPR55 {paad_metrics['tcga_gpr55_med_rsem']:.2f} vs {brca_metrics['tcga_gpr55_med_rsem']:.2f}, "
         f"TRPV2 {paad_metrics['tcga_trpv2_med_rsem']:.2f} vs {brca_metrics['tcga_trpv2_med_rsem']:.2f}), whereas TCGA-BRCA leads Gate 1 4-component "
-        f"({brca_4c:.2f} vs {paad_4c:.2f}), holds the only in vivo antagonist-rescued library compound study ({brca_rescue} vs {paad_rescue}; "
-        f"Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [{brca_axes}] axes (vs [{paad_axes}] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function "
-        f"runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly "
+        f"({brca_4c:.2f} vs {paad_4c:.2f}) and holds the only in vivo antagonist-rescued library compound study ({brca_rescue} vs {paad_rescue}; "
+        f"Qamri 2009 PMID:19887554 JWH-133 + SR144528). Ferro 2018 PMID:30061636 GPR55 loss-of-function "
+        f"runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. "
+        f"Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. "
+        f"Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly "
         f"to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
     )
 

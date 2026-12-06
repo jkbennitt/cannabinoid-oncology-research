@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_utc": "2026-12-06T10:57:39Z",
+  "generated_utc": "2026-12-06T10:58:31Z",
   "license_lane": "permissive_core",
   "thresholds": {
     "max_target_binding_nm": 1000.0,
@@ -47,6 +47,7 @@
         "tcga_pparg_med_rsem": 607.055,
         "gate2_advancing_cb2_ligands": 14,
         "gate2_advancing_gpr55_ligands": 3,
+        "count_interpretation": "curated_rows_only_not_systematic_review",
         "curated_pathway_rows_count": 3,
         "antitumor_pathway_studies_count": 3,
         "excluded_from_antitumor_pathway_counts": [],
@@ -115,6 +116,7 @@
         "tcga_pparg_med_rsem": 118.7645,
         "gate2_advancing_cb2_ligands": 14,
         "gate2_advancing_gpr55_ligands": 3,
+        "count_interpretation": "curated_rows_only_not_systematic_review",
         "curated_pathway_rows_count": 6,
         "antitumor_pathway_studies_count": 5,
         "excluded_from_antitumor_pathway_counts": [
@@ -221,7 +223,7 @@
         "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
       }
     },
-    "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53), holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [CNR2, GPR55, GPR55+GPR18, TRPV2] axes (vs [CNR2, GPR55] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
+    "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53) and holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
   },
   "named_compound_decisions": [
     {
