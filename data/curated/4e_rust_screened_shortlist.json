@@ -1,0 +1,4299 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-06T12:58:27Z",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "scope_guardrail": "In silico virtual screening predictions only. Not experimental potency, clinical efficacy, or treatment guidance; carries TCGA-GBM + TCGA-BRCA + TCGA-PAAD jointly to Phase 5.",
+  "seed": 20261206,
+  "total_screened": 7019,
+  "query_reference_count": 54,
+  "elapsed_ms": 5,
+  "throughput_compounds_per_sec": 1283161.5169,
+  "deterministic_digest_sha256": "5856a9cc81c270c0b92e0e7794c2d37d34e58e1c0e99b653006a680c08410c4f",
+  "context_summaries": [
+    {
+      "context": "TCGA-GBM",
+      "total_eligible": 1089,
+      "shortlisted_count": 20,
+      "max_per_parent_cap": 3,
+      "unique_parents_shortlisted": 12,
+      "top_candidate_ids": [
+        "vcan_03892",
+        "vcan_01391",
+        "vcan_02660",
+        "vcan_03444",
+        "vcan_02769",
+        "vcan_02285",
+        "vcan_01408",
+        "vcan_01409",
+        "vcan_01344",
+        "vcan_01321",
+        "vcan_00624",
+        "vcan_02854",
+        "vcan_05679",
+        "vcan_05933",
+        "vcan_05934",
+        "vcan_04971",
+        "vcan_05791",
+        "vcan_01564",
+        "vcan_04254",
+        "vcan_05456"
+      ]
+    },
+    {
+      "context": "TCGA-BRCA",
+      "total_eligible": 1203,
+      "shortlisted_count": 20,
+      "max_per_parent_cap": 3,
+      "unique_parents_shortlisted": 7,
+      "top_candidate_ids": [
+        "vcan_02198",
+        "vcan_05897",
+        "vcan_00450",
+        "vcan_01324",
+        "vcan_01801",
+        "vcan_04352",
+        "vcan_02580",
+        "vcan_00897",
+        "vcan_06642",
+        "vcan_04791",
+        "vcan_01115",
+        "vcan_02459",
+        "vcan_03482",
+        "vcan_02677",
+        "vcan_01482",
+        "vcan_05586",
+        "vcan_01576",
+        "vcan_05243",
+        "vcan_00845",
+        "vcan_02940"
+      ]
+    },
+    {
+      "context": "TCGA-PAAD",
+      "total_eligible": 1203,
+      "shortlisted_count": 20,
+      "max_per_parent_cap": 3,
+      "unique_parents_shortlisted": 8,
+      "top_candidate_ids": [
+        "vcan_02198",
+        "vcan_05897",
+        "vcan_00450",
+        "vcan_01324",
+        "vcan_01801",
+        "vcan_04352",
+        "vcan_02580",
+        "vcan_00897",
+        "vcan_06642",
+        "vcan_04791",
+        "vcan_01115",
+        "vcan_03482",
+        "vcan_01482",
+        "vcan_02459",
+        "vcan_02677",
+        "vcan_05586",
+        "vcan_00139",
+        "vcan_01576",
+        "vcan_05243",
+        "vcan_06192"
+      ]
+    }
+  ],
+  "shortlist": [
+    {
+      "candidate_id": "vcan_03892",
+      "inchikey": "OOXMLVGUXBPMHK-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 9.6698,
+      "pred_cnr2_ki_nm": 0.214,
+      "pred_cnr1_pki": 4.6413,
+      "pred_cnr1_ki_nm": 22838.972,
+      "pred_cb2_over_cb1_delta_pki": 5.0285,
+      "pred_cb2_over_cb1_fold": 106775.65,
+      "pred_gpr55_pactivity": 5.946,
+      "pred_trpv1_pactivity": 5.9419,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8644,
+      "cnr1_max_tanimoto": 0.8644,
+      "mw": 384.407,
+      "clogp": 3.05,
+      "tpsa": 80.4,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 7,
+      "cns_mpo": 4.78,
+      "sa_score": 2.17,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8644,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.8931,
+        "rank": 1,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "78487595abc96d6b59600c494fb3b4010c92eebd4ae5cf108e7b11fef91aa6ff",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01391",
+      "inchikey": "FURRLVIYUPABRK-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 9.7268,
+      "pred_cnr2_ki_nm": 0.188,
+      "pred_cnr1_pki": 3.8706,
+      "pred_cnr1_ki_nm": 134721.869,
+      "pred_cb2_over_cb1_delta_pki": 5.8563,
+      "pred_cb2_over_cb1_fold": 718252.6,
+      "pred_gpr55_pactivity": 5.9285,
+      "pred_trpv1_pactivity": 5.7738,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8525,
+      "cnr1_max_tanimoto": 0.8525,
+      "mw": 398.434,
+      "clogp": 2.93,
+      "tpsa": 80.6,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 6,
+      "cns_mpo": 4.76,
+      "sa_score": 2.5,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8525,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.8252,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.8769,
+        "rank": 2,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e8956492e05802cd67fd54d759b18ee4f8bc0dfc3cf5164f7531d6f5cf6309f2",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02660",
+      "inchikey": "KLTJIYDEKSJQMO-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 9.7783,
+      "pred_cnr2_ki_nm": 0.167,
+      "pred_cnr1_pki": 3.8198,
+      "pred_cnr1_ki_nm": 151435.884,
+      "pred_cb2_over_cb1_delta_pki": 5.9586,
+      "pred_cb2_over_cb1_fold": 908994.82,
+      "pred_gpr55_pactivity": 5.8888,
+      "pred_trpv1_pactivity": 5.8042,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8852,
+      "cnr1_max_tanimoto": 0.8852,
+      "mw": 412.461,
+      "clogp": 3.32,
+      "tpsa": 80.6,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 7,
+      "cns_mpo": 4.31,
+      "sa_score": 2.53,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8852,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.8252,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.868,
+        "rank": 3,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e6d0dbafd2a7798a21f0feca3963d3817f8315c437beebba38f0f7d00c53fad3",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_03444",
+      "inchikey": "NCNPEWBXUXOPNY-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCc1cc2cc(C(=O)NCC)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=c1ccc2ccccc2[nH]1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0122",
+      "mmpa_transform": "Fc1ccc(C[*:1])cc1 >> C[*:1]",
+      "mmpa_n_pairs": 6,
+      "mmpa_mean_delta_selectivity": 0.3139,
+      "pred_cnr2_pki": 9.5112,
+      "pred_cnr2_ki_nm": 0.308,
+      "pred_cnr1_pki": 4.4243,
+      "pred_cnr1_ki_nm": 37643.554,
+      "pred_cb2_over_cb1_delta_pki": 5.0868,
+      "pred_cb2_over_cb1_fold": 122135.63,
+      "pred_gpr55_pactivity": 6.0032,
+      "pred_trpv1_pactivity": 5.6422,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7419,
+      "cnr1_max_tanimoto": 0.7419,
+      "mw": 346.427,
+      "clogp": 2.74,
+      "tpsa": 80.6,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 7,
+      "cns_mpo": 5.13,
+      "sa_score": 2.61,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7419,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.9,
+      "pharmacophore_best_query_id": "CHEMBL1822942",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.8649,
+        "rank": 4,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0122",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1d4e676d57c01a66c2df0856a00643520bc0f62ee67f3802941ce2ac1be58b16",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0122",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_02769",
+      "inchikey": "KVBJZOWWXLJBSF-UHFFFAOYSA-N",
+      "isomeric_smiles": "COCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 9.2674,
+      "pred_cnr2_ki_nm": 0.54,
+      "pred_cnr1_pki": 4.9533,
+      "pred_cnr1_ki_nm": 11135.047,
+      "pred_cb2_over_cb1_delta_pki": 4.3141,
+      "pred_cb2_over_cb1_fold": 20612.84,
+      "pred_gpr55_pactivity": 5.919,
+      "pred_trpv1_pactivity": 5.6978,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8814,
+      "cnr1_max_tanimoto": 0.8814,
+      "mw": 414.433,
+      "clogp": 2.67,
+      "tpsa": 89.7,
+      "hbd": 2,
+      "hba": 5,
+      "rotb": 9,
+      "cns_mpo": 4.77,
+      "sa_score": 2.26,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8814,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.9471,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.8587,
+        "rank": 5,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2db96b3ba2f32e1fd1fe4b6550166ae0e54a9668ba6a70daf7406eed6ea6872d",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02285",
+      "inchikey": "JCZAEUQOMJGFEN-UHFFFAOYSA-N",
+      "isomeric_smiles": "COCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.9909,
+      "pred_cnr2_ki_nm": 1.021,
+      "pred_cnr1_pki": 4.8268,
+      "pred_cnr1_ki_nm": 14901.467,
+      "pred_cb2_over_cb1_delta_pki": 4.1642,
+      "pred_cb2_over_cb1_fold": 14593.7,
+      "pred_gpr55_pactivity": 5.9434,
+      "pred_trpv1_pactivity": 5.891,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8421,
+      "cnr1_max_tanimoto": 0.8197,
+      "mw": 400.406,
+      "clogp": 2.63,
+      "tpsa": 89.7,
+      "hbd": 2,
+      "hba": 5,
+      "rotb": 8,
+      "cns_mpo": 4.9,
+      "sa_score": 2.3,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8197,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.9572,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.8364,
+        "rank": 6,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1c7210ab10c9793bdb22095bc2a0fc15b118f4e10bd64866d621dad65b9d6c07",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01408",
+      "inchikey": "FWNMCSJUCLCGGG-RHNCMZPLSA-N",
+      "isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0032",
+      "mmpa_transform": "C1CCC([*:1])CC1 >> C[C@H]1CC[C@@H]([*:1])CC1",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.8887,
+      "pred_cnr2_pki": 9.0352,
+      "pred_cnr2_ki_nm": 0.922,
+      "pred_cnr1_pki": 6.6799,
+      "pred_cnr1_ki_nm": 208.963,
+      "pred_cb2_over_cb1_delta_pki": 2.3553,
+      "pred_cb2_over_cb1_fold": 226.6,
+      "pred_gpr55_pactivity": 5.9852,
+      "pred_trpv1_pactivity": 6.0189,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 1.0,
+      "cnr1_max_tanimoto": 1.0,
+      "mw": 477.403,
+      "clogp": 2.8,
+      "tpsa": 76.5,
+      "hbd": 1,
+      "hba": 5,
+      "rotb": 5,
+      "cns_mpo": 4.24,
+      "sa_score": 2.58,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 1.0,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL3353442",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7477,
+        "rank": 7,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0032",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a092f547a749648e582d20cdf2b6fa09cdfa517330a245a41dce876b9366d774",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0032",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01409",
+      "inchikey": "FWNMCSJUCLCGGG-RZDIXWSQSA-N",
+      "isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0049",
+      "mmpa_transform": "C1CCC([*:1])CC1 >> C[C@H]1CC[C@H]([*:1])CC1",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.6192,
+      "pred_cnr2_pki": 9.0352,
+      "pred_cnr2_ki_nm": 0.922,
+      "pred_cnr1_pki": 6.6799,
+      "pred_cnr1_ki_nm": 208.963,
+      "pred_cb2_over_cb1_delta_pki": 2.3553,
+      "pred_cb2_over_cb1_fold": 226.6,
+      "pred_gpr55_pactivity": 5.9852,
+      "pred_trpv1_pactivity": 6.0189,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 1.0,
+      "cnr1_max_tanimoto": 1.0,
+      "mw": 477.403,
+      "clogp": 2.8,
+      "tpsa": 76.5,
+      "hbd": 1,
+      "hba": 5,
+      "rotb": 5,
+      "cns_mpo": 4.24,
+      "sa_score": 2.58,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 1.0,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL3353442",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7477,
+        "rank": 8,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0049",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "803c110ed1a7170849d1aee43216af53c07fc926de9e8cf5c7298b1799d49fe8",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0049",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01344",
+      "inchikey": "FPUAKAGZFGXITL-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.8084,
+      "pred_cnr2_ki_nm": 1.555,
+      "pred_cnr1_pki": 6.3178,
+      "pred_cnr1_ki_nm": 481.093,
+      "pred_cb2_over_cb1_delta_pki": 2.4906,
+      "pred_cb2_over_cb1_fold": 309.46,
+      "pred_gpr55_pactivity": 6.0967,
+      "pred_trpv1_pactivity": 5.6986,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8358,
+      "cnr1_max_tanimoto": 0.7969,
+      "mw": 428.533,
+      "clogp": 2.05,
+      "tpsa": 85.7,
+      "hbd": 1,
+      "hba": 6,
+      "rotb": 6,
+      "cns_mpo": 4.59,
+      "sa_score": 2.56,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7969,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 0.9881,
+      "pharmacophore_best_query_id": "CHEMBL3353442",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7335,
+        "rank": 9,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "992488ce5a3b32f9214b46dda4838bc847b35cfd1fa79a444f871b377d462202",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01321",
+      "inchikey": "FNYGNFQUTXAHPS-MAMSFEPMSA-N",
+      "isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "murcko_scaffold_smiles": "O=C(NC12CC3CC(CC(C3)C1)C2)c1cn(-c2ccccc2)cn1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL599071",
+      "parent_name": "CHEMBL599071",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0040",
+      "mmpa_transform": "c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.7076,
+      "pred_cnr2_pki": 8.4947,
+      "pred_cnr2_ki_nm": 3.201,
+      "pred_cnr1_pki": 5.4685,
+      "pred_cnr1_ki_nm": 3400.213,
+      "pred_cb2_over_cb1_delta_pki": 3.0262,
+      "pred_cb2_over_cb1_fold": 1062.11,
+      "pred_gpr55_pactivity": 6.2315,
+      "pred_trpv1_pactivity": 5.6265,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 1.0,
+      "cnr1_max_tanimoto": 1.0,
+      "mw": 349.478,
+      "clogp": 4.19,
+      "tpsa": 46.9,
+      "hbd": 1,
+      "hba": 2,
+      "rotb": 3,
+      "cns_mpo": 4.24,
+      "sa_score": 3.59,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 1.0,
+      "morgan_best_query_id": "CHEMBL599071",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL599882",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7298,
+        "rank": 10,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8d0fa0b58b97fcc208401514f6ebe86dd1203f705dc1c35052fdd842704df245",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL599071|CNR2_KI+mmpa_0040",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00624",
+      "inchikey": "CDGRANIUWWHWRH-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccncc1)c1cc2c([nH]c1=O)CCCCCC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL2387186",
+      "parent_name": "CHEMBL2387186",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0065",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.5643,
+      "pred_cnr2_pki": 8.5774,
+      "pred_cnr2_ki_nm": 2.646,
+      "pred_cnr1_pki": 5.9258,
+      "pred_cnr1_ki_nm": 1186.301,
+      "pred_cb2_over_cb1_delta_pki": 2.6516,
+      "pred_cb2_over_cb1_fold": 448.36,
+      "pred_gpr55_pactivity": 5.9297,
+      "pred_trpv1_pactivity": 5.1793,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8246,
+      "cnr1_max_tanimoto": 0.8246,
+      "mw": 381.52,
+      "clogp": 3.67,
+      "tpsa": 64.0,
+      "hbd": 1,
+      "hba": 3,
+      "rotb": 7,
+      "cns_mpo": 4.5,
+      "sa_score": 2.37,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8246,
+      "morgan_best_query_id": "CHEMBL2387186",
+      "pharmacophore_tanimoto_max": 0.8846,
+      "pharmacophore_best_query_id": "CHEMBL2387186",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7257,
+        "rank": 11,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0065",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b76a6d7eac1d70b6706ad8555f48beaccb3703e78e037b334d8c292fb6ad580f",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0065",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_02854",
+      "inchikey": "LCKSZHZUOCEJKF-BRGRSMLUSA-N",
+      "isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "murcko_scaffold_smiles": "O=C(NC12CC3CC(CC(C3)C1)C2)c1cn(-c2ccccc2)cn1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL599882",
+      "parent_name": "CHEMBL599882",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0040",
+      "mmpa_transform": "c1ccc(C[*:1])cc1 >> C1[C@H]2C[C@H]3C[C@@H]1C[C@@]([*:1])(C2)C3",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.7076,
+      "pred_cnr2_pki": 8.561,
+      "pred_cnr2_ki_nm": 2.748,
+      "pred_cnr1_pki": 5.6736,
+      "pred_cnr1_ki_nm": 2120.1,
+      "pred_cb2_over_cb1_delta_pki": 2.8874,
+      "pred_cb2_over_cb1_fold": 771.59,
+      "pred_gpr55_pactivity": 6.339,
+      "pred_trpv1_pactivity": 5.8392,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 1.0,
+      "cnr1_max_tanimoto": 1.0,
+      "mw": 363.505,
+      "clogp": 4.44,
+      "tpsa": 46.9,
+      "hbd": 1,
+      "hba": 2,
+      "rotb": 4,
+      "cns_mpo": 4.09,
+      "sa_score": 3.66,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 1.0,
+      "morgan_best_query_id": "CHEMBL599882",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL599882",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7182,
+        "rank": 12,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "40c3db6ff04d7c836e923196a01922117f2d56bf508cd2f1228e38a8baa80465",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL599882|CNR2_KI+mmpa_0040",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05679",
+      "inchikey": "VHRUUEQQOADGBD-UHFFFAOYSA-N",
+      "isomeric_smiles": "COC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)C",
+      "murcko_scaffold_smiles": "O=C(c1cn(CCN2CCOC2=O)c2ccccc12)C1CC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL584742",
+      "parent_name": "CHEMBL584742",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.7534,
+      "pred_cnr2_ki_nm": 1.765,
+      "pred_cnr1_pki": 6.145,
+      "pred_cnr1_ki_nm": 716.111,
+      "pred_cb2_over_cb1_delta_pki": 2.6083,
+      "pred_cb2_over_cb1_fold": 405.82,
+      "pred_gpr55_pactivity": 6.0405,
+      "pred_trpv1_pactivity": 5.7087,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8182,
+      "cnr1_max_tanimoto": 0.8182,
+      "mw": 370.449,
+      "clogp": 3.34,
+      "tpsa": 60.8,
+      "hbd": 0,
+      "hba": 4,
+      "rotb": 6,
+      "cns_mpo": 5.09,
+      "sa_score": 3.67,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8182,
+      "morgan_best_query_id": "CHEMBL584742",
+      "pharmacophore_tanimoto_max": 0.8081,
+      "pharmacophore_best_query_id": "CHEMBL584742",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7179,
+        "rank": 13,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL584742|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "16bea2cbdf9166e13a0ff45415eafc1bc7c20606a005a94570378c9df372ab2a",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL584742|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05933",
+      "inchikey": "WGULDUJSGPVSPE-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(Cc2ccccc2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353448",
+      "parent_name": "CHEMBL3353448",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0094",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "mmpa_n_pairs": 6,
+      "mmpa_mean_delta_selectivity": 0.415,
+      "pred_cnr2_pki": 8.7138,
+      "pred_cnr2_ki_nm": 1.933,
+      "pred_cnr1_pki": 6.328,
+      "pred_cnr1_ki_nm": 469.926,
+      "pred_cb2_over_cb1_delta_pki": 2.3859,
+      "pred_cb2_over_cb1_fold": 243.14,
+      "pred_gpr55_pactivity": 6.233,
+      "pred_trpv1_pactivity": 6.142,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8226,
+      "cnr1_max_tanimoto": 0.8226,
+      "mw": 409.461,
+      "clogp": 3.6,
+      "tpsa": 84.2,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 4,
+      "cns_mpo": 4.05,
+      "sa_score": 2.44,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8226,
+      "morgan_best_query_id": "CHEMBL3353441",
+      "pharmacophore_tanimoto_max": 0.9843,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.706,
+        "rank": 14,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353448|CNR2_KI+mmpa_0094",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0b2d8b43301282bca7a5287b837f085c9dbae8a187496e2f7cf1a0e6cdeecb31",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353448|CNR2_KI+mmpa_0094",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05934",
+      "inchikey": "WGULDUJSGPVSPE-UJKQEGAGSA-N",
+      "isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(Cc2ccccc2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL3353441",
+      "parent_name": "CHEMBL3353441",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0113",
+      "mmpa_transform": "Br[*:1] >> O[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.3542,
+      "pred_cnr2_pki": 8.7138,
+      "pred_cnr2_ki_nm": 1.933,
+      "pred_cnr1_pki": 6.328,
+      "pred_cnr1_ki_nm": 469.926,
+      "pred_cb2_over_cb1_delta_pki": 2.3859,
+      "pred_cb2_over_cb1_fold": 243.14,
+      "pred_gpr55_pactivity": 6.233,
+      "pred_trpv1_pactivity": 6.142,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8226,
+      "cnr1_max_tanimoto": 0.8226,
+      "mw": 409.461,
+      "clogp": 3.6,
+      "tpsa": 84.2,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 4,
+      "cns_mpo": 4.05,
+      "sa_score": 2.44,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8226,
+      "morgan_best_query_id": "CHEMBL3353441",
+      "pharmacophore_tanimoto_max": 0.9843,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.706,
+        "rank": 15,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353441|CNR2_KI+mmpa_0113",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f8c7fc51a7ff3455427fa230894a8ba233c0e6dee1c85aa29746758788811c0a",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353441|CNR2_KI+mmpa_0113",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_04971",
+      "inchikey": "SEJJCOYMBDLDGM-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)O",
+      "murcko_scaffold_smiles": "O=C(c1cn(CCN2CCOC2=O)c2ccccc12)C1CC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL584742",
+      "parent_name": "CHEMBL584742",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0094",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "mmpa_n_pairs": 6,
+      "mmpa_mean_delta_selectivity": 0.415,
+      "pred_cnr2_pki": 8.5913,
+      "pred_cnr2_ki_nm": 2.563,
+      "pred_cnr1_pki": 6.2677,
+      "pred_cnr1_ki_nm": 539.829,
+      "pred_cb2_over_cb1_delta_pki": 2.3236,
+      "pred_cb2_over_cb1_fold": 210.65,
+      "pred_gpr55_pactivity": 6.0409,
+      "pred_trpv1_pactivity": 5.6289,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8824,
+      "cnr1_max_tanimoto": 0.8824,
+      "mw": 356.422,
+      "clogp": 2.68,
+      "tpsa": 71.8,
+      "hbd": 1,
+      "hba": 4,
+      "rotb": 5,
+      "cns_mpo": 5.49,
+      "sa_score": 3.5,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8824,
+      "morgan_best_query_id": "CHEMBL584742",
+      "pharmacophore_tanimoto_max": 0.6897,
+      "pharmacophore_best_query_id": "CHEMBL584742",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.7016,
+        "rank": 16,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL584742|CNR2_KI+mmpa_0094",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3b9a78ff46c9f157bb6c7552e603e9c2cb267092d63415e15b79cc798d9acc60",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL584742|CNR2_KI+mmpa_0094",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05791",
+      "inchikey": "VSOGYDVZOZACTD-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1nc2cc(N(C)C(=O)N3CCCCC3)ccc2n1CC1CC1",
+      "murcko_scaffold_smiles": "O=C(Nc1ccc2c(c1)ncn2CC1CC1)N1CCCCC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL458142",
+      "parent_name": "CHEMBL458142",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 8.3538,
+      "pred_cnr2_ki_nm": 4.428,
+      "pred_cnr1_pki": 5.8187,
+      "pred_cnr1_ki_nm": 1518.002,
+      "pred_cb2_over_cb1_delta_pki": 2.5351,
+      "pred_cb2_over_cb1_fold": 342.83,
+      "pred_gpr55_pactivity": 6.3273,
+      "pred_trpv1_pactivity": 5.9475,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7344,
+      "cnr1_max_tanimoto": 0.7344,
+      "mw": 340.471,
+      "clogp": 4.05,
+      "tpsa": 41.4,
+      "hbd": 0,
+      "hba": 2,
+      "rotb": 4,
+      "cns_mpo": 4.47,
+      "sa_score": 2.45,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7344,
+      "morgan_best_query_id": "CHEMBL458142",
+      "pharmacophore_tanimoto_max": 0.8681,
+      "pharmacophore_best_query_id": "CHEMBL458142",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.6885,
+        "rank": 17,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL458142|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2e37a1555c0fc6f09386911f2142ccee6a48f43f6e38bddf3b2202e2fb12a819",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL458142|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01564",
+      "inchikey": "GLOSUSZAEZZNQW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(Cc2ccncc2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353423",
+      "parent_name": "CHEMBL3353423",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0065",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.5643,
+      "pred_cnr2_pki": 8.2467,
+      "pred_cnr2_ki_nm": 5.666,
+      "pred_cnr1_pki": 5.9765,
+      "pred_cnr1_ki_nm": 1055.548,
+      "pred_cb2_over_cb1_delta_pki": 2.2702,
+      "pred_cb2_over_cb1_fold": 186.3,
+      "pred_gpr55_pactivity": 6.0586,
+      "pred_trpv1_pactivity": 5.6815,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.875,
+      "cnr1_max_tanimoto": 0.875,
+      "mw": 376.46,
+      "clogp": 3.15,
+      "tpsa": 76.9,
+      "hbd": 1,
+      "hba": 4,
+      "rotb": 4,
+      "cns_mpo": 5.07,
+      "sa_score": 2.35,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7213,
+      "morgan_best_query_id": "CHEMBL3353423",
+      "pharmacophore_tanimoto_max": 0.9526,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.688,
+        "rank": 18,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "94be944afb123c9cd88c8421f6d0c0c92e59c68c8c3ccecdd34d155ebcb97a9d",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353423|CNR2_KI+mmpa_0065",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_04254",
+      "inchikey": "PSLLBJOGXVNSJS-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCO)c1=O)CCCCCC2",
+      "murcko_scaffold_smiles": "O=c1ccc2c([nH]1)CCCCCC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL2387078",
+      "parent_name": "CHEMBL2387078",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0010",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> OC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.258,
+      "pred_cnr2_pki": 8.3873,
+      "pred_cnr2_ki_nm": 4.099,
+      "pred_cnr1_pki": 6.4716,
+      "pred_cnr1_ki_nm": 337.612,
+      "pred_cb2_over_cb1_delta_pki": 1.9157,
+      "pred_cb2_over_cb1_fold": 82.37,
+      "pred_gpr55_pactivity": 5.8766,
+      "pred_trpv1_pactivity": 5.4983,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7593,
+      "cnr1_max_tanimoto": 0.7593,
+      "mw": 320.433,
+      "clogp": 2.03,
+      "tpsa": 71.3,
+      "hbd": 2,
+      "hba": 3,
+      "rotb": 6,
+      "cns_mpo": 5.49,
+      "sa_score": 2.34,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7593,
+      "morgan_best_query_id": "CHEMBL2387186",
+      "pharmacophore_tanimoto_max": 0.7943,
+      "pharmacophore_best_query_id": "CHEMBL2387078",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.6814,
+        "rank": 19,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL2387078|CNR2_KI+mmpa_0010",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e039001a0a60500dcdb5bdc2ae16d0c5f14acd12807eb8e17184500f90cad8a4",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL2387078|CNR2_KI+mmpa_0010",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_05456",
+      "inchikey": "UPLNPYJRXQYRIZ-UHFFFAOYSA-N",
+      "isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2c([nH]c1=O)CCCCCC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL2387186",
+      "parent_name": "CHEMBL2387186",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.0052,
+      "pred_cnr2_ki_nm": 9.881,
+      "pred_cnr1_pki": 5.6468,
+      "pred_cnr1_ki_nm": 2255.228,
+      "pred_cb2_over_cb1_delta_pki": 2.3584,
+      "pred_cb2_over_cb1_fold": 228.23,
+      "pred_gpr55_pactivity": 5.758,
+      "pred_trpv1_pactivity": 5.3137,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8182,
+      "cnr1_max_tanimoto": 0.8182,
+      "mw": 382.504,
+      "clogp": 3.13,
+      "tpsa": 60.3,
+      "hbd": 1,
+      "hba": 3,
+      "rotb": 7,
+      "cns_mpo": 5.05,
+      "sa_score": 2.24,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7895,
+      "morgan_best_query_id": "CHEMBL2387186",
+      "pharmacophore_tanimoto_max": 0.8856,
+      "pharmacophore_best_query_id": "CHEMBL2387186",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": true,
+        "composite_score": 0.6804,
+        "rank": 20,
+        "eligibility_flags": [
+          "eligible_cns_gbm"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_not_peripherally_restricted_ge_3.5",
+          "tpsa_below_70",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c712eea6e2585bd1efe765dcbe387db494f8d11495be156a96f336b97e3433e6",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL2387186|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02198",
+      "inchikey": "IVVLRJAWJADJJW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822941",
+      "parent_name": "CHEMBL1822941",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.5844,
+      "pred_cnr2_ki_nm": 0.26,
+      "pred_cnr1_pki": 3.4717,
+      "pred_cnr1_ki_nm": 337524.931,
+      "pred_cb2_over_cb1_delta_pki": 6.1127,
+      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_gpr55_pactivity": 5.8628,
+      "pred_trpv1_pactivity": 6.0658,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8594,
+      "cnr1_max_tanimoto": 0.8594,
+      "mw": 512.582,
+      "clogp": 3.39,
+      "tpsa": 132.6,
+      "hbd": 5,
+      "hba": 5,
+      "rotb": 12,
+      "cns_mpo": 2.11,
+      "sa_score": 2.67,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8594,
+      "morgan_best_query_id": "CHEMBL1822941",
+      "pharmacophore_tanimoto_max": 0.9681,
+      "pharmacophore_best_query_id": "CHEMBL1822941",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8889,
+        "rank": 1,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8095,
+        "rank": 1,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "182114f12704d52823e2bfd32b6c9768a1dec89f74521b9c12d91f7666325f80",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05897",
+      "inchikey": "WDUPBLMTPGUTNI-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822941",
+      "parent_name": "CHEMBL1822941",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0002",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.6454,
+      "pred_cnr2_pki": 9.9096,
+      "pred_cnr2_ki_nm": 0.123,
+      "pred_cnr1_pki": 3.2228,
+      "pred_cnr1_ki_nm": 598627.422,
+      "pred_cb2_over_cb1_delta_pki": 6.6868,
+      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_gpr55_pactivity": 5.9174,
+      "pred_trpv1_pactivity": 5.8913,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.9828,
+      "cnr1_max_tanimoto": 0.9828,
+      "mw": 496.623,
+      "clogp": 6.04,
+      "tpsa": 91.4,
+      "hbd": 3,
+      "hba": 4,
+      "rotb": 14,
+      "cns_mpo": 2.14,
+      "sa_score": 2.57,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.9828,
+      "morgan_best_query_id": "CHEMBL1822941",
+      "pharmacophore_tanimoto_max": 0.9725,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "clogp_above_4.5",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8827,
+        "rank": 2,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8022,
+        "rank": 2,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0002",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "150d332cbfd2e9eb27ecc6df2fad96d9cea7e2da72288738ecc5380dab8b9810",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0002",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00450",
+      "inchikey": "BNCFHAFDXMLLET-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822941",
+      "parent_name": "CHEMBL1822941",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0023",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> CCCCC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.0406,
+      "pred_cnr2_pki": 9.9096,
+      "pred_cnr2_ki_nm": 0.123,
+      "pred_cnr1_pki": 3.2228,
+      "pred_cnr1_ki_nm": 598627.422,
+      "pred_cb2_over_cb1_delta_pki": 6.6868,
+      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_gpr55_pactivity": 5.9174,
+      "pred_trpv1_pactivity": 5.8913,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.9828,
+      "cnr1_max_tanimoto": 0.9828,
+      "mw": 482.596,
+      "clogp": 5.65,
+      "tpsa": 91.4,
+      "hbd": 3,
+      "hba": 4,
+      "rotb": 13,
+      "cns_mpo": 2.24,
+      "sa_score": 2.55,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.9828,
+      "morgan_best_query_id": "CHEMBL1822941",
+      "pharmacophore_tanimoto_max": 0.9799,
+      "pharmacophore_best_query_id": "CHEMBL1822941",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "clogp_above_4.5",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8824,
+        "rank": 3,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.8015,
+        "rank": 3,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0023",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e67cedb5a7e379a9924a0b2f43d494f20cf49e7bc3d43ec2ac973b4968e0ace9",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822941|CNR2_KI+mmpa_0023",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01324",
+      "inchikey": "FOEKLZBYEHXCOZ-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.6005,
+      "pred_cnr2_ki_nm": 0.251,
+      "pred_cnr1_pki": 3.8796,
+      "pred_cnr1_ki_nm": 131936.769,
+      "pred_cb2_over_cb1_delta_pki": 5.7209,
+      "pred_cb2_over_cb1_fold": 525881.22,
+      "pred_gpr55_pactivity": 5.9001,
+      "pred_trpv1_pactivity": 6.0753,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8636,
+      "cnr1_max_tanimoto": 0.8636,
+      "mw": 526.609,
+      "clogp": 3.4,
+      "tpsa": 121.7,
+      "hbd": 4,
+      "hba": 5,
+      "rotb": 12,
+      "cns_mpo": 2.1,
+      "sa_score": 2.74,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8636,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.9606,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8768,
+        "rank": 4,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7984,
+        "rank": 4,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "84dd83ea2d40b5ffe25733bcef7b38562bbb95c0b2e12e1b226ac110cb382ad7",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01801",
+      "inchikey": "HHHVLYVRRGUIMG-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.717,
+      "pred_cnr2_ki_nm": 0.192,
+      "pred_cnr1_pki": 3.9246,
+      "pred_cnr1_ki_nm": 118959.505,
+      "pred_cb2_over_cb1_delta_pki": 5.7924,
+      "pred_cb2_over_cb1_fold": 619981.93,
+      "pred_gpr55_pactivity": 5.8582,
+      "pred_trpv1_pactivity": 5.6808,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8308,
+      "cnr1_max_tanimoto": 0.8308,
+      "mw": 498.555,
+      "clogp": 2.62,
+      "tpsa": 121.7,
+      "hbd": 4,
+      "hba": 5,
+      "rotb": 10,
+      "cns_mpo": 2.7,
+      "sa_score": 2.69,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8308,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.8854,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8718,
+        "rank": 5,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7967,
+        "rank": 5,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2c0105125544268f2a55dc92ff322c10a979a9af8a51f514be077182c5742a07",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_04352",
+      "inchikey": "QAKDXBFOYWKSPT-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)NCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 9.5758,
+      "pred_cnr2_ki_nm": 0.266,
+      "pred_cnr1_pki": 4.8058,
+      "pred_cnr1_ki_nm": 15639.651,
+      "pred_cb2_over_cb1_delta_pki": 4.7701,
+      "pred_cb2_over_cb1_fold": 58891.3,
+      "pred_gpr55_pactivity": 5.8897,
+      "pred_trpv1_pactivity": 6.0019,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8571,
+      "cnr1_max_tanimoto": 0.8571,
+      "mw": 484.528,
+      "clogp": 2.74,
+      "tpsa": 121.6,
+      "hbd": 4,
+      "hba": 5,
+      "rotb": 11,
+      "cns_mpo": 2.74,
+      "sa_score": 2.44,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8571,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.8386,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8664,
+        "rank": 6,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7866,
+        "rank": 6,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8bbc8b46f5901614c0dd78f07881e395a251fb0b3b1b5ea33dc88c017b3c298b",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02580",
+      "inchikey": "KDXGINQDPAXTCW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822942",
+      "parent_name": "CHEMBL1822942",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0023",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> CCCCC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.0406,
+      "pred_cnr2_pki": 9.9157,
+      "pred_cnr2_ki_nm": 0.121,
+      "pred_cnr1_pki": 3.6244,
+      "pred_cnr1_ki_nm": 237454.088,
+      "pred_cb2_over_cb1_delta_pki": 6.2913,
+      "pred_cb2_over_cb1_fold": 1000000.0,
+      "pred_gpr55_pactivity": 5.955,
+      "pred_trpv1_pactivity": 5.9065,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.9833,
+      "cnr1_max_tanimoto": 0.9833,
+      "mw": 496.623,
+      "clogp": 5.66,
+      "tpsa": 80.6,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 13,
+      "cns_mpo": 2.52,
+      "sa_score": 2.63,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.9833,
+      "morgan_best_query_id": "CHEMBL1822942",
+      "pharmacophore_tanimoto_max": 0.9798,
+      "pharmacophore_best_query_id": "CHEMBL1822941",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "clogp_above_4.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8658,
+        "rank": 7,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.786,
+        "rank": 7,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0023",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "29ec873905de60570f394c948a33cacb25f9b5853e3308e30ad9a0298596b9fc",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822942|CNR2_KI+mmpa_0023",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00897",
+      "inchikey": "DCLWOGDCJRGSCM-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1OCCNS(C)(=O)=O",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0005",
+      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.51,
+      "pred_cnr2_pki": 9.3049,
+      "pred_cnr2_ki_nm": 0.496,
+      "pred_cnr1_pki": 5.0289,
+      "pred_cnr1_ki_nm": 9356.217,
+      "pred_cb2_over_cb1_delta_pki": 4.276,
+      "pred_cb2_over_cb1_fold": 18880.52,
+      "pred_gpr55_pactivity": 5.9319,
+      "pred_trpv1_pactivity": 5.7954,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8,
+      "cnr1_max_tanimoto": 0.8,
+      "mw": 477.514,
+      "clogp": 1.58,
+      "tpsa": 126.6,
+      "hbd": 3,
+      "hba": 6,
+      "rotb": 10,
+      "cns_mpo": 3.33,
+      "sa_score": 2.44,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.8689,
+      "pharmacophore_best_query_id": "CHEMBL1822940",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8407,
+        "rank": 8,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7587,
+        "rank": 8,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b33e113d0a9953343baf5b54d2d1f5d2eb5e4a3cb00e1936fe5eed2b6af6db3e",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0005",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_06642",
+      "inchikey": "YREXHLONIVSRBD-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "murcko_scaffold_smiles": "O=C(NCCc1ccccc1)c1cc2ccccc2[nH]c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL1822940",
+      "parent_name": "CHEMBL1822940",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0002",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.6454,
+      "pred_cnr2_pki": 9.5089,
+      "pred_cnr2_ki_nm": 0.31,
+      "pred_cnr1_pki": 5.0439,
+      "pred_cnr1_ki_nm": 9039.071,
+      "pred_cb2_over_cb1_delta_pki": 4.4651,
+      "pred_cb2_over_cb1_fold": 29178.26,
+      "pred_gpr55_pactivity": 6.0017,
+      "pred_trpv1_pactivity": 5.8731,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.9831,
+      "cnr1_max_tanimoto": 0.8852,
+      "mw": 468.569,
+      "clogp": 5.39,
+      "tpsa": 80.4,
+      "hbd": 2,
+      "hba": 4,
+      "rotb": 13,
+      "cns_mpo": 2.72,
+      "sa_score": 2.32,
+      "pains_alerts": 0,
+      "brenk_alerts": 1,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8852,
+      "morgan_best_query_id": "CHEMBL1822940",
+      "pharmacophore_tanimoto_max": 0.9606,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "clogp_above_4.5"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.8303,
+        "rank": 9,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.7449,
+        "rank": 9,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0002",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "54ba48203f9cd348acccdb081fba1c22b20ae5e7334640cc20cecb7d64e45446",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL1822940|CNR2_KI+mmpa_0002",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_04791",
+      "inchikey": "RPGZGWZHEOSIKL-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCCCC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL596387",
+      "parent_name": "CHEMBL596387",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 8.7862,
+      "pred_cnr2_ki_nm": 1.636,
+      "pred_cnr1_pki": 5.9686,
+      "pred_cnr1_ki_nm": 1075.098,
+      "pred_cb2_over_cb1_delta_pki": 2.8176,
+      "pred_cb2_over_cb1_fold": 657.12,
+      "pred_gpr55_pactivity": 6.1876,
+      "pred_trpv1_pactivity": 6.4392,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7742,
+      "cnr1_max_tanimoto": 0.7742,
+      "mw": 588.623,
+      "clogp": 2.9,
+      "tpsa": 126.9,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 8,
+      "cns_mpo": 3.38,
+      "sa_score": 2.95,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7742,
+      "morgan_best_query_id": "CHEMBL596387",
+      "pharmacophore_tanimoto_max": 0.9343,
+      "pharmacophore_best_query_id": "CHEMBL596387",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7319,
+        "rank": 10,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6589,
+        "rank": 10,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596387|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "46c440c92dd745fd5434f2149e48618f43aa2b293ab7d1fbe626b241e7c0bfdc",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596387|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_01115",
+      "inchikey": "DTZWIYNGJGGOSV-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1ccccc1S(=O)(=O)c1cc(Cl)ccc1S(=O)(=O)N1CCC2(CC1)CC2NS(=O)(=O)C(F)(F)F",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCC2(CC1)CC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL596579",
+      "parent_name": "CHEMBL596579",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0016",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.1706,
+      "pred_cnr2_pki": 8.8537,
+      "pred_cnr2_ki_nm": 1.4,
+      "pred_cnr1_pki": 6.0696,
+      "pred_cnr1_ki_nm": 851.902,
+      "pred_cb2_over_cb1_delta_pki": 2.7841,
+      "pred_cb2_over_cb1_fold": 608.29,
+      "pred_gpr55_pactivity": 6.0246,
+      "pred_trpv1_pactivity": 6.8565,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7937,
+      "cnr1_max_tanimoto": 0.7937,
+      "mw": 601.09,
+      "clogp": 3.72,
+      "tpsa": 117.7,
+      "hbd": 1,
+      "hba": 6,
+      "rotb": 7,
+      "cns_mpo": 2.69,
+      "sa_score": 3.95,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7937,
+      "morgan_best_query_id": "CHEMBL596579",
+      "pharmacophore_tanimoto_max": 0.9208,
+      "pharmacophore_best_query_id": "CHEMBL596579",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7088,
+        "rank": 11,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6493,
+        "rank": 11,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "21c13d9bf886d439c2ed5494628cc2444ce635d536107d946ff2e77d8f78df55",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02459",
+      "inchikey": "JTHXGFNTHBZDPW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0005",
+      "mmpa_transform": "NC(=O)[*:1] >> CS(=O)(=O)N[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.51,
+      "pred_cnr2_pki": 8.7725,
+      "pred_cnr2_ki_nm": 1.688,
+      "pred_cnr1_pki": 6.3862,
+      "pred_cnr1_ki_nm": 410.993,
+      "pred_cb2_over_cb1_delta_pki": 2.3864,
+      "pred_cb2_over_cb1_fold": 243.43,
+      "pred_gpr55_pactivity": 6.1651,
+      "pred_trpv1_pactivity": 6.2928,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.75,
+      "cnr1_max_tanimoto": 0.75,
+      "mw": 491.614,
+      "clogp": 1.41,
+      "tpsa": 122.6,
+      "hbd": 2,
+      "hba": 7,
+      "rotb": 7,
+      "cns_mpo": 2.81,
+      "sa_score": 2.71,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.75,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 0.9803,
+      "pharmacophore_best_query_id": "CHEMBL3353442",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.703,
+        "rank": 12,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6328,
+        "rank": 14,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5aae3d80af9765756c94a95752dcc648366d7043b2e5f8e949f8a72c3c086803",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0005",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_03482",
+      "inchikey": "NGJWOPCKNRRCEO-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC(C)(C)Cc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCC2(CC1)CC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL596579",
+      "parent_name": "CHEMBL596579",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0007",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC(C)(C)C[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.4905,
+      "pred_cnr2_pki": 8.8476,
+      "pred_cnr2_ki_nm": 1.42,
+      "pred_cnr1_pki": 6.1109,
+      "pred_cnr1_ki_nm": 774.664,
+      "pred_cb2_over_cb1_delta_pki": 2.7367,
+      "pred_cb2_over_cb1_fold": 545.41,
+      "pred_gpr55_pactivity": 5.9687,
+      "pred_trpv1_pactivity": 6.7046,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7538,
+      "cnr1_max_tanimoto": 0.7538,
+      "mw": 626.716,
+      "clogp": 4.23,
+      "tpsa": 117.7,
+      "hbd": 1,
+      "hba": 6,
+      "rotb": 7,
+      "cns_mpo": 2.3,
+      "sa_score": 4.09,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7538,
+      "morgan_best_query_id": "CHEMBL596579",
+      "pharmacophore_tanimoto_max": 0.9352,
+      "pharmacophore_best_query_id": "CHEMBL596579",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7029,
+        "rank": 13,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6467,
+        "rank": 12,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0007",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3df7ff037d6de4b4c6dfd2aee5aeb66ceabdb2967537641fea55b9fce56f1e9b",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0007",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02677",
+      "inchikey": "KMYXJIHKEITGNY-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCCCC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL596387",
+      "parent_name": "CHEMBL596387",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0094",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "mmpa_n_pairs": 6,
+      "mmpa_mean_delta_selectivity": 0.415,
+      "pred_cnr2_pki": 8.584,
+      "pred_cnr2_ki_nm": 2.606,
+      "pred_cnr1_pki": 6.0705,
+      "pred_cnr1_ki_nm": 850.124,
+      "pred_cb2_over_cb1_delta_pki": 2.5135,
+      "pred_cb2_over_cb1_fold": 326.23,
+      "pred_gpr55_pactivity": 6.2126,
+      "pred_trpv1_pactivity": 6.4711,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8,
+      "cnr1_max_tanimoto": 0.8,
+      "mw": 574.596,
+      "clogp": 2.59,
+      "tpsa": 137.9,
+      "hbd": 2,
+      "hba": 7,
+      "rotb": 7,
+      "cns_mpo": 3.2,
+      "sa_score": 3.02,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8,
+      "morgan_best_query_id": "CHEMBL596387",
+      "pharmacophore_tanimoto_max": 0.8739,
+      "pharmacophore_best_query_id": "CHEMBL596579",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7016,
+        "rank": 14,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6318,
+        "rank": 15,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "956cb73220928d8b936cef31a09810c357794558a0757165de805cb2c7162ba4",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596387|CNR2_KI+mmpa_0094",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_01482",
+      "inchikey": "GDLBDFVVIAFNFA-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCC2(CC1)CC2",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL596579",
+      "parent_name": "CHEMBL596579",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0016",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.1706,
+      "pred_cnr2_pki": 8.8834,
+      "pred_cnr2_ki_nm": 1.308,
+      "pred_cnr1_pki": 6.1689,
+      "pred_cnr1_ki_nm": 677.831,
+      "pred_cb2_over_cb1_delta_pki": 2.7145,
+      "pred_cb2_over_cb1_fold": 518.18,
+      "pred_gpr55_pactivity": 6.0579,
+      "pred_trpv1_pactivity": 6.7671,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7656,
+      "cnr1_max_tanimoto": 0.7656,
+      "mw": 584.635,
+      "clogp": 3.2,
+      "tpsa": 117.7,
+      "hbd": 1,
+      "hba": 6,
+      "rotb": 7,
+      "cns_mpo": 3.21,
+      "sa_score": 3.95,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7656,
+      "morgan_best_query_id": "CHEMBL596579",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL596579",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.7008,
+        "rank": 15,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6419,
+        "rank": 13,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ab795db322fd0da5c4807df2809e8606727172ee0bcc4765ae91f7465fa883ba",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596579|CNR2_KI+mmpa_0016",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05586",
+      "inchikey": "UZBLVEWPLOZYLE-KRWDZBQOSA-N",
+      "isomeric_smiles": "CCc1ccc(S(=O)(=O)c2cc(OC)ccc2S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)cc1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0016",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.1706,
+      "pred_cnr2_pki": 8.7992,
+      "pred_cnr2_ki_nm": 1.588,
+      "pred_cnr1_pki": 6.4995,
+      "pred_cnr1_ki_nm": 316.597,
+      "pred_cb2_over_cb1_delta_pki": 2.2997,
+      "pred_cb2_over_cb1_fold": 199.37,
+      "pred_gpr55_pactivity": 6.3175,
+      "pred_trpv1_pactivity": 6.7453,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8261,
+      "cnr1_max_tanimoto": 0.8261,
+      "mw": 537.681,
+      "clogp": 3.53,
+      "tpsa": 123.7,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 9,
+      "cns_mpo": 2.8,
+      "sa_score": 2.87,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8261,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 0.9448,
+      "pharmacophore_best_query_id": "CHEMBL180465",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6996,
+        "rank": 16,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6314,
+        "rank": 16,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0016",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ffcb4434fe68847ece2478af3666f90ffb5a1a639b83a32519673a0a4846ac34",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0016",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_01576",
+      "inchikey": "GMQNPQKYSJXFKE-SFHVURJKSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0031",
+      "mmpa_transform": "C1CCC(C[*:1])CC1 >> CC(C)[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 0.893,
+      "pred_cnr2_pki": 8.5964,
+      "pred_cnr2_ki_nm": 2.533,
+      "pred_cnr1_pki": 6.3927,
+      "pred_cnr1_ki_nm": 404.866,
+      "pred_cb2_over_cb1_delta_pki": 2.2037,
+      "pred_cb2_over_cb1_fold": 159.85,
+      "pred_gpr55_pactivity": 6.1782,
+      "pred_trpv1_pactivity": 6.9236,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8636,
+      "cnr1_max_tanimoto": 0.8636,
+      "mw": 567.707,
+      "clogp": 3.76,
+      "tpsa": 132.9,
+      "hbd": 1,
+      "hba": 8,
+      "rotb": 10,
+      "cns_mpo": 2.58,
+      "sa_score": 2.96,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8636,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL180465",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6932,
+        "rank": 17,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6228,
+        "rank": 18,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e4a74afd2a1e254eabf1345eff84f85480b6fa59874d44f9eba20eef014c379b",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0031",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_05243",
+      "inchikey": "TWWGICDBISMAQW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC(C)c1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)N1CCCCC1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL596387",
+      "parent_name": "CHEMBL596387",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0083",
+      "mmpa_transform": "Cl[*:1] >> CC(C)[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 0.4533,
+      "pred_cnr2_pki": 8.6806,
+      "pred_cnr2_ki_nm": 2.086,
+      "pred_cnr1_pki": 6.3015,
+      "pred_cnr1_ki_nm": 499.48,
+      "pred_cb2_over_cb1_delta_pki": 2.3791,
+      "pred_cb2_over_cb1_fold": 239.41,
+      "pred_gpr55_pactivity": 6.2481,
+      "pred_trpv1_pactivity": 6.7746,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7742,
+      "cnr1_max_tanimoto": 0.7742,
+      "mw": 600.678,
+      "clogp": 4.01,
+      "tpsa": 117.7,
+      "hbd": 1,
+      "hba": 6,
+      "rotb": 8,
+      "cns_mpo": 2.4,
+      "sa_score": 3.03,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7742,
+      "morgan_best_query_id": "CHEMBL596387",
+      "pharmacophore_tanimoto_max": 1.0,
+      "pharmacophore_best_query_id": "CHEMBL596387",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6907,
+        "rank": 18,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6224,
+        "rank": 19,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL596387|CNR2_KI+mmpa_0083",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fff31282f05e4f89f2833a89033e3b69e80ef2f5d43f011e59e060e1645067b8",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL596387|CNR2_KI+mmpa_0083",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    },
+    {
+      "candidate_id": "vcan_00845",
+      "inchikey": "CWUQQILEUBHVIS-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0019",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "mmpa_n_pairs": 4,
+      "mmpa_mean_delta_selectivity": 1.1232,
+      "pred_cnr2_pki": 8.6108,
+      "pred_cnr2_ki_nm": 2.45,
+      "pred_cnr1_pki": 6.3159,
+      "pred_cnr1_ki_nm": 483.175,
+      "pred_cb2_over_cb1_delta_pki": 2.2949,
+      "pred_cb2_over_cb1_fold": 197.19,
+      "pred_gpr55_pactivity": 6.214,
+      "pred_trpv1_pactivity": 6.6354,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8837,
+      "cnr1_max_tanimoto": 0.8837,
+      "mw": 523.654,
+      "clogp": 3.28,
+      "tpsa": 123.7,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 8,
+      "cns_mpo": 3.05,
+      "sa_score": 2.83,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.8837,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 0.9448,
+      "pharmacophore_best_query_id": "CHEMBL180465",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6881,
+        "rank": 19,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6154,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8320254cf723b954555a170c5912efdf6ccbd2785ab161ab200231cc61136366",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0019",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_02940",
+      "inchikey": "LKEVUTUXGNBPIN-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "murcko_scaffold_smiles": "O=C(NC1CCCCC1)c1cc2cccnc2n(CCN2CCOCC2)c1=O",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL3353442",
+      "parent_name": "CHEMBL3353442",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0008",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.3921,
+      "pred_cnr2_pki": 8.6094,
+      "pred_cnr2_ki_nm": 2.458,
+      "pred_cnr1_pki": 6.2164,
+      "pred_cnr1_ki_nm": 607.551,
+      "pred_cb2_over_cb1_delta_pki": 2.393,
+      "pred_cb2_over_cb1_fold": 247.17,
+      "pred_gpr55_pactivity": 6.1377,
+      "pred_trpv1_pactivity": 6.2808,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7183,
+      "cnr1_max_tanimoto": 0.7183,
+      "mw": 498.628,
+      "clogp": 2.57,
+      "tpsa": 117.6,
+      "hbd": 3,
+      "hba": 6,
+      "rotb": 8,
+      "cns_mpo": 2.51,
+      "sa_score": 2.69,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7183,
+      "morgan_best_query_id": "CHEMBL3353442",
+      "pharmacophore_tanimoto_max": 0.9805,
+      "pharmacophore_best_query_id": "CHEMBL3353443",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6874,
+        "rank": 20,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6158,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0008",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d60a5bdc739cb6e6cec4ac51f95285a9a0947b1f2931adef4e4492cf362faffe",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL3353442|CNR2_KI+mmpa_0008",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_00139",
+      "inchikey": "ANIINTTVSKEGJU-IBGZPJMESA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CC(C)(C)C)cc2)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "curated_mmpa_rhs_recombination",
+      "parent_id": "CHEMBL180465",
+      "parent_name": "CHEMBL180465",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0007",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC(C)(C)C[*:1]",
+      "mmpa_n_pairs": 3,
+      "mmpa_mean_delta_selectivity": 1.4905,
+      "pred_cnr2_pki": 8.852,
+      "pred_cnr2_ki_nm": 1.406,
+      "pred_cnr1_pki": 6.6623,
+      "pred_cnr1_ki_nm": 217.632,
+      "pred_cb2_over_cb1_delta_pki": 2.1897,
+      "pred_cb2_over_cb1_fold": 154.78,
+      "pred_gpr55_pactivity": 6.2169,
+      "pred_trpv1_pactivity": 6.8486,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.7917,
+      "cnr1_max_tanimoto": 0.7917,
+      "mw": 579.762,
+      "clogp": 4.56,
+      "tpsa": 123.7,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 9,
+      "cns_mpo": 2.05,
+      "sa_score": 3.06,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7917,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 0.8129,
+      "pharmacophore_best_query_id": "CHEMBL180465",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "clogp_above_4.5",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6877,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6278,
+        "rank": 17,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL180465|CNR2_KI+mmpa_0007",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9794192c447615715bdd677b3a16b820720d25a9ef82b03aabf7e4f94f724883",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL180465|CNR2_KI+mmpa_0007",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 curated_mmpa_rhs_recombination"
+      }
+    },
+    {
+      "candidate_id": "vcan_06192",
+      "inchikey": "XEGYBOXELHJNHG-HNNXBMFYSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccccc2F)c1",
+      "murcko_scaffold_smiles": "O=S(=O)(c1ccccc1)c1ccccc1S(=O)(=O)c1ccccc1",
+      "is_virtual_analogue": true,
+      "generation_mode": "exact_mmpa_transform",
+      "parent_id": "CHEMBL382728",
+      "parent_name": "CHEMBL382728",
+      "parent_has_pubchem_vendors": false,
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "mmpa_transform_id": "mmpa_0147",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "mmpa_n_pairs": 14,
+      "mmpa_mean_delta_selectivity": 0.2564,
+      "pred_cnr2_pki": 9.0516,
+      "pred_cnr2_ki_nm": 0.888,
+      "pred_cnr1_pki": 7.0698,
+      "pred_cnr1_ki_nm": 85.155,
+      "pred_cb2_over_cb1_delta_pki": 1.9818,
+      "pred_cb2_over_cb1_fold": 95.9,
+      "pred_gpr55_pactivity": 6.2514,
+      "pred_trpv1_pactivity": 6.6794,
+      "gpr55_in_ad": false,
+      "in_applicability_domain": true,
+      "cnr2_max_tanimoto": 0.8,
+      "cnr1_max_tanimoto": 0.7755,
+      "mw": 527.617,
+      "clogp": 3.11,
+      "tpsa": 123.7,
+      "hbd": 1,
+      "hba": 7,
+      "rotb": 8,
+      "cns_mpo": 3.22,
+      "sa_score": 2.92,
+      "pains_alerts": 0,
+      "brenk_alerts": 0,
+      "ph74_formal_charge": 0,
+      "ph74_ionization_class": "neutral",
+      "morgan_tanimoto_max": 0.7755,
+      "morgan_best_query_id": "CHEMBL180465",
+      "pharmacophore_tanimoto_max": 0.906,
+      "pharmacophore_best_query_id": "CHEMBL382728",
+      "gbm_context": {
+        "context": "TCGA-GBM",
+        "eligible": false,
+        "composite_score": 0.0,
+        "rank": null,
+        "eligibility_flags": [
+          "cns_mpo_below_4.0",
+          "tpsa_above_90"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "BBB penetration and CB2/CB1 pocket selectivity require Phase 5 docking/MD and wet-lab validation"
+        ]
+      },
+      "brca_context": {
+        "context": "TCGA-BRCA",
+        "eligible": true,
+        "composite_score": 0.6779,
+        "rank": null,
+        "eligibility_flags": [
+          "eligible_peripheral_brca"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "HER2-CB2 pro-oncogenic subtype stratification required (Perez-Gomez 2015); CYP/regimen DDI check deferred to Gate 3"
+        ]
+      },
+      "paad_context": {
+        "context": "TCGA-PAAD",
+        "eligible": true,
+        "composite_score": 0.6203,
+        "rank": 20,
+        "eligibility_flags": [
+          "eligible_peripheral_paad",
+          "gpr55_qsar_out_of_ad_zero_weight"
+        ],
+        "context_caveats": [
+          "in_silico_prediction_only",
+          "GPR55 QSAR failed 2023 chronological baseline validation (0/44 test in-AD); GPR55 contribution zero-weighted when out-of-AD and deferred to Phase 5 Boltz-2 co-folding",
+          "FOLFIRINOX/gemcitabine CYP/efflux DDI check deferred to Gate 3"
+        ]
+      },
+      "source_id": "CHEMBL382728|CNR2_KI+mmpa_0147",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "71c4b0893773e4e962c6d9ec8bfeecbff3102e9330ca952292b41f255555fca2",
+      "provenance": {
+        "source_db": "Phase4_QSAR_MMPA_RustSIMD",
+        "source_id": "CHEMBL382728|CNR2_KI+mmpa_0147",
+        "retrieved_utc": "2026-12-06T12:58:27Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0",
+        "notes": "in_silico seed=20261206 exact_mmpa_transform"
+      }
+    }
+  ]
+}

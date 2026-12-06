@@ -8,6 +8,7 @@ license.workspace = true
 anyhow.workspace = true
 cannabis-onc-core = { path = "../cannabis-onc-core" }
 hex.workspace = true
+rayon.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

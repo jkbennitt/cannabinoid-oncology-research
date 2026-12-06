@@ -330,8 +330,8 @@
             "Model_Key": "Morgan Circular FP__SVR (RBF)",
             "Mean_Abs_Error": 0.5873,
             "Tier": "Tier A",
-            "p_vs_Best": NaN,
-            "Distinguishable_From_Best": NaN
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
           },
           {
             "Target": "pchembl_value",
@@ -634,7 +634,7 @@
         "Out-of-AD test molecules (n=163) show degraded performance (R2=0.0916, RMSE=1.0853) vs in-AD (n=558, R2=0.3019, RMSE=0.9994).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "74632cdfe9f9097084df40eb29b2e60c4a97d0831a7a0a60bd98f279ee4fce23"
+      "provenance_sha256": "0f6254e2780c389cffa49da6106682c43ca68a4a28c344e9d7b21488c390f1b8"
     },
     "CNR1": {
       "target_symbol": "CNR1",
@@ -958,8 +958,8 @@
             "Model_Key": "Morgan Circular FP__SVR (RBF)",
             "Mean_Abs_Error": 0.5857,
             "Tier": "Tier A",
-            "p_vs_Best": NaN,
-            "Distinguishable_From_Best": NaN
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
           },
           {
             "Target": "pchembl_value",
@@ -1262,7 +1262,7 @@
         "Out-of-AD test molecules (n=85) show degraded performance (R2=-0.3536, RMSE=1.0954) vs in-AD (n=427, R2=0.3944, RMSE=0.9652).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "69fd62e6febcf2adbdbb673d368b226c8f3be66bb9ac5f23bee9e5f5438316e3"
+      "provenance_sha256": "81ebaf11d9a10b74a50191aacaa0cc4d65e2260efb9b59c2c5b80345eb236aa9"
     },
     "GPR55": {
       "target_symbol": "GPR55",
@@ -1586,8 +1586,8 @@
             "Model_Key": "Morgan Circular FP__SVR (RBF)",
             "Mean_Abs_Error": 0.6113,
             "Tier": "Tier A",
-            "p_vs_Best": NaN,
-            "Distinguishable_From_Best": NaN
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
           },
           {
             "Target": "pchembl_value",
@@ -1892,7 +1892,7 @@
         "GPR55 has small sample size (N_train=104, N_test=44), mixes EC50/IC50 receptor functional readouts, and 2023 test compounds share <0.40 Tanimoto similarity to <=2021 training leads.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "5ceed29dc128a57bb5ffb7f70a053a20df93ce82a3de8f0b421e5639b15474cc"
+      "provenance_sha256": "2924de8806b0169ccca75738f5f568d4f27dc91b836ad698c11aecf6071753cc"
     },
     "TRPV1": {
       "target_symbol": "TRPV1",
@@ -2216,8 +2216,8 @@
             "Model_Key": "Morgan Circular FP__SVR (RBF)",
             "Mean_Abs_Error": 0.5797,
             "Tier": "Tier A",
-            "p_vs_Best": NaN,
-            "Distinguishable_From_Best": NaN
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
           },
           {
             "Target": "pchembl_value",
@@ -2521,7 +2521,7 @@
         "TRPV1 mixes IC50_receptor (n=2474) and Ki (n=952); across 266 overlapping compounds Ki vs IC50 agreement is r=0.4511, MAE=1.2823 pChEMBL units.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "dd0d5cc04c09d0fef14b50be721f00af5064f3bbe3a4edf75a095952144d3bd1"
+      "provenance_sha256": "0998a42f3c160bfe37dff55d23061f3117b6760729c6d2e2e305da8b3aeb9ca9"
     }
   },
   "cb2_over_cb1_paired_holdout": {

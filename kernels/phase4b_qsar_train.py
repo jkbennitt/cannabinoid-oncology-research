@@ -675,7 +675,10 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
         if skill_metrics_path.exists():
             sm = json.loads(skill_metrics_path.read_text(encoding="utf-8"))
             tukey_rows = (
-                pd.read_csv(skill_tukey_path).to_dict(orient="records")
+                [
+                    {k: (None if pd.isna(v) else v) for k, v in rec.items()}
+                    for rec in pd.read_csv(skill_tukey_path).to_dict(orient="records")
+                ]
                 if skill_tukey_path.exists()
                 else []
             )
@@ -922,7 +925,7 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
         "cb2_over_cb1_paired_holdout": paired_holdout_metrics,
     }
     (curated_dir / "4b_qsar_models_and_metrics.json").write_text(
-        json.dumps(doc_4b, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(doc_4b, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
     )
     print(

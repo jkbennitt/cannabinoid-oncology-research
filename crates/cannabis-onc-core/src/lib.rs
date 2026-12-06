@@ -25,6 +25,10 @@ pub enum CoreError {
     MissingProvenanceSource,
     #[error("non-commercial record cannot be added to a permissive core dataset")]
     LicenseLaneViolation,
+    #[error("virtual screening predictions must carry evidence_tier = in_silico")]
+    InvalidPredictionEvidenceTier,
+    #[error("candidate has {0} PAINS structural alerts and cannot enter permissive shortlist")]
+    PainsAlertViolation(u32),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -193,6 +197,129 @@ impl CuratedDataset<PermissiveCore> {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EvidenceTier {
+    InVitro,
+    InVivo,
+    InSilico,
+    Clinical,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Phase5Context {
+    #[serde(rename = "TCGA-GBM")]
+    GbmCns,
+    #[serde(rename = "TCGA-BRCA")]
+    BrcaPeripheral,
+    #[serde(rename = "TCGA-PAAD")]
+    PaadPeripheral,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ContextScore {
+    pub context: Phase5Context,
+    pub eligible: bool,
+    pub composite_score: f64,
+    pub rank: Option<usize>,
+    pub eligibility_flags: Vec<String>,
+    pub context_caveats: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct VirtualScreeningCandidate {
+    pub candidate_id: String,
+    pub inchikey: String,
+    pub isomeric_smiles: String,
+    pub murcko_scaffold_smiles: String,
+    pub is_virtual_analogue: bool,
+    pub generation_mode: String,
+    pub parent_id: String,
+    pub parent_name: String,
+    pub parent_has_pubchem_vendors: bool,
+    pub parent_ord_hits: u32,
+    pub parent_patent_hits: u32,
+    pub mmpa_transform_id: String,
+    pub mmpa_transform: String,
+    pub mmpa_n_pairs: u32,
+    pub mmpa_mean_delta_selectivity: f64,
+    pub pred_cnr2_pki: f64,
+    pub pred_cnr2_ki_nm: f64,
+    pub pred_cnr1_pki: f64,
+    pub pred_cnr1_ki_nm: f64,
+    pub pred_cb2_over_cb1_delta_pki: f64,
+    pub pred_cb2_over_cb1_fold: f64,
+    pub pred_gpr55_pactivity: f64,
+    pub pred_trpv1_pactivity: f64,
+    pub gpr55_in_ad: bool,
+    pub in_applicability_domain: bool,
+    pub cnr2_max_tanimoto: f64,
+    pub cnr1_max_tanimoto: f64,
+    pub mw: f64,
+    pub clogp: f64,
+    pub tpsa: f64,
+    pub hbd: u32,
+    pub hba: u32,
+    pub rotb: u32,
+    pub cns_mpo: f64,
+    pub sa_score: f64,
+    pub pains_alerts: u32,
+    pub brenk_alerts: u32,
+    pub ph74_formal_charge: i32,
+    pub ph74_ionization_class: String,
+    pub morgan_tanimoto_max: f64,
+    pub morgan_best_query_id: String,
+    pub pharmacophore_tanimoto_max: f64,
+    pub pharmacophore_best_query_id: String,
+    pub gbm_context: ContextScore,
+    pub brca_context: ContextScore,
+    pub paad_context: ContextScore,
+    pub source_id: String,
+    pub evidence_tier: EvidenceTier,
+    pub endpoint_class: Option<String>,
+    pub license_lane: LicenseLane,
+    #[serde(default)]
+    pub provenance_sha256: String,
+    pub provenance: Provenance,
+}
+
+#[derive(Debug, Clone)]
+pub struct PredictedDataset<Lane> {
+    records: Vec<VirtualScreeningCandidate>,
+    _lane: PhantomData<Lane>,
+}
+
+impl PredictedDataset<PermissiveCore> {
+    pub fn new_permissive() -> Self {
+        Self {
+            records: Vec::new(),
+            _lane: PhantomData,
+        }
+    }
+
+    pub fn push(&mut self, candidate: VirtualScreeningCandidate) -> Result<(), CoreError> {
+        candidate.provenance.validate()?;
+        if candidate.license_lane != LicenseLane::PermissiveCore
+            || candidate.provenance.license_lane != LicenseLane::PermissiveCore
+        {
+            return Err(CoreError::LicenseLaneViolation);
+        }
+        if candidate.evidence_tier != EvidenceTier::InSilico {
+            return Err(CoreError::InvalidPredictionEvidenceTier);
+        }
+        if candidate.pains_alerts > 0 {
+            return Err(CoreError::PainsAlertViolation(candidate.pains_alerts));
+        }
+        self.records.push(candidate);
+        Ok(())
+    }
+
+    pub fn records(&self) -> &[VirtualScreeningCandidate] {
+        &self.records
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -340,5 +467,110 @@ mod tests {
             evaluate_gate2(&cell_over_5um),
             GateVerdict::Reject { .. }
         ));
+    }
+
+    fn sample_virtual_candidate(
+        lane: LicenseLane,
+        tier: EvidenceTier,
+        pains: u32,
+    ) -> VirtualScreeningCandidate {
+        let ctx = |context: Phase5Context| ContextScore {
+            context,
+            eligible: true,
+            composite_score: 0.85,
+            rank: Some(1),
+            eligibility_flags: vec!["in_ad".to_string()],
+            context_caveats: vec!["in_silico_prediction".to_string()],
+        };
+        VirtualScreeningCandidate {
+            candidate_id: "vcan_00001".to_string(),
+            inchikey: "LJHKGTZIZBZIPG-UHFFFAOYSA-N".to_string(),
+            isomeric_smiles: "CCCCCc1ccccc1".to_string(),
+            murcko_scaffold_smiles: "c1ccccc1".to_string(),
+            is_virtual_analogue: true,
+            generation_mode: "exact_mmpa_transform".to_string(),
+            parent_id: "jwh_133".to_string(),
+            parent_name: "JWH-133".to_string(),
+            parent_has_pubchem_vendors: true,
+            parent_ord_hits: 0,
+            parent_patent_hits: 10,
+            mmpa_transform_id: "mmpa_0001".to_string(),
+            mmpa_transform: "C[*:1] >> CC[*:1]".to_string(),
+            mmpa_n_pairs: 5,
+            mmpa_mean_delta_selectivity: 1.2,
+            pred_cnr2_pki: 8.5,
+            pred_cnr2_ki_nm: 3.16,
+            pred_cnr1_pki: 6.0,
+            pred_cnr1_ki_nm: 1000.0,
+            pred_cb2_over_cb1_delta_pki: 2.5,
+            pred_cb2_over_cb1_fold: 316.2,
+            pred_gpr55_pactivity: 5.5,
+            pred_trpv1_pactivity: 5.2,
+            gpr55_in_ad: false,
+            in_applicability_domain: true,
+            cnr2_max_tanimoto: 0.72,
+            cnr1_max_tanimoto: 0.68,
+            mw: 350.0,
+            clogp: 3.4,
+            tpsa: 52.0,
+            hbd: 1,
+            hba: 3,
+            rotb: 4,
+            cns_mpo: 4.5,
+            sa_score: 2.5,
+            pains_alerts: pains,
+            brenk_alerts: 0,
+            ph74_formal_charge: 0,
+            ph74_ionization_class: "neutral".to_string(),
+            morgan_tanimoto_max: 0.81,
+            morgan_best_query_id: "jwh_133".to_string(),
+            pharmacophore_tanimoto_max: 0.77,
+            pharmacophore_best_query_id: "jwh_133".to_string(),
+            gbm_context: ctx(Phase5Context::GbmCns),
+            brca_context: ctx(Phase5Context::BrcaPeripheral),
+            paad_context: ctx(Phase5Context::PaadPeripheral),
+            source_id: "jwh_133+mmpa_0001".to_string(),
+            evidence_tier: tier,
+            endpoint_class: None,
+            license_lane: lane,
+            provenance_sha256: String::new(),
+            provenance: sample_prov(lane),
+        }
+    }
+
+    #[test]
+    fn predicted_dataset_enforces_permissive_lane_in_silico_tier_and_zero_pains() {
+        let mut ds = PredictedDataset::new_permissive();
+        let non_comm = sample_virtual_candidate(
+            LicenseLane::NonCommercialExploratory,
+            EvidenceTier::InSilico,
+            0,
+        );
+        assert!(matches!(ds.push(non_comm), Err(CoreError::LicenseLaneViolation)));
+
+        let in_vitro = sample_virtual_candidate(
+            LicenseLane::PermissiveCore,
+            EvidenceTier::InVitro,
+            0,
+        );
+        assert!(matches!(
+            ds.push(in_vitro),
+            Err(CoreError::InvalidPredictionEvidenceTier)
+        ));
+
+        let pains_bad = sample_virtual_candidate(
+            LicenseLane::PermissiveCore,
+            EvidenceTier::InSilico,
+            1,
+        );
+        assert!(matches!(ds.push(pains_bad), Err(CoreError::PainsAlertViolation(1))));
+
+        let valid = sample_virtual_candidate(
+            LicenseLane::PermissiveCore,
+            EvidenceTier::InSilico,
+            0,
+        );
+        ds.push(valid).unwrap();
+        assert_eq!(ds.records().len(), 1);
     }
 }

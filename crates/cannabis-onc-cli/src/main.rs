@@ -1,8 +1,11 @@
 use anyhow::{Context, Result, bail};
-use cannabis_onc_compute::load_and_verify_manifest;
+use cannabis_onc_compute::{
+    VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest, load_and_verify_manifest,
+    screen_virtual_library,
+};
 use cannabis_onc_core::{
-    BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, GateVerdict, LicenseLane,
-    Provenance, evaluate_gate2,
+    BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
+    LicenseLane, Phase5Context, PredictedDataset, Provenance, evaluate_gate2,
 };
 use cannabis_onc_ingest::run_somatic_bridge;
 use clap::{Parser, Subcommand};
@@ -62,6 +65,26 @@ enum Commands {
         #[arg(long, default_value = "data/curated/3f_gate2_filter_results.json")]
         gate2: PathBuf,
     },
+    #[command(about = "Run parallel rayon + SIMD Morgan/pharmacophore virtual screening and multi-context Phase 5 ranking.")]
+    ScreenPhase4 {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        output: PathBuf,
+        #[arg(long, default_value_t = 20)]
+        top_per_context: usize,
+        #[arg(long, default_value_t = 3)]
+        max_per_parent: usize,
+        #[arg(long, default_value_t = 20261206)]
+        seed: u64,
+    },
+    #[command(about = "Validate Phase 4 QSAR model cards, negative controls, PermissiveCore isolation, and multi-context shortlist.")]
+    ValidatePhase4 {
+        #[arg(long, default_value = "data/curated/4b_qsar_models_and_metrics.json")]
+        models: PathBuf,
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        shortlist: PathBuf,
+    },
 }
 
 #[derive(Deserialize)]
@@ -87,6 +110,178 @@ struct BioactivityDoc {
 #[derive(Deserialize)]
 struct Gate2ResultsDoc {
     row_verdicts: HashMap<String, String>,
+}
+
+#[derive(Deserialize)]
+struct SplitProtocolDoc {
+    n_test: usize,
+    train_year_max: i64,
+    test_year_min: i64,
+    zero_temporal_overlap: bool,
+    zero_inchikey_overlap: bool,
+}
+
+#[derive(Deserialize)]
+struct YScrambleDoc {
+    mean_scrambled_cv_r2: f64,
+    mean_scrambled_test_r2: f64,
+    max_scrambled_test_r2: f64,
+    negative_control_passed: bool,
+}
+
+#[derive(Deserialize)]
+struct AdStatsDoc {
+    test_total: usize,
+}
+
+#[derive(Deserialize)]
+struct ModelBaselinesDoc {
+    trivial_mean: serde_json::Value,
+    physchem_2d: serde_json::Value,
+}
+
+#[derive(Deserialize)]
+struct ModelCardDoc {
+    evidence_tier: EvidenceTier,
+    license_lane: LicenseLane,
+    split_protocol: SplitProtocolDoc,
+    applicability_domain: AdStatsDoc,
+    baselines: ModelBaselinesDoc,
+    beats_mean_baseline: bool,
+    y_scrambling_negative_control: YScrambleDoc,
+}
+
+#[derive(Deserialize)]
+struct Phase4ModelsDoc {
+    license_lane: LicenseLane,
+    evidence_tier: EvidenceTier,
+    models: HashMap<String, ModelCardDoc>,
+}
+
+fn run_screen_phase4(
+    input_path: &PathBuf,
+    output_path: &PathBuf,
+    top_per_context: usize,
+    max_per_parent: usize,
+    seed: u64,
+) -> Result<()> {
+    let raw = fs::read_to_string(input_path)
+        .with_context(|| format!("Failed to read {}", input_path.display()))?;
+    let input: VirtualScreenInput = serde_json::from_str(&raw)
+        .with_context(|| format!("Failed to parse {}", input_path.display()))?;
+    let report = screen_virtual_library(&input, seed, top_per_context, max_per_parent)?;
+    if let Some(parent) = output_path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let json_text = serde_json::to_string_pretty(&report)?;
+    fs::write(output_path, format!("{json_text}\n"))
+        .with_context(|| format!("Failed to write {}", output_path.display()))?;
+    println!(
+        "PHASE4_SCREEN_OK screened={} shortlist={} elapsed_ms={} throughput={:.1}/s digest={}",
+        report.total_screened,
+        report.shortlist.len(),
+        report.elapsed_ms,
+        report.throughput_compounds_per_sec,
+        report.deterministic_digest_sha256
+    );
+    Ok(())
+}
+
+fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Result<()> {
+    let m_raw = fs::read_to_string(models_path)
+        .with_context(|| format!("Failed to read {}", models_path.display()))?;
+    let m_doc: Phase4ModelsDoc = serde_json::from_str(&m_raw)
+        .with_context(|| format!("Failed to parse {}", models_path.display()))?;
+
+    if m_doc.license_lane != LicenseLane::PermissiveCore {
+        bail!("Phase 4 models doc must use permissive_core license_lane");
+    }
+    if m_doc.evidence_tier != EvidenceTier::InSilico {
+        bail!("Phase 4 models doc must carry evidence_tier = in_silico");
+    }
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let card = m_doc
+            .models
+            .get(target)
+            .with_context(|| format!("Missing QSAR model card for {target}"))?;
+        if card.license_lane != LicenseLane::PermissiveCore {
+            bail!("Model card {target} violates PermissiveCore license lane");
+        }
+        if card.evidence_tier != EvidenceTier::InSilico {
+            bail!("Model card {target} must carry evidence_tier = in_silico");
+        }
+        if !card.split_protocol.zero_temporal_overlap
+            || !card.split_protocol.zero_inchikey_overlap
+            || card.split_protocol.train_year_max >= card.split_protocol.test_year_min
+        {
+            bail!("Chronological split leakage detected in model card {target}");
+        }
+        if card.applicability_domain.test_total != card.split_protocol.n_test {
+            bail!("Applicability domain test_total mismatch in model card {target}");
+        }
+        if !card.baselines.trivial_mean.is_object() || !card.baselines.physchem_2d.is_object() {
+            bail!("Missing baseline entries in model card {target}");
+        }
+        if card.y_scrambling_negative_control.mean_scrambled_cv_r2 > 0.10
+            || card.y_scrambling_negative_control.mean_scrambled_test_r2 > 0.10
+        {
+            bail!("Y-scrambling mean R2 exceeded 0.10 on {target}");
+        }
+        if card.beats_mean_baseline
+            && (card.y_scrambling_negative_control.max_scrambled_test_r2 > 0.10
+                || !card.y_scrambling_negative_control.negative_control_passed)
+        {
+            bail!("Baseline-beating model {target} failed y-scrambling negative control");
+        }
+    }
+
+    let s_raw = fs::read_to_string(shortlist_path)
+        .with_context(|| format!("Failed to read {}", shortlist_path.display()))?;
+    let report: VirtualScreenReport = serde_json::from_str(&s_raw)
+        .with_context(|| format!("Failed to parse {}", shortlist_path.display()))?;
+
+    if report.license_lane != LicenseLane::PermissiveCore {
+        bail!("Shortlist report must use permissive_core license_lane");
+    }
+    if report.evidence_tier != EvidenceTier::InSilico {
+        bail!("Shortlist report must carry evidence_tier = in_silico");
+    }
+
+    let expected_digest = compute_shortlist_digest(report.seed, &report.shortlist);
+    if expected_digest != report.deterministic_digest_sha256 {
+        bail!(
+            "Shortlist deterministic_digest_sha256 mismatch: expected {expected_digest}, got {}",
+            report.deterministic_digest_sha256
+        );
+    }
+
+    for ctx in [
+        Phase5Context::GbmCns,
+        Phase5Context::BrcaPeripheral,
+        Phase5Context::PaadPeripheral,
+    ] {
+        let sum = report
+            .context_summaries
+            .iter()
+            .find(|s| s.context == ctx)
+            .with_context(|| format!("Missing context summary for {ctx:?}"))?;
+        if sum.shortlisted_count == 0 {
+            bail!("Context {ctx:?} has zero shortlisted candidates");
+        }
+    }
+
+    let mut predicted = PredictedDataset::new_permissive();
+    for cand in report.shortlist {
+        predicted.push(cand)?;
+    }
+
+    println!(
+        "PHASE4_RUST_VALIDATED models={} shortlist={} digest={}",
+        m_doc.models.len(),
+        predicted.records().len(),
+        report.deterministic_digest_sha256
+    );
+    Ok(())
 }
 
 fn verdict_label(verdict: &GateVerdict) -> &'static str {
@@ -243,6 +438,18 @@ async fn main() -> Result<()> {
             gate2,
         } => {
             run_validate_phase3(&library, &bioactivity, &gate2)?;
+        }
+        Commands::ScreenPhase4 {
+            input,
+            output,
+            top_per_context,
+            max_per_parent,
+            seed,
+        } => {
+            run_screen_phase4(&input, &output, top_per_context, max_per_parent, seed)?;
+        }
+        Commands::ValidatePhase4 { models, shortlist } => {
+            run_validate_phase4(&models, &shortlist)?;
         }
     }
     Ok(())
