@@ -46,6 +46,10 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
             "alternate": periph["alternate"],
             "ddi_ici_differentiator_leader": periph["ddi_ici_differentiator_leader"],
             "gate1_4comp_and_invivo_rescue_leader": periph["gate1_4comp_and_invivo_rescue_leader"],
+            "gate1_4comp_leader": periph["gate1_4comp_leader"],
+            "gate1_5comp_leader": periph["gate1_5comp_leader"],
+            "bulk_rna_leader": periph["bulk_rna_leader"],
+            "in_vivo_rescue_leader": periph["in_vivo_rescue_leader"],
             "sensitivity_band_5comp_points": periph["sensitivity_band_5comp_points"],
             "lock": "unlocked_pending_maintainer_approval",
         },
@@ -87,13 +91,18 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
     minor_refs = int(ver_counts.get("MINOR_INCONSISTENCY", 0))
 
     periph = gate2["peripheral"]
+    within_band_role = (
+        f"Within-band candidate; per-metric leaders: 4c `{periph['gate1_4comp_leader']}`, "
+        f"5c `{periph['gate1_5comp_leader']}`, DDI `{periph['ddi_ici_differentiator_leader']}`, "
+        f"in-vivo rescue `{periph['in_vivo_rescue_leader']}`"
+    )
     paad_role = (
-        f"DDI/ICI & bulk-RNA differentiator leader (within +/-{periph['sensitivity_band_5comp_points']:.1f}-pt 5c band)"
+        within_band_role
         if periph["recommended_pick"] is None
         else ("Recommended (`recommended_pending_maintainer_approval`)" if periph["recommended_pick"] == "TCGA-PAAD" else "Alternate")
     )
     brca_role = (
-        f"Gate 1 4-comp & in vivo antagonist-rescue leader (within +/-{periph['sensitivity_band_5comp_points']:.1f}-pt 5c band)"
+        within_band_role
         if periph["recommended_pick"] is None
         else ("Recommended (`recommended_pending_maintainer_approval`)" if periph["recommended_pick"] == "TCGA-BRCA" else "Alternate")
     )
@@ -143,7 +152,10 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
         f"| Peripheral | `{periph['disposition']}` (`{periph['lock']}`) |",
         f"| Recommended Pick | `{periph['recommended_pick']}` |",
         f"| DDI/ICI Differentiator Leader | `{periph['ddi_ici_differentiator_leader']}` |",
-        f"| Gate 1 4c & In Vivo Rescue Leader | `{periph['gate1_4comp_and_invivo_rescue_leader']}` |",
+        f"| Gate 1 4c Leader | `{periph['gate1_4comp_leader']}` |",
+        f"| Gate 1 5c Leader | `{periph['gate1_5comp_leader']}` |",
+        f"| Bulk RNA Leader | `{periph['bulk_rna_leader']}` |",
+        f"| In Vivo Antagonist-Rescued Library Study Leader | `{periph['in_vivo_rescue_leader']}` |",
         f"| Candidates | `{'`, `'.join(periph['candidates'])}` |",
         "",
         f"{gate2['frozen_scores']['recommendation_rationale']}",

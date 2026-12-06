@@ -121,6 +121,48 @@ def summarize_cohort_pathway_evidence(
     }
 
 
+def _metric_leader(
+    paad_value: float,
+    brca_value: float,
+    paad_name: str = "TCGA-PAAD",
+    brca_name: str = "TCGA-BRCA",
+) -> str | None:
+    if paad_value > brca_value:
+        return paad_name
+    if brca_value > paad_value:
+        return brca_name
+    return None
+
+
+def _format_metric_comparison(
+    label: str,
+    paad_value: float,
+    brca_value: float,
+    places: int,
+) -> str:
+    if paad_value > brca_value:
+        return f"TCGA-PAAD leads {label} ({paad_value:.{places}f} vs {brca_value:.{places}f})"
+    if brca_value > paad_value:
+        return f"TCGA-BRCA leads {label} ({brca_value:.{places}f} vs {paad_value:.{places}f})"
+    return f"{label} is tied ({paad_value:.{places}f} vs {brca_value:.{places}f})"
+
+
+def _format_rescue_comparison(
+    paad_count: int,
+    brca_count: int,
+    paad_refs: list[str],
+    brca_refs: list[str],
+) -> str:
+    paad_ref_text = ", ".join(paad_refs) if paad_refs else "none"
+    brca_ref_text = ", ".join(brca_refs) if brca_refs else "none"
+    refs = f"; TCGA-PAAD refs: {paad_ref_text}; TCGA-BRCA refs: {brca_ref_text}"
+    if paad_count > brca_count:
+        return f"TCGA-PAAD leads in-vivo antagonist-rescued library studies ({paad_count} vs {brca_count}{refs})"
+    if brca_count > paad_count:
+        return f"TCGA-BRCA leads in-vivo antagonist-rescued library studies ({brca_count} vs {paad_count}{refs})"
+    return f"in-vivo antagonist-rescued library studies are tied ({paad_count} vs {brca_count}{refs})"
+
+
 def derive_peripheral_decision(
     paad_metrics: dict[str, Any],
     brca_metrics: dict[str, Any],
@@ -135,6 +177,8 @@ def derive_peripheral_decision(
     brca_rna = float(brca_metrics["bulk_tcga_rna_subscore"])
     paad_rescue = int(paad_metrics["in_vivo_antagonist_rescue_library_count"])
     brca_rescue = int(brca_metrics["in_vivo_antagonist_rescue_library_count"])
+    paad_refs = list(paad_metrics.get("in_vivo_antagonist_rescue_library_refs", []))
+    brca_refs = list(brca_metrics.get("in_vivo_antagonist_rescue_library_refs", []))
 
     diff_5c = paad_5c - brca_5c
     paad_strictly_dominant = (
@@ -148,8 +192,11 @@ def derive_peripheral_decision(
         and brca_rescue >= paad_rescue
     )
 
-    ddi_leader = "TCGA-PAAD" if paad_ddi >= brca_ddi else "TCGA-BRCA"
-    g1_4c_leader = "TCGA-BRCA" if brca_4c >= paad_4c else "TCGA-PAAD"
+    ddi_leader = _metric_leader(paad_ddi, brca_ddi)
+    g1_4c_leader = _metric_leader(paad_4c, brca_4c)
+    g1_5c_leader = _metric_leader(paad_5c, brca_5c)
+    rna_leader = _metric_leader(paad_rna, brca_rna)
+    rescue_leader = _metric_leader(float(paad_rescue), float(brca_rescue))
 
     if paad_strictly_dominant:
         disposition = "recommended_pending_maintainer_approval"
@@ -164,20 +211,46 @@ def derive_peripheral_decision(
         recommended_pick = None
         alternate = None
 
+    if recommended_pick is None:
+        opening = (
+            f"TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band "
+            f"(PAAD-minus-BRCA 5-component gap {diff_5c:+.2f} pts; no hard pick forced)"
+        )
+    else:
+        opening = f"{recommended_pick} is the rule-derived recommendation pending maintainer approval"
+
+    comparisons = "; ".join(
+        [
+            _format_metric_comparison(
+                "Gate 1 5-component safety-adjusted score", paad_5c, brca_5c, 2
+            ),
+            _format_metric_comparison(
+                "Gate 1 4-component score", paad_4c, brca_4c, 2
+            ),
+            _format_metric_comparison(
+                "regimen DDI/ICI compatibility", paad_ddi, brca_ddi, 2
+            ),
+            _format_metric_comparison(
+                "bulk TCGA target RNA subscore", paad_rna, brca_rna, 4
+            ),
+            _format_rescue_comparison(paad_rescue, brca_rescue, paad_refs, brca_refs),
+        ]
+    )
     rationale = (
-        f"TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap "
-        f"{diff_5c:+.2f} pts: {paad_5c:.2f} vs {brca_5c:.2f} within +/-{SENSITIVITY_BAND_5COMP_POINTS:.1f} pts; "
-        f"no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator ({paad_ddi:.2f} vs {brca_ddi:.2f}; "
-        f"non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) "
-        f"and bulk TCGA target expression ({paad_rna:.4f} vs {brca_rna:.4f}; CNR2 p90 {paad_metrics['tcga_cnr2_p90_rsem']:.2f} vs {brca_metrics['tcga_cnr2_p90_rsem']:.2f}, "
-        f"GPR55 {paad_metrics['tcga_gpr55_med_rsem']:.2f} vs {brca_metrics['tcga_gpr55_med_rsem']:.2f}, "
-        f"TRPV2 {paad_metrics['tcga_trpv2_med_rsem']:.2f} vs {brca_metrics['tcga_trpv2_med_rsem']:.2f}), whereas TCGA-BRCA leads Gate 1 4-component "
-        f"({brca_4c:.2f} vs {paad_4c:.2f}) and holds the only in vivo antagonist-rescued library compound study ({brca_rescue} vs {paad_rescue}; "
-        f"Qamri 2009 PMID:19887554 JWH-133 + SR144528). Ferro 2018 PMID:30061636 GPR55 loss-of-function "
-        f"runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. "
-        f"Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. "
-        f"Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly "
-        f"to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
+        f"{opening}. {comparisons}. "
+        f"Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted "
+        f"to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and "
+        f"PD-L1+ TNBC pembrolizumab exposure. "
+        f"Bulk-RNA detail: CNR2 p90 {paad_metrics['tcga_cnr2_p90_rsem']:.2f} vs "
+        f"{brca_metrics['tcga_cnr2_p90_rsem']:.2f}, GPR55 {paad_metrics['tcga_gpr55_med_rsem']:.2f} vs "
+        f"{brca_metrics['tcga_gpr55_med_rsem']:.2f}, TRPV2 {paad_metrics['tcga_trpv2_med_rsem']:.2f} vs "
+        f"{brca_metrics['tcga_trpv2_med_rsem']:.2f} (PAAD vs BRCA). "
+        f"Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and "
+        f"Carracedo 2006 / Karelia 2024 rescues are in vitro. "
+        f"Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced "
+        f"systematic review, and are not used as comparative evidence. "
+        f"Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, "
+        f"where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu."
     )
 
     return {
@@ -186,10 +259,13 @@ def derive_peripheral_decision(
         "alternate": alternate,
         "ddi_ici_differentiator_leader": ddi_leader,
         "gate1_4comp_and_invivo_rescue_leader": g1_4c_leader,
+        "gate1_4comp_leader": g1_4c_leader,
+        "gate1_5comp_leader": g1_5c_leader,
+        "bulk_rna_leader": rna_leader,
+        "in_vivo_rescue_leader": rescue_leader,
         "sensitivity_band_5comp_points": SENSITIVITY_BAND_5COMP_POINTS,
         "recommendation_rationale": rationale,
     }
-
 
 def build_peripheral_comparison(
     ranking_doc: dict[str, Any],
@@ -251,6 +327,10 @@ def build_peripheral_comparison(
         "alternate": derived["alternate"],
         "ddi_ici_differentiator_leader": derived["ddi_ici_differentiator_leader"],
         "gate1_4comp_and_invivo_rescue_leader": derived["gate1_4comp_and_invivo_rescue_leader"],
+        "gate1_4comp_leader": derived["gate1_4comp_leader"],
+        "gate1_5comp_leader": derived["gate1_5comp_leader"],
+        "bulk_rna_leader": derived["bulk_rna_leader"],
+        "in_vivo_rescue_leader": derived["in_vivo_rescue_leader"],
         "sensitivity_band_5comp_points": derived["sensitivity_band_5comp_points"],
         "cns_locked_indication": "TCGA-GBM",
         "quantitative_comparison": {

@@ -6,7 +6,7 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 | :--- | :--- |
 | Gate | `gate2` |
 | Status | `pending_maintainer_approval` |
-| Generated UTC | `2026-12-06T10:58:46Z` |
+| Generated UTC | `2026-12-06T11:00:45Z` |
 | Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |
 | Source commit | `8e673be405a709545a8202adbab051885124452d` |
 | Gate 1 baseline | `7b0ab651c7400a9a2ec949a433bc34d2d7205e33` (`gate1-2026-12-06`) |
@@ -29,8 +29,8 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 
 | Cohort | Role in Sensitivity Band | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM | In Vivo Rescue Lib Studies |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `TCGA-PAAD` | DDI/ICI & bulk-RNA differentiator leader (within +/-2.0-pt 5c band) | 64.52581551094663 | 64.97838825432504 | 0.65 | 0.7855131944444445 | 39.1083 | 13.5837 | 493.228 | 607.055 | 0 |
-| `TCGA-BRCA` | Gate 1 4-comp & in vivo antagonist-rescue leader (within +/-2.0-pt 5c band) | 66.26970700739236 | 64.78631247064706 | 0.6 | 0.7134944444444444 | 12.9729 | 8.1275 | 200.1785 | 118.7645 | 1 |
+| `TCGA-PAAD` | Within-band candidate; per-metric leaders: 4c `TCGA-BRCA`, 5c `TCGA-PAAD`, DDI `TCGA-PAAD`, in-vivo rescue `TCGA-BRCA` | 64.52581551094663 | 64.97838825432504 | 0.65 | 0.7855131944444445 | 39.1083 | 13.5837 | 493.228 | 607.055 | 0 |
+| `TCGA-BRCA` | Within-band candidate; per-metric leaders: 4c `TCGA-BRCA`, 5c `TCGA-PAAD`, DDI `TCGA-PAAD`, in-vivo rescue `TCGA-BRCA` | 66.26970700739236 | 64.78631247064706 | 0.6 | 0.7134944444444444 | 12.9729 | 8.1275 | 200.1785 | 118.7645 | 1 |
 
 Pathway/axis and total in-vivo study counts in `frozen_scores.peripheral_comparison` are curation-coverage metadata, not systematic-review effect estimates. They are not used as comparative evidence in the peripheral decision; the specific antagonist-rescued library-study count remains a separate study-level field.
 
@@ -42,9 +42,12 @@ Pathway/axis and total in-vivo study counts in `frozen_scores.peripheral_compari
 | Peripheral | `within_band_pending_maintainer_approval` (`unlocked_pending_maintainer_approval`) |
 | Recommended Pick | `None` |
 | DDI/ICI Differentiator Leader | `TCGA-PAAD` |
-| Gate 1 4c & In Vivo Rescue Leader | `TCGA-BRCA` |
+| Gate 1 4c Leader | `TCGA-BRCA` |
+| Gate 1 5c Leader | `TCGA-PAAD` |
+| Bulk RNA Leader | `TCGA-PAAD` |
+| In Vivo Antagonist-Rescued Library Study Leader | `TCGA-BRCA` |
 | Candidates | `TCGA-BRCA`, `TCGA-PAAD` |
 
-TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53) and holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.
+TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (PAAD-minus-BRCA 5-component gap +0.19 pts; no hard pick forced). TCGA-PAAD leads Gate 1 5-component safety-adjusted score (64.98 vs 64.79); TCGA-BRCA leads Gate 1 4-component score (66.27 vs 64.53); TCGA-PAAD leads regimen DDI/ICI compatibility (0.65 vs 0.60); TCGA-PAAD leads bulk TCGA target RNA subscore (0.7855 vs 0.7135); TCGA-BRCA leads in-vivo antagonist-rescued library studies (1 vs 0; TCGA-PAAD refs: none; TCGA-BRCA refs: PMID:19887554). Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and PD-L1+ TNBC pembrolizumab exposure. Bulk-RNA detail: CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18 (PAAD vs BRCA). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.
 
 Peripheral lock decision is intentionally deferred to maintainer Jason Bennitt.

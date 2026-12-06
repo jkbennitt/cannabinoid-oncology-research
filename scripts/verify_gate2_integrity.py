@@ -15,10 +15,11 @@ from pipeline_3f_gate2_filter import (
     LIPOPHILIC_ARTIFACT_THRESHOLD_NM,
     MAX_TARGET_BINDING_NM,
     REFERENCE_PROBE_IDS,
-    derive_peripheral_decision,
     evaluate_gate2_row,
     summarize_cohort_pathway_evidence,
 )
+
+INDEPENDENT_SENSITIVITY_BAND_5COMP_POINTS = 2.0
 
 EXPECTED_PHASE3_STEPS = (
     "3a_library_build",
@@ -306,6 +307,113 @@ def verify_scientific_controls_and_rules(loaded: dict[str, Any]) -> None:
         raise AssertionError(f"Summary mismatch: {summ} != {expected_summary}")
 
 
+def _independent_metric_leader(paad_value: float, brca_value: float) -> str | None:
+    if paad_value > brca_value:
+        return "TCGA-PAAD"
+    if brca_value > paad_value:
+        return "TCGA-BRCA"
+    return None
+
+
+def independently_derive_peripheral_decision(
+    paad_metrics: dict[str, Any],
+    brca_metrics: dict[str, Any],
+) -> dict[str, Any]:
+    paad_4c = float(paad_metrics["gate1_4comp_no_safety"])
+    brca_4c = float(brca_metrics["gate1_4comp_no_safety"])
+    paad_5c = float(paad_metrics["gate1_5comp_with_safety"])
+    brca_5c = float(brca_metrics["gate1_5comp_with_safety"])
+    paad_ddi = float(paad_metrics["regimen_ddi_compatibility"])
+    brca_ddi = float(brca_metrics["regimen_ddi_compatibility"])
+    paad_rna = float(paad_metrics["bulk_tcga_rna_subscore"])
+    brca_rna = float(brca_metrics["bulk_tcga_rna_subscore"])
+    paad_rescue = int(paad_metrics["in_vivo_antagonist_rescue_library_count"])
+    brca_rescue = int(brca_metrics["in_vivo_antagonist_rescue_library_count"])
+    diff_5c = paad_5c - brca_5c
+
+    paad_dominant = (
+        ((paad_4c > brca_4c and paad_5c > brca_5c) or diff_5c > INDEPENDENT_SENSITIVITY_BAND_5COMP_POINTS)
+        and paad_ddi >= brca_ddi
+        and paad_rescue >= brca_rescue
+    )
+    brca_dominant = (
+        ((brca_4c > paad_4c and brca_5c > paad_5c) or (-diff_5c) > INDEPENDENT_SENSITIVITY_BAND_5COMP_POINTS)
+        and brca_ddi >= paad_ddi
+        and brca_rescue >= paad_rescue
+    )
+    if paad_dominant:
+        disposition = "recommended_pending_maintainer_approval"
+        recommended_pick: str | None = "TCGA-PAAD"
+        alternate: str | None = "TCGA-BRCA"
+    elif brca_dominant:
+        disposition = "recommended_pending_maintainer_approval"
+        recommended_pick = "TCGA-BRCA"
+        alternate = "TCGA-PAAD"
+    else:
+        disposition = "within_band_pending_maintainer_approval"
+        recommended_pick = None
+        alternate = None
+
+    return {
+        "disposition": disposition,
+        "recommended_pick": recommended_pick,
+        "alternate": alternate,
+        "ddi_ici_differentiator_leader": _independent_metric_leader(paad_ddi, brca_ddi),
+        "gate1_4comp_and_invivo_rescue_leader": _independent_metric_leader(paad_4c, brca_4c),
+        "gate1_4comp_leader": _independent_metric_leader(paad_4c, brca_4c),
+        "gate1_5comp_leader": _independent_metric_leader(paad_5c, brca_5c),
+        "bulk_rna_leader": _independent_metric_leader(paad_rna, brca_rna),
+        "in_vivo_rescue_leader": _independent_metric_leader(float(paad_rescue), float(brca_rescue)),
+        "sensitivity_band_5comp_points": INDEPENDENT_SENSITIVITY_BAND_5COMP_POINTS,
+    }
+
+
+def _expected_leader_phrase(label: str, leader: str | None, tied_text: str | None = None) -> str:
+    if leader is not None:
+        return f"{leader} leads {label}"
+    return tied_text if tied_text is not None else f"{label} is tied"
+
+
+def verify_recommendation_rationale(
+    paad_metrics: dict[str, Any],
+    brca_metrics: dict[str, Any],
+    rationale: str,
+) -> None:
+    derived = independently_derive_peripheral_decision(paad_metrics, brca_metrics)
+    checks = [
+        (
+            "Gate 1 5-component safety-adjusted score",
+            derived["gate1_5comp_leader"],
+            None,
+        ),
+        ("Gate 1 4-component score", derived["gate1_4comp_leader"], None),
+        ("regimen DDI/ICI compatibility", derived["ddi_ici_differentiator_leader"], None),
+        ("bulk TCGA target RNA subscore", derived["bulk_rna_leader"], None),
+        (
+            "in-vivo antagonist-rescued library studies",
+            derived["in_vivo_rescue_leader"],
+            "in-vivo antagonist-rescued library studies are tied",
+        ),
+    ]
+    for label, leader, tied_text in checks:
+        expected = _expected_leader_phrase(label, leader, tied_text)
+        if expected not in rationale:
+            raise AssertionError(f"Recommendation rationale has wrong direction: missing {expected!r}")
+        other = "TCGA-BRCA" if leader == "TCGA-PAAD" else "TCGA-PAAD" if leader == "TCGA-BRCA" else None
+        if other is not None and f"{other} leads {label}" in rationale:
+            raise AssertionError(f"Recommendation rationale has contradictory direction for {label}")
+    if "TCGA-PAAD leads on the real regimen DDI/ICI differentiator" in rationale:
+        raise AssertionError("Recommendation rationale retains fixed PAAD-leading prose")
+    for value in (
+        float(paad_metrics["gate1_4comp_no_safety"]),
+        float(brca_metrics["gate1_4comp_no_safety"]),
+        float(paad_metrics["gate1_5comp_with_safety"]),
+        float(brca_metrics["gate1_5comp_with_safety"]),
+    ):
+        if f"{value:.2f}" not in rationale:
+            raise AssertionError(f"Recommendation rationale missing numeric value {value:.2f}")
+
+
 def verify_gate2_decision_record(
     progress: dict[str, Any],
     d3b: dict[str, Any],
@@ -350,17 +458,25 @@ def verify_gate2_decision_record(
         if "PMID:25855725" in independent_in_vivo_ids:
             raise AssertionError("Perez-Gomez 2015 must not be counted as an antitumor in-vivo study")
 
-    recomputed_periph = derive_peripheral_decision(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"])
+    recomputed_periph = independently_derive_peripheral_decision(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"])
     for key in (
         "disposition",
         "recommended_pick",
         "alternate",
         "ddi_ici_differentiator_leader",
         "gate1_4comp_and_invivo_rescue_leader",
+        "gate1_4comp_leader",
+        "gate1_5comp_leader",
+        "bulk_rna_leader",
+        "in_vivo_rescue_leader",
+        "sensitivity_band_5comp_points",
     ):
         if periph.get(key) != recomputed_periph[key]:
             raise AssertionError(f"Peripheral {key} mismatch: {periph.get(key)} != {recomputed_periph[key]}")
     rationale = g2["frozen_scores"]["recommendation_rationale"]
+    verify_recommendation_rationale(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"], rationale)
+    if rationale != d3f["peripheral_indication_comparison"]["recommendation_rationale"]:
+        raise AssertionError("gates.gate2 recommendation_rationale diverges from 3f output")
     if "spans [" in rationale or "target_axes_evidenced" in rationale:
         raise AssertionError("Curation-coverage axis counts must not be used as comparative evidence")
     for label, text in (("docs/gate_decisions/gate2.md", gate2_md), ("dossiers/gate2_specificity_filter.md", dossier_md)):
@@ -371,8 +487,6 @@ def verify_gate2_decision_record(
         raise AssertionError("gates.gate2 thresholds diverge from 3f_gate2_filter_results.json")
     if g2["frozen_scores"]["summary"] != d3f["summary"]:
         raise AssertionError("gates.gate2 summary diverges from 3f_gate2_filter_results.json")
-    if g2["frozen_scores"]["recommendation_rationale"] != recomputed_periph["recommendation_rationale"]:
-        raise AssertionError("gates.gate2 recommendation_rationale diverges from rule derivation")
 
     q_g2 = g2["frozen_scores"]["peripheral_comparison"]
     for cohort in ("TCGA-PAAD", "TCGA-BRCA"):

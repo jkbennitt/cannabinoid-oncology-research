@@ -14,6 +14,27 @@ import pipeline_3f_gate2_filter as p3f
 import verify_gate2_integrity as v2
 
 
+def synthetic_metrics(**overrides):
+    values = {
+        "gate1_4comp_no_safety": 60.0,
+        "gate1_5comp_with_safety": 60.0,
+        "regimen_ddi_compatibility": 0.60,
+        "bulk_tcga_rna_subscore": 0.70,
+        "tcga_cnr2_p90_rsem": 10.0,
+        "tcga_gpr55_med_rsem": 10.0,
+        "tcga_trpv2_med_rsem": 200.0,
+        "tcga_pparg_med_rsem": 100.0,
+        "in_vivo_antagonist_rescue_library_count": 0,
+        "in_vivo_antagonist_rescue_library_refs": [],
+        "in_vivo_pathway_studies_count": 0,
+        "in_vitro_rescue_studies_count": 0,
+        "target_axes_evidenced": [],
+        "count_interpretation": "curated_rows_only_not_systematic_review",
+    }
+    values.update(overrides)
+    return values
+
+
 class Phase3Gate2IntegrityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -124,15 +145,138 @@ class Phase3Gate2IntegrityTests(unittest.TestCase):
         periph = g2["peripheral"]
         qcomp = g2["frozen_scores"]["peripheral_comparison"]
         recomputed = p3f.derive_peripheral_decision(qcomp["TCGA-PAAD"], qcomp["TCGA-BRCA"])
+        independent = v2.independently_derive_peripheral_decision(qcomp["TCGA-PAAD"], qcomp["TCGA-BRCA"])
         self.assertEqual(g2["status"], "pending_maintainer_approval")
         self.assertEqual(periph["lock"], "unlocked_pending_maintainer_approval")
         self.assertIsNone(g2["decided_by"])
         self.assertEqual(periph["disposition"], recomputed["disposition"])
         self.assertEqual(periph["recommended_pick"], recomputed["recommended_pick"])
         self.assertTrue(periph["recommended_pick"] is None or periph["recommended_pick"] in periph["candidates"])
-        self.assertEqual(periph["ddi_ici_differentiator_leader"], recomputed["ddi_ici_differentiator_leader"])
+        for key in (
+            "disposition",
+            "recommended_pick",
+            "alternate",
+            "ddi_ici_differentiator_leader",
+            "gate1_4comp_and_invivo_rescue_leader",
+            "gate1_4comp_leader",
+            "gate1_5comp_leader",
+            "bulk_rna_leader",
+            "in_vivo_rescue_leader",
+            "sensitivity_band_5comp_points",
+        ):
+            self.assertEqual(periph[key], independent[key])
+        v2.verify_recommendation_rationale(
+            qcomp["TCGA-PAAD"],
+            qcomp["TCGA-BRCA"],
+            g2["frozen_scores"]["recommendation_rationale"],
+        )
         self.assertEqual(g2["cns_lock"]["gdc_project"], "TCGA-GBM")
         self.assertEqual(g2["cns_lock"]["status"], "locked")
+
+    def test_peripheral_decision_independent_on_synthetic_boundaries(self) -> None:
+        cases = [
+            (
+                synthetic_metrics(
+                    gate1_4comp_no_safety=70.0,
+                    gate1_5comp_with_safety=70.0,
+                    regimen_ddi_compatibility=0.65,
+                    bulk_tcga_rna_subscore=0.75,
+                    in_vivo_antagonist_rescue_library_count=1,
+                    in_vivo_antagonist_rescue_library_refs=["PMID:1"],
+                ),
+                synthetic_metrics(
+                    gate1_4comp_no_safety=60.0,
+                    gate1_5comp_with_safety=60.0,
+                    regimen_ddi_compatibility=0.60,
+                    bulk_tcga_rna_subscore=0.70,
+                ),
+                "recommended_pending_maintainer_approval",
+                "TCGA-PAAD",
+            ),
+            (
+                synthetic_metrics(
+                    gate1_4comp_no_safety=60.0,
+                    gate1_5comp_with_safety=60.0,
+                    regimen_ddi_compatibility=0.60,
+                    bulk_tcga_rna_subscore=0.70,
+                ),
+                synthetic_metrics(
+                    gate1_4comp_no_safety=70.0,
+                    gate1_5comp_with_safety=70.0,
+                    regimen_ddi_compatibility=0.65,
+                    bulk_tcga_rna_subscore=0.75,
+                    in_vivo_antagonist_rescue_library_count=1,
+                    in_vivo_antagonist_rescue_library_refs=["PMID:2"],
+                ),
+                "recommended_pending_maintainer_approval",
+                "TCGA-BRCA",
+            ),
+            (
+                synthetic_metrics(
+                    gate1_4comp_no_safety=60.0,
+                    gate1_5comp_with_safety=67.0,
+                ),
+                synthetic_metrics(
+                    gate1_4comp_no_safety=65.0,
+                    gate1_5comp_with_safety=65.0,
+                ),
+                "within_band_pending_maintainer_approval",
+                None,
+            ),
+            (
+                synthetic_metrics(),
+                synthetic_metrics(),
+                "within_band_pending_maintainer_approval",
+                None,
+            ),
+        ]
+        for paad, brca, expected_disposition, expected_pick in cases:
+            generated = p3f.derive_peripheral_decision(paad, brca)
+            independent = v2.independently_derive_peripheral_decision(paad, brca)
+            for key in (
+                "disposition",
+                "recommended_pick",
+                "alternate",
+                "ddi_ici_differentiator_leader",
+                "gate1_4comp_and_invivo_rescue_leader",
+                "gate1_4comp_leader",
+                "gate1_5comp_leader",
+                "bulk_rna_leader",
+                "in_vivo_rescue_leader",
+                "sensitivity_band_5comp_points",
+            ):
+                self.assertEqual(generated[key], independent[key])
+            self.assertEqual(generated["disposition"], expected_disposition)
+            self.assertEqual(generated["recommended_pick"], expected_pick)
+            v2.verify_recommendation_rationale(
+                paad,
+                brca,
+                generated["recommendation_rationale"],
+            )
+
+    def test_recommendation_rationale_direction_flips_with_numbers(self) -> None:
+        paad = synthetic_metrics(
+            gate1_4comp_no_safety=70.0,
+            gate1_5comp_with_safety=70.0,
+            regimen_ddi_compatibility=0.55,
+            bulk_tcga_rna_subscore=0.65,
+        )
+        brca = synthetic_metrics(
+            gate1_4comp_no_safety=60.0,
+            gate1_5comp_with_safety=60.0,
+            regimen_ddi_compatibility=0.65,
+            bulk_tcga_rna_subscore=0.75,
+            in_vivo_antagonist_rescue_library_count=1,
+            in_vivo_antagonist_rescue_library_refs=["PMID:2"],
+        )
+        rationale = p3f.derive_peripheral_decision(paad, brca)["recommendation_rationale"]
+        self.assertIn("TCGA-PAAD leads Gate 1 4-component score", rationale)
+        self.assertIn("TCGA-PAAD leads Gate 1 5-component safety-adjusted score", rationale)
+        self.assertIn("TCGA-BRCA leads regimen DDI/ICI compatibility", rationale)
+        self.assertIn("TCGA-BRCA leads bulk TCGA target RNA subscore", rationale)
+        self.assertIn("TCGA-BRCA leads in-vivo antagonist-rescued library studies", rationale)
+        self.assertNotIn("TCGA-PAAD leads on the real regimen DDI/ICI differentiator", rationale)
+        v2.verify_recommendation_rationale(paad, brca, rationale)
 
     def test_gate1_decision_record_remains_present_and_locked(self) -> None:
         g1 = self.progress["gates"]["gate1"]
