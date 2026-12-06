@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-06T12:58:27Z",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "deterministic_seed": 20261206,
+  "output_parquet": "data/curated/4d_enumerated_analogues.parquet",
+  "funnel": {
+    "advancing_parents_loaded": 62,
+    "curated_rhs_pool_size": 42,
+    "raw_recombination_attempts": 10855,
+    "excluded_already_in_3a_or_3b": 131,
+    "deduplicated_virtual_inchikeys": 1310,
+    "unique_novel_virtual_structures": 9414,
+    "rejected_pains_alerts": 35,
+    "rejected_sa_score_gt_5": 125,
+    "rejected_physchem_bounds": 2235,
+    "clean_virtual_analogues": 7019
+  },
+  "generation_mode_counts": {
+    "curated_mmpa_rhs_recombination": 6558,
+    "exact_mmpa_transform": 461
+  },
+  "applicability_domain_counts": {
+    "in_combined_cb2_cb1_ad": 6891,
+    "out_of_combined_ad": 128,
+    "extrapolated_beyond_train": 0
+  },
+  "context_precheck_eligible_counts": {
+    "gbm_cns_eligible": 1089,
+    "peripheral_brca_paad_eligible": 1203
+  },
+  "descriptor_summary": {
+    "sa_score_median": 2.67,
+    "cns_mpo_median": 3.5,
+    "clogp_median": 4.58,
+    "tpsa_median": 59.8
+  },
+  "query_reference_count": 54,
+  "skill_predict_potency_crosscheck": {
+    "executed": true,
+    "n_top_checked": 50,
+    "spearman_corr_tanimoto_kr_vs_512bit_svr": 0.5187
+  }
+}
