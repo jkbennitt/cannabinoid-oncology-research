@@ -1,0 +1,1 @@
+Notified user to review PubChem PUG-REST and citation guidelines at https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines and https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest on 2026-12-06T09:04:10Z

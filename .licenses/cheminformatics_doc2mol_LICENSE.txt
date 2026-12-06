@@ -1,0 +1,1 @@
+Notified user to review RDKit (BSD 3-Clause), OPSIN (Apache-2.0), NCI CACTUS, PubChem PUG-REST, Google Patents, ChEMBL (CC BY-SA 3.0), and Open Reaction Database (CC BY-SA 4.0, https://open-reaction-database.org) terms on 2026-12-06T09:04:10Z

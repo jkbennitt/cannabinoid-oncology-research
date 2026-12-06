@@ -1,0 +1,1 @@
+Notified user to review RDKit (BSD 3-Clause), OPSIN (Apache-2.0, https://opsin.ch.cam.ac.uk), and PubChem PUG-REST (https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines) terms on 2026-12-06T09:04:10Z

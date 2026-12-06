@@ -1,0 +1,1 @@
+Notified user to review RDKit (BSD 3-Clause), PubChem PUG-REST, ChEMBL (CC BY-SA 3.0), NIST Chemistry WebBook (https://webbook.nist.gov/chemistry/), Enamine, MolPort, and Chemspace terms on 2026-12-06T09:04:10Z
