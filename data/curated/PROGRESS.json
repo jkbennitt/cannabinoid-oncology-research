@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T12:47:09Z",
+  "updated_utc": "2026-12-06T12:52:58Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -579,8 +579,18 @@
       ]
     },
     "4b_qsar_training": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "completed_utc": "2026-12-06T12:52:58Z",
+      "outputs": [
+        {
+          "path": "data/curated/4b_qsar_models_and_metrics.json",
+          "sha256": "cea5c7e9fb84ff90d48aa6e553e64fbb61c0e9a1827254f8ce7725e2d81a602b"
+        },
+        {
+          "path": "data/curated/4b_qsar_holdout_predictions.parquet",
+          "sha256": "3571da618820fd867c3ed76a4708c6e67c62616f86c5ebb5128259ecc74896fb"
+        }
+      ]
     },
     "4c_selectivity_mmpa": {
       "status": "pending",
