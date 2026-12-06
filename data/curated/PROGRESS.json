@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T11:05:22Z",
+  "updated_utc": "2026-12-06T12:47:09Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -563,6 +563,40 @@
           "sha256": "d1ef889585a2b289e64649fd6ac3eba9df1478fa20f5f0077cb2b8fd9a9475d1"
         }
       ]
+    },
+    "4a_qsar_dataset_assembly": {
+      "status": "done",
+      "completed_utc": "2026-12-06T12:47:09Z",
+      "outputs": [
+        {
+          "path": "data/curated/4a_qsar_datasets.parquet",
+          "sha256": "bffc7e4bda9355b1573c7c652446b482a021740492dc4ba3c712d35b90cfee9e"
+        },
+        {
+          "path": "data/curated/4a_qsar_dataset_summary.json",
+          "sha256": "cfce933c1658356153051188bbebd3562d41a340510bc4333488a023e35b4033"
+        }
+      ]
+    },
+    "4b_qsar_training": {
+      "status": "pending",
+      "outputs": []
+    },
+    "4c_selectivity_mmpa": {
+      "status": "pending",
+      "outputs": []
+    },
+    "4d_analogue_enumeration": {
+      "status": "pending",
+      "outputs": []
+    },
+    "4e_rust_simd_screening": {
+      "status": "pending",
+      "outputs": []
+    },
+    "4f_phase4_shortlist": {
+      "status": "pending",
+      "outputs": []
     }
   }
 }

@@ -1,0 +1,1 @@
+Notified user to review RDKit (BSD 3-Clause License, Landrum et al.) and scikit-learn (BSD 3-Clause License) terms on 2026-12-06T12:46:00Z
