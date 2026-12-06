@@ -8,7 +8,7 @@ from typing import Any
 
 from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, REPO_ROOT, utc_now_iso
 
-GATE2_SOURCE_COMMIT = "3a6a0ff602eee8493b43f73dce3d04627eadfb58"
+GATE2_SOURCE_COMMIT = "8e673be405a709545a8202adbab051885124452d"
 GATE1_BASELINE_COMMIT = "7b0ab651c7400a9a2ec949a433bc34d2d7205e33"
 GATE1_TAG = "gate1-2026-12-06"
 
@@ -32,7 +32,7 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
         "generated_utc": utc_now_iso(),
         "decision_utc": None,
         "decided_by": None,
-        "scope": "Preclinical compound specificity and artifact filtering + peripheral indication recommendation. Not a clinical efficacy, treatment, or dosing decision.",
+        "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
         "cns_lock": {
             "gdc_project": "TCGA-GBM",
             "lock": "hard",
@@ -44,6 +44,9 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
             "candidates": periph["candidates"],
             "recommended_pick": periph["recommended_pick"],
             "alternate": periph["alternate"],
+            "ddi_ici_differentiator_leader": periph["ddi_ici_differentiator_leader"],
+            "gate1_4comp_and_invivo_rescue_leader": periph["gate1_4comp_and_invivo_rescue_leader"],
+            "sensitivity_band_5comp_points": periph["sensitivity_band_5comp_points"],
             "lock": "unlocked_pending_maintainer_approval",
         },
         "source_commit": GATE2_SOURCE_COMMIT,
@@ -52,6 +55,7 @@ def build_gate2_record(d3f: dict[str, Any]) -> dict[str, Any]:
             "source": "data/curated/3f_gate2_filter_results.json",
             "summary": d3f["summary"],
             "peripheral_comparison": periph["quantitative_comparison"],
+            "recommendation_rationale": periph["recommendation_rationale"],
             "advancing_lead_ids": advancing_leads,
             "advancing_reference_probe_ids": advancing_probes,
             "discarded_compound_ids": discarded,
@@ -74,10 +78,30 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
     paad = qcomp["TCGA-PAAD"]
     brca = qcomp["TCGA-BRCA"]
     thresh = gate2["thresholds"]
+    fc_counts = d3g["fact_check_verdict_counts"]
+    supported_claims = int(fc_counts.get("SUPPORTED", 0))
+    total_claims = int(d3g["fact_check_claim_count"])
+    no_fulltext_claims = int(fc_counts.get("NO_FULLTEXT", 0))
+    ver_counts = d3g["verification_status_counts"]
+    correct_refs = int(ver_counts.get("CORRECT", 0))
+    minor_refs = int(ver_counts.get("MINOR_INCONSISTENCY", 0))
+
+    periph = gate2["peripheral"]
+    paad_role = (
+        f"DDI/ICI & bulk-RNA differentiator leader (within +/-{periph['sensitivity_band_5comp_points']:.1f}-pt 5c band)"
+        if periph["recommended_pick"] is None
+        else ("Recommended (`recommended_pending_maintainer_approval`)" if periph["recommended_pick"] == "TCGA-PAAD" else "Alternate")
+    )
+    brca_role = (
+        f"Gate 1 4-comp & in vivo antagonist-rescue leader (within +/-{periph['sensitivity_band_5comp_points']:.1f}-pt 5c band)"
+        if periph["recommended_pick"] is None
+        else ("Recommended (`recommended_pending_maintainer_approval`)" if periph["recommended_pick"] == "TCGA-BRCA" else "Alternate")
+    )
+
     lines = [
         "# Gate 2 decision record (pending maintainer approval)",
         "",
-        "Preclinical compound specificity and artifact filtering plus peripheral indication recommendation. Not a clinical efficacy, treatment, or dosing decision. Primary record: `gates.gate2` in `data/curated/PROGRESS.json`.",
+        "Preclinical compound specificity and artifact filtering plus peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision. Primary record: `gates.gate2` in `data/curated/PROGRESS.json`.",
         "",
         "| Field | Value |",
         "| :--- | :--- |",
@@ -94,29 +118,33 @@ def render_gate2_markdown(gate2: dict[str, Any], d3g: dict[str, Any]) -> str:
         "",
         "## Gate 2 Thresholds & Summary Counts",
         "",
-        f"- Max human target Ki/EC50/IC50: `{thresh['max_target_binding_nm']}` nM",
-        f"- Max rescued tumor cellular IC50: `{thresh['max_cellular_ic50_nm']}` nM (with normal-cell SI > `{thresh['min_normal_cell_selectivity_index']}` or KO/antagonist rescue)",
+        f"- Max direct-affinity target `Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme`: `{thresh['max_target_binding_nm']}` nM (functional `IC50_receptor` does not bypass the cellular gate)",
+        f"- Max rescued tumor cellular `IC50_cell`: `{thresh['max_cellular_ic50_nm']}` nM (with antagonist/KO rescue and matched normal-cell SI > `{thresh['min_normal_cell_selectivity_index']}`)",
         f"- Max PAINS alerts: `{thresh['max_pains_alerts']}`",
-        f"- Named library (31 compounds): **{summ['named_advance_leads']}** `advance` leads, **{summ['named_advance_reference_probes']}** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **{summ['named_discard']}** `discard`",
-        f"- Curated cellular tumor/rescue records (9 assays): **{summ['cellular_records_pass']}** `pass`, **{summ['cellular_records_reject']}** `reject` (14.6–26.7 uM artifacts)",
+        f"- Named library ({summ['named_total']} compounds): **{summ['named_advance_leads']}** `advance` leads, **{summ['named_advance_reference_probes']}** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **{summ['named_discard']}** `discard`",
+        f"- Curated tumor cellular `IC50_cell` assays ({summ['cellular_records_total']} assays): **{summ['cellular_records_pass']}** `pass`, **{summ['cellular_records_reject']}** `reject` (14.6–26.7 uM artifacts)",
         f"- ChEMBL CB2-selective top 50 series: **{summ['top50_cb2_series_advance']}** `advance` (**{summ['top50_cb2_series_advance_cns_mpo_ge_4']}** with CNS MPO >= 4.0), **{summ['top50_cb2_series_discard_pains']}** `discard` (PAINS); **{summ['congeneric_series_total_paired_cb2_cb1']}** paired CB2/CB1 compounds across **{summ['congeneric_series_cb2_selective_scaffolds']}** selective scaffolds (n >= 15)",
-        f"- Citation audit (`dossiers/gate2_specificity_filter.md`): {d3g['reference_count']} references verified ({d3g['verification_status_counts']}), {d3g['open_access_fulltext_pdfs_downloaded']} open-access PDFs audited, {d3g['fact_check_claim_count']} claims ({d3g['fact_check_verdict_counts']})",
+        f"- Citation audit (`dossiers/gate2_specificity_filter.md`): {d3g['reference_count']} references checked ({correct_refs} exact metadata matches, {minor_refs} minor venue-label mismatch; {d3g['open_access_fulltext_pdfs_downloaded']} open-access PDFs downloaded); {supported_claims} of {total_claims} claims verified against full text, {no_fulltext_claims} without full text.",
         "",
-        "## Peripheral Hard-Pick Comparison (Full-Precision Frozen Values)",
+        "## Peripheral Candidate Comparison (Full-Precision Frozen Values, Within Band)",
         "",
-        "| Cohort | Disposition | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM |",
-        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-        f"| `TCGA-PAAD` | Recommended (`recommended_pending_maintainer_approval`) | {paad['gate1_4comp_no_safety']} | {paad['gate1_5comp_with_safety']} | {paad['regimen_ddi_compatibility']} | {paad['bulk_tcga_rna_subscore']} | {paad['tcga_cnr2_p90_rsem']} | {paad['tcga_gpr55_med_rsem']} | {paad['tcga_trpv2_med_rsem']} | {paad['tcga_pparg_med_rsem']} |",
-        f"| `TCGA-BRCA` | Alternate | {brca['gate1_4comp_no_safety']} | {brca['gate1_5comp_with_safety']} | {brca['regimen_ddi_compatibility']} | {brca['bulk_tcga_rna_subscore']} | {brca['tcga_cnr2_p90_rsem']} | {brca['tcga_gpr55_med_rsem']} | {brca['tcga_trpv2_med_rsem']} | {brca['tcga_pparg_med_rsem']} |",
+        "| Cohort | Role in Sensitivity Band | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM | In Vivo Rescue Lib Studies |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| `TCGA-PAAD` | {paad_role} | {paad['gate1_4comp_no_safety']} | {paad['gate1_5comp_with_safety']} | {paad['regimen_ddi_compatibility']} | {paad['bulk_tcga_rna_subscore']} | {paad['tcga_cnr2_p90_rsem']} | {paad['tcga_gpr55_med_rsem']} | {paad['tcga_trpv2_med_rsem']} | {paad['tcga_pparg_med_rsem']} | {paad['in_vivo_antagonist_rescue_library_count']} |",
+        f"| `TCGA-BRCA` | {brca_role} | {brca['gate1_4comp_no_safety']} | {brca['gate1_5comp_with_safety']} | {brca['regimen_ddi_compatibility']} | {brca['bulk_tcga_rna_subscore']} | {brca['tcga_cnr2_p90_rsem']} | {brca['tcga_gpr55_med_rsem']} | {brca['tcga_trpv2_med_rsem']} | {brca['tcga_pparg_med_rsem']} | {brca['in_vivo_antagonist_rescue_library_count']} |",
         "",
         "## Disposition",
         "",
         "| Track | Record |",
         "| :--- | :--- |",
         "| CNS | `TCGA-GBM` `hard` `locked` (carried from `gate1`) |",
-        f"| Peripheral | `{gate2['peripheral']['disposition']}` (`{gate2['peripheral']['lock']}`) |",
-        f"| Recommended Pick | `{gate2['peripheral']['recommended_pick']}` (alternate: `{gate2['peripheral']['alternate']}`) |",
-        f"| Candidates | `{'`, `'.join(gate2['peripheral']['candidates'])}` |",
+        f"| Peripheral | `{periph['disposition']}` (`{periph['lock']}`) |",
+        f"| Recommended Pick | `{periph['recommended_pick']}` |",
+        f"| DDI/ICI Differentiator Leader | `{periph['ddi_ici_differentiator_leader']}` |",
+        f"| Gate 1 4c & In Vivo Rescue Leader | `{periph['gate1_4comp_and_invivo_rescue_leader']}` |",
+        f"| Candidates | `{'`, `'.join(periph['candidates'])}` |",
+        "",
+        f"{gate2['frozen_scores']['recommendation_rationale']}",
         "",
         "Peripheral lock decision is intentionally deferred to maintainer Jason Bennitt.",
         "",

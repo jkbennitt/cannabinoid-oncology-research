@@ -28,10 +28,9 @@ def fmt_target(row: dict[str, Any]) -> str:
 
 
 def build_dossier(curated_dir: Path) -> str:
-    d3a_lib = json.loads((curated_dir / "3a_compound_library.json").read_text(encoding="utf-8"))
     d3a_t = json.loads((curated_dir / "3a_target_pocket_context.json").read_text(encoding="utf-8"))
+    d3b = json.loads((curated_dir / "3b_bioactivity_curated.json").read_text(encoding="utf-8"))
     d3b_ser = json.loads((curated_dir / "3b_chembl_congeneric_series.json").read_text(encoding="utf-8"))
-    d3c = json.loads((curated_dir / "3c_admet_physchem.json").read_text(encoding="utf-8"))
     d3d = json.loads((curated_dir / "3d_synthesis_precedents.json").read_text(encoding="utf-8"))
     d3e = json.loads((curated_dir / "3e_msms_chemotyping.json").read_text(encoding="utf-8"))
     d3f = json.loads((curated_dir / "3f_gate2_filter_results.json").read_text(encoding="utf-8"))
@@ -41,38 +40,58 @@ def build_dossier(curated_dir: Path) -> str:
     qcomp = periph["quantitative_comparison"]
     paad = qcomp["TCGA-PAAD"]
     brca = qcomp["TCGA-BRCA"]
+    pick_label = periph["recommended_pick"] if periph["recommended_pick"] else "None (within sensitivity band — maintainer decides)"
 
     lines: list[str] = [
         "# Gate 2 Specificity & Artifact Filter Dossier (Phase 3)",
         "",
         "> **Research-Use-Only Guardrail:** This dossier is a computational pharmacology, cheminformatics, and medicinal-chemistry evidence synthesis for preclinical hypothesis generation and wet-lab collaborator planning. It does not establish clinical efficacy or provide clinical care guidance. All tables strictly separate **(1) direct antitumor mechanisms vs. supportive/palliative care** and **(2) in vitro / animal preclinical findings vs. human clinical or pharmacovigilance data**. All `PermissiveCore` artifacts reside under Apache-2.0 (code) / CC-BY 4.0 (curated data); zero `exploratory_noncommercial/` outputs or copyrighted PDFs are committed.",
         "",
-        "## 1. Executive Gate 2 Summary & Peripheral Indication Recommendation",
+        "## 1. Executive Gate 2 Summary & Balanced Peripheral Indication Comparison",
         "",
-        f"- **CNS Track (Hard-Locked at Gate 1):** `TCGA-GBM` (`MONDO:0018177`), carried forward unchanged (`status: locked`).",
-        f"- **Peripheral Track (Decision Deferred to Maintainer):** `TCGA-PAAD` is **recommended** over `TCGA-BRCA` (`disposition: {periph['disposition']}`; unlocked until Jason Bennitt's approval).",
-        f"- **Gate 2 Compound Filtering (31 Named Compounds):** **{summ['named_advance_leads']}** advancing agonist/modulator leads + **{summ['named_advance_reference_probes']}** advancing wet-lab reference antagonist probes + **{summ['named_discard']}** discarded (no human 17-panel target <= 1,000 nM or unrescued >10–20 µM artifact).",
-        f"- **Cellular Assay Gate (9 Curated Tumor Assays):** **{summ['cellular_records_pass']}** pass (with receptor-antagonist/KO rescue) and **{summ['cellular_records_reject']}** discard (all 6 rejected rows sit in the 14.6–26.7 µM lipophilic/high-dose cytotoxic band without rescue or normal-cell SI > 3).",
+        "- **CNS Track (Hard-Locked at Gate 1):** `TCGA-GBM` (`MONDO:0018177`), carried forward unchanged (`status: locked`).",
+        f"- **Peripheral Track (Unlocked — Within Band):** `disposition: {periph['disposition']}`, `recommended_pick: {pick_label}`. `TCGA-PAAD` and `TCGA-BRCA` remain within +/-{periph['sensitivity_band_5comp_points']:.1f} points on Gate 1 safety-adjusted score (`{paad['gate1_5comp_with_safety']:.2f}` vs. `{brca['gate1_5comp_with_safety']:.2f}`), with Regimen DDI / 1L ICI compatibility (`{paad['regimen_ddi_compatibility']:.2f}` vs. `{brca['regimen_ddi_compatibility']:.2f}`) and bulk TCGA target RNA (`{paad['bulk_tcga_rna_subscore']:.4f}` vs. `{brca['bulk_tcga_rna_subscore']:.4f}`) differentiating `{periph['ddi_ici_differentiator_leader']}`, while `{periph['gate1_4comp_and_invivo_rescue_leader']}` leads Gate 1 4-component (`{brca['gate1_4comp_no_safety']:.2f}` vs. `{paad['gate1_4comp_no_safety']:.2f}`) and carries an in vivo antagonist-rescued library compound study (`PMID:19887554`).",
+        f"- **Gate 2 Compound Filtering ({summ['named_total']} Named Compounds, Strict Direct-Affinity + Cellular Rules):** **{summ['named_advance_leads']}** advancing agonist/modulator leads + **{summ['named_advance_reference_probes']}** advancing wet-lab reference antagonist probes + **{summ['named_discard']}** discarded (`Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme` <= 1,000 nM at a human 17-panel target and `0` PAINS alerts; functional `IC50_receptor` does not bypass the cellular gate).",
+        f"- **Cellular Assay Gate ({summ['cellular_records_total']} Curated Tumor `IC50_cell` Assays):** **{summ['cellular_records_pass']}** pass and **{summ['cellular_records_reject']}** discard (all {summ['cellular_records_reject']} curated `IC50_cell` cytotoxicity measurements sit in the 14.6–26.7 µM lipophilic artifact band lacking antagonist/KO rescue and matched normal-cell selectivity index > 3).",
         f"- **ChEMBL Congeneric Series (`CNR2` / `CNR1` / `GPR55` / `TRPV1`):** **{d3b_ser['total_curated_measurements']}** WT human exact measurements across **{d3b_ser['unique_compounds']}** unique compounds (`{d3b_ser['paired_cb2_cb1_compound_count']}` paired CB2/CB1 compounds; **{d3b_ser['cb2_selective_le_1000nm_ge_10x_count']}** with CB2 Ki <= 1,000 nM and >= 10x CB2/CB1 selectivity across **{summ['congeneric_series_cb2_selective_scaffolds']}** scaffolds with n >= 15). Of the top 50 CB2-selective series representatives, **{summ['top50_cb2_series_advance']}** pass Gate 2 (**{summ['top50_cb2_series_advance_cns_mpo_ge_4']}** achieve `CNS MPO >= 4.0`) and **{summ['top50_cb2_series_discard_pains']}** are discarded for PAINS alerts.",
         "",
-        "### Prespecified Peripheral Hard-Pick Comparison (`TCGA-PAAD` vs. `TCGA-BRCA`)",
+        "### A. Quantitative Peripheral Cohort Comparison (`TCGA-PAAD` vs. `TCGA-BRCA`, Within Sensitivity Band)",
         "",
-        "| Criterion | `TCGA-PAAD` (Recommended) | `TCGA-BRCA` (Alternate) | Provenance |",
+        "| Criterion | `TCGA-PAAD` | `TCGA-BRCA` | Provenance |",
         "| :--- | :--- | :--- | :--- |",
-        f"| Gate 1 Score (4-comp / 5-comp w/ Safety) | {paad['gate1_4comp_no_safety']:.1f} / **{paad['gate1_5comp_with_safety']:.1f}** | **{brca['gate1_4comp_no_safety']:.1f}** / {brca['gate1_5comp_with_safety']:.1f} | `2e_gate1_ranking_table.json` |",
-        f"| Regimen DDI & ICI Safety Subscore | **{paad['regimen_ddi_compatibility']:.2f}** (non-CYP gemcitabine; 1L ICI MSI-H/dMMR only) | {brca['regimen_ddi_compatibility']:.2f} (paclitaxel/tamoxifen/everolimus CYP/P-gp + 1L PD-L1+ TNBC ICI) | `1d_openfda_*`, `1c_literature_*` |",
-        f"| Bulk TCGA Target Expression (`CNR2` p90 / `GPR55` / `TRPV2` / `PPARG` RSEM) | **{paad['tcga_cnr2_p90_rsem']:.2f}** / **{paad['tcga_gpr55_med_rsem']:.2f}** / **{paad['tcga_trpv2_med_rsem']:.2f}** / **{paad['tcga_pparg_med_rsem']:.2f}** | {brca['tcga_cnr2_p90_rsem']:.2f} / {brca['tcga_gpr55_med_rsem']:.2f} / {brca['tcga_trpv2_med_rsem']:.2f} / {brca['tcga_pparg_med_rsem']:.2f} | `2d_somatic_tcga_cbioportal.json` |",
-        f"| Gate-2-Qualified In Vivo Rescue Axes | Dual orthogonal: **CB2** (`SR144528` + `p8/ATF4/TRB3` siRNA) + **GPR55** (`Gpr55` KO + gemcitabine survival tripling) | **CB2** (`SR144528` reverses `JWH-133` in MDA-MB-231/PyMT) | Carracedo 2006 (`PMID:16818650`), Ferro 2018 (`PMID:30061636`), Qamri 2009 (`PMID:19887554`) |",
-        "| Target-Biology & Regimen Conflicts | None detected on CB2/GPR55 axes; high CYP3A4/ABCG2 note for FOLFIRINOX irinotecan | **HER2–CB2 pro-oncogenic crosstalk & physical heteromers** in HER2+ breast cancer; higher 1L PD-L1+ TNBC ICI blunting overlap | Perez-Gomez 2015 (`PMID:25855725`), Xiong 2022 (`PMID:35383142`), Bar-Sela 2020 (`PMID:32872248`) |",
-        f"| Discarded Unrescued Cellular Artifacts (>10 µM) | {paad['discarded_cellular_artifacts_count']} | {brca['discarded_cellular_artifacts_count']} | `3f_gate2_filter_results.json` |",
+        f"| Gate 1 Score (4-comp / 5-comp w/ Safety) | {paad['gate1_4comp_no_safety']:.2f} / **{paad['gate1_5comp_with_safety']:.2f}** | **{brca['gate1_4comp_no_safety']:.2f}** / {brca['gate1_5comp_with_safety']:.2f} | `2e_gate1_ranking_table.json` |",
+        f"| Regimen DDI & 1L ICI Compatibility (Primary Differentiator) | **{paad['regimen_ddi_compatibility']:.2f}** (non-CYP gemcitabine clearance; 1L ICI MSI-H/dMMR subset only) | {brca['regimen_ddi_compatibility']:.2f} (paclitaxel/tamoxifen/everolimus CYP/P-gp DDI; higher 1L PD-L1+ TNBC ICI overlap) | `1d_openfda_*`, `1c_literature_*` |",
+        f"| Bulk TCGA Target RNA Subscore (`CNR2` p90 / `GPR55` / `TRPV2` / `PPARG` RSEM) | **{paad['bulk_tcga_rna_subscore']:.4f}** (**{paad['tcga_cnr2_p90_rsem']:.2f}** / **{paad['tcga_gpr55_med_rsem']:.2f}** / **{paad['tcga_trpv2_med_rsem']:.2f}** / **{paad['tcga_pparg_med_rsem']:.2f}**) | {brca['bulk_tcga_rna_subscore']:.4f} ({brca['tcga_cnr2_p90_rsem']:.2f} / {brca['tcga_gpr55_med_rsem']:.2f} / {brca['tcga_trpv2_med_rsem']:.2f} / {brca['tcga_pparg_med_rsem']:.2f}) | `2d_somatic_tcga_cbioportal.json` |",
+        f"| Evidenced Pathway Axes (Excluding Caveats) | `{', '.join(paad['target_axes_evidenced'])}` (`in_vivo` LOF GPR55 + `in_vitro` CB2 rescue) | `{', '.join(brca['target_axes_evidenced'])}` (`in_vivo` CB2 rescue + LOF GPR55 + TRPV2/DOX sensitization + GPR55/GPR18) | `3b_bioactivity_curated.json` |",
+        f"| In Vivo Antagonist-Rescued Library Compound Studies | {paad['in_vivo_antagonist_rescue_library_count']} | **{brca['in_vivo_antagonist_rescue_library_count']}** (`PMID:19887554`: JWH-133 + SR144528) | `3b_bioactivity_curated.json` |",
+        "| Subtype & Mechanistic Caveats | `PMID:30061636` GPR55 is pro-tumorigenic LOF (opposite direction to CB2 agonism); FOLFIRINOX irinotecan CYP3A4/ABCG2 DDI note | Scoped to **HER2+ breast cancer** only: `PMID:25855725` HER2–CB2 pro-oncogenic crosstalk & heteromers, whereas `PMID:20649976` shows THC/JWH-133 agonist inhibition in `MMTV-neu` | `PMID:30061636`, `PMID:25855725`, `PMID:20649976` |",
         "",
-        "---",
+        "### B. Balanced Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`)",
         "",
-        "## 2. 4-Tier Stereochemical Compound Library & Gate 2 Verdicts (All 31 Compounds)",
-        "",
-        "| Compound | Tier | Chiral InChIKey | CID / ChEMBL | pH 7.4 q | cLogP | CNS MPO | PAINS/Brenk | Best Human Target (Median) | CB2/CB1 | Gate 2 Verdict |",
-        "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :---: | :--- | ---: | :--- |",
+        "| Cohort | Study (`PMID`) | Evidence Tier | Axis & Direction | In Vitro / In Vivo Rescue | Library Compound | Key Experimental Finding |",
+        "| :--- | :--- | :---: | :--- | :---: | :---: | :--- |",
     ]
+
+    for entry in d3b["preclinical_pathway_evidence"]:
+        cids = ", ".join(entry["compound_ids"]) if entry["compound_ids"] else "None (non-library)"
+        lines.append(
+            f"| `{entry['tumor_cohort']}` | `{entry['provenance']['source_id']}` ({entry['year']}) | `{entry['evidence_tier']}` | "
+            f"`{entry['target_axis']}` (`{entry['mechanism_direction']}`) | "
+            f"{entry['in_vitro_rescue_verified']} / {entry['in_vivo_rescue_verified']} | "
+            f"{cids} | {entry['model_summary']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## 2. 4-Tier Stereochemical Compound Library & Gate 2 Verdicts (All 31 Compounds)",
+            "",
+            "| Compound | Tier | Chiral InChIKey | CID / ChEMBL | pH 7.4 q | cLogP | CNS MPO | PAINS/Brenk | Best Strict Target (Median) | CB2/CB1 | Gate 2 Verdict |",
+            "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :---: | :--- | ---: | :--- |",
+        ]
+    )
 
     for r in d3f["named_compound_decisions"]:
         sel = f"{r['cb2_over_cb1_selectivity']:.2f}x" if r["cb2_over_cb1_selectivity"] is not None else "—"
@@ -86,12 +105,12 @@ def build_dossier(curated_dir: Path) -> str:
     lines.extend(
         [
             "",
-            "**Stereochemical & ADMET Positive/Negative Controls (All Passed):**",
+            "**Stereochemical, Assay-Rule & ADMET Positive/Negative Controls:**",
             "- `(-)-trans-Δ9-THC` (`CYQFCXCEBYINGO-IAGOWNOFSA-N`) vs. `(-)-trans-Δ8-THC` (`HCAWPGARWVBULJ-IAGOWNOFSA-N`): identical formula `C21H30O2`, distinct canonical chiral SMILES and InChIKeys.",
             "- `(-)-trans-Δ9-THC` vs. synthetic `(+)-trans-Δ9-THC` (`CYQFCXCEBYINGO-IRXDYDNUSA-N`): identical connectivity block (`CYQFCXCEBYINGO`), distinct stereo block.",
             "- `THCA-A`, `CBDA`, `CBGA` vs. decarboxylated neutrals: distinct InChIKeys, exact `+43.9898 Da` CO2 delta, and pH 7.4 anionic charge `-1` vs. `0` for neutral phytocannabinoids.",
             "- Rhodanine PAINS positive control (`O=C1NC(=S)SC1=Cc2ccccc2`) triggered 1 PAINS alert (`ene_rhod_A(235)`), whereas all 31 named library compounds had `0` PAINS alerts.",
-            "- **THCA-A Caveat (`PMID:28861508`):** ChEMBL entries (`CHEMBL4422692`) reporting `hCB1 Ki = 24 nM` / `hCB2 Ki = 56 nM` were flagged and excluded from primary CB1/CB2 scoring because McPartland et al. (2017) demonstrated ~2% Δ9-THC decarboxylation contamination in a certified THCA-A reference standard (yielding apparent `hCB1 Ki ≈ 3.1 µM`, `hCB2 Ki ≈ 12.5 µM`, with the authors concluding true THCA-A affinity is even weaker); `THCA-A` advances strictly via human `TRPM8` (`150 nM`) and `PPARG` (`470 nM`).",
+            "- **THCA-A Caveat & Strict Direct-Target Discard (`PMID:28861508`):** ChEMBL entries (`CHEMBL4422692`) reporting `hCB1 Ki = 24 nM` / `hCB2 Ki = 56 nM` were flagged and excluded because McPartland et al. (2017) demonstrated ~2% Δ9-THC decarboxylation contamination in a certified THCA-A reference standard (yielding apparent `hCB1 Ki ≈ 3.1 µM`, `hCB2 Ki ≈ 12.5 µM`, with the authors concluding true THCA-A affinity is even weaker). With functional `IC50_receptor` (`TRPM8` `150 nM`, `PPARG` `470 nM`) reverted out of the direct-affinity pass rule (`Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme`), `THCA-A` is **`discard`** at Gate 2.",
             "",
             "---",
             "",
@@ -118,11 +137,11 @@ def build_dossier(curated_dir: Path) -> str:
             "",
             "### B. Dual CNS / Peripheral Non-CB1/CB2 & Phytocannabinoid Shortlist + Wet-Lab Antagonist Probes",
             "",
-            "- **Dual-Track Phytocannabinoids:** `(-)-CBD` (`TRPM8` 60.0 nM, `GPR55` 445.0 nM, `CNR2` 372.0 nM; ADME flags `CYP2C19` 790 nM, `CYP3A4` 1,000 nM, `CYP2C9` 5,600 nM), `(-)-CBDV` (`GPR55` 400.0 nM, `TRPA1` 420.0 nM, `CNR2` 574.0 nM, `17.69x` CB2/CB1; `CYP2C19` 1,400 nM), `(-)-trans-Δ9-THCV` (`TRPM8` 20.0 nM, `CNR2` 62.8 nM, `GPR55` 880.0 nM), `CBG` (`TRPM8` 160.0 nM, `TRPA1` 700.0 nM, `CNR1` 897.0 nM), `CBC` (`TRPA1` 230.0 nM, `CNR2` 257.0 nM), `CBN` (`CNR1` 87.5 nM, `CNR2` 96.0 nM), `THCA-A` (`TRPM8` 150.0 nM, `PPARG` 470.0 nM; anionic at pH 7.4).",
-            "- **GBM CNS MPO Optimization Gap:** None of the 15 advancing named leads currently achieve `CNS MPO >= 4.0` (range `3.00–3.50`, limited by `cLogP > 5.0`), whereas **18 of the top 50 CB2-selective ChEMBL series compounds** achieve `CNS MPO >= 4.0` (up to `5.08`), making `cLogP` reduction and `CNS MPO` elevation primary Phase 4 MMPA objectives for `TCGA-GBM`.",
-            "- **Wet-Lab Reference Antagonist / Rescue Probes (`advance_reference_probe`):** `SR141716A` (`CNR1` 6.14 nM, 149x CB1-selective; `CYP2C9` 5.3 nM flag), `SR144528` (`CNR2` 5.40 nM, 80.93x CB2-selective), and `AM630` (`CNR2` 33.60 nM, 153.33x CB2-selective).",
+            "- **Dual-Track Phytocannabinoids (Strict Direct Targets <= 1,000 nM):** `(-)-CBD` (`CNR2` 372.0 nM, `GPR55` EC50 445.0 nM; ADME flags `CYP2C19` 790 nM, `CYP3A4` 1,000 nM, `CYP2C9` 5,600 nM), `(-)-CBDV` (`GPR55` 400.0 nM, `TRPA1` 420.0 nM, `CNR2` 574.0 nM, `25.63x` CB2/CB1; `CYP2C19` 1,400 nM), `(-)-trans-Δ9-THCV` (`CNR2` 62.9 nM, `CNR1` 75.4 nM, `TRPA1` 785.0 nM, `TRPV1` 850.0 nM, `GPR55` 880.0 nM), `CBG` (`TRPA1` 700.0 nM, `CNR1` 828.5 nM, `CNR2` 880.0 nM), `CBC` (`TRPA1` 90.0 nM, `CNR2` 257.0 nM, `CNR1` 710.0 nM), `CBN` (`CNR1` 87.5 nM, `CNR2` 96.0 nM, `TRPA1` 180.0 nM).",
+            f"- **GBM CNS MPO Optimization Gap:** None of the {summ['named_advance_leads']} advancing named leads achieve `CNS MPO >= 4.0` (range `2.93–3.50`, limited by `cLogP > 5.0`), whereas **{summ['top50_cb2_series_advance_cns_mpo_ge_4']} of the {summ['top50_cb2_series_advance']}** passing ChEMBL CB2-selective series compounds achieve `CNS MPO >= 4.0` (up to `5.08`), making `cLogP` reduction and `CNS MPO` elevation primary Phase 4 MMPA objectives for `TCGA-GBM`.",
+            "- **Wet-Lab Reference Antagonist / Rescue Probes (`advance_reference_probe`):** `SR141716A` (`CNR1` 6.18 nM, `CYP2C9` 5.3 nM flag), `SR144528` (`CNR2` 5.40 nM, `80.93x` CB2-selective), and `AM630` (`CNR2` 31.20 nM, `165.13x` CB2-selective).",
             "",
-            "### C. Top ChEMBL CB2-Selective Congeneric Scaffolds for Phase 4 QSAR / MMPA",
+            "### C. Top ChEMBL CB2-Selective Scaffolds for Phase 4 QSAR / MMPA",
             "",
             "| Exemplar ChEMBL ID | Murcko Scaffold SMILES | Paired N | Potent Selective N | Median CB2 Ki (nM) | Median CB2/CB1 | Year Span |",
             "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
@@ -142,7 +161,7 @@ def build_dossier(curated_dir: Path) -> str:
             "",
             "---",
             "",
-            "## 4. Discarded Lipophilic Cellular Artifacts & Unqualified Compounds",
+            f"## 4. Curated Tumor Cellular `IC50_cell` Assays (All {summ['cellular_records_reject']}/{summ['cellular_records_total']} Rejected) & Unqualified Named Compounds",
             "",
             "| Record / Compound | Cohort / Assay | Measured Value (nM) | Antagonist/KO Rescue | Normal-Cell SI | Gate 2 Verdict | Reason & Provenance |",
             "| :--- | :--- | ---: | :---: | :---: | :--- | :--- |",
@@ -159,7 +178,7 @@ def build_dossier(curated_dir: Path) -> str:
     lines.extend(
         [
             "",
-            "- **Named Library Discards (13/31):** `CBDA`, `CBGA`, `11-OH-Δ9-THC`, `11-COOH-Δ9-THC`, `7-OH-CBD`, `7-COOH-CBD`, `α-humulene`, `D-limonene`, `(R)-(-)-linalool`, `(+)-α-pinene`, `Cannflavin A`, `Cannflavin B`, `Cannflavin C`. Note that `Cannflavin A` (`mPGES-1 IC50 = 1,800 nM`, `KMO IC50 = 29,400 nM`) and `Cannflavin B` (`mPGES-1 IC50 = 3,700 nM`) exceed the `1,000 nM` Gate 2 target threshold (`PMID:32858172`, `PMID:36290320`), and `11-OH-Δ9-THC` lacks an absolute WT human nM Ki in ChEMBL despite ~1.5-fold relative CB1 affinity vs. THC (`PMID:32810571`).",
+            f"- **Named Library Discards ({summ['named_discard']}/{summ['named_total']}):** `THCA-A`, `CBDA`, `CBGA`, `11-OH-Δ9-THC`, `11-COOH-Δ9-THC`, `7-OH-CBD`, `7-COOH-CBD`, `α-humulene`, `D-limonene`, `(R)-(-)-linalool`, `(+)-α-pinene`, `Cannflavin A`, `Cannflavin B`, `Cannflavin C`. Note that `Cannflavin A` (`mPGES-1 IC50 = 1,800 nM`, `KMO IC50 = 29,400 nM`) and `Cannflavin B` (`mPGES-1 IC50 = 3,700 nM`) exceed the `1,000 nM` Gate 2 target threshold (`PMID:32858172`, `PMID:36290320`), and `11-OH-Δ9-THC` lacks an absolute WT human nM Ki in ChEMBL despite ~1.5-fold relative CB1 affinity vs. THC (`PMID:32810571`).",
             "",
             "---",
             "",
@@ -197,7 +216,7 @@ def build_dossier(curated_dir: Path) -> str:
             "2. McPartland JM, MacDonald C, Young M, Grant PS, Furkert DP, Glass M. Affinity and Efficacy Studies of Tetrahydrocannabinolic Acid A at Cannabinoid Receptor Types One and Two. *Cannabis and cannabinoid research*. 2017. https://pubmed.ncbi.nlm.nih.gov/28861508/ doi:10.1089/can.2016.0032",
             "3. Erridge S, Mangal N, Salazar O, Pacchetti B, Sodergren MH. Cannflavins - From plant to patient: A scoping review. *Fitoterapia*. 2020. https://pubmed.ncbi.nlm.nih.gov/32858172/ doi:10.1016/j.fitote.2020.104712",
             "4. Puopolo T, Chang T, Liu C, et al. Gram-Scale Preparation of Cannflavin A from Hemp (*Cannabis sativa* L.) and Its Inhibitory Effect on Tryptophan Catabolism Enzyme Kynurenine-3-Monooxygenase. *Biology*. 2022. https://pubmed.ncbi.nlm.nih.gov/36290320/ doi:10.3390/biology11101416",
-            "5. Carracedo A, Gironella M, Lorente M, et al. Cannabinoids induce apoptosis of pancreatic tumor cells via endoplasmic reticulum stress-related genes. *Cancer research*. 2006. https://pubmed.ncbi.nlm.nih.gov/16818650/",
+            "5. Carracedo A, Gironella M, Lorente M, et al. Cannabinoids induce apoptosis of pancreatic tumor cells via endoplasmic reticulum stress-related genes. *Cancer research*. 2006. https://pubmed.ncbi.nlm.nih.gov/16818650/ doi:10.1158/0008-5472.CAN-06-0169",
             "6. Ferro R, Adamska A, Lattanzio R, et al. GPR55 signalling promotes proliferation of pancreatic cancer cells and tumour growth in mice, and its inhibition increases effects of gemcitabine. *Oncogene*. 2018. https://pubmed.ncbi.nlm.nih.gov/30061636/ doi:10.1038/s41388-018-0390-1",
             "7. Qamri Z, Preet A, Nasser MW, et al. Synthetic cannabinoid receptor agonists inhibit tumor growth and metastasis of breast cancer. *Molecular cancer therapeutics*. 2009. https://pubmed.ncbi.nlm.nih.gov/19887554/ doi:10.1158/1535-7163.MCT-09-0448",
             "8. Pérez-Gómez E, Andradas C, Blasco-Benito S, et al. Role of cannabinoid receptor CB2 in HER2 pro-oncogenic signaling in breast cancer. *Journal of the National Cancer Institute*. 2015. https://pubmed.ncbi.nlm.nih.gov/25855725/ doi:10.1093/jnci/djv077",
@@ -209,8 +228,12 @@ def build_dossier(curated_dir: Path) -> str:
             "14. Aare M, Bagde A, et al. Enhanced oral bioavailability and in vitro evaluation of cannabidiol camel milk-derived exosome formulation in resistant MDA-MB-231 and MDA-MB-468 breast cancer cells. *International journal of pharmaceutics*. 2024. https://pubmed.ncbi.nlm.nih.gov/38914353/ doi:10.1016/j.ijpharm.2024.124375",
             "15. von Bueren AO, Schlumpf M, et al. Delta(9)-tetrahydrocannabinol inhibits 17beta-estradiol-induced proliferation and fails to activate androgen and estrogen receptors in MCF7 human breast cancer cells. *Anticancer research*. 2008. https://pubmed.ncbi.nlm.nih.gov/18383828/",
             "16. Li K, Ge X, et al. Synthesis and antiproliferative activity of CBD aromatic ester derivatives. *Natural product research*. 2025. https://pubmed.ncbi.nlm.nih.gov/39004890/ doi:10.1080/14786419.2024.2369914",
-            "17. Karelia D, Corey Z, et al. Library Screening and Preliminary Characterization of Synthetic Cannabinoids Against Prostate and Pancreatic Cancer Cell Lines. *Cannabis and cannabinoid research*. 2024. https://pubmed.ncbi.nlm.nih.gov/36880938/ doi:10.1089/can.2022.0270",
+            "17. Karelia D, Corey Z, Wang H, et al. Library Screening and Preliminary Characterization of Synthetic Cannabinoids Against Prostate and Pancreatic Cancer Cell Lines. *Cannabis and cannabinoid research*. 2024. https://pubmed.ncbi.nlm.nih.gov/36880938/ doi:10.1089/can.2022.0270",
             "18. Wiley JL, Barrus DG, Farquhar CE, et al. Sex, species and age: Effects of rodent demographics on the pharmacology of ∆9-tetrahydrocanabinol. *Progress in Neuro-Psychopharmacology and Biological Psychiatry*. 2021. https://pubmed.ncbi.nlm.nih.gov/32810571/ doi:10.1016/j.pnpbp.2020.110064",
+            "19. Caffarel MM, Andradas C, Mira E, et al. Cannabinoids reduce ErbB2-driven breast cancer progression through Akt inhibition. *Molecular cancer*. 2010. https://pubmed.ncbi.nlm.nih.gov/20649976/ doi:10.1186/1476-4598-9-196",
+            "20. Andradas C, Blasco-Benito S, Castillo-Lluva S, et al. Activation of the orphan receptor GPR55 by lysophosphatidylinositol promotes metastasis in triple-negative breast cancer. *Oncotarget*. 2016. https://pubmed.ncbi.nlm.nih.gov/27340777/ doi:10.18632/oncotarget.10206",
+            "21. Elbaz M, Ahirwar D, Xiaoli Z, et al. TRPV2 is a novel biomarker and therapeutic target in triple negative breast cancer. *Oncotarget*. 2018. https://pubmed.ncbi.nlm.nih.gov/30323891/ doi:10.18632/oncotarget.9663",
+            "22. Tomko A, O'Leary L, Trask H, et al. Antitumor Activity of Abnormal Cannabidiol and Its Analog O-1602 in Taxol-Resistant Preclinical Models of Breast Cancer. *Frontiers in pharmacology*. 2019. https://pubmed.ncbi.nlm.nih.gov/31611800/ doi:10.3389/fphar.2019.01124",
             "",
         ]
     )

@@ -1,14 +1,14 @@
 # Gate 2 decision record (pending maintainer approval)
 
-Preclinical compound specificity and artifact filtering plus peripheral indication recommendation. Not a clinical efficacy, treatment, or dosing decision. Primary record: `gates.gate2` in `data/curated/PROGRESS.json`.
+Preclinical compound specificity and artifact filtering plus peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision. Primary record: `gates.gate2` in `data/curated/PROGRESS.json`.
 
 | Field | Value |
 | :--- | :--- |
 | Gate | `gate2` |
 | Status | `pending_maintainer_approval` |
-| Generated UTC | `2026-12-06T09:35:52Z` |
+| Generated UTC | `2026-12-06T10:38:46Z` |
 | Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |
-| Source commit | `3a6a0ff602eee8493b43f73dce3d04627eadfb58` |
+| Source commit | `8e673be405a709545a8202adbab051885124452d` |
 | Gate 1 baseline | `7b0ab651c7400a9a2ec949a433bc34d2d7205e33` (`gate1-2026-12-06`) |
 | Dossier | `dossiers/gate2_specificity_filter.md` |
 | Filter results | `data/curated/3f_gate2_filter_results.json` |
@@ -17,28 +17,32 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 
 ## Gate 2 Thresholds & Summary Counts
 
-- Max human target Ki/EC50/IC50: `1000.0` nM
-- Max rescued tumor cellular IC50: `5000.0` nM (with normal-cell SI > `3.0` or KO/antagonist rescue)
+- Max direct-affinity target `Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme`: `1000.0` nM (functional `IC50_receptor` does not bypass the cellular gate)
+- Max rescued tumor cellular `IC50_cell`: `5000.0` nM (with antagonist/KO rescue and matched normal-cell SI > `3.0`)
 - Max PAINS alerts: `0`
-- Named library (31 compounds): **15** `advance` leads, **3** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **13** `discard`
-- Curated cellular tumor/rescue records (9 assays): **3** `pass`, **6** `reject` (14.6–26.7 uM artifacts)
+- Named library (31 compounds): **14** `advance` leads, **3** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **14** `discard`
+- Curated tumor cellular `IC50_cell` assays (6 assays): **0** `pass`, **6** `reject` (14.6–26.7 uM artifacts)
 - ChEMBL CB2-selective top 50 series: **48** `advance` (**18** with CNS MPO >= 4.0), **2** `discard` (PAINS); **2113** paired CB2/CB1 compounds across **14** selective scaffolds (n >= 15)
-- Citation audit (`dossiers/gate2_specificity_filter.md`): 18 references verified ({'CORRECT': 17, 'MINOR_INCONSISTENCY': 1}), 6 open-access PDFs audited, 46 claims ({'NO_FULLTEXT': 37, 'SUPPORTED': 9})
+- Citation audit (`dossiers/gate2_specificity_filter.md`): 22 references checked (21 exact metadata matches, 1 minor venue-label mismatch; 10 open-access PDFs downloaded); 48 of 96 claims verified against full text, 48 without full text.
 
-## Peripheral Hard-Pick Comparison (Full-Precision Frozen Values)
+## Peripheral Candidate Comparison (Full-Precision Frozen Values, Within Band)
 
-| Cohort | Disposition | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `TCGA-PAAD` | Recommended (`recommended_pending_maintainer_approval`) | 64.52581551094663 | 64.97838825432504 | 0.65 | 0.7855131944444445 | 39.1083 | 13.5837 | 493.228 | 607.055 |
-| `TCGA-BRCA` | Alternate | 66.26970700739236 | 64.78631247064706 | 0.6 | 0.7134944444444444 | 12.9729 | 8.1275 | 200.1785 | 118.7645 |
+| Cohort | Role in Sensitivity Band | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM | In Vivo Rescue Lib Studies |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `TCGA-PAAD` | DDI/ICI & bulk-RNA differentiator leader (within +/-2.0-pt 5c band) | 64.52581551094663 | 64.97838825432504 | 0.65 | 0.7855131944444445 | 39.1083 | 13.5837 | 493.228 | 607.055 | 0 |
+| `TCGA-BRCA` | Gate 1 4-comp & in vivo antagonist-rescue leader (within +/-2.0-pt 5c band) | 66.26970700739236 | 64.78631247064706 | 0.6 | 0.7134944444444444 | 12.9729 | 8.1275 | 200.1785 | 118.7645 | 1 |
 
 ## Disposition
 
 | Track | Record |
 | :--- | :--- |
 | CNS | `TCGA-GBM` `hard` `locked` (carried from `gate1`) |
-| Peripheral | `recommended_pending_maintainer_approval` (`unlocked_pending_maintainer_approval`) |
-| Recommended Pick | `TCGA-PAAD` (alternate: `TCGA-BRCA`) |
+| Peripheral | `within_band_pending_maintainer_approval` (`unlocked_pending_maintainer_approval`) |
+| Recommended Pick | `None` |
+| DDI/ICI Differentiator Leader | `TCGA-PAAD` |
+| Gate 1 4c & In Vivo Rescue Leader | `TCGA-BRCA` |
 | Candidates | `TCGA-BRCA`, `TCGA-PAAD` |
+
+TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (5-component safety-adjusted gap +0.19 pts: 64.98 vs 64.79 within +/-2.0 pts; no hard pick forced). TCGA-PAAD leads on the real regimen DDI/ICI differentiator (0.65 vs 0.60; non-CYP gemcitabine clearance and MSI-H/dMMR-restricted 1L ICI vs TNBC pembrolizumab and CYP/P-gp taxane/tamoxifen/everolimus overlap) and bulk TCGA target expression (0.7855 vs 0.7135; CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18), whereas TCGA-BRCA leads Gate 1 4-component (66.27 vs 64.53), holds the only in vivo antagonist-rescued library compound study (1 vs 0; Qamri 2009 PMID:19887554 JWH-133 + SR144528), and spans [CNR2, GPR55, GPR55+GPR18, TRPV2] axes (vs [CNR2, GPR55] in PDAC; Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro). Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.
 
 Peripheral lock decision is intentionally deferred to maintainer Jason Bennitt.
