@@ -215,12 +215,14 @@ PRECLINICAL_PATHWAY_EVIDENCE: list[dict[str, Any]] = [
         "evidence_tier": "in_vitro",
         "in_vitro_rescue_verified": True,
         "in_vivo_rescue_verified": False,
-        "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 + ceramide/p8/ATF4/TRB3 siRNA rescue); two animal models without in vivo antagonist/KO rescue",
+        "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue.",
         "source_db": "PubMed",
         "source_id": "PMID:16818650",
         "doi": "10.1158/0008-5472.CAN-06-0169",
         "year": 2006,
-        "notes": "Carracedo et al. 2006 Cancer Res: CB2 blockade (SR144528) and ceramide/p8/ATF4/TRB3 siRNA prevent apoptosis in vitro (MiaPaCa2/Panc1); animal tumor-growth/spreading arm lacks in vivo rescue.",
+        "fulltext_verified": True,
+        "fulltext_source_url": "https://aacrjournals.org/cancerres/article/66/13/6748/526025/Cannabinoids-Induce-Apoptosis-of-Pancreatic-Tumor",
+        "notes": "Carracedo et al. 2006 Cancer Res 66:6748-6755, AACR full text checked 2026-12-06: the s.c. MiaPaCa2 arm used THC, JWH-133, or vehicle and the intrapancreatic arm used WIN55,212-2 or vehicle; neither animal arm included SR144528 or CB2-KO rescue. SR144528 and siRNA rescue evidence is in vitro.",
     },
     {
         "record_id": "paad_ferro_2018_gpr55_lof",
@@ -266,12 +268,14 @@ PRECLINICAL_PATHWAY_EVIDENCE: list[dict[str, Any]] = [
         "evidence_tier": "in_vivo",
         "in_vitro_rescue_verified": True,
         "in_vivo_rescue_verified": True,
-        "model_summary": "MDA-MB-231 / MDA-MB-468 xenografts & PyMT transgenic mice; JWH-133 40-50% tumor growth & 65-80% lung metastasis reduction reversed by SR144528",
+        "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm.",
         "source_db": "PubMed",
         "source_id": "PMID:19887554",
         "doi": "10.1158/1535-7163.MCT-09-0448",
         "year": 2009,
-        "notes": "Qamri et al. 2009 Mol Cancer Ther: JWH-133 antitumor and antimetastatic activity in vivo reversed by CB2 antagonist SR144528.",
+        "fulltext_verified": True,
+        "fulltext_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128286/",
+        "notes": "Qamri et al. 2009 Mol Cancer Ther, full text PMC4128286 checked 2026-12-06: SR144528 reversal applies to the MDA-MB-231 s.c. tumor-growth arm and the MDA-MB-231-luc-D3H2LN i.v. lung-metastasis arm; MDA-MB-468 was in vitro only; PyMT mice received JWH-133 without an antagonist arm.",
     },
     {
         "record_id": "brca_caffarel_2010_mmtv_neu",
@@ -298,14 +302,16 @@ PRECLINICAL_PATHWAY_EVIDENCE: list[dict[str, Any]] = [
         "target_axis": "CNR2",
         "mechanism_direction": "receptor_crosstalk_caveat",
         "evidence_tier": "in_vivo",
+        "evidence_tier_detail": "mouse_in_vivo_plus_human_observational",
+        "endpoint_class": "pro_oncogenic_caveat",
         "in_vitro_rescue_verified": False,
         "in_vivo_rescue_verified": False,
-        "model_summary": "HER2+ breast cancer subtype only (MMTV-neu + human HER2+ tissue): endogenous CB2–HER2 crosstalk via c-SRC and physical heteromers",
+        "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment.",
         "source_db": "PubMed",
         "source_id": "PMID:25855725",
         "doi": "10.1093/jnci/djv077",
         "year": 2015,
-        "notes": "Perez-Gomez et al. 2015 JNCI: scoped strictly to HER2+ breast cancer; endogenous CB2 promotes HER2 pro-oncogenic crosstalk and forms HER2-CB2 heteromers, contrasting with exogenous agonist reduction in Caffarel 2010 (PMID:20649976) in MMTV-neu.",
+        "notes": "Perez-Gomez et al. 2015 JNCI, PubMed abstract checked 2026-12-06: CB2 loss impairs tumor generation in MMTV-neu; HER2-CB2 heteromers and c-SRC signaling; human HER2+ series associate CB2 with poor prognosis. This is a pro-oncogenic mechanistic/prognostic caveat, not an antitumor efficacy experiment. evidence_tier remains in_vivo for the mouse arm; the row is excluded from antitumor pathway counts.",
     },
     {
         "record_id": "brca_andradas_2016_gpr55_tnbc",
@@ -806,11 +812,19 @@ def main() -> int:
                 "notes": item["notes"],
             },
         }
+        endpoint_class = item.get("endpoint_class", "antitumor")
+        p_row["antitumor_efficacy_evidence"] = endpoint_class == "antitumor"
+        p_row["include_in_antitumor_pathway_counts"] = endpoint_class == "antitumor"
+        if "evidence_tier_detail" in item:
+            p_row["evidence_tier_detail"] = item["evidence_tier_detail"]
+        if item.get("fulltext_verified") is True:
+            p_row["fulltext_verified"] = True
+            p_row["fulltext_source_url"] = item["fulltext_source_url"]
         stamp_row_provenance(
             p_row,
             item["source_id"],
             item["evidence_tier"],
-            "antitumor",
+            endpoint_class,
             LICENSE_LANE_PERMISSIVE,
         )
         pathway_rows.append(p_row)

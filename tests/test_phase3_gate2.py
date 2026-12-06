@@ -10,6 +10,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import pipeline_3b_bioactivity as p3b
 import pipeline_3f_gate2_filter as p3f
 import verify_gate2_integrity as v2
 
@@ -277,6 +278,23 @@ class Phase3Gate2IntegrityTests(unittest.TestCase):
         self.assertIn("TCGA-BRCA leads in-vivo antagonist-rescued library studies", rationale)
         self.assertNotIn("TCGA-PAAD leads on the real regimen DDI/ICI differentiator", rationale)
         v2.verify_recommendation_rationale(paad, brca, rationale)
+
+    def test_pathway_source_definitions_match_review_corrections(self) -> None:
+        d3b = self.loaded["3b_bioactivity_curated.json"]
+        curated = {row["record_id"]: row for row in d3b["preclinical_pathway_evidence"]}
+        source = {row["record_id"]: row for row in p3b.PRECLINICAL_PATHWAY_EVIDENCE}
+        for record_id in (
+            "paad_carracedo_2006_invitro_rescue",
+            "brca_qamri_2009_invivo_cb2_rescue",
+            "brca_perez_gomez_2015_her2_caveat",
+        ):
+            self.assertEqual(source[record_id]["model_summary"], curated[record_id]["model_summary"])
+            self.assertEqual(source[record_id]["notes"], curated[record_id]["provenance"]["notes"])
+            expected_endpoint = source[record_id].get("endpoint_class", "antitumor")
+            self.assertEqual(curated[record_id]["endpoint_class"], expected_endpoint)
+        self.assertTrue(source["paad_carracedo_2006_invitro_rescue"]["fulltext_verified"])
+        self.assertTrue(source["brca_qamri_2009_invivo_cb2_rescue"]["fulltext_verified"])
+        self.assertFalse(curated["brca_perez_gomez_2015_her2_caveat"]["include_in_antitumor_pathway_counts"])
 
     def test_cellular_branch_b_is_unexercised_in_curated_data(self) -> None:
         d3f = self.loaded["3f_gate2_filter_results.json"]
