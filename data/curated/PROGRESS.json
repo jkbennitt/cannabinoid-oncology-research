@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T10:39:50Z",
+  "updated_utc": "2026-12-06T10:57:03Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -53,7 +53,7 @@
     "gate2": {
       "gate_id": "gate2",
       "status": "pending_maintainer_approval",
-      "generated_utc": "2026-12-06T10:39:50Z",
+      "generated_utc": "2026-12-06T10:57:03Z",
       "decision_utc": null,
       "decided_by": null,
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
@@ -194,7 +194,7 @@
                 "library_compound_matched": true,
                 "in_vitro_rescue_verified": true,
                 "in_vivo_rescue_verified": true,
-                "model_summary": "MDA-MB-231 / MDA-MB-468 xenografts & PyMT transgenic mice; JWH-133 40-50% tumor growth & 65-80% lung metastasis reduction reversed by SR144528"
+                "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm."
               },
               {
                 "record_id": "brca_caffarel_2010_mmtv_neu",
@@ -445,11 +445,11 @@
     },
     "3b_bioactivity_curation": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:39:50Z",
+      "completed_utc": "2026-12-06T10:57:03Z",
       "outputs": [
         {
           "path": "data/curated/3b_bioactivity_curated.json",
-          "sha256": "af42700a0d81e6a0e829fd31f70577c924e9edcac704b069ae287c3f93eda2e6"
+          "sha256": "65eb216fef20e6ea910b7378780c3cc67757b336c5bf38a9a078d403c71bba8c"
         },
         {
           "path": "data/curated/3b_chembl_congeneric_series.json",
@@ -493,29 +493,29 @@
     },
     "3f_gate2_filter": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:39:50Z",
+      "completed_utc": "2026-12-06T10:57:03Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
-          "sha256": "6949171c407c72417861b06db7d9693559245b4f70c951da8baf65be64b01ca2"
+          "sha256": "e898fd369d15ccc8db14739de581568f43a3d24a38eab00f785d878103256b55"
         }
       ]
     },
     "3g_gate2_dossier": {
       "status": "done",
-      "completed_utc": "2026-12-06T10:39:50Z",
+      "completed_utc": "2026-12-06T10:57:03Z",
       "outputs": [
         {
           "path": "data/curated/3g_citation_audit_summary.json",
-          "sha256": "58d07895b46ab187f26bd57521e69b59c7007e7c20c6ce00f8bb6d26c134af60"
+          "sha256": "c4b95027efd6963046f2b63edf3b7eb8fb474a9cb1f3db64764fc6c5d98e5115"
         },
         {
           "path": "dossiers/gate2_specificity_filter.md",
-          "sha256": "172146c08aaaf3a08239c37932d4f7a5af89c747468f2ce093574629e7dbcd50"
+          "sha256": "d8715c5f7d311f8e0cafa9faec4cb2ecf9e04cfeca579e87593e880c41c718e6"
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "9520ba04a3449470e4c10d4df1413280e311dfffa29e48402b9ef5df95b5b62a"
+          "sha256": "bb7fd48188fc5247ae5888d21460edac68846f3193f8397d22d1d1ce53d6e88c"
         }
       ]
     }

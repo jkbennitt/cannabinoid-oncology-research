@@ -6,7 +6,7 @@ Preclinical compound specificity and artifact filtering plus peripheral indicati
 | :--- | :--- |
 | Gate | `gate2` |
 | Status | `pending_maintainer_approval` |
-| Generated UTC | `2026-12-06T10:39:50Z` |
+| Generated UTC | `2026-12-06T10:57:03Z` |
 | Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |
 | Source commit | `8e673be405a709545a8202adbab051885124452d` |
 | Gate 1 baseline | `7b0ab651c7400a9a2ec949a433bc34d2d7205e33` (`gate1-2026-12-06`) |

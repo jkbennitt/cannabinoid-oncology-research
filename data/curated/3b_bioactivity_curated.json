@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_utc": "2026-12-06T10:39:39Z",
+  "generated_utc": "2026-12-06T10:56:56Z",
   "license_lane": "permissive_core",
   "unit_standard": "nM",
   "named_compound_count": 31,
@@ -25744,7 +25744,7 @@
       "mechanism_direction": "receptor_agonist",
       "in_vitro_rescue_verified": true,
       "in_vivo_rescue_verified": true,
-      "model_summary": "MDA-MB-231 / MDA-MB-468 xenografts & PyMT transgenic mice; JWH-133 40-50% tumor growth & 65-80% lung metastasis reduction reversed by SR144528",
+      "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm.",
       "year": 2009,
       "doi": "10.1158/1535-7163.MCT-09-0448",
       "provenance": {
@@ -25753,13 +25753,15 @@
         "retrieved_utc": "2026-12-06T10:39:39Z",
         "license_lane": "permissive_core",
         "upstream_license": "PubMed_Metadata_CC-BY-4.0",
-        "notes": "Qamri et al. 2009 Mol Cancer Ther: JWH-133 antitumor and antimetastatic activity in vivo reversed by CB2 antagonist SR144528."
+        "notes": "Qamri et al. 2009 Mol Cancer Ther, full text PMC4128286 checked 2026-12-06: SR144528 reversal applies to the MDA-MB-231 s.c. tumor-growth arm and the MDA-MB-231-luc-D3H2LN i.v. lung-metastasis arm; MDA-MB-468 was in vitro only; PyMT mice received JWH-133 without an antagonist arm."
       },
       "source_id": "PMID:19887554",
       "evidence_tier": "in_vivo",
       "endpoint_class": "antitumor",
       "license_lane": "permissive_core",
-      "provenance_sha256": "fac5a6f850d16349d35eb7c32898db703436d398203c760c42da2c8473c1b21a"
+      "provenance_sha256": "6d10ca30874ea0391b15144765fb96f1a0160d5a3e525a35589414d0af7e8d15",
+      "fulltext_verified": true,
+      "fulltext_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128286/"
     },
     {
       "record_id": "brca_caffarel_2010_mmtv_neu",
