@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-06T09:24:01Z",
+  "license_lane": "permissive_core",
+  "status": "skipped_no_spectra_provided",
+  "spectra_input_dir": "data/raw/msms",
+  "spectra_files_detected": 0,
+  "spectra_files": [],
+  "message": "No experimental LC-MS/MS spectra provided; optional extract chemotyping skipped cleanly without fabricating spectra.",
+  "configured_workflow_skills": [
+    "spectrum-preprocessing",
+    "gnps-spectral-search",
+    "mona-spectral-search",
+    "sirius",
+    "metfrag",
+    "magma"
+  ],
+  "theoretical_precursor_reference": [
+    {
+      "compound_id": "d9_thc",
+      "name": "(-)-trans-Δ9-THC",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H30O2",
+      "inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:16078|CYQFCXCEBYINGO-IAGOWNOFSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:16078|CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "148ceaf96bd37d1c64cd76b756e9d9d0fa0eb7f2cf1b3e9b7cc40b254cbceacd"
+    },
+    {
+      "compound_id": "d8_thc",
+      "name": "(-)-trans-Δ8-THC",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H30O2",
+      "inchikey": "HCAWPGARWVBULJ-IAGOWNOFSA-N",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:638026|HCAWPGARWVBULJ-IAGOWNOFSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:638026|HCAWPGARWVBULJ-IAGOWNOFSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6bcc5766bfdb76d1263d5189786119ac5dfe185c466b4d55246bcd54e1d37b06"
+    },
+    {
+      "compound_id": "cbd",
+      "name": "(-)-CBD",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H30O2",
+      "inchikey": "QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:644019|QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:644019|QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e5a2049e9115699ce3adaf762b92eb89ba6516fcc23d51ee29946cc8a32dd635"
+    },
+    {
+      "compound_id": "cbg",
+      "name": "CBG",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H32O2",
+      "inchikey": "QXACEHWTBCFNSA-SFQUDFHCSA-N",
+      "exact_monoisotopic_mass": 316.24023,
+      "theoretical_mh_plus_mz": 317.24751,
+      "theoretical_mh_minus_mz": 315.23295,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:5315659|QXACEHWTBCFNSA-SFQUDFHCSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:5315659|QXACEHWTBCFNSA-SFQUDFHCSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "01005916f59c9bf29718a565289de8b7a53e54c6afb42435a2e2cbebceb6689d"
+    },
+    {
+      "compound_id": "cbc",
+      "name": "CBC",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H30O2",
+      "inchikey": "UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 314.22458,
+      "theoretical_mh_plus_mz": 315.23186,
+      "theoretical_mh_minus_mz": 313.2173,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:30219|UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:30219|UVOLYTDXHDXWJU-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "dec6c93cc65c809dea8aef37f0402532bfc9510622070f39717581610f6824f4"
+    },
+    {
+      "compound_id": "cbn",
+      "name": "CBN",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C21H26O2",
+      "inchikey": "VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 310.19328,
+      "theoretical_mh_plus_mz": 311.20056,
+      "theoretical_mh_minus_mz": 309.186,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:2543|VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:2543|VBGLYOIFKLUMQG-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ad29e467e416bfdb67238b2bae6c96d202b7d4d9897be2b477f27a4bbc79aa93"
+    },
+    {
+      "compound_id": "d9_thcv",
+      "name": "(-)-trans-Δ9-THCV",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C19H26O2",
+      "inchikey": "ZROLHBHDLIHEMS-HUUCEWRRSA-N",
+      "exact_monoisotopic_mass": 286.19328,
+      "theoretical_mh_plus_mz": 287.20056,
+      "theoretical_mh_minus_mz": 285.186,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:93147|ZROLHBHDLIHEMS-HUUCEWRRSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:93147|ZROLHBHDLIHEMS-HUUCEWRRSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "cdc8464475b303d9516aede45a4c2adef74b98a7dd7eeea9dec8a1cee89df7ab"
+    },
+    {
+      "compound_id": "cbdv",
+      "name": "(-)-CBDV",
+      "tier": "neutral_phytocannabinoid",
+      "molecular_formula": "C19H26O2",
+      "inchikey": "REOZWEGFPHTFEI-JKSUJKDBSA-N",
+      "exact_monoisotopic_mass": 286.19328,
+      "theoretical_mh_plus_mz": 287.20056,
+      "theoretical_mh_minus_mz": 285.186,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:11601669|REOZWEGFPHTFEI-JKSUJKDBSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:11601669|REOZWEGFPHTFEI-JKSUJKDBSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7815efaa496ba9d45dbf333252e84570e308a698b3f342420fd21b82101cc02f"
+    },
+    {
+      "compound_id": "thca_a",
+      "name": "THCA-A",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C22H30O4",
+      "inchikey": "UCONUSSAWGCZMV-HZPDHXFCSA-N",
+      "exact_monoisotopic_mass": 358.214409,
+      "theoretical_mh_plus_mz": 359.22169,
+      "theoretical_mh_minus_mz": 357.20713,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:98523|UCONUSSAWGCZMV-HZPDHXFCSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:98523|UCONUSSAWGCZMV-HZPDHXFCSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fdb57ae74d3f0c7ec9eff851aac86fabb02f9b880ae6967056ff43c015b8d489"
+    },
+    {
+      "compound_id": "cbda",
+      "name": "CBDA",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C22H30O4",
+      "inchikey": "WVOLTBSCXRRQFR-DLBZAZTESA-N",
+      "exact_monoisotopic_mass": 358.214409,
+      "theoretical_mh_plus_mz": 359.22169,
+      "theoretical_mh_minus_mz": 357.20713,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:160570|WVOLTBSCXRRQFR-DLBZAZTESA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:160570|WVOLTBSCXRRQFR-DLBZAZTESA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5c2b9e9ee76f4965b638a9993201c0cc6f53cbc3ee426b431590d9b14f7fd545"
+    },
+    {
+      "compound_id": "cbga",
+      "name": "CBGA",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C22H32O4",
+      "inchikey": "SEEZIOZEUUMJME-FOWTUZBSSA-N",
+      "exact_monoisotopic_mass": 360.23006,
+      "theoretical_mh_plus_mz": 361.23734,
+      "theoretical_mh_minus_mz": 359.22278,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:6449999|SEEZIOZEUUMJME-FOWTUZBSSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:6449999|SEEZIOZEUUMJME-FOWTUZBSSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a5076e75fc4e2871ba226acedd6ee1ce7208dc39d37ebee19fdf74b9fe248e2d"
+    },
+    {
+      "compound_id": "11_oh_d9_thc",
+      "name": "11-OH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C21H30O3",
+      "inchikey": "YCBKSSAWEUDACY-IAGOWNOFSA-N",
+      "exact_monoisotopic_mass": 330.219495,
+      "theoretical_mh_plus_mz": 331.22677,
+      "theoretical_mh_minus_mz": 329.21222,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:644022|YCBKSSAWEUDACY-IAGOWNOFSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:644022|YCBKSSAWEUDACY-IAGOWNOFSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "bb77356308a50a28f11ca07d2d9d15c57c06921430d837dd508528bb8c7f66b3"
+    },
+    {
+      "compound_id": "11_cooh_d9_thc",
+      "name": "11-COOH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C21H28O4",
+      "inchikey": "YOVRGSHRZRJTLZ-HZPDHXFCSA-N",
+      "exact_monoisotopic_mass": 344.198759,
+      "theoretical_mh_plus_mz": 345.20604,
+      "theoretical_mh_minus_mz": 343.19148,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:108207|YOVRGSHRZRJTLZ-HZPDHXFCSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:108207|YOVRGSHRZRJTLZ-HZPDHXFCSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d119aff65e3a4532335a67c650010d155f3ce708c87028bac980dd2274adbc45"
+    },
+    {
+      "compound_id": "7_oh_cbd",
+      "name": "7-OH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C21H30O3",
+      "inchikey": "ZELUXPWDPVXUEI-ZWKOTPCHSA-N",
+      "exact_monoisotopic_mass": 330.219495,
+      "theoretical_mh_plus_mz": 331.22677,
+      "theoretical_mh_minus_mz": 329.21222,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:11301963|ZELUXPWDPVXUEI-ZWKOTPCHSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:11301963|ZELUXPWDPVXUEI-ZWKOTPCHSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "1c5d4bd1c24fa57a74fa2885d5e2bf3ebfb9f0a2a22a2db21563edf30862d7af"
+    },
+    {
+      "compound_id": "7_cooh_cbd",
+      "name": "7-COOH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "molecular_formula": "C21H28O4",
+      "inchikey": "LQHAPFLIUQWVJR-DLBZAZTESA-N",
+      "exact_monoisotopic_mass": 344.198759,
+      "theoretical_mh_plus_mz": 345.20604,
+      "theoretical_mh_minus_mz": 343.19148,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:146592489|LQHAPFLIUQWVJR-DLBZAZTESA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:146592489|LQHAPFLIUQWVJR-DLBZAZTESA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4cedfe99b420c4bcfe3b96177e12b9074339e9b7df334d756c4a66f01e24c382"
+    },
+    {
+      "compound_id": "b_caryophyllene",
+      "name": "(E)-β-caryophyllene",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C15H24",
+      "inchikey": "NPNUFJAVOOONJE-GFUGXAQUSA-N",
+      "exact_monoisotopic_mass": 204.187801,
+      "theoretical_mh_plus_mz": 205.19508,
+      "theoretical_mh_minus_mz": 203.18052,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:5281515|NPNUFJAVOOONJE-GFUGXAQUSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:5281515|NPNUFJAVOOONJE-GFUGXAQUSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d4bbcd6221083c4e3750ac8e3e66590ba57dda083725e5bc54cfe271d50092bf"
+    },
+    {
+      "compound_id": "a_humulene",
+      "name": "α-humulene",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C15H24",
+      "inchikey": "FAMPSKZZVDUYOS-HRGUGZIWSA-N",
+      "exact_monoisotopic_mass": 204.187801,
+      "theoretical_mh_plus_mz": 205.19508,
+      "theoretical_mh_minus_mz": 203.18052,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:5281520|FAMPSKZZVDUYOS-HRGUGZIWSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:5281520|FAMPSKZZVDUYOS-HRGUGZIWSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6704a5a74a6d1f02258b6b777c86357d5aa3f1f047e879b7205de465ffca525b"
+    },
+    {
+      "compound_id": "d_limonene",
+      "name": "D-limonene",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C10H16",
+      "inchikey": "XMGQYMWWDOXHJM-JTQLQIEISA-N",
+      "exact_monoisotopic_mass": 136.125201,
+      "theoretical_mh_plus_mz": 137.13248,
+      "theoretical_mh_minus_mz": 135.11792,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:440917|XMGQYMWWDOXHJM-JTQLQIEISA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:440917|XMGQYMWWDOXHJM-JTQLQIEISA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "427a5efcf51a635ca93232144710affb2625cb193fa1bbb32ac58ecba4050d47"
+    },
+    {
+      "compound_id": "linalool",
+      "name": "(R)-(-)-linalool",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C10H18O",
+      "inchikey": "CDOSHBSSFJOMGT-JTQLQIEISA-N",
+      "exact_monoisotopic_mass": 154.135765,
+      "theoretical_mh_plus_mz": 155.14304,
+      "theoretical_mh_minus_mz": 153.12849,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:443158|CDOSHBSSFJOMGT-JTQLQIEISA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:443158|CDOSHBSSFJOMGT-JTQLQIEISA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e62f24e33b72ac0c398bd3107ed57b123defb355b3634efbf28764c1d6970ce4"
+    },
+    {
+      "compound_id": "a_pinene",
+      "name": "(+)-α-pinene",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C10H16",
+      "inchikey": "GRWFGVWFFZKLTI-RKDXNWHRSA-N",
+      "exact_monoisotopic_mass": 136.125201,
+      "theoretical_mh_plus_mz": 137.13248,
+      "theoretical_mh_minus_mz": 135.11792,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:82227|GRWFGVWFFZKLTI-RKDXNWHRSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:82227|GRWFGVWFFZKLTI-RKDXNWHRSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0df0eff74e3be4fe19e27078f64dfe97b4e89f5b96b137993c095fcbca32222a"
+    },
+    {
+      "compound_id": "cannflavin_a",
+      "name": "Cannflavin A",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C26H28O6",
+      "inchikey": "MWGFICMOCSIQMV-LZYBPNLTSA-N",
+      "exact_monoisotopic_mass": 436.188589,
+      "theoretical_mh_plus_mz": 437.19587,
+      "theoretical_mh_minus_mz": 435.18131,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:10071695|MWGFICMOCSIQMV-LZYBPNLTSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:10071695|MWGFICMOCSIQMV-LZYBPNLTSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0327d16ebb8c34869961aa140e3f920f6424a9de83812cb7be213b2c4380b2bc"
+    },
+    {
+      "compound_id": "cannflavin_b",
+      "name": "Cannflavin B",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C21H20O6",
+      "inchikey": "IXCUTZUASDSIJO-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 368.125988,
+      "theoretical_mh_plus_mz": 369.13326,
+      "theoretical_mh_minus_mz": 367.11871,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:403815|IXCUTZUASDSIJO-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:403815|IXCUTZUASDSIJO-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7d8f8c868a87c33f600d3246469fa23530fba4c416a70b1bbe1355b1f737af24"
+    },
+    {
+      "compound_id": "cannflavin_c",
+      "name": "Cannflavin C",
+      "tier": "terpene_or_cannflavin",
+      "molecular_formula": "C26H28O6",
+      "inchikey": "PPYVSZXPYMTRKN-LZYBPNLTSA-N",
+      "exact_monoisotopic_mass": 436.188589,
+      "theoretical_mh_plus_mz": 437.19587,
+      "theoretical_mh_minus_mz": 435.18131,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:25141335|PPYVSZXPYMTRKN-LZYBPNLTSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:25141335|PPYVSZXPYMTRKN-LZYBPNLTSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fbfcc5d163c6b793c1d5a33bb5cdd4344252d82788a5583e45ca611c641cca2e"
+    },
+    {
+      "compound_id": "jwh_133",
+      "name": "JWH-133",
+      "tier": "cb2_selective_analogue",
+      "molecular_formula": "C22H32O",
+      "inchikey": "YSBFLLZNALVODA-RBUKOAKNSA-N",
+      "exact_monoisotopic_mass": 312.245316,
+      "theoretical_mh_plus_mz": 313.25259,
+      "theoretical_mh_minus_mz": 311.23804,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:6918505|YSBFLLZNALVODA-RBUKOAKNSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:6918505|YSBFLLZNALVODA-RBUKOAKNSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8423b6fad814af53377f8e49738b03e3129a6abeb24989dd48276164763f672a"
+    },
+    {
+      "compound_id": "hu_308",
+      "name": "HU-308",
+      "tier": "cb2_selective_analogue",
+      "molecular_formula": "C27H42O3",
+      "inchikey": "CFMRIVODIXTERW-BDTNDASRSA-N",
+      "exact_monoisotopic_mass": 414.313395,
+      "theoretical_mh_plus_mz": 415.32067,
+      "theoretical_mh_minus_mz": 413.30612,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:11553430|CFMRIVODIXTERW-BDTNDASRSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:11553430|CFMRIVODIXTERW-BDTNDASRSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e6949bb89750082e785dc2f66c75e1ba3199ac446575070019815bddd4835213"
+    },
+    {
+      "compound_id": "hu_910",
+      "name": "HU-910",
+      "tier": "cb2_selective_analogue",
+      "molecular_formula": "C27H42O3",
+      "inchikey": "ORJLSGKGXZBYAI-XHCCPWGMSA-N",
+      "exact_monoisotopic_mass": 414.313395,
+      "theoretical_mh_plus_mz": 415.32067,
+      "theoretical_mh_minus_mz": 413.30612,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:67207173|ORJLSGKGXZBYAI-XHCCPWGMSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:67207173|ORJLSGKGXZBYAI-XHCCPWGMSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "039a9a246a32c4e3eb24df40bb317d600bed6d823b8fae963619c08788400fdc"
+    },
+    {
+      "compound_id": "am1241",
+      "name": "(R)-AM1241",
+      "tier": "cb2_selective_analogue",
+      "molecular_formula": "C22H22IN3O3",
+      "inchikey": "ZUHIXXCLLBMBDW-MRXNPFEDSA-N",
+      "exact_monoisotopic_mass": 503.07059,
+      "theoretical_mh_plus_mz": 504.07787,
+      "theoretical_mh_minus_mz": 502.06331,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:23583507|ZUHIXXCLLBMBDW-MRXNPFEDSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:23583507|ZUHIXXCLLBMBDW-MRXNPFEDSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e1e83399fd6267736f201442d0f4562899fc2cc2f3ef2b5cf895b5a00b40bc01"
+    },
+    {
+      "compound_id": "gw405833",
+      "name": "GW405833",
+      "tier": "cb2_selective_analogue",
+      "molecular_formula": "C23H24Cl2N2O3",
+      "inchikey": "FSFZRNZSZYDVLI-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 446.116398,
+      "theoretical_mh_plus_mz": 447.12367,
+      "theoretical_mh_minus_mz": 445.10912,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:9911463|FSFZRNZSZYDVLI-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:9911463|FSFZRNZSZYDVLI-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "84c2b2b3fd826da6a7ff3aa9160612c2508abfaace437dbceceb5a857c841f93"
+    },
+    {
+      "compound_id": "sr141716a",
+      "name": "SR141716A (Rimonabant)",
+      "tier": "reference_antagonist",
+      "molecular_formula": "C22H21Cl3N4O",
+      "inchikey": "JZCPYUJPEARBJL-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 462.078094,
+      "theoretical_mh_plus_mz": 463.08537,
+      "theoretical_mh_minus_mz": 461.07082,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:104850|JZCPYUJPEARBJL-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:104850|JZCPYUJPEARBJL-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3b4b0c135abc632ee2930333ace9886efee110ff42966668fe9f80d4e9c309c0"
+    },
+    {
+      "compound_id": "sr144528",
+      "name": "SR144528",
+      "tier": "reference_antagonist",
+      "molecular_formula": "C29H34ClN3O",
+      "inchikey": "SUGVYNSRNKFXQM-XRHWURSXSA-N",
+      "exact_monoisotopic_mass": 475.23904,
+      "theoretical_mh_plus_mz": 476.24632,
+      "theoretical_mh_minus_mz": 474.23176,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:3081355|SUGVYNSRNKFXQM-XRHWURSXSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:3081355|SUGVYNSRNKFXQM-XRHWURSXSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "eb56b3ef0c49075939ce1543b85224d278ff929d1c42fe1e07bfa4f83de9b933"
+    },
+    {
+      "compound_id": "am630",
+      "name": "AM630",
+      "tier": "reference_antagonist",
+      "molecular_formula": "C23H25IN2O3",
+      "inchikey": "JHOTYHDSLIUKCJ-UHFFFAOYSA-N",
+      "exact_monoisotopic_mass": 504.090991,
+      "theoretical_mh_plus_mz": 505.09827,
+      "theoretical_mh_minus_mz": 503.08371,
+      "adducts_supported": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "provenance": {
+        "source_db": "RDKit",
+        "source_id": "CID:4302963|JHOTYHDSLIUKCJ-UHFFFAOYSA-N",
+        "retrieved_utc": "2026-12-06T09:24:01Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "RDKit_BSD-3",
+        "notes": "Theoretical monoisotopic precursor m/z table; no experimental MS2 spectra fabricated."
+      },
+      "source_id": "CID:4302963|JHOTYHDSLIUKCJ-UHFFFAOYSA-N",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "dd04bde4486b934068af96a7ff30212d0373c9badb4a0a6da2f9526368ca410e"
+    }
+  ]
+}
