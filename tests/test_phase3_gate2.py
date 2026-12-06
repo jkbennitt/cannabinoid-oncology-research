@@ -141,20 +141,29 @@ class Phase3Gate2IntegrityTests(unittest.TestCase):
         )
         self.assertEqual(ec50_pass, "pass")
 
-    def test_peripheral_decision_is_rule_derived_within_band_and_unlocked(self) -> None:
+    def test_peripheral_decision_recorded_within_band_no_lock(self) -> None:
         g2 = self.progress["gates"]["gate2"]
         periph = g2["peripheral"]
         qcomp = g2["frozen_scores"]["peripheral_comparison"]
         recomputed = p3f.derive_peripheral_decision(qcomp["TCGA-PAAD"], qcomp["TCGA-BRCA"])
         independent = v2.independently_derive_peripheral_decision(qcomp["TCGA-PAAD"], qcomp["TCGA-BRCA"])
-        self.assertEqual(g2["status"], "pending_maintainer_approval")
-        self.assertEqual(periph["lock"], "unlocked_pending_maintainer_approval")
-        self.assertIsNone(g2["decided_by"])
-        self.assertEqual(periph["disposition"], recomputed["disposition"])
+        self.assertEqual(g2["status"], v2.GATE2_PASSED_WITHIN_BAND)
+        self.assertIsInstance(g2["decided_by"], str)
+        self.assertTrue(g2["decided_by"].strip())
+        self.assertIsInstance(g2["decision_utc"], str)
+        self.assertTrue(g2["decision_utc"].strip())
+        self.assertEqual(periph["disposition"], v2.PERIPHERAL_NO_LOCK_CARRIED_JOINTLY)
+        self.assertEqual(periph["lock"], v2.PERIPHERAL_UNLOCKED_BY_MAINTAINER)
+        self.assertIsNone(periph["recommended_pick"])
+        self.assertEqual(periph["carried_to"], v2.PERIPHERAL_CARRIED_TO)
+        self.assertEqual(periph["carried_candidates"], list(v2.PERIPHERAL_CARRIED_CANDIDATES))
+        self.assertEqual(periph["carried_candidates"], periph["candidates"])
+        self.assertEqual(recomputed["disposition"], v2.RULE_WITHIN_BAND_DISPOSITION)
+        self.assertIsNone(recomputed["recommended_pick"])
+        self.assertEqual(independent["disposition"], recomputed["disposition"])
+        self.assertIsNone(independent["recommended_pick"])
         self.assertEqual(periph["recommended_pick"], recomputed["recommended_pick"])
-        self.assertTrue(periph["recommended_pick"] is None or periph["recommended_pick"] in periph["candidates"])
         for key in (
-            "disposition",
             "recommended_pick",
             "alternate",
             "ddi_ici_differentiator_leader",

@@ -39,6 +39,13 @@ FORBIDDEN_PHRASES = (
     "discarded_cellular_artifacts_count",
 )
 
+GATE2_PASSED_WITHIN_BAND = "passed_within_band"
+PERIPHERAL_NO_LOCK_CARRIED_JOINTLY = "within_band_no_lock_carried_jointly"
+PERIPHERAL_UNLOCKED_BY_MAINTAINER = "unlocked_by_maintainer_decision"
+PERIPHERAL_CARRIED_TO = "phase5"
+PERIPHERAL_CARRIED_CANDIDATES = ("TCGA-BRCA", "TCGA-PAAD")
+RULE_WITHIN_BAND_DISPOSITION = "within_band_pending_maintainer_approval"
+
 
 def verify_row_list(rows: list[dict[str, Any]], label: str) -> None:
     if not rows:
@@ -373,7 +380,7 @@ def independently_derive_peripheral_decision(
         recommended_pick = "TCGA-BRCA"
         alternate = "TCGA-PAAD"
     else:
-        disposition = "within_band_pending_maintainer_approval"
+        disposition = RULE_WITHIN_BAND_DISPOSITION
         recommended_pick = None
         alternate = None
 
@@ -448,16 +455,30 @@ def verify_gate2_decision_record(
     g2 = progress["gates"].get("gate2")
     if not isinstance(g2, dict):
         raise AssertionError("Missing gates.gate2 in data/curated/PROGRESS.json")
-    if g2["gate_id"] != "gate2" or g2["status"] != "pending_maintainer_approval":
+    if g2["gate_id"] != "gate2" or g2["status"] != GATE2_PASSED_WITHIN_BAND:
         raise AssertionError(f"Unexpected gate2 status: {g2.get('status')}")
+    decision_utc = g2.get("decision_utc")
+    decided_by = g2.get("decided_by")
+    if not isinstance(decision_utc, str) or not decision_utc.strip():
+        raise AssertionError("Gate 2 decision_utc must be set")
+    if not isinstance(decided_by, str) or not decided_by.strip():
+        raise AssertionError("Gate 2 decided_by must be a non-empty maintainer identity")
     if g2["cns_lock"] != {"gdc_project": "TCGA-GBM", "lock": "hard", "status": "locked", "carried_from": "gate1"}:
         raise AssertionError(f"Unexpected CNS lock in gates.gate2: {g2['cns_lock']}")
 
     periph = g2["peripheral"]
-    if periph["lock"] != "unlocked_pending_maintainer_approval" or g2["decided_by"] is not None:
-        raise AssertionError("Gate 2 peripheral must remain unlocked with decided_by=null pending maintainer approval")
-    if periph["recommended_pick"] is not None and periph["recommended_pick"] not in periph["candidates"]:
-        raise AssertionError("recommended_pick must be None or one of candidates")
+    if periph["lock"] != PERIPHERAL_UNLOCKED_BY_MAINTAINER:
+        raise AssertionError(f"Unexpected peripheral lock: {periph.get('lock')}")
+    if periph["disposition"] != PERIPHERAL_NO_LOCK_CARRIED_JOINTLY:
+        raise AssertionError(f"Unexpected peripheral disposition: {periph.get('disposition')}")
+    if periph["recommended_pick"] is not None:
+        raise AssertionError("recommended_pick must remain null; no peripheral cohort is locked")
+    if periph.get("carried_to") != PERIPHERAL_CARRIED_TO:
+        raise AssertionError(f"Unexpected peripheral carried_to: {periph.get('carried_to')}")
+    if periph.get("carried_candidates") != list(PERIPHERAL_CARRIED_CANDIDATES):
+        raise AssertionError(f"Unexpected carried_candidates: {periph.get('carried_candidates')}")
+    if periph["carried_candidates"] != periph["candidates"]:
+        raise AssertionError("carried_candidates must equal both peripheral candidates")
 
     q_3f = d3f["peripheral_indication_comparison"]["quantitative_comparison"]
     recomputed_paad_pw = summarize_cohort_pathway_evidence("TCGA-PAAD", d3b["preclinical_pathway_evidence"])
@@ -482,8 +503,12 @@ def verify_gate2_decision_record(
             raise AssertionError("Perez-Gomez 2015 must not be counted as an antitumor in-vivo study")
 
     recomputed_periph = independently_derive_peripheral_decision(q_3f["TCGA-PAAD"], q_3f["TCGA-BRCA"])
+    if (
+        recomputed_periph["disposition"] != RULE_WITHIN_BAND_DISPOSITION
+        or recomputed_periph["recommended_pick"] is not None
+    ):
+        raise AssertionError("Rule-derived peripheral comparison must stay within band with recommended_pick null")
     for key in (
-        "disposition",
         "recommended_pick",
         "alternate",
         "ddi_ici_differentiator_leader",
@@ -551,8 +576,12 @@ def verify_gate2_decision_record(
                 raise AssertionError(f"Forbidden phrase {phrase!r} found in {blob_label}")
 
     for required in (
-        "pending_maintainer_approval",
+        GATE2_PASSED_WITHIN_BAND,
         periph["disposition"],
+        periph["lock"],
+        periph["carried_to"],
+        g2["decision_utc"],
+        g2["decided_by"],
         "TCGA-PAAD",
         "TCGA-BRCA",
         "TCGA-GBM",
@@ -567,7 +596,7 @@ def verify_gate2_decision_record(
         "TCGA-GBM",
         "TCGA-PAAD",
         "TCGA-BRCA",
-        periph["disposition"],
+        recomputed_periph["disposition"],
         "THCA-A",
         "28861508",
         "20649976",

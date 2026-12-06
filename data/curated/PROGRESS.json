@@ -52,10 +52,10 @@
     },
     "gate2": {
       "gate_id": "gate2",
-      "status": "pending_maintainer_approval",
+      "status": "passed_within_band",
       "generated_utc": "2026-12-06T11:05:22Z",
-      "decision_utc": null,
-      "decided_by": null,
+      "decision_utc": "2026-12-06T12:16:17Z",
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
       "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
       "cns_lock": {
         "gdc_project": "TCGA-GBM",
@@ -64,7 +64,7 @@
         "carried_from": "gate1"
       },
       "peripheral": {
-        "disposition": "within_band_pending_maintainer_approval",
+        "disposition": "within_band_no_lock_carried_jointly",
         "candidates": [
           "TCGA-BRCA",
           "TCGA-PAAD"
@@ -78,7 +78,12 @@
         "bulk_rna_leader": "TCGA-PAAD",
         "in_vivo_rescue_leader": "TCGA-BRCA",
         "sensitivity_band_5comp_points": 2.0,
-        "lock": "unlocked_pending_maintainer_approval"
+        "lock": "unlocked_by_maintainer_decision",
+        "carried_to": "phase5",
+        "carried_candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ]
       },
       "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
       "thresholds": {
@@ -555,7 +560,7 @@
         },
         {
           "path": "docs/gate_decisions/gate2.md",
-          "sha256": "bbc4d9ce762654cc2c75952934e2645d1ff74fbe86e6a4a77930147edf3729b3"
+          "sha256": "d1ef889585a2b289e64649fd6ac3eba9df1478fa20f5f0077cb2b8fd9a9475d1"
         }
       ]
     }
