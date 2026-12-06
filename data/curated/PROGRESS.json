@@ -46,7 +46,7 @@
       "decision_mirror": "docs/gate_decisions/gate1.md",
       "provenance": {
         "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1",
-        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7424124952",
+        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755",
         "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258"
       }
     }

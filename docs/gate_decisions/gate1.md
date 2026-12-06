@@ -38,5 +38,5 @@ The 4-component and 5-component scores do not share one peripheral leader. No ha
 ## Provenance
 
 - Pull request: https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1
-- Independent review: https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7424124952
+- Independent review: https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755
 - Final review comment: https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258
