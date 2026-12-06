@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T09:17:01Z",
+  "updated_utc": "2026-12-06T09:18:29Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -203,8 +203,14 @@
       ]
     },
     "3c_admet_physchem": {
-      "status": "pending",
-      "outputs": []
+      "status": "done",
+      "completed_utc": "2026-12-06T09:18:29Z",
+      "outputs": [
+        {
+          "path": "data/curated/3c_admet_physchem.json",
+          "sha256": "6cc9ee6c9525a74bfcfc77aa831c9779ab0f20fd6090335beaee986569eaca63"
+        }
+      ]
     },
     "3d_synthesis_precedents": {
       "status": "pending",
