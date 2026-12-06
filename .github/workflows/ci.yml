@@ -16,6 +16,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Enforce no-comments / Code-as-SSOT policy
         run: python3 scripts/check_no_comments.py
+      - name: Verify Gate 1 scientific integrity
+        run: python3 scripts/verify_gate1_integrity.py
+      - name: Run Gate 1 regression tests
+        run: python3 -m unittest discover -s tests -v
       - name: Lint Rust workspace (zero warnings)
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace

@@ -1,0 +1,3391 @@
+{
+  "schema_version": "2.0",
+  "generated_utc": "2026-12-04T20:57:39Z",
+  "license_lane": "share_alike_cc_by_sa_3_0",
+  "license_notice": "Human Protein Atlas data is licensed under CC BY-SA 3.0 (https://www.proteinatlas.org/about/licence) and is isolated from permissive_core CC-BY 4.0 datasets.",
+  "expression_profiles": [
+    {
+      "symbol": "CNR1",
+      "ensembl_gene_id": "ENSG00000118432",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Low tissue specificity",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "Medium consistency between antibody staining and RNA expression data. Antibody staining in cells/structures not annotated, view images. "
+      },
+      "hpa_subcellular_main_location": [
+        "Plasma membrane"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "high"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "high"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pituitary gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "low"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000118432",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000118432",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "73904f965bfb07b33ce7e2ecb62caae89262ab517412453dc267e58ffa91c12e"
+    },
+    {
+      "symbol": "CNR2",
+      "ensembl_gene_id": "ENSG00000188822",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": {
+        "reliability": "uncertain",
+        "description": "Low consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "medium"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "high"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "low"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000188822",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000188822",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "2a940c1c8174777bdb8e874f9389a46bc01ec085b5a7c6733615e884ef863a92"
+    },
+    {
+      "symbol": "GPR55",
+      "ensembl_gene_id": "ENSG00000135898",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": null,
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000135898",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000135898",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "6cf1b8858166ee1ae9b84db813b94a6e44654059759856ac8eff34cabf5712d1"
+    },
+    {
+      "symbol": "GPR18",
+      "ensembl_gene_id": "ENSG00000125245",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Group enriched",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "High consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000125245",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000125245",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "035945dde633e4f7f43ecc39195adc5d51b7752f9e99188ca03c3d575c907cc0"
+    },
+    {
+      "symbol": "GPR119",
+      "ensembl_gene_id": "ENSG00000147262",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Tissue enriched",
+      "hpa_rna_tissue_distribution": "Detected in single",
+      "hpa_rna_protein_agreement": null,
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000147262",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000147262",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "8a7594638a76b944ed7e3a98f24683aa12ab8517484a1151c05bacbb8962a5a8"
+    },
+    {
+      "symbol": "TRPV1",
+      "ensembl_gene_id": "ENSG00000196689",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Low tissue specificity",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": null,
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000196689",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000196689",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "123680ed31ec16f36cf49e8af440f05d9d0529664ded25c7cb65a4dc290c1d68"
+    },
+    {
+      "symbol": "TRPV2",
+      "ensembl_gene_id": "ENSG00000187688",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Low tissue specificity",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": {
+        "reliability": "uncertain",
+        "description": "Low consistency between antibody staining and RNA expression data. Pending external verification. "
+      },
+      "hpa_subcellular_main_location": [
+        "Plasma membrane"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "high"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "high"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "medium"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "high"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "high"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "medium"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000187688",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000187688",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "b07476787e43cdac9d496e6c6bd753e6749487822b8fee87a6604b8ca2255ca1"
+    },
+    {
+      "symbol": "TRPA1",
+      "ensembl_gene_id": "ENSG00000104321",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": null,
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000104321",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000104321",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "ac60bb4ea15f51f94ad1a3323562d5e01817ed0727cc217291b01c4dcc6bba3a"
+    },
+    {
+      "symbol": "TRPM8",
+      "ensembl_gene_id": "ENSG00000144481",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Group enriched",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": null,
+      "hpa_subcellular_main_location": [],
+      "hpa_tissue_expression_summary": [],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000144481",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000144481",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "85e26d32f6d150b4edb093e23854c75e899f2febd64932ad523699d7439887b5"
+    },
+    {
+      "symbol": "PPARG",
+      "ensembl_gene_id": "ENSG00000132170",
+      "panel_category": "receptor_channel",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": {
+        "reliability": "approved",
+        "description": "Low consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Nucleoplasm",
+        "Vesicles"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "low"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "medium"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000132170",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000132170",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "35a50efbc8606d44f58755543432372cf41382a922ef1a8df78a11337fb2475f"
+    },
+    {
+      "symbol": "FAAH",
+      "ensembl_gene_id": "ENSG00000117480",
+      "panel_category": "endocannabinoid_enzyme",
+      "hpa_rna_tissue_specificity": "Low tissue specificity",
+      "hpa_rna_tissue_distribution": "Detected in all",
+      "hpa_rna_protein_agreement": {
+        "reliability": "approved",
+        "description": "Medium consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Cytosol"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "high"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "high"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "high"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "high"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "high"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "high"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "high"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "high"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "low"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "high"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000117480",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000117480",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "fac5677c1a55a42ced94a6f048005438f3ba1d7a2ef2b6a2102c8a4ff911eec1"
+    },
+    {
+      "symbol": "MGLL",
+      "ensembl_gene_id": "ENSG00000074416",
+      "panel_category": "endocannabinoid_enzyme",
+      "hpa_rna_tissue_specificity": "Low tissue specificity",
+      "hpa_rna_tissue_distribution": "Detected in all",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "Medium consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Vesicles"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "low"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "high"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "medium"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "low"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "medium"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000074416",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000074416",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "2e4c4574776758e011f19311bbf969427d7bfde1b02290ca4a7bb1793f45f5a6"
+    },
+    {
+      "symbol": "ABCB1",
+      "ensembl_gene_id": "ENSG00000085563",
+      "panel_category": "efflux_transporter",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": {
+        "reliability": "approved",
+        "description": "Medium consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Plasma membrane"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000085563",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000085563",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "25ebd83e9d8e1694f9dc1ef148136d00474a8068f2b0283ef7342f0f1f52df82"
+    },
+    {
+      "symbol": "ABCG2",
+      "ensembl_gene_id": "ENSG00000118777",
+      "panel_category": "efflux_transporter",
+      "hpa_rna_tissue_specificity": "Tissue enhanced",
+      "hpa_rna_tissue_distribution": "Detected in many",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "Medium consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Plasma membrane"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "low"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium",
+          "organ": "Female tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "low"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "medium"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "low"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "high"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "medium"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "medium"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "low"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000118777",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000118777",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "2cf3378f03e199f1eafeee74dcb369ed6743ddea73231bc20435b57095c6402c"
+    },
+    {
+      "symbol": "CYP2C9",
+      "ensembl_gene_id": "ENSG00000138109",
+      "panel_category": "cyp450_enzyme",
+      "hpa_rna_tissue_specificity": "Tissue enriched",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "High consistency between antibody staining and RNA expression data. Caution, targets protein from more than one gene. "
+      },
+      "hpa_subcellular_main_location": [
+        "Vesicles"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000138109",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000138109",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "5bb566c1050869677747c7cfe4e3ed0174b420b738cc45fff8997df9cd770260"
+    },
+    {
+      "symbol": "CYP2C19",
+      "ensembl_gene_id": "ENSG00000165841",
+      "panel_category": "cyp450_enzyme",
+      "hpa_rna_tissue_specificity": "Tissue enriched",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": {
+        "reliability": "supported",
+        "description": "Medium consistency between antibody staining and RNA expression data. Caution, targets protein from more than one gene. "
+      },
+      "hpa_subcellular_main_location": [
+        "Vesicles"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "medium"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "low"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "low"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000165841",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000165841",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "240d3c6928896fb00ce229686d0b0914ee400f90dd26f01dab0785faa9ed5e7b"
+    },
+    {
+      "symbol": "CYP3A4",
+      "ensembl_gene_id": "ENSG00000160868",
+      "panel_category": "cyp450_enzyme",
+      "hpa_rna_tissue_specificity": "Tissue enriched",
+      "hpa_rna_tissue_distribution": "Detected in some",
+      "hpa_rna_protein_agreement": {
+        "reliability": "enhanced",
+        "description": "High consistency between antibody staining and RNA expression data. "
+      },
+      "hpa_subcellular_main_location": [
+        "Cytosol"
+      ],
+      "hpa_tissue_expression_summary": [
+        {
+          "tissue": "Adipose tissue",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Adrenal gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Appendix",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bone marrow",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Breast",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Bronchus",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Caudate",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebellum",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cerebral cortex",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Cervix",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Colon",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Duodenum",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Endometrium 1",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Endometrium 2",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Epididymis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Esophagus",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Fallopian tube",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Gallbladder",
+          "organ": "Liver & gallbladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Heart muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Hippocampus",
+          "organ": "Brain",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Kidney",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Liver",
+          "organ": "Liver & gallbladder",
+          "level": "high"
+        },
+        {
+          "tissue": "Lung",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Lymph node",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Nasopharynx",
+          "organ": "Respiratory system",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Oral mucosa",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Ovary",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Pancreas",
+          "organ": "Pancreas",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Parathyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Placenta",
+          "organ": "Female tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Prostate",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Rectum",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Salivary gland",
+          "organ": "Proximal digestive tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Seminal vesicle",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skeletal muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 1",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Skin 2",
+          "organ": "Skin",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Small intestine",
+          "organ": "Gastrointestinal tract",
+          "level": "high"
+        },
+        {
+          "tissue": "Smooth muscle",
+          "organ": "Muscle & vascular tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 1",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Soft tissue 2",
+          "organ": "Connective & soft tissue",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Spleen",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 1",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Stomach 2",
+          "organ": "Gastrointestinal tract",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Testis",
+          "organ": "Male tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Thyroid gland",
+          "organ": "Endocrine tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Tonsil",
+          "organ": "Bone marrow & lymphoid tissues",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Urinary bladder",
+          "organ": "Kidney & urinary bladder",
+          "level": "not detected"
+        },
+        {
+          "tissue": "Vagina",
+          "organ": "Female tissues",
+          "level": "not detected"
+        }
+      ],
+      "provenance": {
+        "source_db": "HumanProteinAtlas_Latest",
+        "source_id": "ENSG00000160868",
+        "retrieved_utc": "2026-12-04T20:57:39Z",
+        "license_lane": "share_alike_cc_by_sa_3_0",
+        "upstream_license": "CC-BY-SA-3.0"
+      },
+      "source_id": "ENSG00000160868",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "share_alike_cc_by_sa_3_0",
+      "provenance_sha256": "763f48ec2688217c20c07f068da24be6f7ade649bb9167ed3d032847e252d885"
+    }
+  ]
+}

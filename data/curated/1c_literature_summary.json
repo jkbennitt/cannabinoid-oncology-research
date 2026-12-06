@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.1",
+  "generated_utc": "2026-12-06T07:33:52Z",
+  "total_curated_records": 154,
+  "primary_scored_experimental_records_count": 38,
+  "experimental_antitumor_records_count": 38,
+  "preprint_sensitivity_records_count": 39,
+  "preprints_excluded_from_primary_count": 1,
+  "out_of_scope_records_count": 2,
+  "indirect_endocannabinoid_records_count": 1,
+  "reviews_or_editorials_excluded_from_experimental_counts": 91,
+  "counts_by_evidence_tier": {
+    "in_vitro": 25,
+    "clinical": 9,
+    "in_vivo": 23,
+    "None": 94,
+    "in_silico": 3
+  },
+  "counts_by_endpoint_class": {
+    "None": 108,
+    "antitumor": 40,
+    "supportive_care": 4,
+    "ici_interaction": 2
+  },
+  "counts_by_peer_review_status": {
+    "peer_reviewed": 149,
+    "preprint": 5
+  },
+  "counts_by_study_design": {
+    "preclinical_in_vitro": 25,
+    "interventional_clinical_trial": 2,
+    "preclinical_in_vivo": 23,
+    "review_or_editorial": 91,
+    "human_clinical_or_cohort": 6,
+    "bibliographic_or_unclassified": 3,
+    "observational_human": 1,
+    "computational": 3
+  },
+  "counts_by_evidence_direction": {
+    "not_applicable": 15,
+    "not_assessed": 132,
+    "supportive_care": 4,
+    "mixed": 1,
+    "interaction_only": 2
+  },
+  "counts_by_scope_status": {
+    "non_oncology": 12,
+    "direct_cannabinoid": 40,
+    "review_or_editorial": 88,
+    "supportive_care": 4,
+    "out_of_scope": 2,
+    "bibliographic_or_unclassified": 5,
+    "indirect_endocannabinoid": 1,
+    "interaction_safety": 2
+  },
+  "primary_scored_by_attributed_tumor": {
+    "glioblastoma_or_cns": 14,
+    "colorectal_cancer": 3,
+    "sarcoma_other": 1,
+    "melanoma": 4,
+    "pancreatic_cancer": 5,
+    "cns_other": 1,
+    "hematologic_malignancy": 2,
+    "breast_cancer": 3,
+    "prostate_cancer": 2
+  },
+  "preprint_sensitivity_by_attributed_tumor": {
+    "glioblastoma_or_cns": 14,
+    "colorectal_cancer": 3,
+    "sarcoma_other": 1,
+    "melanoma": 4,
+    "pancreatic_cancer": 5,
+    "cns_other": 1,
+    "hematologic_malignancy": 2,
+    "breast_cancer": 4,
+    "prostate_cancer": 2
+  },
+  "experimental_antitumor_by_primary_tumor": {
+    "glioblastoma_or_cns": 14,
+    "colorectal_cancer": 3,
+    "sarcoma_other": 1,
+    "melanoma": 4,
+    "pancreatic_cancer": 4,
+    "cns_other": 1,
+    "hematologic_malignancy": 2,
+    "pan_cancer_or_solid": 5,
+    "breast_cancer": 3,
+    "prostate_cancer": 1
+  },
+  "verified_receptor_rescue_or_ko_count": 1,
+  "verified_receptor_rescue_pmids": [
+    "36880938"
+  ],
+  "counts_by_ici_signal": {
+    "not_applicable": 118,
+    "mixed_or_descriptive": 17,
+    "potential_blunting_or_worse_outcome": 13,
+    "potential_synergy_or_enhancement": 5,
+    "no_clinical_benefit_and_cb2_immunosuppression_concern": 1
+  },
+  "primary_scoring_policy": "Peer-reviewed, direct-cannabinoid, antitumor-endpoint records only; preprints are retained in a separate sensitivity case.",
+  "abstract_text_policy": "Publisher abstract excerpts omitted from curated JSON; bibliographic metadata and structured classifications only.",
+  "concordant_target_validation_count": 1,
+  "concordant_target_validation_pmids": [
+    "30061636"
+  ],
+  "mechanistic_perturbation_definition": "receptor_rescue_or_ko means a receptor antagonist or knockout reverses a cannabinoid effect and receives the 2x literature bonus. concordant_target_validation means antagonist or knockout acts in the same direction as the cannabinoid and does not receive that bonus. PMID:30061636 (Ferro 2018) is concordant GPR55 target validation with CBD plus gemcitabine, not a rescue. PMID:36880938 is the SR144528 CB2 antagonist rescue."
+}

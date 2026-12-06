@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-04T21:00:23Z",
+  "source": "ClinicalTrials.gov API v2 (via clinical-trials-database skill wrapper)",
+  "total_trials": 118,
+  "excluded_false_positives_and_non_oncology": 29,
+  "counts_by_intent": {
+    "supportive_care": 103,
+    "antitumor_intent": 15
+  },
+  "distinct_antitumor_study_groups_count": 14,
+  "collapsed_study_groups": {
+    "GWCA1208": [
+      "NCT01812603",
+      "NCT01812616"
+    ]
+  },
+  "multi_tumor_attribution_rule": "Every antitumor-intent trial is credited equally (1 distinct study_group_id) to every surveyed TCGA cohort explicitly matched in its conditionsModule.conditions or briefTitle; NCT01812603 and NCT01812616 collapse to one study (GWCA1208).",
+  "antitumor_safety_dlt_mtd_primary_ncts": [
+    "NCT01489826",
+    "NCT01654497",
+    "NCT01812603",
+    "NCT01812616",
+    "NCT02423239",
+    "NCT03246113",
+    "NCT03529448",
+    "NCT04428203",
+    "NCT07909811"
+  ],
+  "antitumor_safety_dlt_mtd_primary_count": 9,
+  "antitumor_nct_ids": [
+    "NCT01489826",
+    "NCT01654497",
+    "NCT01812603",
+    "NCT01812616",
+    "NCT02255292",
+    "NCT02423239",
+    "NCT03246113",
+    "NCT03529448",
+    "NCT03607643",
+    "NCT04428203",
+    "NCT05016349",
+    "NCT05629702",
+    "NCT06148038",
+    "NCT06518434",
+    "NCT07909811"
+  ],
+  "ici_related_nct_ids": [
+    "NCT05520294",
+    "NCT06206941",
+    "NCT07661459"
+  ]
+}
