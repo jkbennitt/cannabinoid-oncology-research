@@ -253,4 +253,92 @@ mod tests {
         };
         assert_eq!(evaluate_gate2(&specific_cb2), GateVerdict::Pass);
     }
+
+    #[test]
+    fn gate2_enforces_direct_target_boundaries_and_rejects_unrescued_receptor_ic50() {
+        let ec50_pass = BioactivityNm {
+            compound_id: "cbd".to_string(),
+            target_symbol: "CNR2".to_string(),
+            assay_type: "EC50_receptor".to_string(),
+            value_nm: 1_000.0,
+            antagonist_or_ko_verified: false,
+            normal_cell_selectivity_index: None,
+            pains_alerts: 0,
+            provenance: sample_prov(LicenseLane::PermissiveCore),
+        };
+        assert_eq!(evaluate_gate2(&ec50_pass), GateVerdict::Pass);
+
+        let ec50_fail = BioactivityNm {
+            value_nm: 1_000.1,
+            ..ec50_pass.clone()
+        };
+        assert!(matches!(evaluate_gate2(&ec50_fail), GateVerdict::Reject { .. }));
+
+        let enzyme_pass = BioactivityNm {
+            target_symbol: "FAAH".to_string(),
+            assay_type: "IC50_enzyme".to_string(),
+            ..ec50_pass.clone()
+        };
+        assert_eq!(evaluate_gate2(&enzyme_pass), GateVerdict::Pass);
+
+        let unrescued_ic50_receptor = BioactivityNm {
+            target_symbol: "GPR55".to_string(),
+            assay_type: "IC50_receptor".to_string(),
+            value_nm: 445.0,
+            ..ec50_pass
+        };
+        assert!(matches!(
+            evaluate_gate2(&unrescued_ic50_receptor),
+            GateVerdict::Reject { .. }
+        ));
+    }
+
+    #[test]
+    fn gate2_rejects_pains_even_with_picomolar_ki() {
+        let pains_hit = BioactivityNm {
+            compound_id: "rhodanine-hit".to_string(),
+            target_symbol: "CNR2".to_string(),
+            assay_type: "Ki".to_string(),
+            value_nm: 0.5,
+            antagonist_or_ko_verified: true,
+            normal_cell_selectivity_index: Some(25.0),
+            pains_alerts: 1,
+            provenance: sample_prov(LicenseLane::PermissiveCore),
+        };
+        assert!(matches!(evaluate_gate2(&pains_hit), GateVerdict::Reject { .. }));
+    }
+
+    #[test]
+    fn gate2_enforces_cellular_rescue_and_selectivity_index_strictly() {
+        let cell_si_boundary_reject = BioactivityNm {
+            compound_id: "probe".to_string(),
+            target_symbol: "TCGA-PAAD".to_string(),
+            assay_type: "IC50_cell".to_string(),
+            value_nm: 5_000.0,
+            antagonist_or_ko_verified: true,
+            normal_cell_selectivity_index: Some(3.0),
+            pains_alerts: 0,
+            provenance: sample_prov(LicenseLane::PermissiveCore),
+        };
+        assert!(matches!(
+            evaluate_gate2(&cell_si_boundary_reject),
+            GateVerdict::Reject { .. }
+        ));
+
+        let cell_pass = BioactivityNm {
+            normal_cell_selectivity_index: Some(3.01),
+            ..cell_si_boundary_reject.clone()
+        };
+        assert_eq!(evaluate_gate2(&cell_pass), GateVerdict::Pass);
+
+        let cell_over_5um = BioactivityNm {
+            value_nm: 5_000.1,
+            normal_cell_selectivity_index: Some(10.0),
+            ..cell_si_boundary_reject
+        };
+        assert!(matches!(
+            evaluate_gate2(&cell_over_5um),
+            GateVerdict::Reject { .. }
+        ));
+    }
 }

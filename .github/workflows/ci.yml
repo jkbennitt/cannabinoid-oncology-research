@@ -18,12 +18,16 @@ jobs:
         run: python3 scripts/check_no_comments.py
       - name: Verify Gate 1 scientific integrity
         run: python3 scripts/verify_gate1_integrity.py
+      - name: Verify Gate 2 scientific integrity
+        run: python3 scripts/verify_gate2_integrity.py
       - name: Run Gate 1 regression tests
         run: python3 -m unittest discover -s tests -v
       - name: Lint Rust workspace (zero warnings)
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace
         run: cargo test --workspace
+      - name: Validate Phase 3 curated dataset and Gate 2 verdicts in Rust
+        run: cargo run -p cannabis-onc-cli -- validate-phase3 --library data/curated/3a_compound_library.json --bioactivity data/curated/3b_bioactivity_curated.json --gate2 data/curated/3f_gate2_filter_results.json
       - name: Verify Phase 5 shard manifests
         run: |
           for f in data/manifests/shards/*.json; do

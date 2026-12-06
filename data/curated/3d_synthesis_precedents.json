@@ -1,0 +1,907 @@
+{
+  "schema_version": "1.1",
+  "generated_utc": "2026-12-06T09:22:42Z",
+  "license_lane": "permissive_core",
+  "decarboxylation_routes": [
+    {
+      "reaction_id": "decarb_thca_a_to_d9_thc",
+      "description": "Thermal decarboxylation of THCA-A to (-)-trans-Δ9-THC + CO2 (retaining (6aR,10aR) stereocenters)",
+      "precursor_id": "thca_a",
+      "precursor_smiles": "CCCCCc1cc2c(c(O)c1C(=O)O)[C@@H]1C=C(C)CC[C@H]1C(C)(C)O2",
+      "product_id": "d9_thc",
+      "product_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+      "byproduct_smiles": "O=C=O",
+      "atom_conserved": true,
+      "stoichiometry_audit": {
+        "valid": true,
+        "status": "PASSED",
+        "carbon_conserved": true,
+        "heavy_atoms_conserved": true,
+        "hydrogen_conserved": true,
+        "precursor_formula": "C22H30O4",
+        "product_formula": "C21H30O2",
+        "applied_byproducts": [
+          "O=C=O (SMILES)"
+        ],
+        "delta_atoms": {},
+        "ring_diagnostics": {},
+        "stereogenesis_diagnostics": {
+          "valid": true,
+          "stereogenesis_mode": "none",
+          "delta_potential_stereocenters": 0,
+          "precursors_optically_active": true,
+          "products_optically_active": true,
+          "errors": [],
+          "warnings": [],
+          "notes": []
+        },
+        "errors": [],
+        "warnings": [],
+        "notes": []
+      },
+      "stereogenesis_check_summary": [
+        "{",
+        "  \"valid\": true,",
+        "  \"stereogenesis_mode\": \"none\",",
+        "  \"delta_potential_stereocenters\": 0,",
+        "  \"precursors_optically_active\": true,",
+        "  \"products_optically_active\": true,",
+        "  \"errors\": [],",
+        "  \"warnings\": [],"
+      ],
+      "literature_precedents": [
+        {
+          "ref_id": "PMID:41545891",
+          "note": "Review of acidic cannabinoid biosynthesis and thermal decarboxylation to neutral cannabinoids."
+        },
+        {
+          "ref_id": "PMID:31649855",
+          "note": "THCA-A carboxylic stability and depsidic dimer stabilization."
+        }
+      ],
+      "provenance": {
+        "source_db": "RDKit_Reactions+PubMed",
+        "source_id": "CID:98523>>CID:16078",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0+RDKit_BSD-3",
+        "notes": "Thermal decarboxylation of THCA-A to (-)-trans-Δ9-THC + CO2 (retaining (6aR,10aR) stereocenters)"
+      },
+      "source_id": "CID:98523>>CID:16078",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "039bc152b29fef18e20c8fca7085f2c091f3e0eda7721909b21cbdfd6204bcd6"
+    },
+    {
+      "reaction_id": "decarb_cbda_to_cbd",
+      "description": "Thermal decarboxylation of CBDA to (-)-CBD + CO2 (retaining (1'R,2'R) stereocenters)",
+      "precursor_id": "cbda",
+      "precursor_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)c(C(=O)O)c1O",
+      "product_id": "cbd",
+      "product_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "byproduct_smiles": "O=C=O",
+      "atom_conserved": true,
+      "stoichiometry_audit": {
+        "valid": true,
+        "status": "PASSED",
+        "carbon_conserved": true,
+        "heavy_atoms_conserved": true,
+        "hydrogen_conserved": true,
+        "precursor_formula": "C22H30O4",
+        "product_formula": "C21H30O2",
+        "applied_byproducts": [
+          "O=C=O (SMILES)"
+        ],
+        "delta_atoms": {},
+        "ring_diagnostics": {},
+        "stereogenesis_diagnostics": {
+          "valid": true,
+          "stereogenesis_mode": "none",
+          "delta_potential_stereocenters": 0,
+          "precursors_optically_active": true,
+          "products_optically_active": true,
+          "errors": [],
+          "warnings": [],
+          "notes": []
+        },
+        "errors": [],
+        "warnings": [],
+        "notes": []
+      },
+      "stereogenesis_check_summary": [
+        "{",
+        "  \"valid\": true,",
+        "  \"stereogenesis_mode\": \"none\",",
+        "  \"delta_potential_stereocenters\": 0,",
+        "  \"precursors_optically_active\": true,",
+        "  \"products_optically_active\": true,",
+        "  \"errors\": [],",
+        "  \"warnings\": [],"
+      ],
+      "literature_precedents": [
+        {
+          "ref_id": "PMID:41545891",
+          "note": "CBDA thermal decarboxylation kinetics and acidic cannabinoid stability."
+        },
+        {
+          "ref_id": "PMID:35695545",
+          "note": "Ultrasonic-assisted extraction of CBDA from Cannabis biomass."
+        }
+      ],
+      "provenance": {
+        "source_db": "RDKit_Reactions+PubMed",
+        "source_id": "CID:160570>>CID:644019",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0+RDKit_BSD-3",
+        "notes": "Thermal decarboxylation of CBDA to (-)-CBD + CO2 (retaining (1'R,2'R) stereocenters)"
+      },
+      "source_id": "CID:160570>>CID:644019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "981df6ef89000ea24b68bc68483831cc7149512dc25b2c0fc73b0cbebbb10508"
+    },
+    {
+      "reaction_id": "decarb_cbga_to_cbg",
+      "description": "Thermal decarboxylation of CBGA to CBG + CO2 (retaining (E)-geranyl geometry)",
+      "precursor_id": "cbga",
+      "precursor_smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1C(=O)O",
+      "product_id": "cbg",
+      "product_smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1",
+      "byproduct_smiles": "O=C=O",
+      "atom_conserved": true,
+      "stoichiometry_audit": {
+        "valid": true,
+        "status": "PASSED",
+        "carbon_conserved": true,
+        "heavy_atoms_conserved": true,
+        "hydrogen_conserved": true,
+        "precursor_formula": "C22H32O4",
+        "product_formula": "C21H32O2",
+        "applied_byproducts": [
+          "O=C=O (SMILES)"
+        ],
+        "delta_atoms": {},
+        "ring_diagnostics": {},
+        "stereogenesis_diagnostics": {
+          "valid": true,
+          "stereogenesis_mode": "none",
+          "delta_potential_stereocenters": 0,
+          "precursors_optically_active": false,
+          "products_optically_active": false,
+          "errors": [],
+          "warnings": [],
+          "notes": []
+        },
+        "errors": [],
+        "warnings": [],
+        "notes": []
+      },
+      "stereogenesis_check_summary": [
+        "{",
+        "  \"valid\": true,",
+        "  \"stereogenesis_mode\": \"none\",",
+        "  \"delta_potential_stereocenters\": 0,",
+        "  \"precursors_optically_active\": false,",
+        "  \"products_optically_active\": false,",
+        "  \"errors\": [],",
+        "  \"warnings\": [],"
+      ],
+      "literature_precedents": [
+        {
+          "ref_id": "PMID:37323510",
+          "note": "Biosynthesis of CBGA/CBG via olivetolic acid prenylation as central cannabinoid gateway."
+        }
+      ],
+      "provenance": {
+        "source_db": "RDKit_Reactions+PubMed",
+        "source_id": "CID:6449999>>CID:5315659",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "Apache-2.0+RDKit_BSD-3",
+        "notes": "Thermal decarboxylation of CBGA to CBG + CO2 (retaining (E)-geranyl geometry)"
+      },
+      "source_id": "CID:6449999>>CID:5315659",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "41b2dab11b71f9b6e293a564ffcad793f76e544a8ef8968d0bf8dce51cdb7c47"
+    }
+  ],
+  "synthesis_precedents": [
+    {
+      "target_id": "jwh_133",
+      "title": "JWH-133",
+      "product_smiles": "CCCC(C)(C)c1ccc2c(c1)OC(C)(C)[C@@H]1CC=C(C)C[C@@H]21",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 663,
+      "pubchem_patent_xref_sample": [
+        "AU-2002309548-B2",
+        "AU-2004252005-A1",
+        "AU-2004252005-B2",
+        "AU-2006243246-A1",
+        "AU-2016203127-A1",
+        "AU-2016203127-B2",
+        "AU-2017333420-A1",
+        "AU-2019279893-A1"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[ORD] /api/search request failed (where={'op': 'exists', 'path': 'outcomes.products', 'where': {'op': 'same_parent', 'path': 'smiles', 'smiles': 'CCCC(C)(C)c1ccc2c(c1)OC(C)(C)[C@@H"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:6918505|CHEMBL371214",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=663"
+      },
+      "source_id": "CID:6918505|CHEMBL371214",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "2c9aefbd435b489127419dbd69eff6eb9988627dd2d6e0c4d03d992e4dd13b23"
+    },
+    {
+      "target_id": "hu_308",
+      "title": "HU-308",
+      "product_smiles": "CCCCCCC(C)(C)c1cc(OC)c([C@H]2C=C(CO)[C@H]3C[C@@H]2C3(C)C)c(OC)c1",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 1,
+      "google_patents_sample": [
+        {
+          "citation": "Mary Lynch, Melanie Kelly, Individual — US9549906B2 (2015)",
+          "title": "[Patent US9549906B2] Compositions and methods for treatment of ocular inflammation and/or pain",
+          "url": "https://patents.google.com/patent/US9549906B2/en",
+          "similarity_score": 1.0
+        }
+      ],
+      "condition_cluster_count": 1,
+      "pubchem_patent_xref_count": 33,
+      "pubchem_patent_xref_sample": [
+        "CA-3241236-A1",
+        "CN-118660707-A",
+        "EP-2992880-A1",
+        "EP-4217337-A1",
+        "EP-4601618-A1",
+        "JP-2025508942-A",
+        "KR-20240154647-A",
+        "KR-20250020476-A"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[ORD] /api/search request failed (where={'op': 'exists', 'path': 'outcomes.products', 'where': {'op': 'similarity', 'path': 'smiles', 'smiles': 'CCCCCCC(C)(C)c1cc(OC)c([C@H]2C=C(CO"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:11553430|CHEMBL2179724",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=1, PubChem PatentID xrefs=33"
+      },
+      "source_id": "CID:11553430|CHEMBL2179724",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "07efd03296e0b97bc65fb5b0b980153b8f55b3d66c034d522bcc0c426450f2a8"
+    },
+    {
+      "target_id": "hu_910",
+      "title": "HU-910",
+      "product_smiles": "CCCCCCC(C)(C)c1cc(OC)c(C2=C[C@H]3CC[C@]2(CO)C3(C)C)c(OC)c1",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 18,
+      "pubchem_patent_xref_sample": [
+        "AU-2010320467-A1",
+        "AU-2010320467-B2",
+        "CA-2774868-C",
+        "EP-2501669-A2",
+        "EP-2501669-B1",
+        "IL-237753-A",
+        "JP-2013511511-A",
+        "JP-5960058-B2"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[ORD] /api/search request failed (where={'op': 'exists', 'path': 'outcomes.products', 'where': {'op': 'same_parent', 'path': 'smiles', 'smiles': 'CCCCCCC(C)(C)c1cc(OC)c(C2=C[C@H]3C",
+        "[ORD] /api/search request failed (where={'op': 'exists', 'path': 'outcomes.products', 'where': {'op': 'similarity', 'path': 'smiles', 'smiles': 'CCCCCCC(C)(C)c1cc(OC)c(C2=C[C@H]3CC"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:67207173|CHEMBL3921607",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=18"
+      },
+      "source_id": "CID:67207173|CHEMBL3921607",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9fa146d0a8c7963b5f03df244959ca3e82c976b2a752b7c46c9f08c4be24c425"
+    },
+    {
+      "target_id": "am1241",
+      "title": "(R)-AM1241",
+      "product_smiles": "CN1CCCC[C@@H]1Cn1cc(C(=O)c2cc([N+](=O)[O-])ccc2I)c2ccccc21",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 26,
+      "pubchem_patent_xref_sample": [
+        "CN-118984653-A",
+        "CN-119523150-A",
+        "CN-119950500-A",
+        "EP-2992880-A1",
+        "EP-4683527-A1",
+        "US-11964958-B1",
+        "US-12358888-B2",
+        "US-12358889-B2"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:23583507|CHEMBL408430",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=26"
+      },
+      "source_id": "CID:23583507|CHEMBL408430",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "388e6989ba476dd1b6e2ecea0f092aa7d78d591605563518c7e12d35f95ad643"
+    },
+    {
+      "target_id": "gw405833",
+      "title": "GW405833",
+      "product_smiles": "COc1ccc2c(c1)c(CCN1CCOCC1)c(C)n2C(=O)c1cccc(Cl)c1Cl",
+      "ord_hit_count": 2,
+      "ord_citations_sample": [
+        {
+          "reaction_id": "ord-4560ed8d626c46dc95d8cd640d058390",
+          "citation": "US05532237",
+          "yield_percent": 99.0,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-9794a3b31c3f4ccbbf4821fc3587fe88",
+          "citation": "10.1039/C8SC04228D",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        }
+      ],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 2,
+      "pubchem_patent_xref_count": 229,
+      "pubchem_patent_xref_sample": [
+        "AU-2007266535-A1",
+        "CA-2681586-A1",
+        "CA-2684003-A1",
+        "CA-2690756-A1",
+        "CA-2706586-A1",
+        "CA-2716857-A1",
+        "CA-2741047-A1",
+        "CN-102442970-A"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:9911463|CHEMBL73711",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=2, Google Patents hits=0, PubChem PatentID xrefs=229"
+      },
+      "source_id": "CID:9911463|CHEMBL73711",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9920b3fa3c06b3b173eccc243d1d6ff7b1f2f944f474986c486f5a3ce2222369"
+    },
+    {
+      "target_id": "sr141716a",
+      "title": "SR141716A (Rimonabant)",
+      "product_smiles": "Cc1c(C(=O)NN2CCCCC2)nn(-c2ccc(Cl)cc2Cl)c1-c1ccc(Cl)cc1",
+      "ord_hit_count": 8,
+      "ord_citations_sample": [
+        {
+          "reaction_id": "ord-00836dd5bd6a41fea07a3c2189dfeca3",
+          "citation": "US05624941",
+          "yield_percent": 134.60000610351562,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-7806f4eac78243939b0c1ede32b29092",
+          "citation": "US05624941",
+          "yield_percent": 96.80000305175781,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-75839fdd01854b08bbc9948c19bbf570",
+          "citation": "US05624941",
+          "yield_percent": 93.5,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-7ac373ea448146cb93e358a89d6582a7",
+          "citation": "US05624941",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-58378ffaacc74b40a1d0fda56f1038b3",
+          "citation": "US05624941",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        }
+      ],
+      "google_patents_hit_count": 2,
+      "google_patents_sample": [
+        {
+          "citation": "Jerry L. Bryant, Jr., Tori M. Strong, Vyripharm Enterprises LLC — US20260168979A1 (2025)",
+          "title": "[Patent US20260168979A1] Compositions containing cannabinoid analog conjugates and methods of use",
+          "url": "https://patents.google.com/patent/US20260168979A1/en",
+          "similarity_score": 1.0
+        },
+        {
+          "citation": "Josef Wieser, Hannes Lengauer, Elfriede Klingler, Arthur Pichler — EP2145890B1 (2007)",
+          "title": "[Patent EP2145890B1] Crystallization of hydrohalides of pharmaceutical compounds",
+          "url": "https://patents.google.com/patent/EP2145890B1/en",
+          "similarity_score": 1.0
+        }
+      ],
+      "condition_cluster_count": 7,
+      "pubchem_patent_xref_count": 30307,
+      "pubchem_patent_xref_sample": [
+        "AP-1830-A",
+        "AP-2004003024-A0",
+        "AR-048087-A1",
+        "AR-053812-A1",
+        "AR-061606-A1",
+        "AU-2002352868-A1",
+        "AU-2003223510-A1",
+        "AU-2003225916-A1"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:104850|CHEMBL111",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=8, Google Patents hits=2, PubChem PatentID xrefs=30307"
+      },
+      "source_id": "CID:104850|CHEMBL111",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "409f3a91ee8eea038b735fbb86db8bbb9af20b507dd7e51381e94fbdc8b8e1b5"
+    },
+    {
+      "target_id": "sr144528",
+      "title": "SR144528",
+      "product_smiles": "Cc1ccc(Cn2nc(C(=O)N[C@@H]3C(C)(C)[C@@H]4CC[C@@]3(C)C4)cc2-c2ccc(Cl)c(C)c2)cc1",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 134,
+      "pubchem_patent_xref_sample": [
+        "AU-2021266732-A1",
+        "BR-PI0616401-A2",
+        "BR-PI0616402-A2",
+        "BR-PI0616404-A2",
+        "BR-PI1003050-A2",
+        "BR-PI1003050-B1",
+        "CA-2507710-A1",
+        "CA-2507710-C"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:3081355|CHEMBL381791",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=134"
+      },
+      "source_id": "CID:3081355|CHEMBL381791",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6f6d4005a6ccdb9a6bcc480626d27600d72bb95088a1b1903636eb08345b72bd"
+    },
+    {
+      "target_id": "am630",
+      "title": "AM630",
+      "product_smiles": "COc1ccc(C(=O)c2c(C)n(CCN3CCOCC3)c3cc(I)ccc23)cc1",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 408,
+      "pubchem_patent_xref_sample": [
+        "AU-2010320467-A1",
+        "AU-2010320467-B2",
+        "AU-2013251749-A1",
+        "AU-2013251749-B2",
+        "AU-2021266732-A1",
+        "BR-PI0613735-A2",
+        "BR-PI0616195-A2",
+        "BR-PI0707518-A2"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"AM-630\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522AM-630%2522%2520%2528%2",
+        "[Google Patents] Failed to fetch specification for 'US20260076921A1': HTTP Error 503 while fetching https://patents.google.com/patent/US20260076921A1/en\nServer body: <html><head><m",
+        "[Google Patents] Failed to fetch specification for 'US20260049977A1': HTTP Error 503 while fetching https://patents.google.com/patent/US20260049977A1/en\nServer body: <html><head><m"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:4302963|CHEMBL181633",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=408"
+      },
+      "source_id": "CID:4302963|CHEMBL181633",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f23babb06c812baf5ca96a31c2aa96b794c00fee7a752b80b76b35b5f7367a78"
+    },
+    {
+      "target_id": "cbd",
+      "title": "(-)-CBD",
+      "product_smiles": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "ord_hit_count": 5,
+      "ord_citations_sample": [
+        {
+          "reaction_id": "ord-a5ba2d88e6ee4151a3385759ff426bdd",
+          "citation": "US08293786B2",
+          "yield_percent": 95.0,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-f67f05238c364e1e8112cdd895aec788",
+          "citation": "US08293786B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-6ac2caca7f9b4279918762646484f399",
+          "citation": "US08383842B2",
+          "yield_percent": 95.4000015258789,
+          "similarity_score": 0.68
+        },
+        {
+          "reaction_id": "ord-83214a898f2149f4be10c2c0257cc9a6",
+          "citation": "US08937097B2",
+          "yield_percent": 95.4000015258789,
+          "similarity_score": 0.68
+        },
+        {
+          "reaction_id": "ord-e1e6ddb904b449abbe7bd6f5f48bec8e",
+          "citation": "US09278083B2",
+          "yield_percent": 95.4000015258789,
+          "similarity_score": 0.68
+        }
+      ],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 3,
+      "pubchem_patent_xref_count": 34971,
+      "pubchem_patent_xref_sample": [
+        "AR-115578-A1",
+        "AR-125311-A1",
+        "AR-128420-A1",
+        "AT-11718-U1",
+        "AT-E388144-T1",
+        "AT-E391138-T1",
+        "AU-1095101-A",
+        "AU-1213601-A"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"Cannabidiol\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522Cannabidiol%2522%2",
+        "[Google Patents] Failed to fetch specification for 'CN209960853U': HTTP Error 503 while fetching https://patents.google.com/patent/CN209960853U/en\nServer body: <html><head><meta ht",
+        "[Google Patents] Failed to fetch specification for 'CN209956659U': HTTP Error 503 while fetching https://patents.google.com/patent/CN209956659U/en\nServer body: <html><head><meta ht"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:644019|CHEMBL190461",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=5, Google Patents hits=0, PubChem PatentID xrefs=34971"
+      },
+      "source_id": "CID:644019|CHEMBL190461",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e80d0c3bef073fd50f8ca50a80764c5ef418a0eec74af9979cd0ed0d212e4584"
+    },
+    {
+      "target_id": "d9_thc",
+      "title": "(-)-trans-Δ9-THC",
+      "product_smiles": "CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+      "ord_hit_count": 10,
+      "ord_citations_sample": [
+        {
+          "reaction_id": "ord-183cf64884464e75ad015dbb2520e77c",
+          "citation": "US07674922B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-68ffe497b6a94bb4af479a79d79b8c99",
+          "citation": "US07674922B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-a8b3026083f94bdba87b50c83b5c75f6",
+          "citation": "US08106244B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-ca374961979243c1bccc965d39def5bf",
+          "citation": "US08106244B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-2e63b744d3ac45de94762e1622854f65",
+          "citation": "US04438207",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        }
+      ],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 6,
+      "pubchem_patent_xref_count": 122965,
+      "pubchem_patent_xref_sample": [
+        "EP-1718410-A2",
+        "EP-2003455-B1",
+        "ES-2940673-T3",
+        "CA-3080964-A1",
+        "CN-213032721-U",
+        "EP-1578843-A1",
+        "US-20250360275-A1",
+        "CA-2663768-A1"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"Tetrahydrocannabinol\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522Tetrahydr",
+        "[PubChem] Patent cross-reference lookup failed for CID 16078: Network error fetching https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16078/xrefs/PatentID/TXT: The read opera"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:16078|CHEMBL465",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=10, Google Patents hits=0, PubChem PatentID xrefs=122965"
+      },
+      "source_id": "CID:16078|CHEMBL465",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8ce44f8a8708aec68e025c13d2ba7a6a24b662011e4aee278905967cafce0c43"
+    },
+    {
+      "target_id": "cbg",
+      "title": "CBG",
+      "product_smiles": "CCCCCc1cc(O)c(C/C=C(\\C)CCC=C(C)C)c(O)c1",
+      "ord_hit_count": 2,
+      "ord_citations_sample": [
+        {
+          "reaction_id": "ord-2106425fc04048d7bf390819bae276d2",
+          "citation": "US09359625B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        },
+        {
+          "reaction_id": "ord-6a1011339dd543c58c80a66e76c71121",
+          "citation": "US09394510B2",
+          "yield_percent": null,
+          "similarity_score": 1.0
+        }
+      ],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 1,
+      "pubchem_patent_xref_count": 13482,
+      "pubchem_patent_xref_sample": [
+        "AU-2002231970-B2",
+        "AU-2006287378-A1",
+        "AU-2007208229-A1",
+        "AU-2007249399-A1",
+        "AU-2007249435-A1",
+        "AU-2007292848-A1",
+        "AU-2007299726-A1",
+        "AU-2010266846-A1"
+      ],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"Cannabigerol\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522Cannabigerol%2522",
+        "[Google Patents] Failed to fetch specification for 'CN206653703U': HTTP Error 503 while fetching https://patents.google.com/patent/CN206653703U/en\nServer body: <html><head><meta ht",
+        "[Google Patents] Failed to fetch specification for 'CN204576485U': HTTP Error 503 while fetching https://patents.google.com/patent/CN204576485U/en\nServer body: <html><head><meta ht"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:5315659|CHEMBL497318",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=2, Google Patents hits=0, PubChem PatentID xrefs=13482"
+      },
+      "source_id": "CID:5315659|CHEMBL497318",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d9d35bb94fc0da36cbfcab502841636f333817c0391b3bc5584c12e5c9883a58"
+    },
+    {
+      "target_id": "cannflavin_a",
+      "title": "Cannflavin A",
+      "product_smiles": "COc1cc(-c2cc(=O)c3c(O)c(C/C=C(\\C)CCC=C(C)C)c(O)cc3o2)ccc1O",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 587,
+      "pubchem_patent_xref_sample": [
+        "AU-2015210863-B2",
+        "AU-2016268775-A1",
+        "AU-2017249317-B2",
+        "AU-2020357969-A1",
+        "AU-2021350110-A1",
+        "AU-2022211609-A1",
+        "CA-2938413-A1",
+        "CA-2986797-A1"
+      ],
+      "literature_precedents": [
+        {
+          "ref_id": "PMID:31151063",
+          "note": "Rea et al. 2019: enzymatic biosynthesis of cannflavins A and B via CsPT3 prenyltransferase in Cannabis sativa."
+        },
+        {
+          "ref_id": "PMID:36290320",
+          "note": "Gram-scale isolation/purification of cannflavin A from hemp aerial material."
+        }
+      ],
+      "lookup_warnings": [
+        "[ORD] /api/search request failed (where={'op': 'exists', 'path': 'outcomes.products', 'where': {'op': 'similarity', 'path': 'smiles', 'smiles': 'COc1cc(-c2cc(=O)c3c(O)c(C/C=C(\\\\C)C",
+        "[Google Patents] XHR search failed for query '\"Cannflavin A\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522Cannflavin%2520A%",
+        "[Google Patents] Failed to fetch specification for 'WO2026102051A1': HTTP Error 503 while fetching https://patents.google.com/patent/WO2026102051A1/en\nServer body: <html><head><met"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:10071695|CHEMBL4098732",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=587"
+      },
+      "source_id": "CID:10071695|CHEMBL4098732",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7323fec58a037858064842b4a1f66044095e801fe18f9bdaada1ae6345282cbf"
+    },
+    {
+      "target_id": "cannflavin_b",
+      "title": "Cannflavin B",
+      "product_smiles": "COc1cc(-c2cc(=O)c3c(O)c(CC=C(C)C)c(O)cc3o2)ccc1O",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 498,
+      "pubchem_patent_xref_sample": [
+        "AU-2017249317-B2",
+        "AU-2021350110-A1",
+        "AU-2022211609-A1",
+        "CA-3019338-C",
+        "CA-3034250-A1",
+        "CA-3046901-A1",
+        "CA-3046901-C",
+        "CA-3078384-A1"
+      ],
+      "literature_precedents": [
+        {
+          "ref_id": "PMID:18454537",
+          "note": "Minassi et al. 2008 Org. Lett.: regiodivergent total synthesis of 6-prenylflavone cannflavin B via modified Robinson synthesis."
+        },
+        {
+          "ref_id": "PMID:31151063",
+          "note": "CsPT3 prenyltransferase biosynthesis of cannflavin B."
+        }
+      ],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"Cannflavin B\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://patents.google.com/xhr/query?url=q%3D%2522Cannflavin%2520B%",
+        "[Google Patents] Failed to fetch specification for 'US20260241119A1': HTTP Error 503 while fetching https://patents.google.com/patent/US20260241119A1/en\nServer body: <html><head><m",
+        "[Google Patents] Failed to fetch specification for 'US20260232552A1': HTTP Error 503 while fetching https://patents.google.com/patent/US20260232552A1/en\nServer body: <html><head><m"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CID:403815|CHEMBL1985794",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=498"
+      },
+      "source_id": "CID:403815|CHEMBL1985794",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4539c273d5c29177f71f3c0ced7e4878d6da0f2ee30e120aeeaa3af3a1e78177"
+    },
+    {
+      "target_id": "CHEMBL2326297",
+      "title": "ChEMBL CB2 scaffold exemplar CHEMBL2326297",
+      "product_smiles": "CCN(CC)c1ccc(CN(c2ccc(C)cc2)S(=O)(=O)c2ccc(OC)cc2)cc1",
+      "ord_hit_count": 0,
+      "ord_citations_sample": [],
+      "google_patents_hit_count": 0,
+      "google_patents_sample": [],
+      "condition_cluster_count": 0,
+      "pubchem_patent_xref_count": 0,
+      "pubchem_patent_xref_sample": [],
+      "literature_precedents": [],
+      "lookup_warnings": [
+        "[Google Patents] XHR search failed for query '\"N-(4-(Diethylamino)benzyl)-4-methoxy-N-(p-tolyl)benzenesulfonamide\" (\"mmol\" OR \"yield\")': HTTP Error 503 while fetching https://paten",
+        "[Google Patents] Failed to fetch specification for 'WO2023034530A1': HTTP Error 503 while fetching https://patents.google.com/patent/WO2023034530A1/en\nServer body: <html><head><met",
+        "[Google Patents] Failed to fetch specification for 'WO2025104236A1': HTTP Error 503 while fetching https://patents.google.com/patent/WO2025104236A1/en\nServer body: <html><head><met"
+      ],
+      "provenance": {
+        "source_db": "ORD_v2+GooglePatents+PubChem+PubMed",
+        "source_id": "CHEMBL2326297",
+        "retrieved_utc": "2026-12-06T09:22:42Z",
+        "license_lane": "permissive_core",
+        "upstream_license": "ORD_CC-BY-SA-4.0+PubChem_PublicDomain",
+        "notes": "ORD hits=0, Google Patents hits=0, PubChem PatentID xrefs=0"
+      },
+      "source_id": "CHEMBL2326297",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "e5a8ecda0df873d2cbb37e121df7fc389889f34a8bf8b43c240a587a832bd6bc"
+    }
+  ],
+  "summary": {
+    "decarboxylation_routes_conserved": 3,
+    "targets_evaluated": 14,
+    "targets_with_ord_hits": 5,
+    "targets_with_patent_xrefs_or_hits": 13
+  }
+}
