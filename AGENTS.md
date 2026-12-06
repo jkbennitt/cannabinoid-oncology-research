@@ -33,3 +33,10 @@ This repository firmly enforces the **`pstack` / Code-as-SSOT** engineering disc
 - Keep all permissive open-science code and curated data (`crates/`, `kernels/`, `data/curated/`, `dossiers/`) strictly under `LicenseLane::PermissiveCore` (**Apache-2.0** code / **CC-BY 4.0** data).
 - Isolate optional non-commercial exploratory analyses (e.g., AlphaGenome, AlphaFold 3 weights) exclusively under `exploratory_noncommercial/`.
 - Never commit `.env` secrets, personal DNA/23andMe files, or copyrighted publisher PDFs.
+
+## 4. Gate Scoring & Scientific Audit Guardrails
+
+1. **Rule/Data Separation:** Never widen a Gate decision rule in the same commit as curated data that needs the widening. Any rule change requires a documented scientific rationale in `docs/RESEARCH_PLAN.md` and an independent behavioral test fixture before applying it to repository data.
+2. **De-Pinned Rule-Based Verification:** Integrity verifiers (`scripts/verify_gate*_integrity.py`) and regression tests must recompute verdicts, summary counts, and cohort dispositions directly from inputs and thresholds — never pin hardcoded count tuples, verdict lookup maps, or forced indication winners. Use `math.isclose(..., rel_tol=1e-12, abs_tol=1e-12)` when checking float metrics across architectures (`x86_64` vs. `arm64`).
+3. **Assay-Type & Evidence-Tier Hygiene:** Never place receptor affinities/EC50s in cellular `IC50_cell` tables. Tag every pathway anchor with its true `evidence_tier` (`in_vitro` vs. `in_vivo`), distinguish loss-of-function inhibition from receptor agonism, keep non-library probe hits marked `library_compound_matched: false`, and never conflate separate experimental arms or rescue conditions.
+4. **Within-Band Humility:** Survey competing indications with symmetric inclusion criteria, scope subtype liabilities (e.g., `HER2+`) strictly to that subtype alongside conflicting model studies, and leave peripheral/gate picks unlocked (`recommended_pick: null` / `within_band_pending_maintainer_approval`) for maintainer approval when candidates fall inside the sensitivity band.
