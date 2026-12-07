@@ -841,3 +841,505 @@ pub fn verify_phase4_integrity(repo_root: &Path) -> Result<()> {
     )?;
     Ok(())
 }
+
+fn fmt_num_opt_4(val: Option<f64>) -> String {
+    match val {
+        None => "—".to_string(),
+        Some(v) => format!("{:.4}", py_round(v, 4)),
+    }
+}
+
+fn fmt_sigfigs_display(val: f64, sig: i32) -> String {
+    let rounded = round_sigfigs(val, sig);
+    if rounded >= 10.0 {
+        format!("{}", py_round(rounded, 0) as i64)
+    } else {
+        let exp = rounded.abs().log10().floor() as i32;
+        let frac_digits = (sig - 1 - exp).max(0) as usize;
+        let s = format!("{rounded:.frac_digits$}");
+        if s.contains('.') {
+            s.trim_end_matches('0').trim_end_matches('.').to_string()
+        } else {
+            s
+        }
+    }
+}
+
+fn fmt_ctx_badge(ctx_obj: &Value) -> String {
+    let score = py_round(ctx_obj["composite_score"].as_f64().unwrap(), 3);
+    if let Some(rank) = ctx_obj["rank"].as_u64() {
+        format!("#{rank} ({score:.3})")
+    } else if ctx_obj["eligible"].as_bool().unwrap_or(false) {
+        format!("elig ({score:.3})")
+    } else {
+        "inelig".to_string()
+    }
+}
+
+fn fmt_sel_tier(tier: &str) -> &'static str {
+    match tier {
+        "predicted_selectivity_ge_3x_heldout_rmse" => ">=3x RMSE (capped)",
+        "predicted_selectivity_ge_2x_heldout_rmse" => ">=2x RMSE",
+        "predicted_selectivity_ge_1x_heldout_rmse" => ">=1x RMSE",
+        _ => "<1x RMSE",
+    }
+}
+
+fn fmt_py_bool(val: bool) -> &'static str {
+    if val { "True" } else { "False" }
+}
+
+pub fn build_phase4_dossier(curated_dir: &Path) -> Result<String> {
+    let d4a = read_json(&curated_dir.join("4a_qsar_dataset_summary.json"))?;
+    let d4b = read_json(&curated_dir.join("4b_qsar_models_and_metrics.json"))?;
+    let d4c = read_json(&curated_dir.join("4c_selectivity_mmpa.json"))?;
+    let d4d = read_json(&curated_dir.join("4d_enumeration_summary.json"))?;
+    let d4e = read_json(&curated_dir.join("4e_rust_screened_shortlist.json"))?;
+
+    let mut lines: Vec<String> = vec![
+        "# Phase 4 Preclinical Hypothesis Dossier: Chronological QSAR, Selectivity MMPA & Rust SIMD Screening".to_string(),
+        String::new(),
+        "> **Research-Use-Only & In Silico Prediction Guardrail:** All QSAR outputs, enumerated analogues, and virtual screening rankings in this dossier are **`in_silico` computational predictions** generated for preclinical Phase 5 prioritization (`cannabinoid-oncology-research`, `PermissiveCore` Apache-2.0 / CC-BY 4.0). They do **not** represent measured biological activity, clinical efficacy, treatment, or dosing guidance, and remain strictly separate from `in_vitro` measurements in Phase 3.".to_string(),
+        ">".to_string(),
+        "> **Joint Phase-5 Carry-Forward (Not a Gate Decision):** Per closed Gate 1 (`TCGA-GBM` hard CNS lock) and closed Gate 2 (`within_band_no_lock_carried_jointly`, `recommended_pick: null`), Phase 4 makes **no peripheral lock**. All three indication contexts — **`TCGA-GBM`** (CNS-penetrant `CNS MPO >= 4.0`), **`TCGA-BRCA`** (peripherally restricted `CNS MPO < 3.5`, `TPSA >= 70`; HER2-CB2 stratification per Pérez-Gómez et al. 2015, PMID: 25855725), and **`TCGA-PAAD`** (peripherally restricted `CNS MPO < 3.5`, `TPSA >= 70`) — carry forward jointly with explicit per-context columns.".to_string(),
+        String::new(),
+        "## 1. Chronological Dataset Assembly & Applicability Domain (`4a`)".to_string(),
+        String::new(),
+        format!(
+            "Deduplicating the `10,947` WT ChEMBL measurements in `3b_chembl_congeneric_series.parquet` by `(target_symbol, inchikey)` yields `{}` target-compound rows across `{}` unique structures (`evidence_tier = in_vitro`). Partitioning uses a `--time-cutoff` chronological split keyed on each compound's earliest document year (`max(train_year) < min(test_year)`) with **no test-compound leakage** and zero InChIKey overlap.",
+            d4a["total_dedup_target_rows"].as_u64().unwrap(),
+            d4a["unique_compounds_across_targets"].as_u64().unwrap(),
+        ),
+        format!(
+            "- **Median Label Temporal Note:** Because each compound's potency label is the median across all its curated ChEMBL documents (`raw_rows_in_3b` → unique InChIKey), train compounds that also appear in follow-up post-cutoff documents embed post-cutoff measurements (`TRPV1`: `{}/{}`, `CNR2`: `{}/{}`, `CNR1`: `{}/{}`, `GPR55`: `{}/{}`). No test compound appears in train.",
+            d4a["targets"]["TRPV1"]["train_labels_with_post_cutoff_documents"].as_u64().unwrap(),
+            d4a["targets"]["TRPV1"]["n_train"].as_u64().unwrap(),
+            d4a["targets"]["CNR2"]["train_labels_with_post_cutoff_documents"].as_u64().unwrap(),
+            d4a["targets"]["CNR2"]["n_train"].as_u64().unwrap(),
+            d4a["targets"]["CNR1"]["train_labels_with_post_cutoff_documents"].as_u64().unwrap(),
+            d4a["targets"]["CNR1"]["n_train"].as_u64().unwrap(),
+            d4a["targets"]["GPR55"]["train_labels_with_post_cutoff_documents"].as_u64().unwrap(),
+            d4a["targets"]["GPR55"]["n_train"].as_u64().unwrap(),
+        ),
+        "- **Applicability Domain (AD):** Requires both Morgan ECFP4 (`r=2`, 2048-bit) max Tanimoto to training `>= 0.40` and standardized 13-descriptor Williams leverage `h <= h*` (`3p / N_train`).".to_string(),
+        String::new(),
+        "| Target | ChEMBL ID | Unique Mols | Cutoff | Train N (Years) | Test N (Years) | Test In-AD / OOD | Median Max Tanimoto |".to_string(),
+        "| :--- | :--- | ---: | ---: | :--- | :--- | ---: | ---: |".to_string(),
+    ];
+
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let t = &d4a["targets"][target];
+        let ad = &t["applicability_domain"];
+        lines.push(format!(
+            "| `{target}` | `{}` | {} | `<= {}` | {} (`{}–{}`) | {} (`{}–{}`) | {} / {} | {:.4} |",
+            t["target_chembl_id"].as_str().unwrap(),
+            t["unique_inchikey_count"].as_u64().unwrap(),
+            t["time_cutoff_year"].as_u64().unwrap(),
+            t["n_train"].as_u64().unwrap(),
+            t["train_year_min"].as_u64().unwrap(),
+            t["train_year_max"].as_u64().unwrap(),
+            t["n_test"].as_u64().unwrap(),
+            t["test_year_min"].as_u64().unwrap(),
+            t["test_year_max"].as_u64().unwrap(),
+            ad["test_combined_in_domain"].as_u64().unwrap(),
+            ad["test_combined_out_of_domain"].as_u64().unwrap(),
+            py_round(ad["test_median_max_tanimoto"].as_f64().unwrap(), 4),
+        ));
+    }
+
+    let agr = &d4a["trpv1_ki_ic50_assay_agreement"];
+    lines.extend([
+        String::new(),
+        format!(
+            "- **TRPV1 Assay Heterogeneity Note:** Across `{}` compounds with both `Ki` and `IC50_receptor` measurements in `3b`, Pearson `r = {:.4}`, Spearman `rho = {:.4}`, MAE = `{:.4}` pChEMBL units.",
+            agr["n_paired_ki_ic50"].as_u64().unwrap(),
+            py_round(agr["pearson_r"].as_f64().unwrap(), 4),
+            py_round(agr["spearman_rho"].as_f64().unwrap(), 4),
+            py_round(agr["mae_pchembl"].as_f64().unwrap(), 4),
+        ),
+        String::new(),
+        "## 2. QSAR Model Cards: Nested-CV vs. Time-Held-Out Splits & Baselines (`4b`)".to_string(),
+        String::new(),
+        "Models were selected strictly by 5×3 outer nested-CV RMSE on `train` (never tuned on `test`) and evaluated once on the untouched time-held-out `test` split against two mandatory baselines: **Trivial Mean (`mean(y_train)`)** and **2D-PhysChem Ridge** (13 canonical RDKit descriptors). A model passes the Phase 4 validation gate only if it beats BOTH baselines AND passes the tightened y-scrambling negative control (`mean_cv <= 0.05`, `mean_test <= 0.05`, and `max_test <= 0.10`). All predictions carry `evidence_tier = in_silico`.".to_string(),
+        "- **Scoring Model vs. Reported Holdout Metrics Disclosure:** All held-out `R²`/`RMSE`/`MAE` metrics, baselines, and test-split AD partitions in the table below come from the time-split model trained strictly on `train` (`<= cutoff`). Separately, Phase 4d virtual-analogue scoring uses the production bundle (`{target}_production_bundle.joblib`, refitting the winning hyperparameter configuration on `train + test`), whose applicability-domain reference (`all_fps` Morgan Tanimoto and 13-descriptor Williams leverage) includes both `train` and `test` compounds.".to_string(),
+        String::new(),
+        "| Target | Winning Model (Nested CV) | Gate Status | CV R² / RMSE | Test All R² / RMSE / ρ | Test In-AD R² / RMSE (N) | Test OOD R² / RMSE (N) | Mean Base R² / RMSE | 2D Ridge R² / RMSE | Beats Mean / 2D | Active AUC / ECE | Y-Scramble Mean CV / Mean Test / Max Test R² |".to_string(),
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |".to_string(),
+    ]);
+
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let c = &d4b["models"][target];
+        let cv = &c["winning_nested_cv_train"];
+        let te = &c["winning_held_out_test_all"];
+        let in_ad = &c["winning_held_out_test_in_ad"];
+        let ood = &c["winning_held_out_test_ood"];
+        let bm = &c["baselines"]["trivial_mean"]["test_metrics"];
+        let bp = &c["baselines"]["physchem_2d"]["test_metrics"];
+        let cls = &c["winning_held_out_classification"];
+        let ys = &c["y_scrambling_negative_control"];
+        let gate_badge = if c["model_passed_gate"].as_bool().unwrap() {
+            "PASS"
+        } else {
+            "DISQUALIFIED"
+        };
+        lines.push(format!(
+            "| `{target}` | `{}` | **{gate_badge}** | {:+.4} / {:.4} | {:+.4} / {:.4} / {:+.4} | {} / {} ({}) | {} / {} ({}) | {:+.4} / {:.4} | {:+.4} / {:.4} | {} / {} | {} / {} | {:+.4} / {:+.4} / {:+.4} |",
+            c["winning_model_key"].as_str().unwrap(),
+            py_round(cv["r2"].as_f64().unwrap(), 4),
+            py_round(cv["rmse"].as_f64().unwrap(), 4),
+            py_round(te["r2"].as_f64().unwrap(), 4),
+            py_round(te["rmse"].as_f64().unwrap(), 4),
+            py_round(te["spearman_rho"].as_f64().unwrap(), 4),
+            fmt_num_opt_4(in_ad["r2"].as_f64()),
+            fmt_num_opt_4(in_ad["rmse"].as_f64()),
+            in_ad["n"].as_u64().unwrap(),
+            fmt_num_opt_4(ood["r2"].as_f64()),
+            fmt_num_opt_4(ood["rmse"].as_f64()),
+            ood["n"].as_u64().unwrap(),
+            py_round(bm["r2"].as_f64().unwrap(), 4),
+            py_round(bm["rmse"].as_f64().unwrap(), 4),
+            py_round(bp["r2"].as_f64().unwrap(), 4),
+            py_round(bp["rmse"].as_f64().unwrap(), 4),
+            fmt_py_bool(c["beats_mean_baseline"].as_bool().unwrap()),
+            fmt_py_bool(c["beats_physchem_baseline"].as_bool().unwrap()),
+            fmt_num_opt_4(cls["roc_auc"].as_f64()),
+            fmt_num_opt_4(cls["ece_10bin"].as_f64()),
+            py_round(ys["mean_scrambled_cv_r2"].as_f64().unwrap(), 4),
+            py_round(ys["mean_scrambled_test_r2"].as_f64().unwrap(), 4),
+            py_round(ys["max_scrambled_test_r2"].as_f64().unwrap(), 4),
+        ));
+    }
+
+    let paired = &d4b["cb2_over_cb1_paired_holdout"];
+    let pm = &paired["regression_metrics"];
+    let pbm = &paired["baselines"]["trivial_mean"]["test_metrics"];
+    let pbp = &paired["baselines"]["physchem_2d"]["test_metrics"];
+    lines.extend([
+        String::new(),
+        "### Paired CB2-over-CB1 Selectivity Holdout vs. Baselines".to_string(),
+        String::new(),
+        format!(
+            "Evaluated across `N = {}` strict time-held-out compounds (`CNR2` & `CNR1` `document_year > 2016`; `n = {}` with `>= 10x` selectivity; baselines fitted on `N = {}` paired training compounds `<= 2016`). **Beats Mean / 2D-PhysChem:** `{} / {}`.",
+            paired["n_paired_holdout"].as_u64().unwrap(),
+            paired["selective_ge_10x_count"].as_u64().unwrap(),
+            paired["n_paired_train"].as_u64().unwrap(),
+            fmt_py_bool(paired["beats_mean_baseline"].as_bool().unwrap()),
+            fmt_py_bool(paired["beats_physchem_baseline"].as_bool().unwrap()),
+        ),
+        String::new(),
+        "| Paired Selectivity Model (`ΔpKi = pKi_CB2 - pKi_CB1`) | Holdout R² | Holdout RMSE | Holdout MAE | Pearson r | Spearman ρ | >=10x ROC-AUC |".to_string(),
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |".to_string(),
+        format!(
+            "| Independent `TanimotoKernelRidge` (`CNR2 - CNR1`) | {:+.4} | {:.4} | {:.4} | {:+.4} | {:+.4} | {} |",
+            py_round(pm["r2"].as_f64().unwrap(), 4),
+            py_round(pm["rmse"].as_f64().unwrap(), 4),
+            py_round(pm["mae"].as_f64().unwrap(), 4),
+            py_round(pm["pearson_r"].as_f64().unwrap(), 4),
+            py_round(pm["spearman_rho"].as_f64().unwrap(), 4),
+            fmt_num_opt_4(paired["selective_ge_10x_roc_auc"].as_f64()),
+        ),
+        format!(
+            "| Baseline 1: `trivial_mean` (`{:+.4}`) | {:+.4} | {:.4} | {:.4} | {:+.4} | {:+.4} | {} |",
+            py_round(paired["baselines"]["trivial_mean"]["train_mean_delta_pki"].as_f64().unwrap(), 4),
+            py_round(pbm["r2"].as_f64().unwrap(), 4),
+            py_round(pbm["rmse"].as_f64().unwrap(), 4),
+            py_round(pbm["mae"].as_f64().unwrap(), 4),
+            py_round(pbm["pearson_r"].as_f64().unwrap(), 4),
+            py_round(pbm["spearman_rho"].as_f64().unwrap(), 4),
+            fmt_num_opt_4(paired["baselines"]["trivial_mean"]["selective_ge_10x_roc_auc"].as_f64()),
+        ),
+        format!(
+            "| Baseline 2: `physchem_2d` Ridge (`alpha={}`) | {:+.4} | {:.4} | {:.4} | {:+.4} | {:+.4} | {} |",
+            paired["baselines"]["physchem_2d"]["selected_params"]["alpha"],
+            py_round(pbp["r2"].as_f64().unwrap(), 4),
+            py_round(pbp["rmse"].as_f64().unwrap(), 4),
+            py_round(pbp["mae"].as_f64().unwrap(), 4),
+            py_round(pbp["pearson_r"].as_f64().unwrap(), 4),
+            py_round(pbp["spearman_rho"].as_f64().unwrap(), 4),
+            fmt_num_opt_4(paired["baselines"]["physchem_2d"]["selective_ge_10x_roc_auc"].as_f64()),
+        ),
+        String::new(),
+        "### Model Caveats & Honest Failure Disclosure".to_string(),
+        String::new(),
+    ]);
+
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let c = &d4b["models"][target];
+        let caveats: Vec<&str> = c["caveats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect();
+        lines.push(format!(
+            "- **`{target}` (`{}`):** {}",
+            c["model_validation_status"].as_str().unwrap(),
+            caveats.join(" "),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        "### Top Standardized Physical-Descriptor Attributions (`2D_PhysChem` Ridge)".to_string(),
+        String::new(),
+        "| Target | #1 Descriptor (β) | #2 Descriptor (β) | #3 Descriptor (β) | #4 Descriptor (β) |".to_string(),
+        "| :--- | :--- | :--- | :--- | :--- |".to_string(),
+    ]);
+
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let cells: Vec<String> = d4b["models"][target]["physical_descriptor_attribution"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .take(4)
+            .map(|a| {
+                format!(
+                    "`{}` ({:+.3})",
+                    a["descriptor"].as_str().unwrap(),
+                    py_round(a["standardized_beta"].as_f64().unwrap(), 3),
+                )
+            })
+            .collect();
+        lines.push(format!("| `{target}` | {} |", cells.join(" | ")));
+    }
+
+    let pc = &d4c["positive_control"];
+    lines.extend([
+        String::new(),
+        "## 3. Selectivity Matched Molecular Pair Analysis (`4c`)".to_string(),
+        String::new(),
+        format!(
+            "Single-cut Hussain-Rea MMPA across `{}` paired CB2/CB1 compounds (`evidence_tier = in_vitro`) extracted `{}` matched pairs (`{}` with `>= 10x` selectivity shift) and `{}` recurring selectivity-enhancing transforms (`n_pairs >= 3`): `{}` CNS-compatible (`TCGA-GBM`) and `{}` peripherally-restricted (`TCGA-BRCA` / `TCGA-PAAD`).",
+            d4c["summary"]["paired_cb2_cb1_input_compounds"].as_u64().unwrap(),
+            d4c["summary"]["single_cut_matched_pairs_extracted"].as_u64().unwrap(),
+            d4c["summary"]["pairs_with_ge_10x_selectivity_gain"].as_u64().unwrap(),
+            d4c["summary"]["unique_directional_transforms_n_ge_3_positive"].as_u64().unwrap(),
+            d4c["summary"]["cns_compatible_selectivity_transforms"].as_u64().unwrap(),
+            d4c["summary"]["peripheral_restricted_selectivity_transforms"].as_u64().unwrap(),
+        ),
+        String::new(),
+        format!(
+            "- **Positive Control (Patent / Mixed-Assay Caveat):** Verified real ChEMBL pair `{}` (CB2 `Ki={} nM`, CB1 `Ki={} nM`) → `{}` (CB2 `Ki={} nM`, CB1 `Ki={} nM`) via `{}` (`Δlog10 selectivity = +{:.4}`). **Patent / Mixed-Assay Caveat:** ChEMBL docs `CHEMBL5728912` (2022, US-11214548-B2) and `CHEMBL5726959` (2018, US-9944606-B2) both carry ChEMBL `doc_type = PATENT` and the title *Cannabinoid receptor modulators*; they are not papers. The from-compound already mixes HTRF functional CB2 and radioligand CB1 measurements inside one document, and the two documents report exactly mirrored `1200/3.8 ↔ 3.8/1200` values, consistent with rounded patent representative values across mixed assay formats rather than an independent experimental SAR result.",
+            pc["from_chembl_id"].as_str().unwrap(),
+            pc["from_cb2_ki_nm"],
+            pc["from_cb1_ki_nm"],
+            pc["to_chembl_id"].as_str().unwrap(),
+            pc["to_cb2_ki_nm"],
+            pc["to_cb1_ki_nm"],
+            pc["transform"].as_str().unwrap(),
+            py_round(pc["delta_selectivity_log"].as_f64().unwrap(), 4),
+        ),
+        String::new(),
+        "### Top CNS-Compatible Selectivity Transforms (`TCGA-GBM` Track)".to_string(),
+        String::new(),
+        "| ID | Transform (`lhs >> rhs`) | Pairs | Mean ΔSel (log) | Mean ΔpKi(CB2) | Mean ΔCNS MPO | Mean ΔcLogP | Exemplar Real Pair |".to_string(),
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |".to_string(),
+    ]);
+
+    for t in d4c["top_cns_compatible_transforms"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .take(10)
+    {
+        let ex = &t["exemplar_pairs"][0];
+        lines.push(format!(
+            "| `{}` | `{}` | {} | +{:.3} | {:+.3} | {:+.3} | {:+.3} | `{}` → `{}` ({:+.2}) |",
+            t["transform_id"].as_str().unwrap(),
+            t["transform"].as_str().unwrap(),
+            t["n_pairs"].as_u64().unwrap(),
+            py_round(t["mean_delta_selectivity_log"].as_f64().unwrap(), 3),
+            py_round(t["mean_delta_cnr2_pki"].as_f64().unwrap(), 3),
+            py_round(t["mean_delta_cns_mpo"].as_f64().unwrap(), 3),
+            py_round(t["mean_delta_clogp"].as_f64().unwrap(), 3),
+            ex["from_chembl_id"].as_str().unwrap(),
+            ex["to_chembl_id"].as_str().unwrap(),
+            py_round(ex["delta_selectivity_log"].as_f64().unwrap(), 2),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        "### Top Peripherally-Restricted Selectivity Transforms (`TCGA-BRCA` & `TCGA-PAAD` Tracks)".to_string(),
+        String::new(),
+        "| ID | Transform (`lhs >> rhs`) | Pairs | Mean ΔSel (log) | Mean ΔpKi(CB2) | Mean ΔTPSA | Mean ΔCNS MPO | Exemplar Real Pair |".to_string(),
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |".to_string(),
+    ]);
+
+    for t in d4c["top_peripheral_restricted_transforms"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .take(10)
+    {
+        let ex = &t["exemplar_pairs"][0];
+        lines.push(format!(
+            "| `{}` | `{}` | {} | +{:.3} | {:+.3} | {:+.2} | {:+.3} | `{}` → `{}` ({:+.2}) |",
+            t["transform_id"].as_str().unwrap(),
+            t["transform"].as_str().unwrap(),
+            t["n_pairs"].as_u64().unwrap(),
+            py_round(t["mean_delta_selectivity_log"].as_f64().unwrap(), 3),
+            py_round(t["mean_delta_cnr2_pki"].as_f64().unwrap(), 3),
+            py_round(t["mean_delta_tpsa"].as_f64().unwrap(), 2),
+            py_round(t["mean_delta_cns_mpo"].as_f64().unwrap(), 3),
+            ex["from_chembl_id"].as_str().unwrap(),
+            ex["to_chembl_id"].as_str().unwrap(),
+            py_round(ex["delta_selectivity_log"].as_f64().unwrap(), 2),
+        ));
+    }
+
+    let fn_obj = &d4d["funnel"];
+    lines.extend([
+        String::new(),
+        "## 4. Virtual Analogue Enumeration & Rust `rayon` + SIMD Screening (`4d`–`4e`)".to_string(),
+        String::new(),
+        format!(
+            "- **Enumeration Funnel (`4d`):** `{}` Gate-2 advancing parents × `{}` curated MMPA RHS fragments (`{}` attempts) → `{}` novel non-ChEMBL InChIKeys → `{}` PAINS-clean, `SA <= 5.0` virtual analogues (`{}` exact MMPA + `{}` curated RHS recombinations; `{}` inside combined CB2/CB1 AD).",
+            fn_obj["advancing_parents_loaded"].as_u64().unwrap(),
+            fn_obj["curated_rhs_pool_size"].as_u64().unwrap(),
+            fn_obj["raw_recombination_attempts"].as_u64().unwrap(),
+            fn_obj["unique_novel_virtual_structures"].as_u64().unwrap(),
+            fn_obj["clean_virtual_analogues"].as_u64().unwrap(),
+            d4d["generation_mode_counts"].get("exact_mmpa_transform").and_then(|v| v.as_u64()).unwrap_or(0),
+            d4d["generation_mode_counts"].get("curated_mmpa_rhs_recombination").and_then(|v| v.as_u64()).unwrap_or(0),
+            d4d["applicability_domain_counts"]["in_combined_cb2_cb1_ad"].as_u64().unwrap(),
+        ),
+        format!(
+            "- **Rust SIMD Screening (`4e`):** `cannabis-onc screen-phase4` (`rayon` + 4-wide `u64` SIMD chunked Morgan-2048 & Gobbi-256 pharmacophore Tanimoto) screened `{}` virtual analogues against `{}` advancing CB2 references in `{} ms` (`{:.1} compounds/s`, seed `{}`, `gpr55_scoring_weight = {:.1}`, `4d` parquet SHA-256 `{}`, deterministic digest `{}`), selecting `{}` deduplicated shortlist candidates (`max_per_parent = 3` per context).",
+            d4e["total_screened"].as_u64().unwrap(),
+            d4e["query_reference_count"].as_u64().unwrap(),
+            d4e["elapsed_ms"].as_u64().unwrap(),
+            py_round(d4e["throughput_compounds_per_sec"].as_f64().unwrap(), 1),
+            d4e["seed"].as_u64().unwrap(),
+            py_round(d4e["gpr55_scoring_weight"].as_f64().unwrap(), 1),
+            d4e["input_4d_parquet_sha256"].as_str().unwrap(),
+            d4e["deterministic_digest_sha256"].as_str().unwrap(),
+            d4e["shortlist"].as_array().unwrap().len(),
+        ),
+        String::new(),
+        "| Phase 5 Context | Disposition | Total Eligible | Shortlisted | Unique Parents | Primary Ranking Criteria |".to_string(),
+        "| :--- | :--- | ---: | ---: | ---: | :--- |".to_string(),
+    ]);
+
+    for cs in d4e["context_summaries"].as_array().unwrap() {
+        let ctx = cs["context"].as_str().unwrap();
+        let desc = match ctx {
+            "TCGA-GBM" => "Hard CNS Lock (Gate 1); `CNS MPO >= 4.0`, `cLogP <= 4.5`, `TPSA <= 90`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel",
+            "TCGA-BRCA" => "Peripheral Joint Carry-Forward (Gate 2); `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + HER2-CB2 stratification caveat (Pérez-Gómez et al. 2015, PMID: 25855725)",
+            "TCGA-PAAD" => "Peripheral Joint Carry-Forward (Gate 2); within-context score only (`GPR55` weight = 0.0 globally across all 7,019 candidates), `CNS MPO < 3.5`, `TPSA >= 70`, `SA <= 4.5`, `pred CB2 <= 100 nM`, `>=10x` sel + Boltz-2 GPR55 & FOLFIRINOX DDI caveats",
+            other => bail!("unexpected context {other}"),
+        };
+        let cnt = cs["shortlisted_count"].as_u64().unwrap();
+        let cap_p = cs["max_per_parent_cap"].as_u64().unwrap();
+        lines.push(format!(
+            "| `{ctx}` | {desc} | {} | {cnt} | {} | Top {cnt} (cap {cap_p}/parent) |",
+            cs["total_eligible"].as_u64().unwrap(),
+            cs["unique_parents_shortlisted"].as_u64().unwrap(),
+        ));
+    }
+
+    let shortlist_arr = d4e["shortlist"].as_array().unwrap();
+    let count_3x = shortlist_arr
+        .iter()
+        .filter(|r| {
+            r["pred_cb2_over_cb1_selectivity_tier"].as_str()
+                == Some("predicted_selectivity_ge_3x_heldout_rmse")
+        })
+        .count();
+    let count_2x = shortlist_arr
+        .iter()
+        .filter(|r| {
+            r["pred_cb2_over_cb1_selectivity_tier"].as_str()
+                == Some("predicted_selectivity_ge_2x_heldout_rmse")
+        })
+        .count();
+
+    lines.extend([
+        String::new(),
+        "## 5. Joint Phase-5 Shortlist Across `TCGA-GBM`, `TCGA-BRCA`, and `TCGA-PAAD` (`in_silico`)".to_string(),
+        String::new(),
+        format!(
+            "- **Prediction Uncertainty, Rounding & Unrounded Audit Fields Caveat:** Per-target chronological held-out RMSE is `~1.0 log` (`CNR2` `{:.2}`, `CNR1` `{:.2}`), and the paired selectivity holdout RMSE is `{:.4} log`. `Pred ΔpKi` (`pred_cb2_over_cb1_delta_pki`) is capped at `±{:.1}` (derived as `floor(3 × {:.4} × 10) / 10`). Eligibility (`>= 1.0`) and selectivity tier labels (`pred_cb2_over_cb1_selectivity_tier`) both key directly off the unrounded clamped difference (`pred_cb2_over_cb1_delta_pki_unrounded`, committed in `4d_enumerated_analogues.parquet` and `4e_rust_screened_shortlist.{{json,parquet}}`), so 1-decimal display rounding cannot change eligibility or tier labels. Within-context composite ranking (`sel_norm`) uses the displayed 1-decimal `pred_cb2_over_cb1_delta_pki`, so a ±0.05 rounding step could reorder near-ties at the top-20 boundary. Published `morgan_tanimoto_max` and `pharmacophore_tanimoto_max` retain the exact unrounded floats consumed by scoring so composite scores reproduce identically to 4 decimal places. All predicted `Ki` values are rounded to 2 significant figures.",
+            py_round(d4b["models"]["CNR2"]["winning_held_out_test_all"]["rmse"].as_f64().unwrap(), 2),
+            py_round(d4b["models"]["CNR1"]["winning_held_out_test_all"]["rmse"].as_f64().unwrap(), 2),
+            py_round(pm["rmse"].as_f64().unwrap(), 4),
+            py_round(d4e["selectivity_uncertainty"]["delta_pki_cap"].as_f64().unwrap(), 1),
+            py_round(pm["rmse"].as_f64().unwrap(), 4),
+        ),
+        format!(
+            "- **Selectivity-Tier Resolution Limitation:** The shortlist contains `{count_3x}` rows at the `>=3x RMSE` cap and `{count_2x}` in the `>=2x RMSE` band; no shortlist row falls below `2x RMSE`. These bands are uncertainty-scaled labels, not resolved experimental selectivity differences. The cap saturates `sel_norm` at 1, so selectivity does not differentiate within-context rank among capped candidates; those rows are ordered by the other score terms."
+        ),
+        format!(
+            "- **Peripheral Context Independence & Score Scope Caveat:** `TCGA-PAAD` composite scores are **within-context only** — `GPR55` QSAR is disqualified and contributes **0.0 weight across all 7,019 candidates** (`gpr55_scoring_weight = 0.0`), leaving `TCGA-BRCA` and `TCGA-PAAD` sharing the same peripheral physicochemical filter (`CNS MPO < 3.5`, `TPSA >= 70`) with slightly shifted CB2 potency vs. selectivity weights. Consequently, the `TCGA-BRCA` and `TCGA-PAAD` top-20 shortlists **overlap `{}/20`** identical candidates and are **not independent selections**.",
+            d4e["brca_paad_top20_overlap"].as_u64().unwrap(),
+        ),
+        "- **GPR55 Prediction Suppression:** `pred_gpr55_pactivity` is **`null` in the shortlist JSON and Parquet** because the GPR55 model is `failed_disqualified_do_not_use_for_ranking`; `gpr55_in_ad` is `False` on every shortlist row and scoring weight is `0.0`.".to_string(),
+        "- Every candidate below carries **`evidence_tier = in_silico`** and explicit columns for all three indication contexts (`GBM`, `BRCA`, `PAAD`).".to_string(),
+        String::new(),
+        "### Top 10 `TCGA-GBM` (CNS-Penetrant Track)".to_string(),
+        String::new(),
+        "| GBM Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |".to_string(),
+        "| ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |".to_string(),
+    ]);
+
+    let append_ctx_table = |lines: &mut Vec<String>, ctx_key: &str| {
+        let mut rows: Vec<&Value> = shortlist_arr
+            .iter()
+            .filter(|r| !r[ctx_key]["rank"].is_null())
+            .collect();
+        rows.sort_by_key(|r| r[ctx_key]["rank"].as_u64().unwrap());
+        for r in rows.into_iter().take(10) {
+            lines.push(format!(
+                "| {} | `{}` | `{}` | `{}` | {} | {:+.1} | {} | {:.2} | {:.2} | {:.1} | {:.2} | {} | {} | {} | {} | `{}` |",
+                r[ctx_key]["rank"].as_u64().unwrap(),
+                r["candidate_id"].as_str().unwrap(),
+                r["parent_name"].as_str().unwrap(),
+                r["generation_mode"].as_str().unwrap(),
+                fmt_sigfigs_display(r["pred_cnr2_ki_nm"].as_f64().unwrap(), 2),
+                py_round(r["pred_cb2_over_cb1_delta_pki"].as_f64().unwrap(), 1),
+                fmt_sel_tier(r["pred_cb2_over_cb1_selectivity_tier"].as_str().unwrap()),
+                py_round(r["cns_mpo"].as_f64().unwrap(), 2),
+                py_round(r["clogp"].as_f64().unwrap(), 2),
+                py_round(r["tpsa"].as_f64().unwrap(), 1),
+                py_round(r["sa_score"].as_f64().unwrap(), 2),
+                fmt_py_bool(r["in_applicability_domain"].as_bool().unwrap()),
+                fmt_ctx_badge(&r["gbm_context"]),
+                fmt_ctx_badge(&r["brca_context"]),
+                fmt_ctx_badge(&r["paad_context"]),
+                r["mmpa_transform"].as_str().unwrap(),
+            ));
+        }
+    };
+
+    append_ctx_table(&mut lines, "gbm_context");
+    lines.extend([
+        String::new(),
+        "### Top 10 `TCGA-BRCA` (Peripherally-Restricted Track — HER2-CB2 Stratification per Pérez-Gómez et al. 2015, PMID: 25855725)".to_string(),
+        String::new(),
+        "| BRCA Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |".to_string(),
+        "| ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |".to_string(),
+    ]);
+    append_ctx_table(&mut lines, "brca_context");
+    lines.extend([
+        String::new(),
+        format!(
+            "### Top 10 `TCGA-PAAD` (Peripherally-Restricted Track — Within-Context Only, Zero GPR55 Weight; `{}/20` Overlap with BRCA)",
+            d4e["brca_paad_top20_overlap"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "| PAAD Rank | Candidate ID | Parent | Mode | Pred CB2 Ki (nM, 2 sig figs) | Pred ΔpKi | Selectivity Tier | CNS MPO | cLogP | TPSA | SA | AD | GBM | BRCA | PAAD | MMPA Transform |".to_string(),
+        "| ---: | :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :---: | :--- | :--- | :--- | :--- |".to_string(),
+    ]);
+    append_ctx_table(&mut lines, "paad_context");
+
+    lines.extend([
+        String::new(),
+        "## 6. Reproducibility & Handoff to Phase 5".to_string(),
+        String::new(),
+        "- Hermetic regeneration: see `docs/PHASE4_REGENERATION.md`; Phase 4a–e use repo-vendored chemistry code under `kernels/vendor/chemistry/` (Apache-2.0) and exact PEP 723 dependency pins, with no `~/.gemini` path.".to_string(),
+        "- Curated outputs: `data/curated/4a_qsar_datasets.parquet`, `data/curated/4a_qsar_dataset_summary.json`, `data/curated/4b_qsar_models_and_metrics.json`, `data/curated/4b_qsar_holdout_predictions.parquet`, `data/curated/4c_selectivity_mmpa.json`, `data/curated/4c_selectivity_mmpa_pairs.parquet`, `data/curated/4d_enumerated_analogues.parquet`, `data/curated/4d_enumeration_summary.json`, `data/curated/4e_rust_screened_shortlist.json`, `data/curated/4e_rust_screened_shortlist.parquet`.".to_string(),
+        "- Next step (Phase 5): Structure-based pocket conservation (`CB2` `6PT0` vs `CB1` `5XR8`/`5U09` vs `GPR55`), pH 7.4 Vina/smina docking with native redocking RMSD control (`< 2.0 A`), Boltz-2 co-folding, and OpenMM/OpenFF Sage dynamics across the joint `TCGA-GBM` + `TCGA-BRCA` + `TCGA-PAAD` shortlist.".to_string(),
+        String::new(),
+    ]);
+    Ok(lines.join("\n"))
+}

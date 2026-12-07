@@ -51,11 +51,11 @@ ACTIVE_PCHEMBL_CUTOFF = 6.0
 MIN_TANIMOTO_AD = 0.40
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = REPO_ROOT / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+KERNELS_DIR = REPO_ROOT / "kernels"
+if str(KERNELS_DIR) not in sys.path:
+    sys.path.insert(0, str(KERNELS_DIR))
 
-from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
+from provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
 
 CANONICAL_2D_COLS: tuple[str, ...] = (
     "MW",

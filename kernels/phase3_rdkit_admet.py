@@ -15,21 +15,25 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import random
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 from rdkit.Chem.Scaffolds import MurckoScaffold
 
 PROTON_MASS = 1.007276466621
 DETERMINISTIC_SEED = 20261206
+REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHEMINFORMATICS_SCRIPTS = (
-    Path(os.environ.get("AGY_PLUGINS_DIR", str(Path.home() / ".gemini" / "config" / "plugins")))
+    REPO_ROOT
+    / "kernels"
+    / "vendor"
     / "chemistry"
     / "skills"
     / "cheminformatics_core"
@@ -165,6 +169,50 @@ def compute_admet_record(
     }
 
 
+def atom_counts_with_h(smiles: str) -> Counter[str]:
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"Invalid SMILES: {smiles}")
+    mol_h = Chem.AddHs(mol)
+    return Counter(atom.GetSymbol() for atom in mol_h.GetAtoms())
+
+
+def decarb_check(precursor_smiles: str, product_smiles: str) -> dict[str, Any]:
+    pre_mol = Chem.MolFromSmiles(precursor_smiles)
+    prod_mol = Chem.MolFromSmiles(product_smiles)
+    if pre_mol is None or prod_mol is None:
+        raise ValueError("Invalid precursor or product SMILES")
+    pre_counts = atom_counts_with_h(precursor_smiles)
+    prod_counts = atom_counts_with_h(product_smiles)
+    co2_counts = atom_counts_with_h("O=C=O")
+    expected = prod_counts + co2_counts
+    deltas = {
+        sym: pre_counts.get(sym, 0) - expected.get(sym, 0)
+        for sym in sorted(set(pre_counts) | set(expected))
+    }
+    conserved = all(v == 0 for v in deltas.values())
+    pre_centers = Chem.FindMolChiralCenters(pre_mol, includeUnassigned=True, useLegacyImplementation=False)
+    prod_centers = Chem.FindMolChiralCenters(prod_mol, includeUnassigned=True, useLegacyImplementation=False)
+    return {
+        "conserved": conserved,
+        "atom_deltas": deltas,
+        "precursor_chiral_centers": [{"atom_idx": idx, "cip": lbl} for idx, lbl in pre_centers],
+        "product_chiral_centers": [{"atom_idx": idx, "cip": lbl} for idx, lbl in prod_centers],
+        "stereocenters_retained": len(pre_centers) == len(prod_centers) and all(lbl in ("R", "S") for _, lbl in prod_centers),
+    }
+
+
+def export_parquet_records(input_json: Path, output_parquet: Path, flatten_3b: bool) -> None:
+    rows = json.loads(input_json.read_text(encoding="utf-8"))
+    df = pd.DataFrame(rows)
+    if flatten_3b and not df.empty:
+        df["document_chembl_ids"] = df["document_chembl_ids"].apply(lambda x: ",".join(x))
+        df["provenance_json"] = df["provenance"].apply(json.dumps)
+        df = df.drop(columns=["provenance"])
+    output_parquet.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(output_parquet, index=False)
+
+
 def main() -> int:
     seed_determinism()
     parser = argparse.ArgumentParser(description="Hermetic RDKit stereochemistry and ADMET kernel.")
@@ -179,7 +227,27 @@ def main() -> int:
     p_admet.add_argument("--output-json", type=Path, required=True)
     p_admet.add_argument("--skills-scripts-dir", type=Path, default=DEFAULT_CHEMINFORMATICS_SCRIPTS)
 
+    p_pq = sub.add_parser("export-parquet")
+    p_pq.add_argument("--input-json", type=Path, required=True)
+    p_pq.add_argument("--output-parquet", type=Path, required=True)
+    p_pq.add_argument("--flatten-3b", action="store_true")
+
+    p_decarb = sub.add_parser("decarb-check")
+    p_decarb.add_argument("--precursor", required=True)
+    p_decarb.add_argument("--product", required=True)
+    p_decarb.add_argument("--output-json", type=Path, required=True)
+
     args = parser.parse_args()
+
+    if args.cmd == "export-parquet":
+        export_parquet_records(args.input_json, args.output_parquet, args.flatten_3b)
+        return 0
+
+    if args.cmd == "decarb-check":
+        res = decarb_check(args.precursor, args.product)
+        args.output_json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return 0
+
     payload = json.loads(args.input_json.read_text(encoding="utf-8"))
     records = payload if isinstance(payload, list) else payload["compounds"]
 

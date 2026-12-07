@@ -1,3 +1,4 @@
+pub mod checkpoint;
 pub mod gate1;
 pub mod gate2;
 pub mod no_comments;

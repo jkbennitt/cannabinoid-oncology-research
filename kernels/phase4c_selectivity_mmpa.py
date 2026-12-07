@@ -28,11 +28,11 @@ DETERMINISTIC_SEED = 20261206
 MIN_PAIRS_PER_TRANSFORM = 3
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = REPO_ROOT / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+KERNELS_DIR = REPO_ROOT / "kernels"
+if str(KERNELS_DIR) not in sys.path:
+    sys.path.insert(0, str(KERNELS_DIR))
 
-from common_provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
+from provenance import CURATED_DIR, LICENSE_LANE_PERMISSIVE, stamp_row_provenance, utc_now_iso
 
 VENDOR_SKILLS_ROOT = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills"
 CHEM_CORE_SCRIPTS = VENDOR_SKILLS_ROOT / "cheminformatics_core" / "scripts"

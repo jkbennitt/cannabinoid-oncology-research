@@ -1,5 +1,7 @@
+use crate::checkpoint::{GATE1_BASELINE_COMMIT, current_git_head};
 use crate::provenance::{
-    LICENSE_LANE_PERMISSIVE, canonical_row_sha256, is_close, sha256_file, stamp_row_provenance,
+    LICENSE_LANE_PERMISSIVE, canonical_row_sha256, format_python_float, is_close, py_round,
+    sha256_file, stamp_row_provenance, utc_now_iso,
 };
 use anyhow::{Context, Result, bail};
 use serde_json::{Map, Value, json};
@@ -1818,4 +1820,771 @@ pub fn verify_gate2_integrity(repo_root: &Path) -> Result<()> {
         &dossier_md,
     )?;
     Ok(())
+}
+
+pub fn build_gate2_record(
+    repo_root: &Path,
+    d3f: &Value,
+    source_commit_override: Option<&str>,
+    generated_utc_override: Option<&str>,
+) -> Value {
+    let named = d3f["named_compound_decisions"].as_array().unwrap();
+    let advancing_leads: Vec<&str> = named
+        .iter()
+        .filter(|r| r["verdict"].as_str() == Some("advance"))
+        .filter_map(|r| r["compound_id"].as_str())
+        .collect();
+    let advancing_probes: Vec<&str> = named
+        .iter()
+        .filter(|r| r["verdict"].as_str() == Some("advance_reference_probe"))
+        .filter_map(|r| r["compound_id"].as_str())
+        .collect();
+    let discarded: Vec<&str> = named
+        .iter()
+        .filter(|r| r["verdict"].as_str() == Some("discard"))
+        .filter_map(|r| r["compound_id"].as_str())
+        .collect();
+    let periph = &d3f["peripheral_indication_comparison"];
+    let gen_utc = generated_utc_override
+        .map(str::to_string)
+        .unwrap_or_else(utc_now_iso);
+    let source_commit = source_commit_override
+        .map(str::to_string)
+        .unwrap_or_else(|| current_git_head(repo_root));
+
+    json!({
+        "gate_id": "gate2",
+        "status": "pending_maintainer_approval",
+        "generated_utc": gen_utc,
+        "decision_utc": Value::Null,
+        "decided_by": Value::Null,
+        "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
+        "cns_lock": {
+            "gdc_project": "TCGA-GBM",
+            "lock": "hard",
+            "status": "locked",
+            "carried_from": "gate1",
+        },
+        "peripheral": {
+            "disposition": periph["disposition"],
+            "candidates": periph["candidates"],
+            "recommended_pick": periph["recommended_pick"],
+            "alternate": periph["alternate"],
+            "ddi_ici_differentiator_leader": periph["ddi_ici_differentiator_leader"],
+            "gate1_4comp_and_invivo_rescue_leader": periph["gate1_4comp_and_invivo_rescue_leader"],
+            "gate1_4comp_leader": periph["gate1_4comp_leader"],
+            "gate1_5comp_leader": periph["gate1_5comp_leader"],
+            "bulk_rna_leader": periph["bulk_rna_leader"],
+            "in_vivo_rescue_leader": periph["in_vivo_rescue_leader"],
+            "sensitivity_band_5comp_points": periph["sensitivity_band_5comp_points"],
+            "lock": "unlocked_pending_maintainer_approval",
+        },
+        "source_commit": source_commit,
+        "thresholds": d3f["thresholds"],
+        "frozen_scores": {
+            "source": "data/curated/3f_gate2_filter_results.json",
+            "summary": d3f["summary"],
+            "cellular_rescue_si_evidence": d3f["cellular_rescue_si_evidence"],
+            "peripheral_comparison": periph["quantitative_comparison"],
+            "recommendation_rationale": periph["recommendation_rationale"],
+            "advancing_lead_ids": advancing_leads,
+            "advancing_reference_probe_ids": advancing_probes,
+            "discarded_compound_ids": discarded,
+        },
+        "dossier": "dossiers/gate2_specificity_filter.md",
+        "decision_mirror": "docs/gate_decisions/gate2.md",
+        "citation_audit": "data/curated/3g_citation_audit_summary.json",
+        "provenance": {
+            "branch": "feat/phase3-gate2",
+            "base_commit": GATE1_BASELINE_COMMIT,
+            "gate1_tag": "gate1-2026-12-06",
+            "license_lane": LICENSE_LANE_PERMISSIVE,
+        },
+    })
+}
+
+pub fn render_gate2_markdown(gate2: &Value, d3g: &Value) -> String {
+    let summ = &gate2["frozen_scores"]["summary"];
+    let qcomp = &gate2["frozen_scores"]["peripheral_comparison"];
+    let paad = &qcomp["TCGA-PAAD"];
+    let brca = &qcomp["TCGA-BRCA"];
+    let thresh = &gate2["thresholds"];
+    let cellular_evidence = &gate2["frozen_scores"]["cellular_rescue_si_evidence"];
+    let fc_counts = &d3g["fact_check_verdict_counts"];
+    let supported_claims = fc_counts.get("SUPPORTED").and_then(|v| v.as_u64()).unwrap_or(0);
+    let total_claims = d3g["fact_check_claim_count"].as_u64().unwrap_or(0);
+    let no_fulltext_claims = fc_counts.get("NO_FULLTEXT").and_then(|v| v.as_u64()).unwrap_or(0);
+    let ver_counts = &d3g["verification_status_counts"];
+    let correct_refs = ver_counts.get("CORRECT").and_then(|v| v.as_u64()).unwrap_or(0);
+    let minor_refs = ver_counts
+        .get("MINOR_INCONSISTENCY")
+        .and_then(|v| v.as_u64())
+        .unwrap_or(0);
+
+    let periph = &gate2["peripheral"];
+    let within_band_role = format!(
+        "Within-band candidate; per-metric leaders: 4c `{}`, 5c `{}`, DDI `{}`, in-vivo rescue `{}`",
+        periph["gate1_4comp_leader"].as_str().unwrap_or(""),
+        periph["gate1_5comp_leader"].as_str().unwrap_or(""),
+        periph["ddi_ici_differentiator_leader"].as_str().unwrap_or(""),
+        periph["in_vivo_rescue_leader"].as_str().unwrap_or(""),
+    );
+    let rec_pick = periph["recommended_pick"].as_str();
+    let paad_role = match rec_pick {
+        None => within_band_role.as_str(),
+        Some("TCGA-PAAD") => "Recommended (`recommended_pending_maintainer_approval`)",
+        _ => "Alternate",
+    };
+    let brca_role = match rec_pick {
+        None => within_band_role.as_str(),
+        Some("TCGA-BRCA") => "Recommended (`recommended_pending_maintainer_approval`)",
+        _ => "Alternate",
+    };
+
+    let cellular_branch_summary = if cellular_evidence["records_with_rescue_and_si_gt_3"]
+        .as_u64()
+        .unwrap_or(0)
+        == 0
+    {
+        "No curated cell-line IC50 has both antagonist/KO rescue and matched normal-cell SI > 3; branch (b) is unexercised in the data and the advanceable shortlist is receptor-potency only.".to_string()
+    } else {
+        format!(
+            "{} curated cell-line IC50 records have rescue and SI > 3; {} pass the cellular branch.",
+            cellular_evidence["records_with_rescue_and_si_gt_3"]
+                .as_u64()
+                .unwrap_or(0),
+            cellular_evidence["records_passing_cellular_branch"]
+                .as_u64()
+                .unwrap_or(0),
+        )
+    };
+
+    let is_finalized = gate2["decision_utc"].as_str().is_some();
+    let title = if is_finalized {
+        "# Gate 2 decision record (passed within band, no peripheral lock)"
+    } else {
+        "# Gate 2 decision record (pending maintainer approval)"
+    };
+    let cands: Vec<&str> = periph["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|v| v.as_str())
+        .collect();
+    let cands_joined = cands.join("`, `");
+    let rec_pick_str = rec_pick.unwrap_or("None");
+
+    let mut lines: Vec<String> = vec![
+        title.to_string(),
+        String::new(),
+        "Preclinical compound specificity and artifact filtering plus peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision. Primary record: `gates.gate2` in `data/curated/PROGRESS.json`.".to_string(),
+        String::new(),
+        "| Field | Value |".to_string(),
+        "| :--- | :--- |".to_string(),
+        format!("| Gate | `{}` |", gate2["gate_id"].as_str().unwrap_or("")),
+        format!("| Status | `{}` |", gate2["status"].as_str().unwrap_or("")),
+        format!("| Generated UTC | `{}` |", gate2["generated_utc"].as_str().unwrap_or("")),
+    ];
+    if let Some(dutc) = gate2["decision_utc"].as_str() {
+        lines.push(format!("| Decision UTC | `{dutc}` |"));
+        lines.push(format!(
+            "| Decided by | `{}` |",
+            gate2["decided_by"].as_str().unwrap_or("")
+        ));
+    } else {
+        lines.push("| Decided by | `null` (awaiting Jason Bennitt maintainer review & merge approval) |".to_string());
+    }
+    lines.extend([
+        format!("| Source commit | `{}` |", gate2["source_commit"].as_str().unwrap_or("")),
+        format!("| Gate 1 baseline | `{GATE1_BASELINE_COMMIT}` (`gate1-2026-12-06`) |"),
+        "| Dossier | `dossiers/gate2_specificity_filter.md` |".to_string(),
+        "| Filter results | `data/curated/3f_gate2_filter_results.json` |".to_string(),
+        "| Citation audit | `data/curated/3g_citation_audit_summary.json` |".to_string(),
+        "| Mirror | `docs/gate_decisions/gate2.md` |".to_string(),
+        String::new(),
+        "## Gate 2 Thresholds & Summary Counts".to_string(),
+        String::new(),
+        format!(
+            "- Max direct-affinity target `Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme`: `{}` nM (functional `IC50_receptor` does not bypass the cellular gate)",
+            format_python_float(thresh["max_target_binding_nm"].as_f64().unwrap())
+        ),
+        format!(
+            "- Max rescued tumor cellular `IC50_cell`: `{}` nM (with antagonist/KO rescue and matched normal-cell SI > `{}`)",
+            format_python_float(thresh["max_cellular_ic50_nm"].as_f64().unwrap()),
+            format_python_float(thresh["min_normal_cell_selectivity_index"].as_f64().unwrap()),
+        ),
+        format!("- Max PAINS alerts: `{}`", thresh["max_pains_alerts"].as_u64().unwrap()),
+        format!(
+            "- Named library ({} compounds): **{}** `advance` leads, **{}** `advance_reference_probe` (`SR141716A`, `SR144528`, `AM630`), **{}** `discard`",
+            summ["named_total"].as_u64().unwrap(),
+            summ["named_advance_leads"].as_u64().unwrap(),
+            summ["named_advance_reference_probes"].as_u64().unwrap(),
+            summ["named_discard"].as_u64().unwrap(),
+        ),
+        format!(
+            "- Curated tumor cellular `IC50_cell` assays ({} assays): **{}** `pass`, **{}** `reject` (14.6–26.7 uM artifacts)",
+            summ["cellular_records_total"].as_u64().unwrap(),
+            summ["cellular_records_pass"].as_u64().unwrap(),
+            summ["cellular_records_reject"].as_u64().unwrap(),
+        ),
+        format!("- Cellular branch (b): {cellular_branch_summary}"),
+        format!(
+            "- ChEMBL CB2-selective top 50 series: **{}** `advance` (**{}** with CNS MPO >= 4.0), **{}** `discard` (PAINS); **{}** paired CB2/CB1 compounds across **{}** selective scaffolds (n >= 15)",
+            summ["top50_cb2_series_advance"].as_u64().unwrap(),
+            summ["top50_cb2_series_advance_cns_mpo_ge_4"].as_u64().unwrap(),
+            summ["top50_cb2_series_discard_pains"].as_u64().unwrap(),
+            summ["congeneric_series_total_paired_cb2_cb1"].as_u64().unwrap(),
+            summ["congeneric_series_cb2_selective_scaffolds"].as_u64().unwrap(),
+        ),
+        format!(
+            "- Citation audit (`dossiers/gate2_specificity_filter.md`): {} references checked ({correct_refs} exact metadata matches, {minor_refs} minor venue-label mismatch; {} open-access PDFs downloaded); {supported_claims} of {total_claims} claims verified against full text, {no_fulltext_claims} without full text.",
+            d3g["reference_count"].as_u64().unwrap(),
+            d3g["open_access_fulltext_pdfs_downloaded"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "## Peripheral Candidate Comparison (Full-Precision Frozen Values, Within Band)".to_string(),
+        String::new(),
+        "| Cohort | Role in Sensitivity Band | Gate 1 4c | Gate 1 5c | Regimen DDI | Bulk TCGA Subscore | `CNR2` p90 RSEM | `GPR55` Med RSEM | `TRPV2` Med RSEM | `PPARG` Med RSEM | In Vivo Rescue Lib Studies |".to_string(),
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |".to_string(),
+        format!(
+            "| `TCGA-PAAD` | {paad_role} | {} | {} | {} | {} | {} | {} | {} | {} | {} |",
+            format_python_float(paad["gate1_4comp_no_safety"].as_f64().unwrap()),
+            format_python_float(paad["gate1_5comp_with_safety"].as_f64().unwrap()),
+            format_python_float(paad["regimen_ddi_compatibility"].as_f64().unwrap()),
+            format_python_float(paad["bulk_tcga_rna_subscore"].as_f64().unwrap()),
+            format_python_float(paad["tcga_cnr2_p90_rsem"].as_f64().unwrap()),
+            format_python_float(paad["tcga_gpr55_med_rsem"].as_f64().unwrap()),
+            format_python_float(paad["tcga_trpv2_med_rsem"].as_f64().unwrap()),
+            format_python_float(paad["tcga_pparg_med_rsem"].as_f64().unwrap()),
+            paad["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+        ),
+        format!(
+            "| `TCGA-BRCA` | {brca_role} | {} | {} | {} | {} | {} | {} | {} | {} | {} |",
+            format_python_float(brca["gate1_4comp_no_safety"].as_f64().unwrap()),
+            format_python_float(brca["gate1_5comp_with_safety"].as_f64().unwrap()),
+            format_python_float(brca["regimen_ddi_compatibility"].as_f64().unwrap()),
+            format_python_float(brca["bulk_tcga_rna_subscore"].as_f64().unwrap()),
+            format_python_float(brca["tcga_cnr2_p90_rsem"].as_f64().unwrap()),
+            format_python_float(brca["tcga_gpr55_med_rsem"].as_f64().unwrap()),
+            format_python_float(brca["tcga_trpv2_med_rsem"].as_f64().unwrap()),
+            format_python_float(brca["tcga_pparg_med_rsem"].as_f64().unwrap()),
+            brca["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "Pathway/axis and total in-vivo study counts in `frozen_scores.peripheral_comparison` are curation-coverage metadata, not systematic-review effect estimates. They are not used as comparative evidence in the peripheral decision; the specific antagonist-rescued library-study count remains a separate study-level field.".to_string(),
+        String::new(),
+        "## Disposition".to_string(),
+        String::new(),
+        "| Track | Record |".to_string(),
+        "| :--- | :--- |".to_string(),
+        "| CNS | `TCGA-GBM` `hard` `locked` (carried from `gate1`) |".to_string(),
+        format!(
+            "| Peripheral | `{}` (`{}`) |",
+            periph["disposition"].as_str().unwrap_or(""),
+            periph["lock"].as_str().unwrap_or(""),
+        ),
+        format!("| Recommended Pick | `{rec_pick_str}` |"),
+    ]);
+    if is_finalized {
+        lines.push(format!(
+            "| Carried to | `{}` |",
+            periph["carried_to"].as_str().unwrap_or("")
+        ));
+        let carried: Vec<&str> = periph["carried_candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect();
+        lines.push(format!("| Carried candidates | `{}` |", carried.join("`, `")));
+    }
+    lines.extend([
+        format!(
+            "| DDI/ICI Differentiator Leader | `{}` |",
+            periph["ddi_ici_differentiator_leader"].as_str().unwrap_or("")
+        ),
+        format!(
+            "| Gate 1 4c Leader | `{}` |",
+            periph["gate1_4comp_leader"].as_str().unwrap_or("")
+        ),
+        format!(
+            "| Gate 1 5c Leader | `{}` |",
+            periph["gate1_5comp_leader"].as_str().unwrap_or("")
+        ),
+        format!(
+            "| Bulk RNA Leader | `{}` |",
+            periph["bulk_rna_leader"].as_str().unwrap_or("")
+        ),
+        format!(
+            "| In Vivo Antagonist-Rescued Library Study Leader | `{}` |",
+            periph["in_vivo_rescue_leader"].as_str().unwrap_or("")
+        ),
+        format!("| Candidates | `{cands_joined}` |"),
+        String::new(),
+        gate2["frozen_scores"]["recommendation_rationale"]
+            .as_str()
+            .unwrap_or("")
+            .to_string(),
+        String::new(),
+    ]);
+    if is_finalized {
+        lines.push(
+            "Maintainer decision: Gate 2 passed within band. No peripheral cohort is locked. `TCGA-BRCA` and `TCGA-PAAD` are carried jointly to `phase5`. `recommended_pick` remains null.".to_string(),
+        );
+        lines.push(String::new());
+    } else {
+        lines.push("Peripheral lock decision is intentionally deferred to maintainer Jason Bennitt.".to_string());
+        lines.push(String::new());
+    }
+    lines.join("\n")
+}
+
+fn fmt_fixed_py(val: f64, places: usize) -> String {
+    let rounded = py_round(val, places as i32);
+    format!("{rounded:.places$}")
+}
+
+fn fmt_num_opt(val: Option<f64>, places: usize) -> String {
+    match val {
+        None => "—".to_string(),
+        Some(v) => fmt_fixed_py(v, places),
+    }
+}
+
+fn fmt_target_summary(row: &Value) -> String {
+    let t = row["best_human_pd_target"].as_str();
+    let v = row["best_human_pd_nm"].as_f64();
+    if let (Some(tsym), Some(vnm)) = (t, v) {
+        return format!("{tsym} ({} nM)", fmt_fixed_py(vnm, 2));
+    }
+    if let Some(non_panel) = row["pharmacodynamic_targets"].as_object()
+        && let Some((k, info)) = non_panel.iter().next()
+    {
+        return format!("{k} ({} nM)", fmt_fixed_py(info["median_nm"].as_f64().unwrap(), 1));
+    }
+    "—".to_string()
+}
+
+pub fn build_gate2_dossier(curated_dir: &Path) -> Result<String> {
+    let d3a_t = read_json(&curated_dir.join("3a_target_pocket_context.json"))?;
+    let d3b = read_json(&curated_dir.join("3b_bioactivity_curated.json"))?;
+    let d3b_ser = read_json(&curated_dir.join("3b_chembl_congeneric_series.json"))?;
+    let d3d = read_json(&curated_dir.join("3d_synthesis_precedents.json"))?;
+    let d3e = read_json(&curated_dir.join("3e_msms_chemotyping.json"))?;
+    let d3f = read_json(&curated_dir.join("3f_gate2_filter_results.json"))?;
+
+    let summ = &d3f["summary"];
+    let periph = &d3f["peripheral_indication_comparison"];
+    let qcomp = &periph["quantitative_comparison"];
+    let paad = &qcomp["TCGA-PAAD"];
+    let brca = &qcomp["TCGA-BRCA"];
+    let cellular_evidence = &d3f["cellular_rescue_si_evidence"];
+
+    let cellular_branch_note = if cellular_evidence["records_with_rescue_and_si_gt_3"]
+        .as_u64()
+        .unwrap_or(0)
+        == 0
+    {
+        "No curated cell-line IC50 has both antagonist/KO rescue and matched normal-cell SI > 3; Gate 2 branch (b) is unexercised in the data and the advanceable shortlist is receptor-potency only.".to_string()
+    } else {
+        format!(
+            "{} curated cell-line IC50 records have rescue and SI > 3; {} pass the cellular branch.",
+            cellular_evidence["records_with_rescue_and_si_gt_3"].as_u64().unwrap(),
+            cellular_evidence["records_passing_cellular_branch"].as_u64().unwrap(),
+        )
+    };
+    let pick_label = periph["recommended_pick"]
+        .as_str()
+        .unwrap_or("None (within sensitivity band — maintainer decides)");
+
+    let mut lines: Vec<String> = vec![
+        "# Gate 2 Specificity & Artifact Filter Dossier (Phase 3)".to_string(),
+        String::new(),
+        "> **Research-Use-Only Guardrail:** This dossier is a computational pharmacology, cheminformatics, and medicinal-chemistry evidence synthesis for preclinical hypothesis generation and wet-lab collaborator planning. It does not establish clinical efficacy or provide clinical care guidance. All tables strictly separate **(1) direct antitumor mechanisms vs. supportive/palliative care** and **(2) in vitro / animal preclinical findings vs. human clinical or pharmacovigilance data**. All `PermissiveCore` artifacts reside under Apache-2.0 (code) / CC-BY 4.0 (curated data); zero `exploratory_noncommercial/` outputs or copyrighted PDFs are committed.".to_string(),
+        String::new(),
+        "## 1. Executive Gate 2 Summary & Peripheral Indication Comparison".to_string(),
+        String::new(),
+        "- **CNS Track (Hard-Locked at Gate 1):** `TCGA-GBM` (`MONDO:0018177`), carried forward unchanged (`status: locked`).".to_string(),
+        format!(
+            "- **Peripheral Track (Unlocked — Within Band):** `disposition: {}`, `recommended_pick: {pick_label}`. `TCGA-PAAD` and `TCGA-BRCA` remain within +/-{} points on Gate 1 safety-adjusted score (`{}` vs. `{}`). Per-metric leaders are `{}` for Gate 1 4-component (`{}` vs. `{}`), `{}` for Gate 1 5-component (`{}` vs. `{}`), `{}` for Regimen DDI / 1L ICI compatibility (`{}` vs. `{}`), `{}` for bulk TCGA target RNA (`{}` vs. `{}`), and `{}` for in vivo antagonist-rescued library studies (`{}` vs. `{}`).- **Gate 2 Compound Filtering ({} Named Compounds, Strict Direct-Affinity + Cellular Rules):** **{}** advancing agonist/modulator leads + **{}** advancing wet-lab reference antagonist probes + **{}** discarded (`Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme` <= 1,000 nM at a human 17-panel target and `0` PAINS alerts; functional `IC50_receptor` does not bypass the cellular gate).",
+            periph["disposition"].as_str().unwrap(),
+            fmt_fixed_py(periph["sensitivity_band_5comp_points"].as_f64().unwrap(), 1),
+            fmt_fixed_py(paad["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+            periph["gate1_4comp_leader"].as_str().unwrap(),
+            fmt_fixed_py(brca["gate1_4comp_no_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(paad["gate1_4comp_no_safety"].as_f64().unwrap(), 2),
+            periph["gate1_5comp_leader"].as_str().unwrap(),
+            fmt_fixed_py(paad["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+            periph["ddi_ici_differentiator_leader"].as_str().unwrap(),
+            fmt_fixed_py(paad["regimen_ddi_compatibility"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["regimen_ddi_compatibility"].as_f64().unwrap(), 2),
+            periph["bulk_rna_leader"].as_str().unwrap(),
+            fmt_fixed_py(paad["bulk_tcga_rna_subscore"].as_f64().unwrap(), 4),
+            fmt_fixed_py(brca["bulk_tcga_rna_subscore"].as_f64().unwrap(), 4),
+            periph["in_vivo_rescue_leader"].as_str().unwrap(),
+            brca["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+            paad["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+            summ["named_total"].as_u64().unwrap(),
+            summ["named_advance_leads"].as_u64().unwrap(),
+            summ["named_advance_reference_probes"].as_u64().unwrap(),
+            summ["named_discard"].as_u64().unwrap(),
+        ),
+        format!(
+            "- **Cellular Assay Gate ({} Curated Tumor `IC50_cell` Assays):** **{}** pass and **{}** discard (all {} curated `IC50_cell` cytotoxicity measurements sit in the 14.6–26.7 µM lipophilic artifact band lacking antagonist/KO rescue and matched normal-cell selectivity index > 3).",
+            summ["cellular_records_total"].as_u64().unwrap(),
+            summ["cellular_records_pass"].as_u64().unwrap(),
+            summ["cellular_records_reject"].as_u64().unwrap(),
+            summ["cellular_records_reject"].as_u64().unwrap(),
+        ),
+        format!("- **Cellular Branch (b) Evidence:** {cellular_branch_note}"),
+        format!(
+            "- **ChEMBL Congeneric Series (`CNR2` / `CNR1` / `GPR55` / `TRPV1`):** **{}** WT human exact measurements across **{}** unique compounds (`{}` paired CB2/CB1 compounds; **{}** with CB2 Ki <= 1,000 nM and >= 10x CB2/CB1 selectivity across **{}** scaffolds with n >= 15). Of the top 50 CB2-selective series representatives, **{}** pass Gate 2 (**{}** achieve `CNS MPO >= 4.0`) and **{}** are discarded for PAINS alerts.",
+            d3b_ser["total_curated_measurements"].as_u64().unwrap(),
+            d3b_ser["unique_compounds"].as_u64().unwrap(),
+            d3b_ser["paired_cb2_cb1_compound_count"].as_u64().unwrap(),
+            d3b_ser["cb2_selective_le_1000nm_ge_10x_count"].as_u64().unwrap(),
+            summ["congeneric_series_cb2_selective_scaffolds"].as_u64().unwrap(),
+            summ["top50_cb2_series_advance"].as_u64().unwrap(),
+            summ["top50_cb2_series_advance_cns_mpo_ge_4"].as_u64().unwrap(),
+            summ["top50_cb2_series_discard_pains"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "### A. Quantitative Peripheral Cohort Comparison (`TCGA-PAAD` vs. `TCGA-BRCA`, Within Sensitivity Band)".to_string(),
+        String::new(),
+        "| Criterion | `TCGA-PAAD` | `TCGA-BRCA` | Provenance |".to_string(),
+        "| :--- | :--- | :--- | :--- |".to_string(),
+        format!(
+            "| Gate 1 Score (4-comp / 5-comp w/ Safety) | {} / **{}** | **{}** / {} | `2e_gate1_ranking_table.json` |",
+            fmt_fixed_py(paad["gate1_4comp_no_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(paad["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["gate1_4comp_no_safety"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["gate1_5comp_with_safety"].as_f64().unwrap(), 2),
+        ),
+        format!(
+            "| Regimen DDI & 1L ICI Compatibility (Primary Differentiator) | **{}** (non-CYP gemcitabine clearance; 1L ICI MSI-H/dMMR subset only) | {} (paclitaxel/tamoxifen/everolimus CYP/P-gp DDI; higher 1L PD-L1+ TNBC ICI overlap) | `1d_openfda_*`, `1c_literature_*` |",
+            fmt_fixed_py(paad["regimen_ddi_compatibility"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["regimen_ddi_compatibility"].as_f64().unwrap(), 2),
+        ),
+        format!(
+            "| Bulk TCGA Target RNA Subscore (`CNR2` p90 / `GPR55` / `TRPV2` / `PPARG` RSEM) | **{}** (**{}** / **{}** / **{}** / **{}**) | {} ({} / {} / {} / {}) | `2d_somatic_tcga_cbioportal.json` |",
+            fmt_fixed_py(paad["bulk_tcga_rna_subscore"].as_f64().unwrap(), 4),
+            fmt_fixed_py(paad["tcga_cnr2_p90_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(paad["tcga_gpr55_med_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(paad["tcga_trpv2_med_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(paad["tcga_pparg_med_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["bulk_tcga_rna_subscore"].as_f64().unwrap(), 4),
+            fmt_fixed_py(brca["tcga_cnr2_p90_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["tcga_gpr55_med_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["tcga_trpv2_med_rsem"].as_f64().unwrap(), 2),
+            fmt_fixed_py(brca["tcga_pparg_med_rsem"].as_f64().unwrap(), 2),
+        ),
+        "| Pathway/Axis Count Use | Curated coverage only; no cohort axis-count comparison | Curated coverage only; no cohort axis-count comparison | Not a systematic review; see per-study audit below |".to_string(),
+        format!(
+            "| In Vivo Antagonist-Rescued Library Compound Studies | {} | **{}** (`PMID:19887554`: JWH-133 + SR144528) | `3b_bioactivity_curated.json` |",
+            paad["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+            brca["in_vivo_antagonist_rescue_library_count"].as_u64().unwrap(),
+        ),
+        "| Subtype & Mechanistic Caveats | `PMID:30061636` GPR55 is pro-tumorigenic LOF (opposite direction to CB2 agonism); FOLFIRINOX irinotecan CYP3A4/ABCG2 DDI note | Scoped to **HER2+ breast cancer** only: `PMID:25855725` HER2–CB2 pro-oncogenic crosstalk & heteromers, whereas `PMID:20649976` shows THC/JWH-133 agonist inhibition in `MMTV-neu` | `PMID:30061636`, `PMID:25855725`, `PMID:20649976` |".to_string(),
+        String::new(),
+        "### B. Preclinical Pathway & Evidence-Tier Audit (`TCGA-PAAD` vs. `TCGA-BRCA`; Curated Studies, Not a Systematic Review)".to_string(),
+        String::new(),
+        "| Cohort | Study (`PMID`) | Evidence Tier | Axis & Direction | In Vitro / In Vivo Rescue | Library Compound | Key Experimental Finding |".to_string(),
+        "| :--- | :--- | :---: | :--- | :---: | :---: | :--- |".to_string(),
+    ];
+
+    for entry in d3b["preclinical_pathway_evidence"].as_array().unwrap() {
+        let cids_arr: Vec<&str> = entry["compound_ids"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect();
+        let cids = if cids_arr.is_empty() {
+            "None (non-library)".to_string()
+        } else {
+            cids_arr.join(", ")
+        };
+        let iv_v = if entry["in_vitro_rescue_verified"].as_bool().unwrap() {
+            "True"
+        } else {
+            "False"
+        };
+        let inv_v = if entry["in_vivo_rescue_verified"].as_bool().unwrap() {
+            "True"
+        } else {
+            "False"
+        };
+        lines.push(format!(
+            "| `{}` | `{}` ({}) | `{}` | `{}` (`{}`) | {} / {} | {} | {} |",
+            entry["tumor_cohort"].as_str().unwrap(),
+            entry["provenance"]["source_id"].as_str().unwrap(),
+            entry["year"].as_u64().unwrap(),
+            entry["evidence_tier"].as_str().unwrap(),
+            entry["target_axis"].as_str().unwrap(),
+            entry["mechanism_direction"].as_str().unwrap(),
+            iv_v,
+            inv_v,
+            cids,
+            entry["model_summary"].as_str().unwrap(),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        "**Count interpretation:** `target_axes_evidenced`, `in_vivo_pathway_studies_count`, and `in_vitro_rescue_studies_count` are curation-coverage metadata, not systematic-review effect estimates, and are not used as comparative evidence in the peripheral decision. The specific antagonist-rescued library-study count remains a separate, study-level field.".to_string(),
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        "## 2. 4-Tier Stereochemical Compound Library & Gate 2 Verdicts (All 31 Compounds)".to_string(),
+        String::new(),
+        "| Compound | Tier | Chiral InChIKey | CID / ChEMBL | pH 7.4 q | cLogP | CNS MPO | PAINS/Brenk | Best Strict Target (Median) | CB2/CB1 | Gate 2 Verdict |".to_string(),
+        "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :---: | :--- | ---: | :--- |".to_string(),
+    ]);
+
+    for r in d3f["named_compound_decisions"].as_array().unwrap() {
+        let sel = match r["cb2_over_cb1_selectivity"].as_f64() {
+            Some(v) => format!("{}x", fmt_fixed_py(v, 2)),
+            None => "—".to_string(),
+        };
+        let ids = format!(
+            "{} / `{}`",
+            r["pubchem_cid"].as_u64().unwrap(),
+            r["chembl_id"].as_str().unwrap()
+        );
+        lines.push(format!(
+            "| {} | `{}` | `{}` | {} | {} | {} | {} | {}/{} | {} | {} | **{}** |",
+            r["name"].as_str().unwrap(),
+            r["tier"].as_str().unwrap(),
+            r["inchikey"].as_str().unwrap(),
+            ids,
+            r["ph74_formal_charge"].as_i64().unwrap(),
+            fmt_fixed_py(r["clogp"].as_f64().unwrap(), 2),
+            fmt_fixed_py(r["cns_mpo"].as_f64().unwrap(), 2),
+            r["pains_alerts"].as_u64().unwrap(),
+            r["brenk_alerts"].as_u64().unwrap(),
+            fmt_target_summary(r),
+            sel,
+            r["verdict"].as_str().unwrap(),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        "**Stereochemical, Assay-Rule & ADMET Positive/Negative Controls:**".to_string(),
+        "- `(-)-trans-Δ9-THC` (`CYQFCXCEBYINGO-IAGOWNOFSA-N`) vs. `(-)-trans-Δ8-THC` (`HCAWPGARWVBULJ-IAGOWNOFSA-N`): identical formula `C21H30O2`, distinct canonical chiral SMILES and InChIKeys.".to_string(),
+        "- `(-)-trans-Δ9-THC` vs. synthetic `(+)-trans-Δ9-THC` (`CYQFCXCEBYINGO-IRXDYDNUSA-N`): identical connectivity block (`CYQFCXCEBYINGO`), distinct stereo block.".to_string(),
+        "- `THCA-A`, `CBDA`, `CBGA` vs. decarboxylated neutrals: distinct InChIKeys, exact `+43.9898 Da` CO2 delta, and pH 7.4 anionic charge `-1` vs. `0` for neutral phytocannabinoids.".to_string(),
+        "- Rhodanine PAINS positive control (`O=C1NC(=S)SC1=Cc2ccccc2`) triggered 1 PAINS alert (`ene_rhod_A(235)`), whereas all 31 named library compounds had `0` PAINS alerts.".to_string(),
+        "- **THCA-A Caveat & Strict Direct-Target Discard (`PMID:28861508`):** ChEMBL entries (`CHEMBL4422692`) reporting `hCB1 Ki = 24 nM` / `hCB2 Ki = 56 nM` were flagged and excluded because McPartland et al. (2017) demonstrated ~2% Δ9-THC decarboxylation contamination in a certified THCA-A reference standard (yielding apparent `hCB1 Ki ≈ 3.1 µM`, `hCB2 Ki ≈ 12.5 µM`, with the authors concluding true THCA-A affinity is even weaker). With functional `IC50_receptor` (`TRPM8` `150 nM`, `PPARG` `470 nM`) reverted out of the direct-affinity pass rule (`Ki`/`Kd`/`EC50_receptor`/`IC50_enzyme`), `THCA-A` is **`discard`** at Gate 2.".to_string(),
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        "## 3. Advancing Shortlist by Track & ChEMBL Congeneric Series".to_string(),
+        String::new(),
+        "### A. Peripheral CB2-Selective Agonist Track (`TCGA-PAAD` / `TCGA-BRCA`) & CNS Optimization Targets".to_string(),
+        String::new(),
+        "| Lead / Benchmark | Human `CNR2` (nM) | Human `CNR1` (nM) | CB2/CB1 Selectivity | CNS MPO | SA Score | PubChem Vendors | Track & Next-Phase Role |".to_string(),
+        "| :--- | ---: | ---: | ---: | ---: | ---: | :---: | :--- |".to_string(),
+    ]);
+
+    for r in d3f["named_compound_decisions"].as_array().unwrap() {
+        if r["verdict"].as_str() == Some("advance")
+            && r["best_human_pd_target"].as_str() == Some("CNR2")
+        {
+            let sel = match r["cb2_over_cb1_selectivity"].as_f64() {
+                Some(v) => format!("{}x", fmt_fixed_py(v, 2)),
+                None => "—".to_string(),
+            };
+            let vend = if r["has_pubchem_chemical_vendors"].as_bool().unwrap_or(false) {
+                "Yes"
+            } else {
+                "No (custom)"
+            };
+            lines.push(format!(
+                "| {} | {} | {} | {} | {} | {} | {} | `{}` |",
+                r["name"].as_str().unwrap(),
+                fmt_num_opt(r["cb2_median_nm"].as_f64(), 2),
+                fmt_num_opt(r["cb1_median_nm"].as_f64(), 2),
+                sel,
+                fmt_fixed_py(r["cns_mpo"].as_f64().unwrap(), 2),
+                fmt_fixed_py(r["sa_score"].as_f64().unwrap(), 2),
+                vend,
+                r["track"].as_str().unwrap(),
+            ));
+        }
+    }
+
+    lines.extend([
+        String::new(),
+        "### B. Dual CNS / Peripheral Non-CB1/CB2 & Phytocannabinoid Shortlist + Wet-Lab Antagonist Probes".to_string(),
+        String::new(),
+        "- **Dual-Track Phytocannabinoids (Strict Direct Targets <= 1,000 nM):** `(-)-CBD` (`CNR2` 372.0 nM, `GPR55` EC50 445.0 nM; ADME flags `CYP2C19` 790 nM, `CYP3A4` 1,000 nM, `CYP2C9` 5,600 nM), `(-)-CBDV` (`GPR55` 400.0 nM, `TRPA1` 420.0 nM, `CNR2` 574.0 nM, `25.63x` CB2/CB1; `CYP2C19` 1,400 nM), `(-)-trans-Δ9-THCV` (`CNR2` 62.9 nM, `CNR1` 75.4 nM, `TRPA1` 785.0 nM, `TRPV1` 850.0 nM, `GPR55` 880.0 nM), `CBG` (`TRPA1` 700.0 nM, `CNR1` 828.5 nM, `CNR2` 880.0 nM), `CBC` (`TRPA1` 90.0 nM, `CNR2` 257.0 nM, `CNR1` 710.0 nM), `CBN` (`CNR1` 87.5 nM, `CNR2` 96.0 nM, `TRPA1` 180.0 nM).".to_string(),
+        format!(
+            "- **GBM CNS MPO Optimization Gap:** None of the {} advancing named leads achieve `CNS MPO >= 4.0` (range `2.93–3.50`, limited by `cLogP > 5.0`), whereas **{} of the {}** passing ChEMBL CB2-selective series compounds achieve `CNS MPO >= 4.0` (up to `5.08`), making `cLogP` reduction and `CNS MPO` elevation primary Phase 4 MMPA objectives for `TCGA-GBM`.",
+            summ["named_advance_leads"].as_u64().unwrap(),
+            summ["top50_cb2_series_advance_cns_mpo_ge_4"].as_u64().unwrap(),
+            summ["top50_cb2_series_advance"].as_u64().unwrap(),
+        ),
+        "- **Wet-Lab Reference Antagonist / Rescue Probes (`advance_reference_probe`):** `SR141716A` (`CNR1` 6.18 nM, `CYP2C9` 5.3 nM flag), `SR144528` (`CNR2` 5.40 nM, `80.93x` CB2-selective), and `AM630` (`CNR2` 31.20 nM, `165.13x` CB2-selective).".to_string(),
+        String::new(),
+        "### C. Top ChEMBL CB2-Selective Scaffolds for Phase 4 QSAR / MMPA".to_string(),
+        String::new(),
+        "| Exemplar ChEMBL ID | Murcko Scaffold SMILES | Paired N | Potent Selective N | Median CB2 Ki (nM) | Median CB2/CB1 | Year Span |".to_string(),
+        "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |".to_string(),
+    ]);
+
+    for sc in d3b_ser["top_cb2_selective_scaffolds"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .take(10)
+    {
+        lines.push(format!(
+            "| `{}` | `{}` | {} | {} | {} | {}x | {}–{} |",
+            sc["exemplar_chembl_id"].as_str().unwrap(),
+            sc["murcko_scaffold_smiles"].as_str().unwrap(),
+            sc["paired_compound_count"].as_u64().unwrap(),
+            sc["potent_selective_count"].as_u64().unwrap(),
+            fmt_fixed_py(sc["median_cnr2_ki_nm"].as_f64().unwrap(), 2),
+            fmt_fixed_py(sc["median_cb2_over_cb1_selectivity"].as_f64().unwrap(), 1),
+            sc["min_year"].as_u64().unwrap(),
+            sc["max_year"].as_u64().unwrap(),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        format!(
+            "## 4. Curated Tumor Cellular `IC50_cell` Assays (All {}/{} Rejected) & Unqualified Named Compounds",
+            summ["cellular_records_reject"].as_u64().unwrap(),
+            summ["cellular_records_total"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "| Record / Compound | Cohort / Assay | Measured Value (nM) | Antagonist/KO Rescue | Normal-Cell SI | Gate 2 Verdict | Reason & Provenance |".to_string(),
+        "| :--- | :--- | ---: | :---: | :---: | :--- | :--- |".to_string(),
+    ]);
+
+    for c in d3f["cellular_artifact_and_rescue_decisions"]
+        .as_array()
+        .unwrap()
+    {
+        let rescue_str = if c["antagonist_or_ko_verified"].as_bool().unwrap() {
+            "True"
+        } else {
+            "False"
+        };
+        lines.push(format!(
+            "| {} (`{}`) | `{}` / `{}` | {} | {} | {} | **{}** | {} (`{}`) |",
+            c["compound_name"].as_str().unwrap(),
+            c["cell_line"].as_str().unwrap(),
+            c["tumor_cohort"].as_str().unwrap(),
+            c["assay_type"].as_str().unwrap(),
+            fmt_fixed_py(c["value_nm"].as_f64().unwrap(), 1),
+            rescue_str,
+            fmt_num_opt(c["normal_cell_selectivity_index"].as_f64(), 1),
+            c["verdict"].as_str().unwrap(),
+            c["reason"].as_str().unwrap(),
+            c["source_id"].as_str().unwrap(),
+        ));
+    }
+
+    lines.extend([
+        String::new(),
+        format!(
+            "- **Named Library Discards ({}/{}):** `THCA-A`, `CBDA`, `CBGA`, `11-OH-Δ9-THC`, `11-COOH-Δ9-THC`, `7-OH-CBD`, `7-COOH-CBD`, `α-humulene`, `D-limonene`, `(R)-(-)-linalool`, `(+)-α-pinene`, `Cannflavin A`, `Cannflavin B`, `Cannflavin C`. Note that `Cannflavin A` (`mPGES-1 IC50 = 1,800 nM`, `KMO IC50 = 29,400 nM`) and `Cannflavin B` (`mPGES-1 IC50 = 3,700 nM`) exceed the `1,000 nM` Gate 2 target threshold (`PMID:32858172`, `PMID:36290320`), and `11-OH-Δ9-THC` lacks an absolute WT human nM Ki in ChEMBL despite ~1.5-fold relative CB1 affinity vs. THC (`PMID:32810571`).",
+            summ["named_discard"].as_u64().unwrap(),
+            summ["named_total"].as_u64().unwrap(),
+        ),
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        "## 5. Human Pocket Structural Context (`CNR2`, `CNR1`, `GPR55`, `TRPV1`)".to_string(),
+        String::new(),
+        "| Symbol | UniProt | ChEMBL Target | Experimental PDB Entries | Representative InterPro Signatures |".to_string(),
+        "| :--- | :--- | :--- | ---: | :--- |".to_string(),
+    ]);
+
+    for t in d3a_t["targets"].as_array().unwrap() {
+        if t["pocket_context_queried"].as_bool().unwrap_or(false) {
+            let iprs: Vec<String> = t["interpro_domains"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .take(3)
+                .map(|d| {
+                    format!(
+                        "{} ({})",
+                        d["accession"].as_str().unwrap(),
+                        d["name"].as_str().unwrap()
+                    )
+                })
+                .collect();
+            lines.push(format!(
+                "| `{}` | `{}` | `{}` | {} | {} |",
+                t["symbol"].as_str().unwrap(),
+                t["uniprot_accession"].as_str().unwrap(),
+                t["chembl_target_id"].as_str().unwrap(),
+                t["pdb_total_entries"].as_u64().unwrap(),
+                iprs.join(", "),
+            ));
+        }
+    }
+
+    lines.extend([
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        "## 6. Synthesis Precedents, Decarboxylation Stoichiometry & Optional LC-MS/MS Status".to_string(),
+        String::new(),
+        format!(
+            "- **Thermal Decarboxylation Routes (Atom-Conserved + Chiral Retention Verified):** All {}/3 (`THCA-A -> (-)-trans-Δ9-THC + CO2`, `CBDA -> (-)-CBD + CO2`, `CBGA -> CBG + CO2`) passed strict heavy-atom and hydrogen stoichiometry (`ΔC=0, ΔH=0, ΔO=0`) with stereocenter retention.",
+            d3d["summary"]["decarboxylation_routes_conserved"].as_u64().unwrap(),
+        ),
+        format!(
+            "- **ORD v2 & Patent Precedents:** Evaluated {} synthesis targets; **{}** returned ORD/USPTO reaction precedents (`SR141716A` 8 hits, `GW405833` 2 hits, `(-)-trans-Δ9-THC` 10 hits, `(-)-CBD` 5 hits, `CBG` 2 hits) and **{}** carried verified patent cross-references (`PubChem PatentID` / Google Patents).",
+            d3d["summary"]["targets_evaluated"].as_u64().unwrap(),
+            d3d["summary"]["targets_with_ord_hits"].as_u64().unwrap(),
+            d3d["summary"]["targets_with_patent_xrefs_or_hits"].as_u64().unwrap(),
+        ),
+        format!(
+            "- **Optional Extract LC-MS/MS Chemotyping:** `{}` (`spectra_files_detected = {}`). {} RDKit theoretical `[M+H]+` and `[M-H]-` precursor masses for all 31 compounds are stored in `data/curated/3e_msms_chemotyping.json`.",
+            d3e["status"].as_str().unwrap(),
+            d3e["spectra_files_detected"].as_u64().unwrap(),
+            d3e["message"].as_str().unwrap(),
+        ),
+        String::new(),
+        "---".to_string(),
+        String::new(),
+        "## 7. References".to_string(),
+        String::new(),
+        "1. Gertsch J, Leonti M, Raduner S, et al. Beta-caryophyllene is a dietary cannabinoid. *Proceedings of the National Academy of Sciences of the United States of America*. 2008. https://pubmed.ncbi.nlm.nih.gov/18574142/ doi:10.1073/pnas.0803601105".to_string(),
+        "2. McPartland JM, MacDonald C, Young M, Grant PS, Furkert DP, Glass M. Affinity and Efficacy Studies of Tetrahydrocannabinolic Acid A at Cannabinoid Receptor Types One and Two. *Cannabis and cannabinoid research*. 2017. https://pubmed.ncbi.nlm.nih.gov/28861508/ doi:10.1089/can.2016.0032".to_string(),
+        "3. Erridge S, Mangal N, Salazar O, Pacchetti B, Sodergren MH. Cannflavins - From plant to patient: A scoping review. *Fitoterapia*. 2020. https://pubmed.ncbi.nlm.nih.gov/32858172/ doi:10.1016/j.fitote.2020.104712".to_string(),
+        "4. Puopolo T, Chang T, Liu C, et al. Gram-Scale Preparation of Cannflavin A from Hemp (*Cannabis sativa* L.) and Its Inhibitory Effect on Tryptophan Catabolism Enzyme Kynurenine-3-Monooxygenase. *Biology*. 2022. https://pubmed.ncbi.nlm.nih.gov/36290320/ doi:10.3390/biology11101416".to_string(),
+        "5. Carracedo A, Gironella M, Lorente M, et al. Cannabinoids induce apoptosis of pancreatic tumor cells via endoplasmic reticulum stress-related genes. *Cancer research*. 2006. https://pubmed.ncbi.nlm.nih.gov/16818650/ doi:10.1158/0008-5472.CAN-06-0169".to_string(),
+        "6. Ferro R, Adamska A, Lattanzio R, et al. GPR55 signalling promotes proliferation of pancreatic cancer cells and tumour growth in mice, and its inhibition increases effects of gemcitabine. *Oncogene*. 2018. https://pubmed.ncbi.nlm.nih.gov/30061636/ doi:10.1038/s41388-018-0390-1".to_string(),
+        "7. Qamri Z, Preet A, Nasser MW, et al. Synthetic cannabinoid receptor agonists inhibit tumor growth and metastasis of breast cancer. *Molecular cancer therapeutics*. 2009. https://pubmed.ncbi.nlm.nih.gov/19887554/ doi:10.1158/1535-7163.MCT-09-0448".to_string(),
+        "8. Pérez-Gómez E, Andradas C, Blasco-Benito S, et al. Role of cannabinoid receptor CB2 in HER2 pro-oncogenic signaling in breast cancer. *Journal of the National Cancer Institute*. 2015. https://pubmed.ncbi.nlm.nih.gov/25855725/ doi:10.1093/jnci/djv077".to_string(),
+        "9. Xiong X, Chen S, Shen J, et al. Cannabis suppresses antitumor immunity by inhibiting JAK/STAT signaling in T cells through CNR2. *Signal transduction and targeted therapy*. 2022. https://pubmed.ncbi.nlm.nih.gov/35383142/ doi:10.1038/s41392-022-00918-y".to_string(),
+        "10. Bar-Sela G, Cohen I, Campisi-Pinto S, et al. Cannabis Consumption Used by Cancer Patients during Immunotherapy Correlates with Poor Clinical Outcome. *Cancers*. 2020. https://pubmed.ncbi.nlm.nih.gov/32872248/ doi:10.3390/cancers12092447".to_string(),
+        "11. Massi P, Vaccani A, Ceruti S, et al. Antitumor effects of cannabidiol, a nonpsychoactive cannabinoid, on human glioma cell lines. *The Journal of pharmacology and experimental therapeutics*. 2004. https://pubmed.ncbi.nlm.nih.gov/14617682/".to_string(),
+        "12. Guan L, Deng X, et al. Cannabidiol Suppresses Glioma Growth and Limits Invasion Partly Through an LOXL2-Associated EMT-Like Program. *BioMed research international*. 2026. https://pubmed.ncbi.nlm.nih.gov/42661582/ doi:10.1155/bmri/6385332".to_string(),
+        "13. Çifçi KU, Çelik AB, et al. The Effect of Cannabidiol on Cancer-Pathway Genes in Doxorubicin-Sensitive and Resistant Breast Cancer Cells. *Pharmaceuticals (Basel, Switzerland)*. 2026. https://pubmed.ncbi.nlm.nih.gov/42075870/ doi:10.3390/ph19040615".to_string(),
+        "14. Aare M, Bagde A, et al. Enhanced oral bioavailability and in vitro evaluation of cannabidiol camel milk-derived exosome formulation in resistant MDA-MB-231 and MDA-MB-468 breast cancer cells. *International journal of pharmaceutics*. 2024. https://pubmed.ncbi.nlm.nih.gov/38914353/ doi:10.1016/j.ijpharm.2024.124375".to_string(),
+        "15. von Bueren AO, Schlumpf M, et al. Delta(9)-tetrahydrocannabinol inhibits 17beta-estradiol-induced proliferation and fails to activate androgen and estrogen receptors in MCF7 human breast cancer cells. *Anticancer research*. 2008. https://pubmed.ncbi.nlm.nih.gov/18383828/".to_string(),
+        "16. Li K, Ge X, et al. Synthesis and antiproliferative activity of CBD aromatic ester derivatives. *Natural product research*. 2025. https://pubmed.ncbi.nlm.nih.gov/39004890/ doi:10.1080/14786419.2024.2369914".to_string(),
+        "17. Karelia D, Corey Z, Wang H, et al. Library Screening and Preliminary Characterization of Synthetic Cannabinoids Against Prostate and Pancreatic Cancer Cell Lines. *Cannabis and cannabinoid research*. 2024. https://pubmed.ncbi.nlm.nih.gov/36880938/ doi:10.1089/can.2022.0270".to_string(),
+        "18. Wiley JL, Barrus DG, Farquhar CE, et al. Sex, species and age: Effects of rodent demographics on the pharmacology of ∆9-tetrahydrocanabinol. *Progress in Neuro-Psychopharmacology and Biological Psychiatry*. 2021. https://pubmed.ncbi.nlm.nih.gov/32810571/ doi:10.1016/j.pnpbp.2020.110064".to_string(),
+        "19. Caffarel MM, Andradas C, Mira E, et al. Cannabinoids reduce ErbB2-driven breast cancer progression through Akt inhibition. *Molecular cancer*. 2010. https://pubmed.ncbi.nlm.nih.gov/20649976/ doi:10.1186/1476-4598-9-196".to_string(),
+        "20. Andradas C, Blasco-Benito S, Castillo-Lluva S, et al. Activation of the orphan receptor GPR55 by lysophosphatidylinositol promotes metastasis in triple-negative breast cancer. *Oncotarget*. 2016. https://pubmed.ncbi.nlm.nih.gov/27340777/ doi:10.18632/oncotarget.10206".to_string(),
+        "21. Elbaz M, Ahirwar D, Xiaoli Z, et al. TRPV2 is a novel biomarker and therapeutic target in triple negative breast cancer. *Oncotarget*. 2018. https://pubmed.ncbi.nlm.nih.gov/30323891/ doi:10.18632/oncotarget.9663".to_string(),
+        "22. Tomko A, O'Leary L, Trask H, et al. Antitumor Activity of Abnormal Cannabidiol and Its Analog O-1602 in Taxol-Resistant Preclinical Models of Breast Cancer. *Frontiers in pharmacology*. 2019. https://pubmed.ncbi.nlm.nih.gov/31611800/ doi:10.3389/fphar.2019.01124".to_string(),
+        String::new(),
+    ]);
+
+    Ok(lines.join("\n"))
 }

@@ -6,15 +6,17 @@ use cannabis_onc_compute::{
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
-    LicenseLane, Phase5Context, PredictedDataset, Provenance, evaluate_gate2, gate1, gate2,
-    no_comments, phase4,
+    LicenseLane, Phase5Context, PredictedDataset, Provenance, checkpoint, evaluate_gate2, gate1,
+    gate2, no_comments, phase4, provenance,
 };
 use cannabis_onc_ingest::run_somatic_bridge;
 use clap::{Parser, Subcommand};
 use serde::Deserialize;
+use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
+use std::process::Command;
 
 #[derive(Parser)]
 #[command(
@@ -114,6 +116,88 @@ enum Commands {
     VerifyPhase4 {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
+    },
+    #[command(about = "Manage and verify Phase 3 or Phase 4 PROGRESS.json and MANIFEST.sha256 checkpoints.")]
+    Checkpoint {
+        #[arg(long)]
+        phase: u8,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value_t = false)]
+        init: bool,
+        #[arg(long)]
+        start: Option<String>,
+        #[arg(long)]
+        complete: Option<String>,
+        #[arg(long, default_value_t = false)]
+        verify_only: bool,
+        #[arg(long, num_args = 0..)]
+        outputs: Vec<String>,
+    },
+    #[command(about = "Compute reproducible Gate 1 rankings (4-component primary + 5-component safety sensitivity).")]
+    ScoreGate1 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/2e_gate1_ranking_table.json")]
+        output: PathBuf,
+        #[arg(long)]
+        generated_utc: Option<String>,
+    },
+    #[command(about = "Execute Gate 2 specificity/artifact filter across Phase 3 compounds and series.")]
+    FilterGate2 {
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/3f_gate2_filter_results.json")]
+        output: PathBuf,
+        #[arg(long)]
+        generated_utc: Option<String>,
+    },
+    #[command(about = "Build Gate 2 decision record and render docs/gate_decisions/gate2.md.")]
+    RecordGate2 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value = "docs/gate_decisions/gate2.md")]
+        mirror_path: PathBuf,
+        #[arg(long)]
+        source_commit: Option<String>,
+        #[arg(long)]
+        generated_utc: Option<String>,
+        #[arg(long, default_value_t = false)]
+        skip_progress_write: bool,
+    },
+    #[command(about = "Render Gate 2 (phase 3) or QSAR screening (phase 4) markdown dossier.")]
+    RenderDossier {
+        #[arg(long)]
+        phase: u8,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
+    #[command(about = "Run Phase 4 hermetic uv chemistry/ML kernel stages (4a-4d) or Rust SIMD screen + Parquet export (4e).")]
+    RunKernel {
+        #[arg(long)]
+        stage: String,
+        #[arg(long)]
+        scratch_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value_t = false)]
+        skip_skill_benchmark: bool,
+        #[arg(long, default_value_t = 20)]
+        top_per_context: usize,
+        #[arg(long, default_value_t = 3)]
+        max_per_parent: usize,
+        #[arg(long, default_value_t = 20261206)]
+        seed: u64,
     },
 }
 
@@ -566,6 +650,260 @@ fn run_validate_phase3(library_path: &PathBuf, bio_path: &PathBuf, gate2_path: &
     Ok(())
 }
 
+struct KernelRunArgs<'a> {
+    stage: &'a str,
+    scratch_dir: &'a PathBuf,
+    curated_dir: &'a PathBuf,
+    repo_root: &'a PathBuf,
+    skip_skill_benchmark: bool,
+    top_per_context: usize,
+    max_per_parent: usize,
+    seed: u64,
+}
+
+fn run_uv_command(repo_root: &PathBuf, args: &[&str]) -> Result<()> {
+    let status = Command::new("uv")
+        .arg("run")
+        .args(args)
+        .current_dir(repo_root)
+        .status()
+        .with_context(|| format!("failed to invoke uv run {args:?}"))?;
+    if !status.success() {
+        bail!("uv run {args:?} exited with status {status}");
+    }
+    Ok(())
+}
+
+fn run_phase4_kernel(args: &KernelRunArgs<'_>) -> Result<()> {
+    let kernels_dir = args.repo_root.join("kernels");
+    let scratch_str = args.scratch_dir.to_string_lossy().to_string();
+    let curated_str = args.curated_dir.to_string_lossy().to_string();
+    match args.stage {
+        "4a" => {
+            let script = kernels_dir.join("phase4a_dataset_assembly.py");
+            run_uv_command(
+                args.repo_root,
+                &[
+                    &script.to_string_lossy(),
+                    "--scratch-dir",
+                    &scratch_str,
+                    "--curated-dir",
+                    &curated_str,
+                ],
+            )?;
+        }
+        "4b" => {
+            if !args.skip_skill_benchmark {
+                let skill_dir = args.scratch_dir.join("skill_models");
+                fs::create_dir_all(&skill_dir)?;
+                let skill_ml = kernels_dir
+                    .join("vendor")
+                    .join("chemistry")
+                    .join("skills")
+                    .join("cheminformatics_ml")
+                    .join("scripts")
+                    .join("congeneric_series_ml.py");
+                for (target, cutoff) in [("CNR2", "2016"), ("CNR1", "2016"), ("GPR55", "2021"), ("TRPV1", "2016")] {
+                    let metrics_out = skill_dir.join(format!("{target}_metrics.json"));
+                    if metrics_out.exists() {
+                        continue;
+                    }
+                    let in_csv = args.scratch_dir.join(format!("{target}.csv"));
+                    let out_csv = skill_dir.join(format!("{target}_bench.csv"));
+                    let preds = skill_dir.join(format!("{target}_preds.csv"));
+                    let tukey = skill_dir.join(format!("{target}_tukey.csv"));
+                    let model_dir = skill_dir.join(target);
+                    run_uv_command(
+                        args.repo_root,
+                        &[
+                            &skill_ml.to_string_lossy(),
+                            "--input_csv",
+                            &in_csv.to_string_lossy(),
+                            "--smiles_col",
+                            "SMILES",
+                            "--id_col",
+                            "molecule_chembl_id",
+                            "--target_col",
+                            "pchembl_value",
+                            "--split-method",
+                            "time",
+                            "--time-col",
+                            "document_year",
+                            "--time-cutoff",
+                            cutoff,
+                            "--skip_3d",
+                            "--fp_bits",
+                            "512",
+                            "--cv_strategy",
+                            "kfold",
+                            "--n_splits",
+                            "5",
+                            "--n-jobs",
+                            "-1",
+                            "--random_seed",
+                            "42",
+                            "--output_csv",
+                            &out_csv.to_string_lossy(),
+                            "--output_predictions",
+                            &preds.to_string_lossy(),
+                            "--output_metrics",
+                            &metrics_out.to_string_lossy(),
+                            "--output_tukey",
+                            &tukey.to_string_lossy(),
+                            "--model_dir",
+                            &model_dir.to_string_lossy(),
+                        ],
+                    )?;
+                }
+            }
+            let script = kernels_dir.join("phase4b_qsar_train.py");
+            run_uv_command(
+                args.repo_root,
+                &[
+                    &script.to_string_lossy(),
+                    "--scratch-dir",
+                    &scratch_str,
+                    "--curated-dir",
+                    &curated_str,
+                ],
+            )?;
+        }
+        "4c" => {
+            let script = kernels_dir.join("phase4c_selectivity_mmpa.py");
+            run_uv_command(
+                args.repo_root,
+                &[
+                    &script.to_string_lossy(),
+                    "--scratch-dir",
+                    &scratch_str,
+                    "--curated-dir",
+                    &curated_str,
+                ],
+            )?;
+        }
+        "4d" => {
+            let script = kernels_dir.join("phase4d_analogue_enumeration.py");
+            run_uv_command(
+                args.repo_root,
+                &[
+                    &script.to_string_lossy(),
+                    "--scratch-dir",
+                    &scratch_str,
+                    "--curated-dir",
+                    &curated_str,
+                ],
+            )?;
+        }
+        "4e" => {
+            let input_json = args.scratch_dir.join("rust_screen_input.json");
+            let input_4d_parquet = args.curated_dir.join("4d_enumerated_analogues.parquet");
+            let input_4d_summary = args.curated_dir.join("4d_enumeration_summary.json");
+            let out_json = args.curated_dir.join("4e_rust_screened_shortlist.json");
+            let out_parquet = args.curated_dir.join("4e_rust_screened_shortlist.parquet");
+
+            run_screen_phase4(
+                &input_json,
+                &input_4d_parquet,
+                &input_4d_summary,
+                &out_json,
+                args.top_per_context,
+                args.max_per_parent,
+                args.seed,
+            )?;
+
+            let mut doc: Value = serde_json::from_str(&fs::read_to_string(&out_json)?)?;
+            let mut flat_rows: Vec<Value> = Vec::new();
+            for row in doc["shortlist"]
+                .as_array_mut()
+                .context("missing shortlist array")?
+            {
+                let obj = row.as_object_mut().context("shortlist row must be object")?;
+                let src_id = obj["source_id"].as_str().unwrap_or("").to_string();
+                provenance::stamp_row_provenance(
+                    obj,
+                    &src_id,
+                    Some("in_silico"),
+                    None,
+                    provenance::LICENSE_LANE_PERMISSIVE,
+                );
+                let mut flat = Map::new();
+                for k in [
+                    "candidate_id",
+                    "inchikey",
+                    "isomeric_smiles",
+                    "murcko_scaffold_smiles",
+                    "generation_mode",
+                    "parent_id",
+                    "parent_name",
+                    "parent_has_pubchem_vendors",
+                    "parent_ord_hits",
+                    "parent_patent_hits",
+                    "mmpa_transform_id",
+                    "mmpa_transform",
+                    "pred_cnr2_pki",
+                    "pred_cnr2_ki_nm",
+                    "pred_cnr1_pki",
+                    "pred_cnr1_ki_nm",
+                    "pred_cb2_over_cb1_delta_pki_unrounded",
+                    "pred_cb2_over_cb1_delta_pki",
+                    "pred_cb2_over_cb1_selectivity_tier",
+                    "pred_gpr55_pactivity",
+                    "pred_trpv1_pactivity",
+                    "gpr55_in_ad",
+                    "in_applicability_domain",
+                    "mw",
+                    "clogp",
+                    "tpsa",
+                    "cns_mpo",
+                    "sa_score",
+                    "pains_alerts",
+                    "morgan_tanimoto_max",
+                    "morgan_best_query_id",
+                    "pharmacophore_tanimoto_max",
+                    "source_id",
+                    "evidence_tier",
+                    "endpoint_class",
+                    "license_lane",
+                    "provenance_sha256",
+                ] {
+                    flat.insert(k.to_string(), obj[k].clone());
+                }
+                for (prefix, ctx_key) in [("gbm", "gbm_context"), ("brca", "brca_context"), ("paad", "paad_context")] {
+                    flat.insert(format!("{prefix}_eligible"), obj[ctx_key]["eligible"].clone());
+                    flat.insert(format!("{prefix}_score"), obj[ctx_key]["composite_score"].clone());
+                    flat.insert(format!("{prefix}_rank"), obj[ctx_key]["rank"].clone());
+                }
+                flat_rows.push(Value::Object(flat));
+            }
+            fs::write(&out_json, format!("{}\n", serde_json::to_string_pretty(&doc)?))?;
+
+            let flat_json = args.scratch_dir.join("4e_flat_rows.json");
+            fs::write(&flat_json, serde_json::to_string(&flat_rows)?)?;
+            let pq_script = kernels_dir.join("phase3_rdkit_admet.py");
+            run_uv_command(
+                args.repo_root,
+                &[
+                    &pq_script.to_string_lossy(),
+                    "export-parquet",
+                    "--input-json",
+                    &flat_json.to_string_lossy(),
+                    "--output-parquet",
+                    &out_parquet.to_string_lossy(),
+                ],
+            )?;
+
+            run_validate_phase4(
+                &args.curated_dir.join("4b_qsar_models_and_metrics.json"),
+                &out_json,
+                &input_4d_parquet,
+                &input_4d_summary,
+            )?;
+        }
+        other => bail!("unsupported Phase 4 kernel stage {other:?}; expected 4a..4e"),
+    }
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
@@ -687,6 +1025,144 @@ async fn main() -> Result<()> {
             println!(
                 "PHASE4_INTEGRITY_VERIFIED: manifest/PROGRESS hashes, untouched Gate 1/2 records, temporal splits, recomputed target & paired-selectivity baselines, AD, tightened y-scrambling gate, MMPA provenance, zero-weight GPR55 3-context Rust shortlist, vendored engine sha256 pins, and Phase 4 dossier verified."
             );
+        }
+        Commands::Checkpoint {
+            phase,
+            repo_root,
+            curated_dir,
+            init,
+            start,
+            complete,
+            verify_only,
+            outputs,
+        } => {
+            let mode_count =
+                usize::from(init) + usize::from(start.is_some()) + usize::from(complete.is_some()) + usize::from(verify_only);
+            if mode_count != 1 {
+                bail!("Specify exactly one of --init, --start, --complete, or --verify-only");
+            }
+            if init {
+                checkpoint::init_phase(&repo_root, &curated_dir, phase)?;
+                println!("PHASE{phase}_CHECKPOINT_INITIALIZED");
+            } else if let Some(step) = start {
+                checkpoint::start_step(&repo_root, &curated_dir, phase, &step)?;
+                println!("PHASE{phase}_STEP_STARTED: {step}");
+            } else if let Some(step) = complete {
+                checkpoint::complete_step(&repo_root, &curated_dir, phase, &step, &outputs)?;
+                println!("PHASE{phase}_STEP_COMPLETED: {step}");
+            } else {
+                checkpoint::verify_phase_checkpoint(&repo_root, &curated_dir, phase)?;
+                println!("PHASE{phase}_CHECKPOINT_VERIFIED");
+            }
+        }
+        Commands::ScoreGate1 {
+            repo_root,
+            curated_dir,
+            output,
+            generated_utc,
+        } => {
+            let stamp = generated_utc.unwrap_or_else(provenance::utc_now_iso);
+            let doc = gate1::build_ranking_document(&repo_root, &curated_dir, &stamp)?;
+            if let Some(parent) = output.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::write(&output, format!("{}\n", serde_json::to_string_pretty(&doc)?))?;
+            println!("GATE1_SCORING_WRITTEN path={}", output.display());
+        }
+        Commands::FilterGate2 {
+            curated_dir,
+            output,
+            generated_utc,
+        } => {
+            let stamp = generated_utc.unwrap_or_else(provenance::utc_now_iso);
+            let doc = gate2::build_gate2_results(&curated_dir, &stamp)?;
+            if let Some(parent) = output.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::write(&output, format!("{}\n", serde_json::to_string_pretty(&doc)?))?;
+            println!("STEP_3F_OK output={}", output.display());
+        }
+        Commands::RecordGate2 {
+            repo_root,
+            curated_dir,
+            mirror_path,
+            source_commit,
+            generated_utc,
+            skip_progress_write,
+        } => {
+            let d3f: Value = serde_json::from_str(&fs::read_to_string(
+                curated_dir.join("3f_gate2_filter_results.json"),
+            )?)?;
+            let d3g: Value = serde_json::from_str(&fs::read_to_string(
+                curated_dir.join("3g_citation_audit_summary.json"),
+            )?)?;
+            let gate2_rec = gate2::build_gate2_record(
+                &repo_root,
+                &d3f,
+                source_commit.as_deref(),
+                generated_utc.as_deref(),
+            );
+            if !skip_progress_write {
+                let progress_path = curated_dir.join("PROGRESS.json");
+                let mut progress: Value =
+                    serde_json::from_str(&fs::read_to_string(&progress_path)?)?;
+                progress["gates"]["gate2"] = gate2_rec.clone();
+                progress["updated_utc"] = json!(provenance::utc_now_iso());
+                fs::write(
+                    &progress_path,
+                    format!("{}\n", serde_json::to_string_pretty(&progress)?),
+                )?;
+            }
+            if let Some(parent) = mirror_path.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            let md = gate2::render_gate2_markdown(&gate2_rec, &d3g);
+            fs::write(&mirror_path, md)?;
+            println!("GATE2_RECORD_WRITTEN: {}", mirror_path.display());
+        }
+        Commands::RenderDossier {
+            phase,
+            curated_dir,
+            output,
+        } => {
+            let (text, default_path) = match phase {
+                3 => (
+                    gate2::build_gate2_dossier(&curated_dir)?,
+                    PathBuf::from("dossiers/gate2_specificity_filter.md"),
+                ),
+                4 => (
+                    phase4::build_phase4_dossier(&curated_dir)?,
+                    PathBuf::from("dossiers/phase4_qsar_screening.md"),
+                ),
+                _ => bail!("unsupported dossier phase {phase}; expected 3 or 4"),
+            };
+            let out_path = output.unwrap_or(default_path);
+            if let Some(parent) = out_path.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::write(&out_path, &text)?;
+            println!("DOSSIER_WRITTEN path={} bytes={}", out_path.display(), text.len());
+        }
+        Commands::RunKernel {
+            stage,
+            scratch_dir,
+            curated_dir,
+            repo_root,
+            skip_skill_benchmark,
+            top_per_context,
+            max_per_parent,
+            seed,
+        } => {
+            run_phase4_kernel(&KernelRunArgs {
+                stage: &stage,
+                scratch_dir: &scratch_dir,
+                curated_dir: &curated_dir,
+                repo_root: &repo_root,
+                skip_skill_benchmark,
+                top_per_context,
+                max_per_parent,
+                seed,
+            })?;
         }
     }
     Ok(())
