@@ -668,8 +668,14 @@
       "status": "done"
     },
     "5c_boltz2_cofolding_plif": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-07T15:29:25Z",
+      "outputs": [
+        {
+          "path": "data/curated/5c_cofolding_plif.json",
+          "sha256": "ece12d482c5a6220adfe9d24d5302db875b9fca099d3f756b4a42091c8249987"
+        }
+      ],
+      "status": "done"
     },
     "5d_openmm_md_stability": {
       "outputs": [],
@@ -684,5 +690,5 @@
       "status": "pending"
     }
   },
-  "updated_utc": "2026-12-07T14:35:58Z"
+  "updated_utc": "2026-12-07T15:29:25Z"
 }

@@ -1,0 +1,1111 @@
+{
+  "shard_id": "phase5_boltz2_all46",
+  "engine": "boltz2_mit",
+  "license_lane": "permissive_core",
+  "tasks": [
+    {
+      "task_id": "boltz2_CNR2__vcan_03892",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_03892",
+      "ligand_isomeric_smiles": "CCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261207
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01391",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01391",
+      "ligand_isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261208
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02660",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02660",
+      "ligand_isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261209
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_03444",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_03444",
+      "ligand_isomeric_smiles": "CCCCCc1cc2cc(C(=O)NCC)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261210
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02769",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02769",
+      "ligand_isomeric_smiles": "COCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261211
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02285",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02285",
+      "ligand_isomeric_smiles": "COCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261212
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01408",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01408",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261213
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01409",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01409",
+      "ligand_isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261214
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01344",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01344",
+      "ligand_isomeric_smiles": "COc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261215
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00624",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00624",
+      "ligand_isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "random_seed": 20261216
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01321",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01321",
+      "ligand_isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261217
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05679",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05679",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)C",
+      "random_seed": 20261218
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02854",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02854",
+      "ligand_isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261219
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05933",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05933",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261220
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05934",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05934",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261221
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_04971",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_04971",
+      "ligand_isomeric_smiles": "CC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)O",
+      "random_seed": 20261222
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01564",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01564",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "random_seed": 20261223
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05791",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05791",
+      "ligand_isomeric_smiles": "CCc1nc2cc(N(C)C(=O)N3CCCCC3)ccc2n1CC1CC1",
+      "random_seed": 20261224
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05456",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05456",
+      "ligand_isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "random_seed": 20261225
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05350",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05350",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CC3CCOC3)c3ccccc23)C1(C)C",
+      "random_seed": 20261226
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02198",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02198",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261227
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05897",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05897",
+      "ligand_isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261228
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00450",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00450",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261229
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01324",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01324",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261230
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01801",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01801",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261231
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_04352",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_04352",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261232
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02580",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02580",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261233
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00897",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00897",
+      "ligand_isomeric_smiles": "COc1ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1OCCNS(C)(=O)=O",
+      "random_seed": 20261234
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_06642",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_06642",
+      "ligand_isomeric_smiles": "CCCCCCCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261235
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_04791",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_04791",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261236
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01115",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01115",
+      "ligand_isomeric_smiles": "CCc1ccccc1S(=O)(=O)c1cc(Cl)ccc1S(=O)(=O)N1CCC2(CC1)CC2NS(=O)(=O)C(F)(F)F",
+      "random_seed": 20261237
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_03482",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_03482",
+      "ligand_isomeric_smiles": "CC(C)(C)Cc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261238
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01482",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01482",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261239
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02459",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02459",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261240
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02677",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02677",
+      "ligand_isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "random_seed": 20261241
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05586",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05586",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)c2cc(OC)ccc2S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)cc1",
+      "random_seed": 20261242
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_05243",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_05243",
+      "ligand_isomeric_smiles": "CC(C)c1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261243
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01576",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01576",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
+      "random_seed": 20261244
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02940",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02940",
+      "ligand_isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261245
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00845",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00845",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "random_seed": 20261246
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00619",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00619",
+      "ligand_isomeric_smiles": "COc1c(CCCCNS(C)(=O)=O)cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1O",
+      "random_seed": 20261247
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_02377",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_02377",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261248
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_06269",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_06269",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261249
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_01315",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_01315",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "random_seed": 20261250
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_00139",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_00139",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CC(C)(C)C)cc2)c1",
+      "random_seed": 20261251
+    },
+    {
+      "task_id": "boltz2_CNR2__vcan_04045",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "P34972",
+      "ligand_id": "vcan_04045",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "random_seed": 20261252
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_03892",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_03892",
+      "ligand_isomeric_smiles": "CCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261253
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01391",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01391",
+      "ligand_isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261254
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02660",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02660",
+      "ligand_isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261255
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_03444",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_03444",
+      "ligand_isomeric_smiles": "CCCCCc1cc2cc(C(=O)NCC)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261256
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02769",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02769",
+      "ligand_isomeric_smiles": "COCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261257
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02285",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02285",
+      "ligand_isomeric_smiles": "COCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261258
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01408",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01408",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261259
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01409",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01409",
+      "ligand_isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261260
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01344",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01344",
+      "ligand_isomeric_smiles": "COc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261261
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00624",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00624",
+      "ligand_isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "random_seed": 20261262
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01321",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01321",
+      "ligand_isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261263
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05679",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05679",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)C",
+      "random_seed": 20261264
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02854",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02854",
+      "ligand_isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261265
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05933",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05933",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261266
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05934",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05934",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261267
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_04971",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_04971",
+      "ligand_isomeric_smiles": "CC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)O",
+      "random_seed": 20261268
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01564",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01564",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "random_seed": 20261269
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05791",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05791",
+      "ligand_isomeric_smiles": "CCc1nc2cc(N(C)C(=O)N3CCCCC3)ccc2n1CC1CC1",
+      "random_seed": 20261270
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05456",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05456",
+      "ligand_isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "random_seed": 20261271
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05350",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05350",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CC3CCOC3)c3ccccc23)C1(C)C",
+      "random_seed": 20261272
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02198",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02198",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261273
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05897",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05897",
+      "ligand_isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261274
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00450",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00450",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261275
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01324",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01324",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261276
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01801",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01801",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261277
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_04352",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_04352",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261278
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02580",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02580",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261279
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00897",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00897",
+      "ligand_isomeric_smiles": "COc1ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1OCCNS(C)(=O)=O",
+      "random_seed": 20261280
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_06642",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_06642",
+      "ligand_isomeric_smiles": "CCCCCCCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261281
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_04791",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_04791",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261282
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01115",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01115",
+      "ligand_isomeric_smiles": "CCc1ccccc1S(=O)(=O)c1cc(Cl)ccc1S(=O)(=O)N1CCC2(CC1)CC2NS(=O)(=O)C(F)(F)F",
+      "random_seed": 20261283
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_03482",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_03482",
+      "ligand_isomeric_smiles": "CC(C)(C)Cc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261284
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01482",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01482",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261285
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02459",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02459",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261286
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02677",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02677",
+      "ligand_isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "random_seed": 20261287
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05586",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05586",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)c2cc(OC)ccc2S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)cc1",
+      "random_seed": 20261288
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_05243",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_05243",
+      "ligand_isomeric_smiles": "CC(C)c1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261289
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01576",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01576",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
+      "random_seed": 20261290
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02940",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02940",
+      "ligand_isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261291
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00845",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00845",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "random_seed": 20261292
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00619",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00619",
+      "ligand_isomeric_smiles": "COc1c(CCCCNS(C)(=O)=O)cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1O",
+      "random_seed": 20261293
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_02377",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_02377",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261294
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_06269",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_06269",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261295
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_01315",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_01315",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "random_seed": 20261296
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_00139",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_00139",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CC(C)(C)C)cc2)c1",
+      "random_seed": 20261297
+    },
+    {
+      "task_id": "boltz2_CNR1__vcan_04045",
+      "receptor_symbol": "CNR1",
+      "receptor_pdb_or_af": "P21554",
+      "ligand_id": "vcan_04045",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "random_seed": 20261298
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_03892",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_03892",
+      "ligand_isomeric_smiles": "CCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261299
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01391",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01391",
+      "ligand_isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261300
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02660",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02660",
+      "ligand_isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261301
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_03444",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_03444",
+      "ligand_isomeric_smiles": "CCCCCc1cc2cc(C(=O)NCC)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261302
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02769",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02769",
+      "ligand_isomeric_smiles": "COCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261303
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02285",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02285",
+      "ligand_isomeric_smiles": "COCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261304
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01408",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01408",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261305
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01409",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01409",
+      "ligand_isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261306
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01344",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01344",
+      "ligand_isomeric_smiles": "COc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261307
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00624",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00624",
+      "ligand_isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "random_seed": 20261308
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01321",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01321",
+      "ligand_isomeric_smiles": "Cc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261309
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05679",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05679",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)C",
+      "random_seed": 20261310
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02854",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02854",
+      "ligand_isomeric_smiles": "CCc1nc(C(=O)N[C@]23C[C@H]4C[C@H](C[C@H](C4)C2)C3)c(C)n1-c1ccccc1",
+      "random_seed": 20261311
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05933",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05933",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261312
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05934",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05934",
+      "ligand_isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "random_seed": 20261313
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_04971",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_04971",
+      "ligand_isomeric_smiles": "CC1(C)C(C(=O)c2cn(CCN3CCOC3=O)c3ccccc23)C1(C)O",
+      "random_seed": 20261314
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01564",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01564",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "random_seed": 20261315
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05791",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05791",
+      "ligand_isomeric_smiles": "CCc1nc2cc(N(C)C(=O)N3CCCCC3)ccc2n1CC1CC1",
+      "random_seed": 20261316
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05456",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05456",
+      "ligand_isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "random_seed": 20261317
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05350",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05350",
+      "ligand_isomeric_smiles": "COC1(C)C(C(=O)c2cn(CC3CCOC3)c3ccccc23)C1(C)C",
+      "random_seed": 20261318
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02198",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02198",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261319
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05897",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05897",
+      "ligand_isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261320
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00450",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00450",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "random_seed": 20261321
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01324",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01324",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261322
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01801",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01801",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261323
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_04352",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_04352",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261324
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02580",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02580",
+      "ligand_isomeric_smiles": "CCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261325
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00897",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00897",
+      "ligand_isomeric_smiles": "COc1ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1OCCNS(C)(=O)=O",
+      "random_seed": 20261326
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_06642",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_06642",
+      "ligand_isomeric_smiles": "CCCCCCCCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261327
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_04791",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_04791",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261328
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01115",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01115",
+      "ligand_isomeric_smiles": "CCc1ccccc1S(=O)(=O)c1cc(Cl)ccc1S(=O)(=O)N1CCC2(CC1)CC2NS(=O)(=O)C(F)(F)F",
+      "random_seed": 20261329
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_03482",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_03482",
+      "ligand_isomeric_smiles": "CC(C)(C)Cc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261330
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01482",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01482",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261331
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02459",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02459",
+      "ligand_isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(NS(C)(=O)=O)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "random_seed": 20261332
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02677",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02677",
+      "ligand_isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "random_seed": 20261333
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05586",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05586",
+      "ligand_isomeric_smiles": "CCc1ccc(S(=O)(=O)c2cc(OC)ccc2S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)cc1",
+      "random_seed": 20261334
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_05243",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_05243",
+      "ligand_isomeric_smiles": "CC(C)c1ccc(S(=O)(=O)N2CCC(C)(CNS(=O)(=O)C(F)(F)F)CC2)c(S(=O)(=O)c2ccccc2F)c1",
+      "random_seed": 20261335
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01576",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01576",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(OC(C)C)cc2)c1",
+      "random_seed": 20261336
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02940",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02940",
+      "ligand_isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "random_seed": 20261337
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00845",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00845",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "random_seed": 20261338
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00619",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00619",
+      "ligand_isomeric_smiles": "COc1c(CCCCNS(C)(=O)=O)cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c1O",
+      "random_seed": 20261339
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_02377",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_02377",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "random_seed": 20261340
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_06269",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_06269",
+      "ligand_isomeric_smiles": "CCCNC(=O)NCOc1c(OC)ccc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c12",
+      "random_seed": 20261341
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_01315",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_01315",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "random_seed": 20261342
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_00139",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_00139",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CC(C)(C)C)cc2)c1",
+      "random_seed": 20261343
+    },
+    {
+      "task_id": "boltz2_GPR55__vcan_04045",
+      "receptor_symbol": "GPR55",
+      "receptor_pdb_or_af": "Q9Y2T6",
+      "ligand_id": "vcan_04045",
+      "ligand_isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "random_seed": 20261344
+    }
+  ]
+}
