@@ -5,7 +5,11 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
 
+pub mod docking;
+pub mod fp_index;
 pub mod screening;
+pub use docking::*;
+pub use fp_index::*;
 pub use screening::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

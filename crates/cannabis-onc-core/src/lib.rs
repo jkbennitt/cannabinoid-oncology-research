@@ -1,9 +1,11 @@
 pub mod checkpoint;
 pub mod gate1;
 pub mod gate2;
+pub mod merkle_cache;
 pub mod no_comments;
 pub mod phase4;
 pub mod provenance;
+pub mod tabular;
 
 use serde::{Deserialize, Serialize};
 use std::marker::PhantomData;

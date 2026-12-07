@@ -1,15 +1,17 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
-    GPR55_MODEL_STATUS, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
-    load_and_verify_manifest, max_tanimoto_pruned, popcount_words,
-    recompute_candidate_context_scores, round1, round_sigfigs_2, screen_virtual_library,
+    ComputeEngine, DockingBox, DockingRunConfig, GPR55_MODEL_STATUS, MmapFpStore2048, MorganFp2048,
+    PopcountBaldiIndex, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
+    load_and_verify_manifest, max_tanimoto_pruned, plan_docking_shards_from_shortlist,
+    popcount_words, recompute_candidate_context_scores, round1, round_sigfigs_2,
+    run_cpu_docking_shard, save_shard_bundle, save_shard_manifest, screen_virtual_library,
     selectivity_tier, sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar,
-    tanimoto_simd_chunks,
+    tanimoto_simd_chunks, verify_shard_bundle,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
     LicenseLane, Phase5Context, PredictedDataset, Provenance, checkpoint, evaluate_gate2, gate1,
-    gate2, no_comments, phase4, provenance,
+    gate2, merkle_cache, no_comments, phase4, provenance, tabular,
 };
 use cannabis_onc_ingest::{
     phase1_clinical_trials::run_phase1_clinical_trials,
@@ -30,7 +32,7 @@ use clap::{Parser, Subcommand};
 use rayon::prelude::*;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::hint::black_box;
 use std::path::{Path, PathBuf};
@@ -222,6 +224,28 @@ enum Commands {
         max_per_parent: usize,
         #[arg(long, default_value_t = 20261206)]
         seed: u64,
+        #[arg(long)]
+        merkle_cache: Option<PathBuf>,
+    },
+    #[command(about = "Manage binary mmap 2048-bit Morgan fingerprint indexes (.cnfp).")]
+    FpIndex {
+        #[command(subcommand)]
+        action: FpIndexCommands,
+    },
+    #[command(about = "Content-addressed BLAKE3 Merkle pipeline cache operations.")]
+    Cache {
+        #[command(subcommand)]
+        action: CacheCommands,
+    },
+    #[command(about = "Plan, execute, and verify pure-native Phase 5 CPU docking shards (Vina/Smina).")]
+    Shard {
+        #[command(subcommand)]
+        action: ShardCommands,
+    },
+    #[command(about = "Inspect Parquet row counts and Arrow schema natively in Rust.")]
+    ParquetInfo {
+        #[arg(long)]
+        path: PathBuf,
     },
     #[command(about = "Phase 1a: Standardize 17 core human targets and MONDO/EFO/UBERON/CL ontologies.")]
     IngestOntologies {
@@ -342,6 +366,145 @@ enum Commands {
     Bench {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
+    },
+}
+
+#[derive(Subcommand)]
+enum FpIndexCommands {
+    #[command(about = "Build a BLAKE3-verified mmap .cnfp index directly from a Parquet fingerprint column.")]
+    Build {
+        #[arg(long)]
+        input_parquet: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+        #[arg(long, default_value = "morgan_fp_hex")]
+        column: String,
+    },
+    #[command(about = "Query an mmap .cnfp index by nearest neighbor or Swamidass-Baldi Tanimoto threshold.")]
+    Query {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        fp_hex: String,
+        #[arg(long)]
+        threshold: Option<f64>,
+        #[arg(long, default_value_t = true)]
+        verify_checksum: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum CacheCommands {
+    #[command(about = "Compute canonical BLAKE3 stage key for inputs and parameters.")]
+    Key {
+        #[arg(long)]
+        stage: String,
+        #[arg(long = "input")]
+        inputs: Vec<String>,
+        #[arg(long = "param")]
+        params: Vec<String>,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Check Merkle cache for valid precomputed stage outputs.")]
+    Check {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        stage: String,
+        #[arg(long = "input")]
+        inputs: Vec<String>,
+        #[arg(long = "param")]
+        params: Vec<String>,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Record stage outputs under a content-addressed BLAKE3 key.")]
+    Record {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        stage: String,
+        #[arg(long = "input")]
+        inputs: Vec<String>,
+        #[arg(long = "output")]
+        outputs: Vec<String>,
+        #[arg(long = "param")]
+        params: Vec<String>,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Verify all cached DAG entries against current inputs and outputs on disk.")]
+    VerifyDag {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+}
+
+#[derive(Subcommand)]
+enum ShardCommands {
+    #[command(about = "Partition a Phase 4 shortlist JSON into deterministic Phase 5 compute shards.")]
+    Plan {
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        shortlist: PathBuf,
+        #[arg(long, default_value = "auto_dock_vina")]
+        engine: String,
+        #[arg(long)]
+        receptor_symbol: String,
+        #[arg(long)]
+        receptor_structure: String,
+        #[arg(long, default_value_t = 16)]
+        tasks_per_shard: usize,
+        #[arg(long, default_value_t = 20261207)]
+        seed: u64,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    #[command(about = "Run a Phase 5 CPU docking shard natively via Vina/Smina without Python.")]
+    Run {
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        receptors_dir: PathBuf,
+        #[arg(long)]
+        ligands_dir: PathBuf,
+        #[arg(long)]
+        output_dir: PathBuf,
+        #[arg(long)]
+        binary: Option<PathBuf>,
+        #[arg(long)]
+        center_x: f64,
+        #[arg(long)]
+        center_y: f64,
+        #[arg(long)]
+        center_z: f64,
+        #[arg(long, default_value_t = 22.0)]
+        size_x: f64,
+        #[arg(long, default_value_t = 22.0)]
+        size_y: f64,
+        #[arg(long, default_value_t = 22.0)]
+        size_z: f64,
+        #[arg(long, default_value_t = 8)]
+        exhaustiveness: u32,
+        #[arg(long, default_value_t = 9)]
+        num_modes: u32,
+        #[arg(long, default_value_t = 3.0)]
+        energy_range: f64,
+        #[arg(long, default_value_t = 1)]
+        cpu_per_task: u32,
+        #[arg(long, default_value_t = 4)]
+        max_parallel: usize,
+        #[arg(long, default_value_t = false)]
+        dry_run: bool,
+    },
+    #[command(about = "Verify a signed Phase 5 docking shard bundle against its manifest.")]
+    VerifyBundle {
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        bundle: PathBuf,
     },
 }
 
@@ -803,6 +966,7 @@ struct KernelRunArgs<'a> {
     top_per_context: usize,
     max_per_parent: usize,
     seed: u64,
+    merkle_cache: Option<&'a PathBuf>,
 }
 
 fn run_uv_command(repo_root: &PathBuf, args: &[&str]) -> Result<()> {
@@ -945,6 +1109,34 @@ fn run_phase4_kernel(args: &KernelRunArgs<'_>) -> Result<()> {
             let out_json = args.curated_dir.join("4e_rust_screened_shortlist.json");
             let out_parquet = args.curated_dir.join("4e_rust_screened_shortlist.parquet");
 
+            let merkle_inputs = vec![
+                ("screen_input".to_string(), input_json.to_string_lossy().to_string()),
+                ("analogues_parquet".to_string(), input_4d_parquet.to_string_lossy().to_string()),
+                ("enum_summary".to_string(), input_4d_summary.to_string_lossy().to_string()),
+            ];
+            let mut merkle_params = BTreeMap::new();
+            merkle_params.insert("top_per_context".to_string(), args.top_per_context.to_string());
+            merkle_params.insert("max_per_parent".to_string(), args.max_per_parent.to_string());
+            merkle_params.insert("seed".to_string(), args.seed.to_string());
+            let merkle_outputs = vec![
+                out_json.to_string_lossy().to_string(),
+                out_parquet.to_string_lossy().to_string(),
+            ];
+
+            if let Some(cache_dir) = args.merkle_cache {
+                let store = merkle_cache::MerkleCacheStore::new(cache_dir.to_path_buf());
+                let (stage_key, _) = merkle_cache::compute_stage_key(
+                    "4e_screen",
+                    args.repo_root,
+                    &merkle_inputs,
+                    &merkle_params,
+                )?;
+                if let merkle_cache::CacheLookup::Hit(_) = store.lookup(&stage_key, args.repo_root)? {
+                    println!("MERKLE_CACHE_HIT stage=4e key={stage_key}");
+                    return Ok(());
+                }
+            }
+
             run_screen_phase4(
                 &input_json,
                 &input_4d_parquet,
@@ -1021,20 +1213,7 @@ fn run_phase4_kernel(args: &KernelRunArgs<'_>) -> Result<()> {
             }
             fs::write(&out_json, format!("{}\n", serde_json::to_string_pretty(&doc)?))?;
 
-            let flat_json = args.scratch_dir.join("4e_flat_rows.json");
-            fs::write(&flat_json, serde_json::to_string(&flat_rows)?)?;
-            let pq_script = kernels_dir.join("phase3_rdkit_admet.py");
-            run_uv_command(
-                args.repo_root,
-                &[
-                    &pq_script.to_string_lossy(),
-                    "export-parquet",
-                    "--input-json",
-                    &flat_json.to_string_lossy(),
-                    "--output-parquet",
-                    &out_parquet.to_string_lossy(),
-                ],
-            )?;
+            tabular::write_json_records_to_parquet(&flat_rows, &out_parquet, false)?;
 
             run_validate_phase4(
                 &args.curated_dir.join("4b_qsar_models_and_metrics.json"),
@@ -1042,6 +1221,18 @@ fn run_phase4_kernel(args: &KernelRunArgs<'_>) -> Result<()> {
                 &input_4d_parquet,
                 &input_4d_summary,
             )?;
+
+            if let Some(cache_dir) = args.merkle_cache {
+                let store = merkle_cache::MerkleCacheStore::new(cache_dir.to_path_buf());
+                let entry = store.build_and_record(
+                    "4e_screen",
+                    args.repo_root,
+                    &merkle_inputs,
+                    merkle_params,
+                    &merkle_outputs,
+                )?;
+                println!("MERKLE_CACHE_RECORDED stage=4e key={}", entry.stage_key_blake3);
+            }
         }
         other => bail!("unsupported Phase 4 kernel stage {other:?}; expected 4a..4e"),
     }
@@ -1312,6 +1503,7 @@ async fn main() -> Result<()> {
             top_per_context,
             max_per_parent,
             seed,
+            merkle_cache,
         } => {
             run_phase4_kernel(&KernelRunArgs {
                 stage: &stage,
@@ -1322,7 +1514,234 @@ async fn main() -> Result<()> {
                 top_per_context,
                 max_per_parent,
                 seed,
+                merkle_cache: merkle_cache.as_ref(),
             })?;
+        }
+        Commands::FpIndex { action } => match action {
+            FpIndexCommands::Build {
+                input_parquet,
+                output,
+                column,
+            } => {
+                let batches = tabular::read_parquet_batches(&input_parquet)?;
+                let hex_fps = tabular::extract_string_column(&batches, &column)?;
+                let parsed: Vec<([u64; 32], u32)> = hex_fps
+                    .par_iter()
+                    .map(|h| -> Result<([u64; 32], u32)> {
+                        let m = MorganFp2048::from_hex(h)?;
+                        Ok((m.0, popcount_words(&m.0)))
+                    })
+                    .collect::<Result<Vec<_>>>()?;
+                let blake = MmapFpStore2048::write_from_fps(&output, &parsed)?;
+                println!(
+                    "FP_INDEX_BUILT records={} output={} blake3={}",
+                    parsed.len(),
+                    output.display(),
+                    blake
+                );
+            }
+            FpIndexCommands::Query {
+                index,
+                fp_hex,
+                threshold,
+                verify_checksum,
+            } => {
+                let store = MmapFpStore2048::open(&index, verify_checksum)?;
+                let q = MorganFp2048::from_hex(&fp_hex)?;
+                let q_pop = popcount_words(&q.0);
+                if let Some(min_t) = threshold {
+                    let hits = store.search_threshold(&q.0, q_pop, min_t);
+                    println!("{}", serde_json::to_string_pretty(&json!({
+                        "index_records": store.len(),
+                        "threshold": min_t,
+                        "hit_count": hits.len(),
+                        "hits": hits.into_iter().take(50).map(|(idx, sim)| json!({"index": idx, "tanimoto": sim})).collect::<Vec<_>>(),
+                    }))?);
+                } else {
+                    let (best_sim, best_idx) = store.max_tanimoto(&q.0, q_pop);
+                    println!("{}", serde_json::to_string_pretty(&json!({
+                        "index_records": store.len(),
+                        "nearest_index": best_idx,
+                        "max_tanimoto": best_sim,
+                    }))?);
+                }
+            }
+        },
+        Commands::Cache { action } => match action {
+            CacheCommands::Key {
+                stage,
+                inputs,
+                params,
+                repo_root,
+            } => {
+                let in_specs = parse_kv_list(&inputs, "input");
+                let param_map = parse_kv_map(&params)?;
+                let (key, refs) =
+                    merkle_cache::compute_stage_key(&stage, &repo_root, &in_specs, &param_map)?;
+                println!("{}", serde_json::to_string_pretty(&json!({
+                    "stage": stage,
+                    "stage_key_blake3": key,
+                    "inputs": refs,
+                    "params": param_map,
+                }))?);
+            }
+            CacheCommands::Check {
+                cache_dir,
+                stage,
+                inputs,
+                params,
+                repo_root,
+            } => {
+                let store = merkle_cache::MerkleCacheStore::new(cache_dir);
+                let in_specs = parse_kv_list(&inputs, "input");
+                let param_map = parse_kv_map(&params)?;
+                let (key, _) =
+                    merkle_cache::compute_stage_key(&stage, &repo_root, &in_specs, &param_map)?;
+                match store.lookup(&key, &repo_root)? {
+                    merkle_cache::CacheLookup::Hit(entry) => {
+                        println!("CACHE_HIT stage={} key={} outputs={}", stage, key, entry.outputs.len());
+                    }
+                    merkle_cache::CacheLookup::Miss { reason } => {
+                        println!("CACHE_MISS stage={} key={} reason={}", stage, key, reason);
+                    }
+                }
+            }
+            CacheCommands::Record {
+                cache_dir,
+                stage,
+                inputs,
+                outputs,
+                params,
+                repo_root,
+            } => {
+                let store = merkle_cache::MerkleCacheStore::new(cache_dir);
+                let in_specs = parse_kv_list(&inputs, "input");
+                let param_map = parse_kv_map(&params)?;
+                let entry = store.build_and_record(
+                    &stage,
+                    &repo_root,
+                    &in_specs,
+                    param_map,
+                    &outputs,
+                )?;
+                println!("CACHE_RECORDED stage={} key={} outputs={}", stage, entry.stage_key_blake3, entry.outputs.len());
+            }
+            CacheCommands::VerifyDag {
+                cache_dir,
+                repo_root,
+            } => {
+                let store = merkle_cache::MerkleCacheStore::new(cache_dir);
+                let statuses = store.verify_dag(&repo_root)?;
+                let invalid: Vec<_> = statuses.iter().filter(|s| !s.valid).collect();
+                println!("{}", serde_json::to_string_pretty(&statuses)?);
+                if !invalid.is_empty() {
+                    bail!("{} Merkle cache entries failed verification", invalid.len());
+                }
+            }
+        },
+        Commands::Shard { action } => match action {
+            ShardCommands::Plan {
+                shortlist,
+                engine,
+                receptor_symbol,
+                receptor_structure,
+                tasks_per_shard,
+                seed,
+                output_dir,
+            } => {
+                let eng = parse_compute_engine(&engine)?;
+                let shards = plan_docking_shards_from_shortlist(
+                    &shortlist,
+                    eng,
+                    &receptor_symbol,
+                    &receptor_structure,
+                    tasks_per_shard,
+                    seed,
+                )?;
+                let mut total_tasks = 0usize;
+                for shard in &shards {
+                    let path = output_dir.join(format!("{}.json", shard.shard_id));
+                    save_shard_manifest(shard, &path)?;
+                    total_tasks += shard.tasks.len();
+                }
+                println!(
+                    "SHARDS_PLANNED shards={} total_tasks={} output_dir={}",
+                    shards.len(),
+                    total_tasks,
+                    output_dir.display()
+                );
+            }
+            ShardCommands::Run {
+                manifest,
+                receptors_dir,
+                ligands_dir,
+                output_dir,
+                binary,
+                center_x,
+                center_y,
+                center_z,
+                size_x,
+                size_y,
+                size_z,
+                exhaustiveness,
+                num_modes,
+                energy_range,
+                cpu_per_task,
+                max_parallel,
+                dry_run,
+            } => {
+                let cfg = DockingRunConfig {
+                    binary_path: binary,
+                    box_spec: DockingBox {
+                        center_x,
+                        center_y,
+                        center_z,
+                        size_x,
+                        size_y,
+                        size_z,
+                    },
+                    exhaustiveness,
+                    num_modes,
+                    energy_range,
+                    cpu_per_task,
+                    max_parallel_tasks: max_parallel,
+                    dry_run,
+                };
+                let bundle = run_cpu_docking_shard(
+                    &manifest,
+                    &receptors_dir,
+                    &ligands_dir,
+                    &output_dir,
+                    &cfg,
+                )?;
+                let bundle_path = output_dir.join(format!("{}_bundle.json", bundle.shard_id));
+                save_shard_bundle(&bundle, &bundle_path)?;
+                println!(
+                    "SHARD_RUN_OK shard={} tasks={} dry_run={} blake3={} bundle={}",
+                    bundle.shard_id,
+                    bundle.results.len(),
+                    bundle.dry_run,
+                    bundle.bundle_blake3,
+                    bundle_path.display()
+                );
+            }
+            ShardCommands::VerifyBundle { manifest, bundle } => {
+                verify_shard_bundle(&manifest, &bundle)?;
+                println!(
+                    "SHARD_BUNDLE_VERIFIED manifest={} bundle={}",
+                    manifest.display(),
+                    bundle.display()
+                );
+            }
+        },
+        Commands::ParquetInfo { path } => {
+            let (rows, schema) = tabular::parquet_metadata_summary(&path)?;
+            println!("{}", serde_json::to_string_pretty(&json!({
+                "path": path.display().to_string(),
+                "num_rows": rows,
+                "num_columns": schema.len(),
+                "columns": schema.into_iter().map(|(name, dtype)| json!({"name": name, "arrow_type": dtype})).collect::<Vec<_>>(),
+            }))?);
         }
         Commands::IngestOntologies {
             cache_dir,
@@ -1693,6 +2112,198 @@ fn run_bench(repo_root: &Path) -> Result<Value> {
     let dt_cas = t7.elapsed().as_secs_f64();
 
     let verify_all_ms = run_verify_all(repo_root)?;
+
+    let bench_tmp = tempfile::tempdir()?;
+    let tmp_dir = bench_tmp.path();
+
+    let p4d_path = repo_root
+        .join("data")
+        .join("curated")
+        .join("4d_enumerated_analogues.parquet");
+    let t_pq_r0 = Instant::now();
+    let p4d_batches = tabular::read_parquet_batches(&p4d_path)?;
+    let p4d_hex_fps = tabular::extract_string_column(&p4d_batches, "morgan_fp_hex")?;
+    let parquet_read_7019_ms = t_pq_r0.elapsed().as_secs_f64() * 1000.0;
+
+    let arrow_ipc_path = tmp_dir.join("4d_roundtrip.arrow");
+    let t_ipc = Instant::now();
+    tabular::write_arrow_ipc_file(&p4d_batches, &arrow_ipc_path)?;
+    let _ipc_back = tabular::read_arrow_ipc_file(&arrow_ipc_path)?;
+    let arrow_ipc_roundtrip_7019_ms = t_ipc.elapsed().as_secs_f64() * 1000.0;
+
+    let parquet_out_path = tmp_dir.join("4d_rewrite.parquet");
+    let t_pq_w = Instant::now();
+    tabular::write_record_batches_to_parquet(&p4d_batches, &parquet_out_path)?;
+    let parquet_write_7019_ms = t_pq_w.elapsed().as_secs_f64() * 1000.0;
+
+    let real_7019_fps: Vec<([u64; 32], u32)> = p4d_hex_fps
+        .par_iter()
+        .map(|h| -> Result<([u64; 32], u32)> {
+            let m = MorganFp2048::from_hex(h)?;
+            Ok((m.0, popcount_words(&m.0)))
+        })
+        .collect::<Result<Vec<_>>>()?;
+
+    let cnfp_7019_path = tmp_dir.join("4d_real.cnfp");
+    let t_cnfp_build = Instant::now();
+    let _ = MmapFpStore2048::write_from_fps(&cnfp_7019_path, &real_7019_fps)?;
+    let cnfp_build_7019_ms = t_cnfp_build.elapsed().as_secs_f64() * 1000.0;
+
+    let t_mmap_chk = Instant::now();
+    let store_7019 = MmapFpStore2048::open(&cnfp_7019_path, true)?;
+    let mmap_open_verified_7019_ms = t_mmap_chk.elapsed().as_secs_f64() * 1000.0;
+
+    let t_mmap_fast = Instant::now();
+    let _store_fast = MmapFpStore2048::open(&cnfp_7019_path, false)?;
+    let mmap_open_fast_7019_ms = t_mmap_fast.elapsed().as_secs_f64() * 1000.0;
+
+    let real_queries: Vec<([u64; 32], u32)> = real_7019_fps.iter().take(200).copied().collect();
+    let pairs_7019 = real_7019_fps.len() * real_queries.len();
+    let baldi_7019 = PopcountBaldiIndex::<32>::build(&real_7019_fps);
+
+    let t_nn_lin = Instant::now();
+    let lin_chk: f64 = real_queries
+        .par_iter()
+        .map(|(q, qp)| max_tanimoto_pruned(q, *qp, &real_7019_fps).0)
+        .sum();
+    black_box(lin_chk);
+    let nn_7019_linear_rayon_ms = t_nn_lin.elapsed().as_secs_f64() * 1000.0;
+
+    let t_nn_idx = Instant::now();
+    let idx_chk: f64 = real_queries
+        .par_iter()
+        .map(|(q, qp)| baldi_7019.max_tanimoto(q, *qp).0)
+        .sum();
+    black_box(idx_chk);
+    let nn_7019_baldi_index_rayon_ms = t_nn_idx.elapsed().as_secs_f64() * 1000.0;
+
+    let t_nn_mmap = Instant::now();
+    let mmap_chk: f64 = real_queries
+        .par_iter()
+        .map(|(q, qp)| store_7019.max_tanimoto(q, *qp).0)
+        .sum();
+    black_box(mmap_chk);
+    let nn_7019_mmap_rayon_ms = t_nn_mmap.elapsed().as_secs_f64() * 1000.0;
+
+    let fps_100k = gen_sparse_fps(20261207, 100_000, 64);
+    let queries_200 = gen_sparse_fps(9911, 200, 64);
+    let pairs_100k = fps_100k.len() * queries_200.len();
+    let cnfp_100k_path = tmp_dir.join("100k_sparse.cnfp");
+
+    let t_100k_build = Instant::now();
+    let _ = MmapFpStore2048::write_from_fps(&cnfp_100k_path, &fps_100k)?;
+    let cnfp_build_100k_ms = t_100k_build.elapsed().as_secs_f64() * 1000.0;
+
+    let store_100k = MmapFpStore2048::open(&cnfp_100k_path, true)?;
+
+    let t_th_1t = Instant::now();
+    let th_1t_hits: usize = queries_200
+        .iter()
+        .map(|(q, qp)| store_100k.search_threshold(q, *qp, 0.7).len())
+        .sum();
+    black_box(th_1t_hits);
+    let dt_th_1t = t_th_1t.elapsed().as_secs_f64();
+
+    let t_th_par = Instant::now();
+    let th_par_hits: usize = store_100k
+        .batch_search_threshold(&queries_200, 0.7)
+        .iter()
+        .map(Vec::len)
+        .sum();
+    black_box(th_par_hits);
+    let dt_th_par = t_th_par.elapsed().as_secs_f64();
+
+    let t_100k_nn_par = Instant::now();
+    let nn_100k_sum: f64 = queries_200
+        .par_iter()
+        .map(|(q, qp)| store_100k.max_tanimoto(q, *qp).0)
+        .sum();
+    black_box(nn_100k_sum);
+    let dt_100k_nn_par = t_100k_nn_par.elapsed().as_secs_f64();
+
+    let merkle_dir = tmp_dir.join("merkle_cache");
+    let m_store = merkle_cache::MerkleCacheStore::new(merkle_dir);
+    let m_inputs = vec![
+        (
+            "analogues".to_string(),
+            "data/curated/4d_enumerated_analogues.parquet".to_string(),
+        ),
+        (
+            "summary".to_string(),
+            "data/curated/4d_enumeration_summary.json".to_string(),
+        ),
+        (
+            "models".to_string(),
+            "data/curated/4b_qsar_models_and_metrics.json".to_string(),
+        ),
+    ];
+    let mut m_params = BTreeMap::new();
+    m_params.insert("seed".to_string(), "20261206".to_string());
+    let m_outputs = vec!["data/curated/4e_rust_screened_shortlist.json".to_string()];
+
+    let t_merkle_cold = Instant::now();
+    let m_entry = m_store.build_and_record(
+        "bench_stage_4e",
+        repo_root,
+        &m_inputs,
+        m_params.clone(),
+        &m_outputs,
+    )?;
+    let merkle_cold_record_ms = t_merkle_cold.elapsed().as_secs_f64() * 1000.0;
+
+    let t_merkle_warm = Instant::now();
+    let (m_key, _) =
+        merkle_cache::compute_stage_key("bench_stage_4e", repo_root, &m_inputs, &m_params)?;
+    let m_hit = m_store.lookup(&m_key, repo_root)?;
+    let merkle_warm_lookup_ms = t_merkle_warm.elapsed().as_secs_f64() * 1000.0;
+    assert!(matches!(m_hit, merkle_cache::CacheLookup::Hit(_)));
+    assert_eq!(m_key, m_entry.stage_key_blake3);
+
+    let shortlist_path = repo_root
+        .join("data")
+        .join("curated")
+        .join("4e_rust_screened_shortlist.json");
+    let shard_dir = tmp_dir.join("shards");
+    let t_shard = Instant::now();
+    let planned = plan_docking_shards_from_shortlist(
+        &shortlist_path,
+        ComputeEngine::AutoDockVina,
+        "CNR2",
+        "6PT0",
+        16,
+        20261207,
+    )?;
+    let shard_manifest_path = shard_dir.join("shard_0001.json");
+    save_shard_manifest(&planned[0], &shard_manifest_path)?;
+    let cfg = DockingRunConfig {
+        binary_path: None,
+        box_spec: DockingBox {
+            center_x: 112.4,
+            center_y: 94.1,
+            center_z: 103.8,
+            size_x: 22.0,
+            size_y: 22.0,
+            size_z: 22.0,
+        },
+        exhaustiveness: 8,
+        num_modes: 9,
+        energy_range: 3.0,
+        cpu_per_task: 1,
+        max_parallel_tasks: 4,
+        dry_run: true,
+    };
+    let bundle = run_cpu_docking_shard(
+        &shard_manifest_path,
+        &shard_dir.join("receptors"),
+        &shard_dir.join("ligands"),
+        &shard_dir.join("out"),
+        &cfg,
+    )?;
+    let bundle_path = shard_dir.join("bundle_0001.json");
+    save_shard_bundle(&bundle, &bundle_path)?;
+    verify_shard_bundle(&shard_manifest_path, &bundle_path)?;
+    let docking_plan_dryrun_verify_ms = t_shard.elapsed().as_secs_f64() * 1000.0;
+
     let total_sha_rows = row_objs.len() * sha_reps;
     let total_cas = cas_iters * cas_samples.len();
 
@@ -1703,6 +2314,37 @@ fn run_bench(repo_root: &Path) -> Result<Value> {
             "popcount_simd_1t_mcmp_s": (pairs_dense as f64 / dt_pop / 1e6 * 100.0).round() / 100.0,
             "baldi_pruned_sparse_1t_effective_mcmp_s": (pairs_sparse as f64 / dt_pruned_1t / 1e6 * 100.0).round() / 100.0,
             "baldi_pruned_sparse_rayon_effective_mcmp_s": (pairs_sparse as f64 / dt_pruned_par / 1e6 * 100.0).round() / 100.0,
+        },
+        "tabular_parquet_arrow": {
+            "rows": p4d_hex_fps.len(),
+            "parquet_read_7019_ms": (parquet_read_7019_ms * 100.0).round() / 100.0,
+            "parquet_write_7019_ms": (parquet_write_7019_ms * 100.0).round() / 100.0,
+            "arrow_ipc_roundtrip_7019_ms": (arrow_ipc_roundtrip_7019_ms * 100.0).round() / 100.0,
+        },
+        "fp_index_2048b": {
+            "real_7019_x_200_pairs": pairs_7019,
+            "cnfp_build_7019_ms": (cnfp_build_7019_ms * 100.0).round() / 100.0,
+            "mmap_open_verified_7019_ms": (mmap_open_verified_7019_ms * 100.0).round() / 100.0,
+            "mmap_open_fast_7019_ms": (mmap_open_fast_7019_ms * 100.0).round() / 100.0,
+            "nn_7019_linear_rayon_ms": (nn_7019_linear_rayon_ms * 100.0).round() / 100.0,
+            "nn_7019_baldi_index_rayon_ms": (nn_7019_baldi_index_rayon_ms * 100.0).round() / 100.0,
+            "nn_7019_mmap_rayon_ms": (nn_7019_mmap_rayon_ms * 100.0).round() / 100.0,
+            "sparse_100k_x_200_pairs": pairs_100k,
+            "cnfp_build_100k_ms": (cnfp_build_100k_ms * 100.0).round() / 100.0,
+            "mmap_100k_thresh07_1t_ms": (dt_th_1t * 1000.0 * 100.0).round() / 100.0,
+            "mmap_100k_thresh07_1t_mcmp_s": (pairs_100k as f64 / dt_th_1t / 1e6 * 100.0).round() / 100.0,
+            "mmap_100k_thresh07_rayon_ms": (dt_th_par * 1000.0 * 100.0).round() / 100.0,
+            "mmap_100k_thresh07_rayon_mcmp_s": (pairs_100k as f64 / dt_th_par / 1e6 * 100.0).round() / 100.0,
+            "mmap_100k_nn_rayon_ms": (dt_100k_nn_par * 1000.0 * 100.0).round() / 100.0,
+            "mmap_100k_nn_rayon_mcmp_s": (pairs_100k as f64 / dt_100k_nn_par / 1e6 * 100.0).round() / 100.0,
+        },
+        "merkle_cache_blake3": {
+            "cold_record_ms": (merkle_cold_record_ms * 100.0).round() / 100.0,
+            "warm_lookup_ms": (merkle_warm_lookup_ms * 100.0).round() / 100.0,
+        },
+        "docking_shard_driver": {
+            "planned_shards": planned.len(),
+            "plan_dryrun_verify_ms": (docking_plan_dryrun_verify_ms * 100.0).round() / 100.0,
         },
         "canonical_row_sha256": {
             "rows_per_pass": row_objs.len(),
@@ -1718,4 +2360,37 @@ fn run_bench(repo_root: &Path) -> Result<Value> {
         },
         "verify_all_ms": (verify_all_ms * 100.0).round() / 100.0,
     }))
+}
+
+fn parse_kv_list(items: &[String], default_role: &str) -> Vec<(String, String)> {
+    items
+        .iter()
+        .map(|s| match s.split_once('=') {
+            Some((role, path)) => (role.to_string(), path.to_string()),
+            None => (default_role.to_string(), s.clone()),
+        })
+        .collect()
+}
+
+fn parse_kv_map(items: &[String]) -> Result<BTreeMap<String, String>> {
+    let mut map = BTreeMap::new();
+    for s in items {
+        let (k, v) = s
+            .split_once('=')
+            .with_context(|| format!("expected KEY=VALUE format for --param, got '{s}'"))?;
+        map.insert(k.to_string(), v.to_string());
+    }
+    Ok(map)
+}
+
+fn parse_compute_engine(raw: &str) -> Result<ComputeEngine> {
+    match raw {
+        "auto_dock_vina" | "vina" => Ok(ComputeEngine::AutoDockVina),
+        "smina" => Ok(ComputeEngine::Smina),
+        "boltz2_mit" | "boltz2" => Ok(ComputeEngine::Boltz2Mit),
+        "open_mm_sage" | "openmm" => Ok(ComputeEngine::OpenMmSage),
+        other => bail!(
+            "unsupported compute engine '{other}'; expected auto_dock_vina|smina|boltz2_mit|open_mm_sage"
+        ),
+    }
 }

@@ -6,9 +6,15 @@ license.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+blake3.workspace = true
 cannabis-onc-core = { path = "../cannabis-onc-core" }
+chrono.workspace = true
 hex.workspace = true
+memmap2.workspace = true
 rayon.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

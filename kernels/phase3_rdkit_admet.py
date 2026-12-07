@@ -22,7 +22,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 from rdkit import Chem
 from rdkit.Chem import Descriptors, rdMolDescriptors
 from rdkit.Chem.Scaffolds import MurckoScaffold
@@ -202,17 +201,6 @@ def decarb_check(precursor_smiles: str, product_smiles: str) -> dict[str, Any]:
     }
 
 
-def export_parquet_records(input_json: Path, output_parquet: Path, flatten_3b: bool) -> None:
-    rows = json.loads(input_json.read_text(encoding="utf-8"))
-    df = pd.DataFrame(rows)
-    if flatten_3b and not df.empty:
-        df["document_chembl_ids"] = df["document_chembl_ids"].apply(lambda x: ",".join(x))
-        df["provenance_json"] = df["provenance"].apply(json.dumps)
-        df = df.drop(columns=["provenance"])
-    output_parquet.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(output_parquet, index=False)
-
-
 def main() -> int:
     seed_determinism()
     parser = argparse.ArgumentParser(description="Hermetic RDKit stereochemistry and ADMET kernel.")
@@ -227,21 +215,12 @@ def main() -> int:
     p_admet.add_argument("--output-json", type=Path, required=True)
     p_admet.add_argument("--skills-scripts-dir", type=Path, default=DEFAULT_CHEMINFORMATICS_SCRIPTS)
 
-    p_pq = sub.add_parser("export-parquet")
-    p_pq.add_argument("--input-json", type=Path, required=True)
-    p_pq.add_argument("--output-parquet", type=Path, required=True)
-    p_pq.add_argument("--flatten-3b", action="store_true")
-
     p_decarb = sub.add_parser("decarb-check")
     p_decarb.add_argument("--precursor", required=True)
     p_decarb.add_argument("--product", required=True)
     p_decarb.add_argument("--output-json", type=Path, required=True)
 
     args = parser.parse_args()
-
-    if args.cmd == "export-parquet":
-        export_parquet_records(args.input_json, args.output_parquet, args.flatten_3b)
-        return 0
 
     if args.cmd == "decarb-check":
         res = decarb_check(args.precursor, args.product)

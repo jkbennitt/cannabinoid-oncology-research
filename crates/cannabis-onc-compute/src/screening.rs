@@ -1,3 +1,4 @@
+use crate::fp_index::PopcountBaldiIndex;
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::{
     ContextScore, EvidenceTier, LicenseLane, Phase5Context, PredictedDataset, Provenance,
@@ -762,6 +763,9 @@ pub fn screen_virtual_library(
         pharm_queries.push((p.0, popcount_words(&p.0)));
     }
 
+    let morgan_index = PopcountBaldiIndex::<32>::build(&morgan_queries);
+    let pharm_index = PopcountBaldiIndex::<4>::build(&pharm_queries);
+
     let t0 = Instant::now();
 
     let scored: Vec<VirtualScreeningCandidate> = input
@@ -774,9 +778,9 @@ pub fn screen_virtual_library(
             let c_pharm_pop = popcount_words(&c_pharm.0);
 
             let (best_morgan_sim, best_m_idx) =
-                max_tanimoto_pruned(&c_morgan.0, c_morgan_pop, &morgan_queries);
+                morgan_index.max_tanimoto(&c_morgan.0, c_morgan_pop);
             let (best_pharm_sim, best_p_idx) =
-                max_tanimoto_pruned(&c_pharm.0, c_pharm_pop, &pharm_queries);
+                pharm_index.max_tanimoto(&c_pharm.0, c_pharm_pop);
             let best_morgan_id = query_ids[best_m_idx].clone();
             let best_pharm_id = query_ids[best_p_idx].clone();
 

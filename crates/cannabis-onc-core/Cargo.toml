@@ -6,8 +6,13 @@ license.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+arrow-array.workspace = true
+arrow-ipc.workspace = true
+arrow-schema.workspace = true
+blake3.workspace = true
 chrono.workspace = true
 hex.workspace = true
+parquet.workspace = true
 rayon.workspace = true
 regex.workspace = true
 serde.workspace = true

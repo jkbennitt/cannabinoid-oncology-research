@@ -572,21 +572,8 @@ async fn build_congeneric_series(
         })
     });
 
-    let parquet_in = cache_dir.join("3b_series_rows_for_parquet.json");
     let parquet_out = output_dir.join("3b_chembl_congeneric_series.parquet");
-    write_pretty_json(&parquet_in, &Value::Array(curated_rows.clone()))?;
-    run_uv_command(
-        repo_root,
-        &kernel_script,
-        &[
-            "export-parquet",
-            "--input-json",
-            &parquet_in.to_string_lossy(),
-            "--output-parquet",
-            &parquet_out.to_string_lossy(),
-            "--flatten-3b",
-        ],
-    )?;
+    cannabis_onc_core::tabular::write_json_records_to_parquet(&curated_rows, &parquet_out, true)?;
 
     let mut target_counts = BTreeMap::new();
     for sym in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
