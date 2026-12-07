@@ -17,19 +17,21 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - name: Enforce no-comments / Code-as-SSOT policy
-        run: python3 scripts/check_no_comments.py
-      - name: Verify Gate 1 scientific integrity
-        run: python3 scripts/verify_gate1_integrity.py
-      - name: Verify Gate 2 scientific integrity
-        run: python3 scripts/verify_gate2_integrity.py
-      - name: Run Gate 1 regression tests
-        run: python3 -m unittest discover -s tests -v
+        run: cargo run -p cannabis-onc-cli -- check-no-comments
       - name: Lint Rust workspace (zero warnings)
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace
-        run: cargo test --workspace
+        run: cargo test --workspace --locked
+      - name: Verify Gate 1 scientific integrity
+        run: cargo run -p cannabis-onc-cli -- verify-gate1
+      - name: Verify Gate 2 scientific integrity
+        run: cargo run -p cannabis-onc-cli -- verify-gate2
+      - name: Verify Phase 4 QSAR, MMPA & Rust screening integrity
+        run: cargo run -p cannabis-onc-cli -- verify-phase4
       - name: Validate Phase 3 curated dataset and Gate 2 verdicts in Rust
         run: cargo run -p cannabis-onc-cli -- validate-phase3 --library data/curated/3a_compound_library.json --bioactivity data/curated/3b_bioactivity_curated.json --gate2 data/curated/3f_gate2_filter_results.json
+      - name: Validate Phase 4 QSAR model cards and Rust shortlist in Rust
+        run: cargo run -p cannabis-onc-cli -- validate-phase4 --models data/curated/4b_qsar_models_and_metrics.json --shortlist data/curated/4e_rust_screened_shortlist.json
       - name: Verify Phase 5 shard manifests
         run: |
           for f in data/manifests/shards/*.json; do
@@ -41,7 +43,3 @@ jobs:
             echo "ERROR: Prohibited file tracked in public repository!"
             exit 1
           fi
-      - name: Verify Phase 4 QSAR, MMPA & Rust screening integrity
-        run: python3 scripts/verify_phase4_integrity.py
-      - name: Validate Phase 4 QSAR model cards and Rust shortlist in Rust
-        run: cargo run -p cannabis-onc-cli -- validate-phase4 --models data/curated/4b_qsar_models_and_metrics.json --shortlist data/curated/4e_rust_screened_shortlist.json

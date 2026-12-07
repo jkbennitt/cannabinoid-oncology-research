@@ -6,7 +6,8 @@ use cannabis_onc_compute::{
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
-    LicenseLane, Phase5Context, PredictedDataset, Provenance, evaluate_gate2,
+    LicenseLane, Phase5Context, PredictedDataset, Provenance, evaluate_gate2, gate1, gate2,
+    no_comments, phase4,
 };
 use cannabis_onc_ingest::run_somatic_bridge;
 use clap::{Parser, Subcommand};
@@ -93,6 +94,26 @@ enum Commands {
         input_4d_parquet: PathBuf,
         #[arg(long, default_value = "data/curated/4d_enumeration_summary.json")]
         input_4d_summary: PathBuf,
+    },
+    #[command(about = "Enforce zero comments and zero lint suppressions across Rust crates and first-party kernels.")]
+    CheckNoComments {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Verify Gate 1 scientific integrity, row hashes, recomputed rankings, sensitivity cases, and dossier parity.")]
+    VerifyGate1 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Verify Gate 2 scientific integrity, biological controls, recomputed verdicts, and dossier parity.")]
+    VerifyGate2 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Verify Phase 4 QSAR, MMPA, vendored pins, Rust shortlist, and dossier integrity.")]
+    VerifyPhase4 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
     },
 }
 
@@ -637,6 +658,35 @@ async fn main() -> Result<()> {
             input_4d_summary,
         } => {
             run_validate_phase4(&models, &shortlist, &input_4d_parquet, &input_4d_summary)?;
+        }
+        Commands::CheckNoComments { repo_root } => {
+            let violations = no_comments::check_no_comments(&repo_root)?;
+            if !violations.is_empty() {
+                eprintln!("NO-COMMENTS AUDIT FAILED:");
+                for v in &violations {
+                    eprintln!("  - {v}");
+                }
+                bail!("{} comment or suppression violations found", violations.len());
+            }
+            println!(
+                "NO-COMMENTS AUDIT PASSED: 0 comments and 0 lint suppressions in first-party Rust and Python files."
+            );
+        }
+        Commands::VerifyGate1 { repo_root } => {
+            gate1::verify_gate1_integrity(&repo_root)?;
+            println!(
+                "GATE1_INTEGRITY_VERIFIED: row hashes, recomputed ranking, review regressions, provisional within-band decision, Gate 1 decision record, sensitivity cases, manifest/provenance hashes, and display-rounded agreement across JSON, dossier, GATE1_SCORING.md, and docs/gate_decisions/gate1.md."
+            );
+        }
+        Commands::VerifyGate2 { repo_root } => {
+            gate2::verify_gate2_integrity(&repo_root)?;
+            println!("GATE2_INTEGRITY_VERIFIED");
+        }
+        Commands::VerifyPhase4 { repo_root } => {
+            phase4::verify_phase4_integrity(&repo_root)?;
+            println!(
+                "PHASE4_INTEGRITY_VERIFIED: manifest/PROGRESS hashes, untouched Gate 1/2 records, temporal splits, recomputed target & paired-selectivity baselines, AD, tightened y-scrambling gate, MMPA provenance, zero-weight GPR55 3-context Rust shortlist, vendored engine sha256 pins, and Phase 4 dossier verified."
+            );
         }
     }
     Ok(())

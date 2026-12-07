@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "gate2_baseline_commit": "c35fbc4bf9a56caa35f450bab2b25c3022a43510",
+  "phase4_steps": [
+    "4a_qsar_dataset_assembly",
+    "4b_qsar_training",
+    "4c_selectivity_mmpa",
+    "4d_analogue_enumeration",
+    "4e_rust_simd_screening",
+    "4f_phase4_shortlist"
+  ],
+  "required_targets": ["CNR2", "CNR1", "GPR55", "TRPV1"],
+  "primary_gated_targets": ["CNR2", "CNR1", "TRPV1"],
+  "required_contexts": ["TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD"],
+  "forbidden_hype_phrases": [
+    "breakthrough",
+    "miracle",
+    "revolutionary",
+    "clinical cure",
+    "dosing regimen",
+    "peripheral lock selected"
+  ],
+  "required_non_py_dependencies": [
+    "kernels/vendor/VENDOR.md",
+    "kernels/vendor/chemistry/LICENSE",
+    "kernels/vendor/chemistry/SKILL_LICENSES.md",
+    ".licenses/antigravity_chemistry_plugin_LICENSE.txt"
+  ],
+  "vendored_engine_sha256": {
+    "kernels/vendor/chemistry/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "kernels/vendor/chemistry/SKILL_LICENSES.md": "59e7720129723ea6f21b1bacaaf81a99c868296c0e6bc31e3735d17634bbea29",
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/descriptors.py": "3bba8e0e62b65240717e1e7a22a5bf73801d5b1d106a8ae4cf608e09103cab3c",
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/filter_catalogs.py": "92d902214f9fcd23b16b2775e88f7cfd6405f52be9bb1bfa19918dd5ec042763",
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/standardize_physiological_ionization.py": "c6d1efe550d984c241c2199ecb721fdbfc9c2df8ecd178fe8ff877dcfa8861dc",
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/synthetic_accessibility_scorer.py": "bd9b4049af391fc2dfabd26f2f36d599ebe4c6fcd01ef73f6312d11565e10fa5",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/__init__.py": "1a7fc9c820bc2189cc0cddabcf7e5a0ff04e9b6f497c94fa084118749510b28d",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py": "36305b4e3927a7de640684eb1ef9b67963d3a02ade90e2fd5ff99fbdc2550143",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py": "f3da74cd5dada46b8940e8ea6a3506dee9c6df8cfc5e2bfcfb55da4fb137bdd4",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/plot_archetypes.py": "5cda26447661d818019b0d5da4c0c0fd27c55a05aae34906dc102840b5493c00",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py": "30a0fdcf70c55b1487c82827e7335c2f22f5c6c416501dd841e9b766d172d542",
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/scaffold_splitter.py": "27af267d5a77ef043ac6345b50d5a6795d2463eb4f3a775f332886788fb2bbd4",
+    "kernels/vendor/chemistry/skills/rdkit_general/scripts/compat.py": "77908809ad85a57f66a7c2349f23849d231cec367b9f5db3e013bd63d40ad185",
+    "kernels/vendor/chemistry/skills/rdkit_general/scripts/skill_paths.py": "10099916b52dcffdef23574a2cac0fdeb231baba6c990d53dd874e3635e9d023"
+  }
+}

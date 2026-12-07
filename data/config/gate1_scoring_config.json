@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "actionable_genes": [
+    "CNR1",
+    "CNR2",
+    "GPR55",
+    "GPR18",
+    "TRPV1",
+    "TRPV2",
+    "PPARG",
+    "FAAH",
+    "MGLL"
+  ],
+  "cohorts": [
+    {"gdc_project": "TCGA-GBM", "tumor_name": "glioblastoma", "compartment": "cns", "lit_bucket": "glioblastoma_or_cns"},
+    {"gdc_project": "TCGA-LGG", "tumor_name": "astrocytoma", "compartment": "cns", "lit_bucket": "glioblastoma_or_cns"},
+    {"gdc_project": "TCGA-BRCA", "tumor_name": "breast carcinoma", "compartment": "peripheral", "lit_bucket": "breast_cancer"},
+    {"gdc_project": "TCGA-PAAD", "tumor_name": "pancreatic ductal adenocarcinoma", "compartment": "peripheral", "lit_bucket": "pancreatic_cancer"},
+    {"gdc_project": "TCGA-DLBC", "tumor_name": "diffuse large B-cell lymphoma", "compartment": "hematologic_immune", "lit_bucket": "hematologic_malignancy"},
+    {"gdc_project": "TCGA-LAML", "tumor_name": "acute myeloid leukemia", "compartment": "hematologic_immune", "lit_bucket": "hematologic_malignancy"},
+    {"gdc_project": "TCGA-COAD", "tumor_name": "colorectal carcinoma", "compartment": "peripheral", "lit_bucket": "colorectal_cancer"},
+    {"gdc_project": "TCGA-PRAD", "tumor_name": "prostate carcinoma", "compartment": "peripheral", "lit_bucket": "prostate_cancer"},
+    {"gdc_project": "TCGA-BLCA", "tumor_name": "urothelial carcinoma", "compartment": "peripheral", "lit_bucket": "urothelial_bladder"},
+    {"gdc_project": "TCGA-LUAD", "tumor_name": "non-small cell lung carcinoma", "compartment": "peripheral", "lit_bucket": "lung_cancer"},
+    {"gdc_project": "TCGA-SKCM", "tumor_name": "melanoma", "compartment": "peripheral", "lit_bucket": "melanoma"},
+    {"gdc_project": "TCGA-KIRC", "tumor_name": "clear cell renal cell carcinoma", "compartment": "peripheral", "lit_bucket": "renal_cell_carcinoma"},
+    {"gdc_project": "TCGA-LIHC", "tumor_name": "hepatocellular carcinoma", "compartment": "peripheral", "lit_bucket": "hepatocellular_carcinoma"},
+    {"gdc_project": "TCGA-HNSC", "tumor_name": "head and neck squamous cell carcinoma", "compartment": "peripheral", "lit_bucket": "head_and_neck"},
+    {"gdc_project": "TCGA-OV", "tumor_name": "ovarian carcinoma", "compartment": "peripheral", "lit_bucket": "ovarian_gynecologic"}
+  ],
+  "regimen_compatibility_rubric": {
+    "TCGA-GBM": {
+      "cyp_transporter_penalty": 0.10,
+      "ici_1l_overlap_penalty": 0.00,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Standard temozolomide undergoes spontaneous non-enzymatic hydrolysis (no nabiximols-TMZ PK interaction in PMID:33623076; FAERS CBD+TMZ=19); no FDA-approved 1L PD-1/PD-L1 SOC."
+    },
+    "TCGA-LGG": {
+      "cyp_transporter_penalty": 0.15,
+      "ici_1l_overlap_penalty": 0.00,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Temozolomide/PCV regimens have low CYP2C9/2C19/3A4 clearance overlap; vorasidenib (CYP1A2) requires monitoring; no 1L ICI SOC."
+    },
+    "TCGA-BRCA": {
+      "cyp_transporter_penalty": 0.25,
+      "ici_1l_overlap_penalty": 0.15,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "SOC includes CYP2C8/3A4/P-gp/CYP2D6 substrates (paclitaxel FAERS CBD=53/THC=67, tamoxifen CBD=48, everolimus CBD=72, CDK4/6i); pembrolizumab is FDA-approved 1L SOC in PD-L1+ TNBC subset only."
+    },
+    "TCGA-PAAD": {
+      "cyp_transporter_penalty": 0.30,
+      "ici_1l_overlap_penalty": 0.05,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "SOC includes nab-paclitaxel (CYP2C8/CYP3A4/P-gp; used in NCT02423239) and irinotecan in FOLFIRINOX (CYP3A4/UGT1A1/ABCG2); gemcitabine monotherapy is non-CYP (CDA). PD-1 ICI is restricted to MSI-H/dMMR subset."
+    },
+    "TCGA-DLBC": {
+      "cyp_transporter_penalty": 0.25,
+      "ici_1l_overlap_penalty": 0.10,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "R-CHOP includes CYP3A4/P-gp substrates (vincristine, doxorubicin, cyclophosphamide); preclinical CAR-T impairment reported with CBD (PMID:37878339)."
+    },
+    "TCGA-LAML": {
+      "cyp_transporter_penalty": 0.35,
+      "ici_1l_overlap_penalty": 0.00,
+      "hepatic_baseline_penalty": 0.05,
+      "rationale": "Venetoclax and FLT3 inhibitors are strong CYP3A4/P-gp substrates with narrow therapeutic windows; no 1L PD-1 ICI SOC."
+    },
+    "TCGA-COAD": {
+      "cyp_transporter_penalty": 0.25,
+      "ici_1l_overlap_penalty": 0.10,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "FOLFIRI includes irinotecan (CYP3A4/UGT1A1/ABCG2); high tumor ABCB1 (479.2 RSEM); pembrolizumab is 1L SOC in MSI-H/dMMR subset."
+    },
+    "TCGA-PRAD": {
+      "cyp_transporter_penalty": 0.30,
+      "ici_1l_overlap_penalty": 0.00,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Androgen receptor pathway inhibitors (enzalutamide, apalutamide, abiraterone) and docetaxel involve CYP2C8/CYP2C9/CYP3A4; no 1L PD-1 ICI SOC."
+    },
+    "TCGA-BLCA": {
+      "cyp_transporter_penalty": 0.20,
+      "ici_1l_overlap_penalty": 0.30,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Enfortumab vedotin + pembrolizumab and nivolumab/avelumab maintenance place PD-1/PD-L1 ICIs in 1L metastatic urothelial SOC; MMAE payload is a CYP3A4/P-gp substrate."
+    },
+    "TCGA-LUAD": {
+      "cyp_transporter_penalty": 0.20,
+      "ici_1l_overlap_penalty": 0.45,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "PD-1/PD-L1 ICIs are broad 1L SOC in NSCLC and represented directly in observational cannabis-ICI cohorts (PMID:30670598, PMID:32872248); EGFR/ALK TKIs are CYP3A4 substrates."
+    },
+    "TCGA-SKCM": {
+      "cyp_transporter_penalty": 0.15,
+      "ici_1l_overlap_penalty": 0.50,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Anti-PD-1 (+/- anti-CTLA-4/LAG-3) is universal 1L metastatic melanoma SOC and represented directly in cannabis-ICI cohorts (PMID:30670598, PMID:32872248); BRAF/MEK inhibitors involve CYP2C8/3A4."
+    },
+    "TCGA-KIRC": {
+      "cyp_transporter_penalty": 0.25,
+      "ici_1l_overlap_penalty": 0.45,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "PD-1 ICI combinations (nivolumab/ipilimumab, pembrolizumab/axitinib, nivolumab/cabozantinib) are 1L ccRCC SOC and represented in PMID:30670598; VEGFR TKIs are CYP3A4 substrates."
+    },
+    "TCGA-LIHC": {
+      "cyp_transporter_penalty": 0.25,
+      "ici_1l_overlap_penalty": 0.35,
+      "hepatic_baseline_penalty": 0.20,
+      "rationale": "Atezolizumab+bevacizumab / tremelimumab+durvalumab are 1L HCC SOC; baseline cirrhosis compounds Epidiolex SPL Section 5.1 transaminase elevation risk; high CYP3A4/ABCB1."
+    },
+    "TCGA-HNSC": {
+      "cyp_transporter_penalty": 0.15,
+      "ici_1l_overlap_penalty": 0.35,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Pembrolizumab (+/- platinum/5-FU) is FDA-approved 1L SOC for recurrent/metastatic HNSCC (KEYNOTE-048); taxanes in induction regimens involve CYP2C8/3A4."
+    },
+    "TCGA-OV": {
+      "cyp_transporter_penalty": 0.30,
+      "ici_1l_overlap_penalty": 0.00,
+      "hepatic_baseline_penalty": 0.00,
+      "rationale": "Paclitaxel (CYP2C8/3A4/P-gp) and PARP inhibitors (olaparib/rucaparib CYP3A4/P-gp) carry moderate-to-high DDI exposure; no 1L PD-1 ICI SOC."
+    }
+  }
+}
