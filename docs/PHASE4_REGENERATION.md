@@ -1,6 +1,6 @@
 # Phase 4 Regeneration (4a–4f)
 
-Phase 4a–e run from a clean checkout with no user-local plugin directory. The chemistry engine is vendored under `kernels/vendor/chemistry/` from the Antigravity Chemistry plugin `1.0.3` (Apache-2.0; full text in `.licenses/antigravity_chemistry_plugin_LICENSE.txt`). Each standalone entry point carries exact PEP 723 dependency pins.
+Phase 4a–e run from a clean checkout with no user-local plugin directory. The chemistry engine is vendored under `kernels/vendor/chemistry/` from the Antigravity Chemistry plugin `1.0.2` (Apache-2.0; provenance and modification notice in `kernels/vendor/VENDOR.md`; full license text in `.licenses/antigravity_chemistry_plugin_LICENSE.txt`). Each standalone entry point carries exact PEP 723 dependency pins.
 
 ## Requirements
 

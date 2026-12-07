@@ -27,8 +27,8 @@
     "extrapolated_beyond_train": 0
   },
   "context_precheck_eligible_counts": {
-    "gbm_cns_eligible": 1108,
-    "peripheral_brca_paad_eligible": 1216
+    "gbm_cns_eligible": 1089,
+    "peripheral_brca_paad_eligible": 1203
   },
   "descriptor_summary": {
     "sa_score_median": 2.67,

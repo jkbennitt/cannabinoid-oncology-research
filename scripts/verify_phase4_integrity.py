@@ -23,6 +23,20 @@ FORBIDDEN_HYPE_PHRASES: tuple[str, ...] = (
 REQUIRED_TARGETS: tuple[str, ...] = ("CNR2", "CNR1", "GPR55", "TRPV1")
 PRIMARY_GATED_TARGETS: tuple[str, ...] = ("CNR2", "CNR1", "TRPV1")
 REQUIRED_CONTEXTS: tuple[str, ...] = ("TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD")
+VENDORED_ENGINE_SHA256: dict[str, str] = {
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py": (
+        "e186333ffc808899250203c1bd045a290c796a97a2a50d386624d0ff3ac49091"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py": (
+        "c170e15a6b5e8ceee66cd9e914da459d2c6ca529573002c2699806c0abf0ba8d"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py": (
+        "145171e8a00d28deaf5b66e9966923acd42616cc7799c57ed0256d1442b800d7"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/descriptors.py": (
+        "dd228e58d27089d05f702f61a3da13fd85f625017321d94b7663f972ca82db85"
+    ),
+}
 
 
 def round_sigfigs(val: float, sig: int = 2) -> float:
@@ -66,6 +80,10 @@ def verify_vendored_phase4_dependencies() -> None:
     for rel in required:
         if not (REPO_ROOT / rel).is_file():
             raise AssertionError(f"Missing vendored Phase 4 dependency: {rel}")
+    for rel, expected in VENDORED_ENGINE_SHA256.items():
+        actual = sha256_file(REPO_ROOT / rel)
+        if actual != expected:
+            raise AssertionError(f"Vendored engine sha256 mismatch for {rel}: {actual} != {expected}")
     for rel in (
         "kernels/phase4a_dataset_assembly.py",
         "kernels/phase4b_qsar_train.py",
@@ -368,6 +386,8 @@ def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any]
         "mirrored",
         "rather than an independent experimental SAR result",
         "delta_pki",
+        "unrounded",
+        "does not differentiate within-context rank",
         "held-out RMSE",
         "pred_gpr55_pactivity",
         "null",
@@ -400,7 +420,8 @@ def main() -> int:
     print(
         "PHASE4_INTEGRITY_VERIFIED: manifest/PROGRESS hashes, untouched Gate 1/2 records, "
         "temporal splits, recomputed target & paired-selectivity baselines, AD, tightened y-scrambling gate, "
-        "MMPA provenance, zero-weight GPR55 3-context Rust shortlist, and Phase 4 dossier verified."
+        "MMPA provenance, zero-weight GPR55 3-context Rust shortlist, vendored engine sha256 pins, "
+        "and Phase 4 dossier verified."
     )
     return 0
 

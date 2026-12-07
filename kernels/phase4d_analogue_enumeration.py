@@ -32,6 +32,8 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 
 DETERMINISTIC_SEED = 20261206
 GPR55_MODEL_STATUS = "failed_disqualified_do_not_use_for_ranking"
+MIN_ELIGIBILITY_DELTA_PKI = 1.0
+DISPLAY_DELTA_PKI_PLACES = 1
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -87,9 +89,13 @@ def build_selectivity_uncertainty(paired_holdout_rmse: float) -> dict[str, Any]:
     }
 
 
-def cap_delta_pki(delta_pki: float, uncertainty: dict[str, Any]) -> float:
+def clamp_delta_pki(delta_pki: float, uncertainty: dict[str, Any]) -> float:
     cap = float(uncertainty["delta_pki_cap"])
-    return round(min(max(float(delta_pki), -cap), cap), 1)
+    return min(max(float(delta_pki), -cap), cap)
+
+
+def display_delta_pki(delta_pki: float) -> float:
+    return round(float(delta_pki), DISPLAY_DELTA_PKI_PLACES)
 
 
 def selectivity_tier(delta_pki: float, uncertainty: dict[str, Any]) -> str:
@@ -538,14 +544,16 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
     cand_df["pred_cnr1_ki_nm"] = [
         round_sigfigs(10.0 ** (9.0 - float(v)), 2) for v in scores["CNR1"]["pred"]
     ]
-    delta_pki_arr = [
-        cap_delta_pki(float(cb2) - float(cb1), uncertainty)
+    raw_delta_pki = [
+        clamp_delta_pki(float(cb2) - float(cb1), uncertainty)
         for cb2, cb1 in zip(scores["CNR2"]["pred"], scores["CNR1"]["pred"], strict=True)
     ]
-    cand_df["pred_cb2_over_cb1_delta_pki"] = delta_pki_arr
+    display_delta_arr = [display_delta_pki(value) for value in raw_delta_pki]
+    cand_df["pred_cb2_over_cb1_delta_pki_unrounded"] = raw_delta_pki
+    cand_df["pred_cb2_over_cb1_delta_pki"] = display_delta_arr
     cand_df["pred_cb2_over_cb1_delta_pki_capped"] = True
     cand_df["pred_cb2_over_cb1_selectivity_tier"] = [
-        selectivity_tier(float(d), uncertainty) for d in delta_pki_arr
+        selectivity_tier(float(d), uncertainty) for d in display_delta_arr
     ]
     cand_df["pred_gpr55_pactivity"] = np.round(scores["GPR55"]["pred"], 4)
     cand_df["pred_trpv1_pactivity"] = np.round(scores["TRPV1"]["pred"], 4)
@@ -644,6 +652,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
                 "pred_cnr1_pki": rec["pred_cnr1_pki"],
                 "pred_cnr1_ki_nm": rec["pred_cnr1_ki_nm"],
                 "pred_cb2_over_cb1_delta_pki": rec["pred_cb2_over_cb1_delta_pki"],
+                "pred_cb2_over_cb1_delta_pki_unrounded": rec["pred_cb2_over_cb1_delta_pki_unrounded"],
                 "pred_cb2_over_cb1_selectivity_tier": rec["pred_cb2_over_cb1_selectivity_tier"],
                 "pred_gpr55_pactivity": None,
                 "pred_trpv1_pactivity": rec["pred_trpv1_pactivity"],
@@ -692,7 +701,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
             & (final_df["TPSA"] <= 90.0)
             & (final_df["SA_Score"] <= 4.5)
             & (final_df["pred_cnr2_pki"] >= 7.0)
-            & (final_df["pred_cb2_over_cb1_delta_pki"] >= 1.0)
+            & (final_df["pred_cb2_over_cb1_delta_pki_unrounded"] >= MIN_ELIGIBILITY_DELTA_PKI)
         ).sum()
     )
     periph_eligible_approx = int(
@@ -702,7 +711,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
             & (final_df["TPSA"] >= 70.0)
             & (final_df["SA_Score"] <= 4.5)
             & (final_df["pred_cnr2_pki"] >= 7.0)
-            & (final_df["pred_cb2_over_cb1_delta_pki"] >= 1.0)
+            & (final_df["pred_cb2_over_cb1_delta_pki_unrounded"] >= MIN_ELIGIBILITY_DELTA_PKI)
         ).sum()
     )
 

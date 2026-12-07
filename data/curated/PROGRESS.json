@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T23:31:31Z",
+  "updated_utc": "2026-12-07T05:02:21Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -608,7 +608,7 @@
     },
     "4d_analogue_enumeration": {
       "status": "done",
-      "completed_utc": "2026-12-06T23:30:46Z",
+      "completed_utc": "2026-12-07T05:02:20Z",
       "outputs": [
         {
           "path": "data/curated/4d_enumerated_analogues.parquet",
@@ -616,17 +616,17 @@
         },
         {
           "path": "data/curated/4d_enumeration_summary.json",
-          "sha256": "ec1b0c4a03d9694eb3ef882f737cae3b6c26d0b5a79a86c6829bd85549515ace"
+          "sha256": "e4949ed994321494bf66b6001da66464b7d15ed0f739c4294b977744bbd8bd8d"
         }
       ]
     },
     "4e_rust_simd_screening": {
       "status": "done",
-      "completed_utc": "2026-12-06T23:30:46Z",
+      "completed_utc": "2026-12-07T05:02:20Z",
       "outputs": [
         {
           "path": "data/curated/4e_rust_screened_shortlist.json",
-          "sha256": "c9a952f0a5e992d12dc918cdf14c7f5bc8865c342b66f60cf6ab5d6d5e5686a7"
+          "sha256": "51895bee035f1cead5d819a3c99b266b0580d21b81086ce07d1d9ec5d8e8e992"
         },
         {
           "path": "data/curated/4e_rust_screened_shortlist.parquet",
@@ -636,11 +636,11 @@
     },
     "4f_phase4_shortlist": {
       "status": "done",
-      "completed_utc": "2026-12-06T23:31:31Z",
+      "completed_utc": "2026-12-07T05:02:21Z",
       "outputs": [
         {
           "path": "dossiers/phase4_qsar_screening.md",
-          "sha256": "00df04469db7d649a7b9919614e7e034a60b1107f79bf4230192791be6e2361e"
+          "sha256": "31e6d7ae6097ba9e479693872e296a1f1dfaf6ecc69b69a66a89f22b79b5e46a"
         }
       ]
     }

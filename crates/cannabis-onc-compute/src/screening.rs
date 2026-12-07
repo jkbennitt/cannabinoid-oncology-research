@@ -119,6 +119,7 @@ pub struct VirtualCandidateInput {
     pub pred_cnr1_pki: f64,
     pub pred_cnr1_ki_nm: f64,
     pub pred_cb2_over_cb1_delta_pki: f64,
+    pub pred_cb2_over_cb1_delta_pki_unrounded: f64,
     pub pred_cb2_over_cb1_selectivity_tier: String,
     pub pred_gpr55_pactivity: Option<f64>,
     pub pred_trpv1_pactivity: f64,
@@ -246,6 +247,9 @@ fn round4(x: f64) -> f64 {
     (x * 10_000.0).round() / 10_000.0
 }
 
+pub const MIN_ELIGIBILITY_DELTA_PKI: f64 = 1.0;
+const DISPLAY_DELTA_PKI_MAX_ABS_ERROR: f64 = 0.05;
+
 pub fn round1(x: f64) -> f64 {
     (x * 10.0).round() / 10.0
 }
@@ -283,7 +287,7 @@ fn score_gbm_context(
         && c.tpsa <= 90.0
         && c.sa_score <= 4.5
         && c.pred_cnr2_pki >= 7.0
-        && c.pred_cb2_over_cb1_delta_pki >= 1.0;
+        && c.pred_cb2_over_cb1_delta_pki_unrounded >= MIN_ELIGIBILITY_DELTA_PKI;
 
     if !c.in_applicability_domain {
         flags.push("out_of_applicability_domain".to_string());
@@ -306,7 +310,7 @@ fn score_gbm_context(
     if c.pred_cnr2_pki < 7.0 {
         flags.push("pred_cnr2_pki_below_7.0".to_string());
     }
-    if c.pred_cb2_over_cb1_delta_pki < 1.0 {
+    if c.pred_cb2_over_cb1_delta_pki_unrounded < MIN_ELIGIBILITY_DELTA_PKI {
         flags.push("pred_cb2_cb1_selectivity_below_10x".to_string());
     }
     if eligible {
@@ -353,7 +357,7 @@ fn score_brca_context(
         && c.tpsa >= 70.0
         && c.sa_score <= 4.5
         && c.pred_cnr2_pki >= 7.0
-        && c.pred_cb2_over_cb1_delta_pki >= 1.0;
+        && c.pred_cb2_over_cb1_delta_pki_unrounded >= MIN_ELIGIBILITY_DELTA_PKI;
 
     if !c.in_applicability_domain {
         flags.push("out_of_applicability_domain".to_string());
@@ -373,7 +377,7 @@ fn score_brca_context(
     if c.pred_cnr2_pki < 7.0 {
         flags.push("pred_cnr2_pki_below_7.0".to_string());
     }
-    if c.pred_cb2_over_cb1_delta_pki < 1.0 {
+    if c.pred_cb2_over_cb1_delta_pki_unrounded < MIN_ELIGIBILITY_DELTA_PKI {
         flags.push("pred_cb2_cb1_selectivity_below_10x".to_string());
     }
     if eligible {
@@ -420,7 +424,7 @@ fn score_paad_context(
         && c.tpsa >= 70.0
         && c.sa_score <= 4.5
         && c.pred_cnr2_pki >= 7.0
-        && c.pred_cb2_over_cb1_delta_pki >= 1.0;
+        && c.pred_cb2_over_cb1_delta_pki_unrounded >= MIN_ELIGIBILITY_DELTA_PKI;
 
     if !c.in_applicability_domain {
         flags.push("out_of_applicability_domain".to_string());
@@ -440,7 +444,7 @@ fn score_paad_context(
     if c.pred_cnr2_pki < 7.0 {
         flags.push("pred_cnr2_pki_below_7.0".to_string());
     }
-    if c.pred_cb2_over_cb1_delta_pki < 1.0 {
+    if c.pred_cb2_over_cb1_delta_pki_unrounded < MIN_ELIGIBILITY_DELTA_PKI {
         flags.push("pred_cb2_cb1_selectivity_below_10x".to_string());
     }
     if eligible {
@@ -485,21 +489,18 @@ fn select_diverse_top(
     let mut eligible_indices: Vec<usize> = candidates
         .iter()
         .enumerate()
-        .filter_map(|(i, c)| {
-            if score_fn(c).eligible {
-                Some(i)
-            } else {
-                None
-            }
-        })
+        .filter_map(|(i, c)| if score_fn(c).eligible { Some(i) } else { None })
         .collect();
     let total_eligible = eligible_indices.len();
 
     eligible_indices.sort_by(|&ia, &ib| {
         let sa = score_fn(&candidates[ia]).composite_score;
         let sb = score_fn(&candidates[ib]).composite_score;
-        sb.total_cmp(&sa)
-            .then_with(|| candidates[ia].candidate_id.cmp(&candidates[ib].candidate_id))
+        sb.total_cmp(&sa).then_with(|| {
+            candidates[ia]
+                .candidate_id
+                .cmp(&candidates[ib].candidate_id)
+        })
     });
 
     let mut parent_counts: HashMap<&str, usize> = HashMap::new();
@@ -557,25 +558,32 @@ pub fn screen_virtual_library(
     }
     input.selectivity_uncertainty.validate()?;
     if input.gpr55_model_status != GPR55_MODEL_STATUS {
-        bail!("Phase 4 screening input must mark GPR55 as failed_disqualified_do_not_use_for_ranking");
+        bail!(
+            "Phase 4 screening input must mark GPR55 as failed_disqualified_do_not_use_for_ranking"
+        );
     }
+    let cap = input.selectivity_uncertainty.delta_pki_cap;
     for candidate in &input.candidates {
-        if !candidate.pred_cb2_over_cb1_delta_pki.is_finite()
-            || candidate.pred_cb2_over_cb1_delta_pki.abs()
-                > input.selectivity_uncertainty.delta_pki_cap + 1e-12
-        {
+        let raw = candidate.pred_cb2_over_cb1_delta_pki_unrounded;
+        let display = candidate.pred_cb2_over_cb1_delta_pki;
+        if !raw.is_finite() || raw.abs() > cap + 1e-12 {
             bail!(
-                "Candidate {} delta_pki exceeds the held-out-error cap",
+                "Candidate {} unrounded delta_pki exceeds the held-out-error cap",
                 candidate.candidate_id
             );
         }
-        if (candidate.pred_cb2_over_cb1_delta_pki
-            - round1(candidate.pred_cb2_over_cb1_delta_pki))
-            .abs()
-            > 1e-12
+        if !display.is_finite()
+            || display.abs() > cap + 1e-12
+            || (display - round1(display)).abs() > 1e-12
         {
             bail!(
-                "Candidate {} delta_pki must be rounded to one decimal place",
+                "Candidate {} delta_pki must be rounded to one decimal place and within the cap",
+                candidate.candidate_id
+            );
+        }
+        if (display - raw).abs() > DISPLAY_DELTA_PKI_MAX_ABS_ERROR + 1e-9 {
+            bail!(
+                "Candidate {} display delta_pki is not the 1-decimal rounding of the unrounded value",
                 candidate.candidate_id
             );
         }
@@ -622,14 +630,19 @@ pub fn screen_virtual_library(
 
             let sim_score = clamp01(0.6 * best_morgan_sim + 0.4 * best_pharm_sim);
             let sa_norm = clamp01((5.0 - c.sa_score) / 3.0);
-            let prec_bonus = if c.parent_has_pubchem_vendors || c.parent_ord_hits > 0 || c.parent_patent_hits > 0 {
+            let prec_bonus = if c.parent_has_pubchem_vendors
+                || c.parent_ord_hits > 0
+                || c.parent_patent_hits > 0
+            {
                 1.0
             } else {
                 0.0
             };
             let sa_prec_score = 0.75 * sa_norm + 0.25 * prec_bonus;
 
-            let sel_norm = clamp01(c.pred_cb2_over_cb1_delta_pki / input.selectivity_uncertainty.delta_pki_cap);
+            let sel_norm = clamp01(
+                c.pred_cb2_over_cb1_delta_pki / input.selectivity_uncertainty.delta_pki_cap,
+            );
             let gbm_context = score_gbm_context(c, sim_score, sa_prec_score, sel_norm);
             let brca_context = score_brca_context(c, sim_score, sa_prec_score, sel_norm);
             let paad_context = score_paad_context(c, sim_score, sa_prec_score, sel_norm);
@@ -712,11 +725,17 @@ pub fn screen_virtual_library(
 
     let mut ranked_pool = scored;
     let (gbm_sel, gbm_total) =
-        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| &c.gbm_context);
+        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| {
+            &c.gbm_context
+        });
     let (brca_sel, brca_total) =
-        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| &c.brca_context);
+        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| {
+            &c.brca_context
+        });
     let (paad_sel, paad_total) =
-        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| &c.paad_context);
+        select_diverse_top(&ranked_pool, top_per_context, max_per_parent, |c| {
+            &c.paad_context
+        });
 
     for (r, &idx) in gbm_sel.iter().enumerate() {
         ranked_pool[idx].gbm_context.rank = Some(r + 1);
@@ -743,21 +762,25 @@ pub fn screen_virtual_library(
 
     let shortlist = validated.records().to_vec();
 
-    let summarize_ctx = |ctx: Phase5Context, sel: &[usize], total: usize| -> ContextRankingSummary {
-        let parents: HashSet<&str> = sel.iter().map(|&i| ranked_pool[i].parent_id.as_str()).collect();
-        let ids: Vec<String> = sel
-            .iter()
-            .map(|&i| ranked_pool[i].candidate_id.clone())
-            .collect();
-        ContextRankingSummary {
-            context: ctx,
-            total_eligible: total,
-            shortlisted_count: sel.len(),
-            max_per_parent_cap: max_per_parent,
-            unique_parents_shortlisted: parents.len(),
-            top_candidate_ids: ids,
-        }
-    };
+    let summarize_ctx =
+        |ctx: Phase5Context, sel: &[usize], total: usize| -> ContextRankingSummary {
+            let parents: HashSet<&str> = sel
+                .iter()
+                .map(|&i| ranked_pool[i].parent_id.as_str())
+                .collect();
+            let ids: Vec<String> = sel
+                .iter()
+                .map(|&i| ranked_pool[i].candidate_id.clone())
+                .collect();
+            ContextRankingSummary {
+                context: ctx,
+                total_eligible: total,
+                shortlisted_count: sel.len(),
+                max_per_parent_cap: max_per_parent,
+                unique_parents_shortlisted: parents.len(),
+                top_candidate_ids: ids,
+            }
+        };
 
     let context_summaries = vec![
         summarize_ctx(Phase5Context::GbmCns, &gbm_sel, gbm_total),
@@ -823,7 +846,9 @@ mod tests {
             pred_cnr1_pki: 5.8,
             pred_cnr1_ki_nm: 1584.9,
             pred_cb2_over_cb1_delta_pki: 2.8,
-            pred_cb2_over_cb1_selectivity_tier: "predicted_selectivity_ge_3x_heldout_rmse".to_string(),
+            pred_cb2_over_cb1_delta_pki_unrounded: 2.8,
+            pred_cb2_over_cb1_selectivity_tier: "predicted_selectivity_ge_3x_heldout_rmse"
+                .to_string(),
             pred_gpr55_pactivity: Some(6.2),
             pred_trpv1_pactivity: 5.1,
             gpr55_in_ad: false,
@@ -855,7 +880,8 @@ mod tests {
         assert_eq!(tanimoto_simd_chunks(&zero, &zero), 0.0);
 
         let a: [u64; 32] = std::array::from_fn(|i| 0x5555_5555_5555_5555u64.wrapping_add(i as u64));
-        let b: [u64; 32] = std::array::from_fn(|i| 0x3333_3333_3333_3333u64.wrapping_mul((i + 1) as u64));
+        let b: [u64; 32] =
+            std::array::from_fn(|i| 0x3333_3333_3333_3333u64.wrapping_mul((i + 1) as u64));
         assert!((tanimoto_simd_chunks(&a, &a) - 1.0).abs() < 1e-12);
         assert!((tanimoto_scalar(&a, &b) - tanimoto_simd_chunks(&a, &b)).abs() < 1e-12);
 
@@ -895,7 +921,8 @@ mod tests {
                 tier_2x_rmse: 1.9,
                 tier_3x_rmse: 2.8,
                 cap_rule: "floor(3 * paired_holdout_rmse * 10) / 10".to_string(),
-                tier_rule: "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap".to_string(),
+                tier_rule: "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap"
+                    .to_string(),
             },
             gpr55_model_status: GPR55_MODEL_STATUS.to_string(),
             query_references: vec![QueryReferenceInput {
@@ -922,7 +949,10 @@ mod tests {
 
         let report1 = screen_virtual_library(&input, 20261206, 20, 2).unwrap();
         let report2 = screen_virtual_library(&input, 20261206, 20, 2).unwrap();
-        assert_eq!(report1.deterministic_digest_sha256, report2.deterministic_digest_sha256);
+        assert_eq!(
+            report1.deterministic_digest_sha256,
+            report2.deterministic_digest_sha256
+        );
 
         let gbm_sum = report1
             .context_summaries
@@ -938,8 +968,16 @@ mod tests {
             .unwrap();
         assert_eq!(brca_sum.total_eligible, 4);
         assert_eq!(brca_sum.shortlisted_count, 3);
-        assert!(brca_sum.top_candidate_ids.contains(&"c_periph_b".to_string()));
-        assert!(!brca_sum.top_candidate_ids.contains(&"c_tpsa_fail".to_string()));
+        assert!(
+            brca_sum
+                .top_candidate_ids
+                .contains(&"c_periph_b".to_string())
+        );
+        assert!(
+            !brca_sum
+                .top_candidate_ids
+                .contains(&"c_tpsa_fail".to_string())
+        );
 
         for row in &report1.shortlist {
             assert_ne!(row.candidate_id, "c_ood");
@@ -951,7 +989,12 @@ mod tests {
                 "predicted_selectivity_ge_3x_heldout_rmse"
             );
             assert!(row.pred_gpr55_pactivity.is_none());
-            assert!(row.brca_context.context_caveats.iter().any(|s| s.contains("25855725")));
+            assert!(
+                row.brca_context
+                    .context_caveats
+                    .iter()
+                    .any(|s| s.contains("25855725"))
+            );
         }
         assert_eq!(report1.gpr55_scoring_weight, 0.0);
     }
@@ -971,10 +1014,22 @@ mod tests {
             cap_rule: "floor(3 * paired_holdout_rmse * 10) / 10".to_string(),
             tier_rule: "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap".to_string(),
         };
-        assert_eq!(selectivity_tier(2.8, &uncertainty), "predicted_selectivity_ge_3x_heldout_rmse");
-        assert_eq!(selectivity_tier(2.7, &uncertainty), "predicted_selectivity_ge_2x_heldout_rmse");
-        assert_eq!(selectivity_tier(1.8, &uncertainty), "predicted_selectivity_ge_1x_heldout_rmse");
-        assert_eq!(selectivity_tier(0.8, &uncertainty), "predicted_selectivity_below_1x_heldout_rmse");
+        assert_eq!(
+            selectivity_tier(2.8, &uncertainty),
+            "predicted_selectivity_ge_3x_heldout_rmse"
+        );
+        assert_eq!(
+            selectivity_tier(2.7, &uncertainty),
+            "predicted_selectivity_ge_2x_heldout_rmse"
+        );
+        assert_eq!(
+            selectivity_tier(1.8, &uncertainty),
+            "predicted_selectivity_ge_1x_heldout_rmse"
+        );
+        assert_eq!(
+            selectivity_tier(0.8, &uncertainty),
+            "predicted_selectivity_below_1x_heldout_rmse"
+        );
 
         let mut cand_low_gpr = base_candidate("c_a", "pA", 3.1, 80.0);
         cand_low_gpr.gpr55_in_ad = true;
@@ -984,5 +1039,78 @@ mod tests {
         let s1 = score_paad_context(&cand_low_gpr, 0.8, 0.9, 0.8);
         let s2 = score_paad_context(&cand_high_gpr, 0.8, 0.9, 0.8);
         assert_eq!(s1.composite_score, s2.composite_score);
+    }
+
+    fn screen_input(candidates: Vec<VirtualCandidateInput>) -> VirtualScreenInput {
+        let mut q_morgan = [0u64; 32];
+        q_morgan[0] = 0x00ff_00ff_00ff_00ff;
+        let mut q_pharm = [0u64; 4];
+        q_pharm[0] = 0x0f0f_0f0f_0f0f_0f0f;
+        VirtualScreenInput {
+            schema_version: "1.0".to_string(),
+            generated_utc: "2026-12-06T13:00:00Z".to_string(),
+            license_lane: LicenseLane::PermissiveCore,
+            evidence_tier: EvidenceTier::InSilico,
+            selectivity_uncertainty: SelectivityUncertainty {
+                paired_holdout_rmse: 0.9335,
+                delta_pki_cap: 2.8,
+                tier_1x_rmse: 0.9,
+                tier_2x_rmse: 1.9,
+                tier_3x_rmse: 2.8,
+                cap_rule: "floor(3 * paired_holdout_rmse * 10) / 10".to_string(),
+                tier_rule: "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap"
+                    .to_string(),
+            },
+            gpr55_model_status: GPR55_MODEL_STATUS.to_string(),
+            query_references: vec![QueryReferenceInput {
+                query_id: "jwh_133".to_string(),
+                query_name: "JWH-133".to_string(),
+                cns_mpo: 3.0,
+                cb2_ki_nm: Some(3.4),
+                selectivity: Some(199.1),
+                morgan_fp_hex: hex_from_words(&q_morgan),
+                pharmacophore_fp_hex: hex_from_words(&q_pharm),
+            }],
+            candidates,
+        }
+    }
+
+    #[test]
+    fn unrounded_delta_pki_eligibility_ignores_display_rounding() {
+        let mut rounded_up = base_candidate("c_round_up", "pA", 4.5, 40.0);
+        rounded_up.pred_cb2_over_cb1_delta_pki = 1.0;
+        rounded_up.pred_cb2_over_cb1_delta_pki_unrounded = 0.96;
+        let mut kept = base_candidate("c_true_pass", "pB", 4.5, 40.0);
+        kept.pred_cb2_over_cb1_delta_pki = 1.0;
+        kept.pred_cb2_over_cb1_delta_pki_unrounded = 1.04;
+
+        let report =
+            screen_virtual_library(&screen_input(vec![rounded_up, kept]), 20261206, 20, 3).unwrap();
+        let gbm = report
+            .context_summaries
+            .iter()
+            .find(|s| s.context == Phase5Context::GbmCns)
+            .unwrap();
+        assert_eq!(gbm.total_eligible, 1);
+        assert_eq!(gbm.top_candidate_ids, vec!["c_true_pass".to_string()]);
+        assert_eq!(report.shortlist.len(), 1);
+        assert_eq!(report.shortlist[0].pred_cb2_over_cb1_delta_pki, 1.0);
+        assert!(
+            report.shortlist[0]
+                .gbm_context
+                .eligibility_flags
+                .iter()
+                .any(|flag| flag == "eligible_cns_gbm")
+        );
+    }
+
+    #[test]
+    fn display_delta_must_match_unrounded_within_one_decimal() {
+        let mut drifted = base_candidate("c_drift", "pA", 4.5, 40.0);
+        drifted.pred_cb2_over_cb1_delta_pki = 2.8;
+        drifted.pred_cb2_over_cb1_delta_pki_unrounded = 0.4;
+        let err =
+            screen_virtual_library(&screen_input(vec![drifted]), 20261206, 20, 3).unwrap_err();
+        assert!(err.to_string().contains("1-decimal rounding"));
     }
 }

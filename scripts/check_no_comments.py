@@ -8,7 +8,29 @@ import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+VENDOR_ROOT = ROOT / "kernels" / "vendor"
 RUST_ALLOW_RE = re.compile(r"#!?\s*\[\s*allow\s*\(")
+
+
+def is_vendored_third_party(path: Path) -> bool:
+    try:
+        path.resolve().relative_to(VENDOR_ROOT.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def iter_first_party_python_files() -> list[Path]:
+    files: list[Path] = []
+    for py_dir_name in ("kernels", "scripts"):
+        py_dir = ROOT / py_dir_name
+        if not py_dir.exists():
+            continue
+        for py_file in sorted(py_dir.rglob("*.py")):
+            if py_dir_name == "kernels" and is_vendored_third_party(py_file):
+                continue
+            files.append(py_file)
+    return files
 
 
 def scan_rust_file(path: Path) -> list[str]:
@@ -132,11 +154,8 @@ def main() -> int:
         for rs_file in sorted(crates_dir.rglob("*.rs")):
             violations.extend(scan_rust_file(rs_file))
 
-    for py_dir_name in ("kernels", "scripts"):
-        py_dir = ROOT / py_dir_name
-        if py_dir.exists():
-            for py_file in sorted(py_dir.rglob("*.py")):
-                violations.extend(scan_python_file(py_file))
+    for py_file in iter_first_party_python_files():
+        violations.extend(scan_python_file(py_file))
 
     if violations:
         print("NO-COMMENTS AUDIT FAILED:")
@@ -144,7 +163,10 @@ def main() -> int:
             print(f"  - {v}")
         return 1
 
-    print("NO-COMMENTS AUDIT PASSED: 0 comments and 0 lint suppressions in source code.")
+    print(
+        "NO-COMMENTS AUDIT PASSED: 0 comments and 0 lint suppressions in first-party source; "
+        "kernels/vendor is excluded."
+    )
     return 0
 
 

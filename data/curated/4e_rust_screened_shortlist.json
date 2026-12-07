@@ -25,7 +25,7 @@
   "context_summaries": [
     {
       "context": "TCGA-GBM",
-      "total_eligible": 1108,
+      "total_eligible": 1089,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
       "unique_parents_shortlisted": 12,
@@ -54,7 +54,7 @@
     },
     {
       "context": "TCGA-BRCA",
-      "total_eligible": 1216,
+      "total_eligible": 1203,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
       "unique_parents_shortlisted": 7,
@@ -83,7 +83,7 @@
     },
     {
       "context": "TCGA-PAAD",
-      "total_eligible": 1216,
+      "total_eligible": 1203,
       "shortlisted_count": 20,
       "max_per_parent_cap": 3,
       "unique_parents_shortlisted": 7,
