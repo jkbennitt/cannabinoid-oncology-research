@@ -11,6 +11,7 @@ pub mod phase3_bioactivity;
 pub mod phase3_library;
 pub mod phase3_msms;
 pub mod phase3_synthesis;
+pub mod phase5_structures;
 
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::{CORE_TARGET_PANEL, LicenseLane, Provenance};

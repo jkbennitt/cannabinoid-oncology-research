@@ -1,3 +1,7 @@
+# Local untracked tools, caches, and scratch artifacts
+.scratch/
+.boltz/
+
 # Secrets & environment variables — NEVER commit
 .env
 .env.*

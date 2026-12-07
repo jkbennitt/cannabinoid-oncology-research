@@ -7,10 +7,14 @@ use std::path::Path;
 
 pub mod docking;
 pub mod fp_index;
+pub mod phase5_docking;
 pub mod screening;
+pub mod structure3d;
 pub use docking::*;
 pub use fp_index::*;
+pub use phase5_docking::*;
 pub use screening::*;
+pub use structure3d::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

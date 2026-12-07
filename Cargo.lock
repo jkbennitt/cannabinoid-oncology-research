@@ -309,6 +309,7 @@ name = "cannabis-onc-ingest"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "cannabis-onc-compute",
  "cannabis-onc-core",
  "chrono",
  "hex",

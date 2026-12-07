@@ -1,311 +1,64 @@
 {
-  "schema_version": "1.1",
-  "repository": "cannabinoid-oncology-research",
-  "license_lane": "permissive_core",
-  "updated_utc": "2026-12-07T05:50:00Z",
   "gates": {
     "gate1": {
-      "gate_id": "gate1",
-      "status": "passed_provisional",
-      "decision_utc": "2026-12-06T00:00:00Z",
-      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
-      "scope": "Preclinical hypothesis prioritization. Not a clinical efficacy, treatment, or dosing decision.",
       "cns_lock": {
         "gdc_project": "TCGA-GBM",
         "lock": "hard",
         "status": "locked"
       },
-      "peripheral": {
-        "disposition": "provisional_no_hard_lock",
-        "candidates": [
-          "TCGA-BRCA",
-          "TCGA-PAAD"
-        ],
-        "deferred_to": "phase3_gate2"
-      },
-      "source_commit": "ba29be693c4b0de8a129a44a31ced1a732fbd01b",
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "decision_mirror": "docs/gate_decisions/gate1.md",
+      "decision_utc": "2026-12-06T00:00:00Z",
+      "dossier": "dossiers/gate1_pancancer_ranking.md",
       "frozen_scores": {
-        "source": "data/curated/2e_gate1_ranking_table.json",
         "cohorts": {
-          "TCGA-GBM": {
-            "gate1_score_4comp_no_safety": 85.98534510184255,
-            "gate1_score_5comp_with_safety": 86.78394806249304
-          },
           "TCGA-BRCA": {
             "gate1_score_4comp_no_safety": 66.26970700739236,
             "gate1_score_5comp_with_safety": 64.78631247064706
+          },
+          "TCGA-GBM": {
+            "gate1_score_4comp_no_safety": 85.98534510184255,
+            "gate1_score_5comp_with_safety": 86.78394806249304
           },
           "TCGA-PAAD": {
             "gate1_score_4comp_no_safety": 64.52581551094663,
             "gate1_score_5comp_with_safety": 64.97838825432504
           }
-        }
+        },
+        "source": "data/curated/2e_gate1_ranking_table.json"
       },
-      "scoring_spec": "docs/GATE1_SCORING.md",
-      "dossier": "dossiers/gate1_pancancer_ranking.md",
-      "decision_mirror": "docs/gate_decisions/gate1.md",
-      "provenance": {
-        "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1",
-        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755",
-        "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258"
-      }
-    },
-    "gate2": {
-      "gate_id": "gate2",
-      "status": "passed_within_band",
-      "generated_utc": "2026-12-06T11:05:22Z",
-      "decision_utc": "2026-12-06T12:16:17Z",
-      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
-      "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
-      "cns_lock": {
-        "gdc_project": "TCGA-GBM",
-        "lock": "hard",
-        "status": "locked",
-        "carried_from": "gate1"
-      },
+      "gate_id": "gate1",
       "peripheral": {
-        "disposition": "within_band_no_lock_carried_jointly",
         "candidates": [
           "TCGA-BRCA",
           "TCGA-PAAD"
         ],
-        "recommended_pick": null,
-        "alternate": null,
-        "ddi_ici_differentiator_leader": "TCGA-PAAD",
-        "gate1_4comp_and_invivo_rescue_leader": "TCGA-BRCA",
-        "gate1_4comp_leader": "TCGA-BRCA",
-        "gate1_5comp_leader": "TCGA-PAAD",
-        "bulk_rna_leader": "TCGA-PAAD",
-        "in_vivo_rescue_leader": "TCGA-BRCA",
-        "sensitivity_band_5comp_points": 2.0,
-        "lock": "unlocked_by_maintainer_decision",
-        "carried_to": "phase5",
-        "carried_candidates": [
-          "TCGA-BRCA",
-          "TCGA-PAAD"
-        ]
+        "deferred_to": "phase3_gate2",
+        "disposition": "provisional_no_hard_lock"
       },
-      "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
-      "thresholds": {
-        "max_target_binding_nm": 1000.0,
-        "max_cellular_ic50_nm": 5000.0,
-        "min_normal_cell_selectivity_index": 3.0,
-        "max_pains_alerts": 0,
-        "lipophilic_artifact_band_nm": 10000.0
+      "provenance": {
+        "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258",
+        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755",
+        "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1"
       },
+      "scope": "Preclinical hypothesis prioritization. Not a clinical efficacy, treatment, or dosing decision.",
+      "scoring_spec": "docs/GATE1_SCORING.md",
+      "source_commit": "ba29be693c4b0de8a129a44a31ced1a732fbd01b",
+      "status": "passed_provisional"
+    },
+    "gate2": {
+      "citation_audit": "data/curated/3g_citation_audit_summary.json",
+      "cns_lock": {
+        "carried_from": "gate1",
+        "gdc_project": "TCGA-GBM",
+        "lock": "hard",
+        "status": "locked"
+      },
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "decision_mirror": "docs/gate_decisions/gate2.md",
+      "decision_utc": "2026-12-06T12:16:17Z",
+      "dossier": "dossiers/gate2_specificity_filter.md",
       "frozen_scores": {
-        "source": "data/curated/3f_gate2_filter_results.json",
-        "summary": {
-          "named_total": 31,
-          "named_advance_leads": 14,
-          "named_advance_reference_probes": 3,
-          "named_discard": 14,
-          "cellular_records_total": 6,
-          "cellular_records_pass": 0,
-          "cellular_records_reject": 6,
-          "top50_cb2_series_advance": 48,
-          "top50_cb2_series_discard_pains": 2,
-          "top50_cb2_series_advance_cns_mpo_ge_4": 18,
-          "congeneric_series_total_paired_cb2_cb1": 2113,
-          "congeneric_series_cb2_selective_scaffolds": 14
-        },
-        "cellular_rescue_si_evidence": {
-          "curated_cell_line_ic50_records": 6,
-          "records_with_antagonist_or_ko_rescue": 0,
-          "records_with_rescue_and_si_gt_3": 0,
-          "records_passing_cellular_branch": 0,
-          "branch_b_exercised": false,
-          "advanceable_shortlist_basis": "receptor_potency_only"
-        },
-        "peripheral_comparison": {
-          "TCGA-PAAD": {
-            "gate1_4comp_no_safety": 64.52581551094663,
-            "gate1_5comp_with_safety": 64.97838825432504,
-            "regimen_ddi_compatibility": 0.65,
-            "bulk_tcga_rna_subscore": 0.7855131944444445,
-            "tcga_cnr2_p90_rsem": 39.1083,
-            "tcga_gpr55_med_rsem": 13.5837,
-            "tcga_trpv2_med_rsem": 493.228,
-            "tcga_pparg_med_rsem": 607.055,
-            "gate2_advancing_cb2_ligands": 14,
-            "gate2_advancing_gpr55_ligands": 3,
-            "count_interpretation": "curated_rows_only_not_systematic_review",
-            "curated_pathway_rows_count": 3,
-            "antitumor_pathway_studies_count": 3,
-            "excluded_from_antitumor_pathway_counts": [],
-            "in_vivo_antagonist_rescue_library_count": 0,
-            "in_vivo_antagonist_rescue_library_refs": [],
-            "in_vivo_pathway_studies_count": 1,
-            "in_vitro_rescue_studies_count": 2,
-            "target_axes_evidenced": [
-              "CNR2",
-              "GPR55"
-            ],
-            "pathway_evidence_entries": [
-              {
-                "record_id": "paad_carracedo_2006_invitro_rescue",
-                "source_id": "PMID:16818650",
-                "year": 2006,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue."
-              },
-              {
-                "record_id": "paad_ferro_2018_gpr55_lof",
-                "source_id": "PMID:30061636",
-                "year": 2018,
-                "target_axis": "GPR55",
-                "mechanism_direction": "loss_of_function_inhibition",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine"
-              },
-              {
-                "record_id": "paad_karelia_2024_invitro_screen",
-                "source_id": "PMID:36880938",
-                "year": 2024,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940"
-              }
-            ],
-            "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan."
-          },
-          "TCGA-BRCA": {
-            "gate1_4comp_no_safety": 66.26970700739236,
-            "gate1_5comp_with_safety": 64.78631247064706,
-            "regimen_ddi_compatibility": 0.6,
-            "bulk_tcga_rna_subscore": 0.7134944444444444,
-            "tcga_cnr2_p90_rsem": 12.9729,
-            "tcga_gpr55_med_rsem": 8.1275,
-            "tcga_trpv2_med_rsem": 200.1785,
-            "tcga_pparg_med_rsem": 118.7645,
-            "gate2_advancing_cb2_ligands": 14,
-            "gate2_advancing_gpr55_ligands": 3,
-            "count_interpretation": "curated_rows_only_not_systematic_review",
-            "curated_pathway_rows_count": 6,
-            "antitumor_pathway_studies_count": 5,
-            "excluded_from_antitumor_pathway_counts": [
-              "PMID:25855725"
-            ],
-            "in_vivo_antagonist_rescue_library_count": 1,
-            "in_vivo_antagonist_rescue_library_refs": [
-              "PMID:19887554"
-            ],
-            "in_vivo_pathway_studies_count": 4,
-            "in_vitro_rescue_studies_count": 1,
-            "target_axes_evidenced": [
-              "CNR2",
-              "GPR55",
-              "GPR55+GPR18",
-              "TRPV2"
-            ],
-            "pathway_evidence_entries": [
-              {
-                "record_id": "brca_qamri_2009_invivo_cb2_rescue",
-                "source_id": "PMID:19887554",
-                "year": 2009,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": true,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm."
-              },
-              {
-                "record_id": "brca_caffarel_2010_mmtv_neu",
-                "source_id": "PMID:20649976",
-                "year": 2010,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition"
-              },
-              {
-                "record_id": "brca_perez_gomez_2015_her2_caveat",
-                "source_id": "PMID:25855725",
-                "year": 2015,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_crosstalk_caveat",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "pro_oncogenic_caveat",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": false,
-                "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment."
-              },
-              {
-                "record_id": "brca_andradas_2016_gpr55_tnbc",
-                "source_id": "PMID:27340777",
-                "year": 2016,
-                "target_axis": "GPR55",
-                "mechanism_direction": "loss_of_function_inhibition",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3"
-              },
-              {
-                "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
-                "source_id": "PMID:30323891",
-                "year": 2018,
-                "target_axis": "TRPV2",
-                "mechanism_direction": "ion_channel_sensitizer",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo"
-              },
-              {
-                "record_id": "brca_tomko_2019_gpr55_gpr18",
-                "source_id": "PMID:31611800",
-                "year": 2019,
-                "target_axis": "GPR55+GPR18",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD"
-              }
-            ],
-            "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
-          }
-        },
-        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (PAAD-minus-BRCA 5-component gap +0.19 pts; no hard pick forced). TCGA-PAAD leads Gate 1 5-component safety-adjusted score (64.98 vs 64.79); TCGA-BRCA leads Gate 1 4-component score (66.27 vs 64.53); TCGA-PAAD leads regimen DDI/ICI compatibility (0.65 vs 0.60); TCGA-PAAD leads bulk TCGA target RNA subscore (0.7855 vs 0.7135); TCGA-BRCA leads in-vivo antagonist-rescued library studies (1 vs 0; TCGA-PAAD refs: none; TCGA-BRCA refs: PMID:19887554). Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and PD-L1+ TNBC pembrolizumab exposure. Bulk-RNA detail: CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18 (PAAD vs BRCA). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
         "advancing_lead_ids": [
           "d9_thc",
           "d8_thc",
@@ -327,6 +80,14 @@
           "sr144528",
           "am630"
         ],
+        "cellular_rescue_si_evidence": {
+          "advanceable_shortlist_basis": "receptor_potency_only",
+          "branch_b_exercised": false,
+          "curated_cell_line_ic50_records": 6,
+          "records_passing_cellular_branch": 0,
+          "records_with_antagonist_or_ko_rescue": 0,
+          "records_with_rescue_and_si_gt_3": 0
+        },
         "discarded_compound_ids": [
           "thca_a",
           "cbda",
@@ -342,22 +103,259 @@
           "cannflavin_a",
           "cannflavin_b",
           "cannflavin_c"
-        ]
+        ],
+        "peripheral_comparison": {
+          "TCGA-BRCA": {
+            "antitumor_pathway_studies_count": 5,
+            "bulk_tcga_rna_subscore": 0.7134944444444444,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
+            "curated_pathway_rows_count": 6,
+            "excluded_from_antitumor_pathway_counts": [
+              "PMID:25855725"
+            ],
+            "gate1_4comp_no_safety": 66.26970700739236,
+            "gate1_5comp_with_safety": 64.78631247064706,
+            "gate2_advancing_cb2_ligands": 14,
+            "gate2_advancing_gpr55_ligands": 3,
+            "in_vitro_rescue_studies_count": 1,
+            "in_vivo_antagonist_rescue_library_count": 1,
+            "in_vivo_antagonist_rescue_library_refs": [
+              "PMID:19887554"
+            ],
+            "in_vivo_pathway_studies_count": 4,
+            "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI.",
+            "pathway_evidence_entries": [
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": true,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm.",
+                "record_id": "brca_qamri_2009_invivo_cb2_rescue",
+                "source_id": "PMID:19887554",
+                "target_axis": "CNR2",
+                "year": 2009
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition",
+                "record_id": "brca_caffarel_2010_mmtv_neu",
+                "source_id": "PMID:20649976",
+                "target_axis": "CNR2",
+                "year": 2010
+              },
+              {
+                "endpoint_class": "pro_oncogenic_caveat",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": false,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_crosstalk_caveat",
+                "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment.",
+                "record_id": "brca_perez_gomez_2015_her2_caveat",
+                "source_id": "PMID:25855725",
+                "target_axis": "CNR2",
+                "year": 2015
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "loss_of_function_inhibition",
+                "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3",
+                "record_id": "brca_andradas_2016_gpr55_tnbc",
+                "source_id": "PMID:27340777",
+                "target_axis": "GPR55",
+                "year": 2016
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "ion_channel_sensitizer",
+                "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo",
+                "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
+                "source_id": "PMID:30323891",
+                "target_axis": "TRPV2",
+                "year": 2018
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD",
+                "record_id": "brca_tomko_2019_gpr55_gpr18",
+                "source_id": "PMID:31611800",
+                "target_axis": "GPR55+GPR18",
+                "year": 2019
+              }
+            ],
+            "regimen_ddi_compatibility": 0.6,
+            "target_axes_evidenced": [
+              "CNR2",
+              "GPR55",
+              "GPR55+GPR18",
+              "TRPV2"
+            ],
+            "tcga_cnr2_p90_rsem": 12.9729,
+            "tcga_gpr55_med_rsem": 8.1275,
+            "tcga_pparg_med_rsem": 118.7645,
+            "tcga_trpv2_med_rsem": 200.1785
+          },
+          "TCGA-PAAD": {
+            "antitumor_pathway_studies_count": 3,
+            "bulk_tcga_rna_subscore": 0.7855131944444445,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
+            "curated_pathway_rows_count": 3,
+            "excluded_from_antitumor_pathway_counts": [],
+            "gate1_4comp_no_safety": 64.52581551094663,
+            "gate1_5comp_with_safety": 64.97838825432504,
+            "gate2_advancing_cb2_ligands": 14,
+            "gate2_advancing_gpr55_ligands": 3,
+            "in_vitro_rescue_studies_count": 2,
+            "in_vivo_antagonist_rescue_library_count": 0,
+            "in_vivo_antagonist_rescue_library_refs": [],
+            "in_vivo_pathway_studies_count": 1,
+            "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan.",
+            "pathway_evidence_entries": [
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue.",
+                "record_id": "paad_carracedo_2006_invitro_rescue",
+                "source_id": "PMID:16818650",
+                "target_axis": "CNR2",
+                "year": 2006
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "loss_of_function_inhibition",
+                "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine",
+                "record_id": "paad_ferro_2018_gpr55_lof",
+                "source_id": "PMID:30061636",
+                "target_axis": "GPR55",
+                "year": 2018
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940",
+                "record_id": "paad_karelia_2024_invitro_screen",
+                "source_id": "PMID:36880938",
+                "target_axis": "CNR2",
+                "year": 2024
+              }
+            ],
+            "regimen_ddi_compatibility": 0.65,
+            "target_axes_evidenced": [
+              "CNR2",
+              "GPR55"
+            ],
+            "tcga_cnr2_p90_rsem": 39.1083,
+            "tcga_gpr55_med_rsem": 13.5837,
+            "tcga_pparg_med_rsem": 607.055,
+            "tcga_trpv2_med_rsem": 493.228
+          }
+        },
+        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (PAAD-minus-BRCA 5-component gap +0.19 pts; no hard pick forced). TCGA-PAAD leads Gate 1 5-component safety-adjusted score (64.98 vs 64.79); TCGA-BRCA leads Gate 1 4-component score (66.27 vs 64.53); TCGA-PAAD leads regimen DDI/ICI compatibility (0.65 vs 0.60); TCGA-PAAD leads bulk TCGA target RNA subscore (0.7855 vs 0.7135); TCGA-BRCA leads in-vivo antagonist-rescued library studies (1 vs 0; TCGA-PAAD refs: none; TCGA-BRCA refs: PMID:19887554). Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and PD-L1+ TNBC pembrolizumab exposure. Bulk-RNA detail: CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18 (PAAD vs BRCA). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
+        "source": "data/curated/3f_gate2_filter_results.json",
+        "summary": {
+          "cellular_records_pass": 0,
+          "cellular_records_reject": 6,
+          "cellular_records_total": 6,
+          "congeneric_series_cb2_selective_scaffolds": 14,
+          "congeneric_series_total_paired_cb2_cb1": 2113,
+          "named_advance_leads": 14,
+          "named_advance_reference_probes": 3,
+          "named_discard": 14,
+          "named_total": 31,
+          "top50_cb2_series_advance": 48,
+          "top50_cb2_series_advance_cns_mpo_ge_4": 18,
+          "top50_cb2_series_discard_pains": 2
+        }
       },
-      "dossier": "dossiers/gate2_specificity_filter.md",
-      "decision_mirror": "docs/gate_decisions/gate2.md",
-      "citation_audit": "data/curated/3g_citation_audit_summary.json",
+      "gate_id": "gate2",
+      "generated_utc": "2026-12-06T11:05:22Z",
+      "peripheral": {
+        "alternate": null,
+        "bulk_rna_leader": "TCGA-PAAD",
+        "candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ],
+        "carried_candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ],
+        "carried_to": "phase5",
+        "ddi_ici_differentiator_leader": "TCGA-PAAD",
+        "disposition": "within_band_no_lock_carried_jointly",
+        "gate1_4comp_and_invivo_rescue_leader": "TCGA-BRCA",
+        "gate1_4comp_leader": "TCGA-BRCA",
+        "gate1_5comp_leader": "TCGA-PAAD",
+        "in_vivo_rescue_leader": "TCGA-BRCA",
+        "lock": "unlocked_by_maintainer_decision",
+        "recommended_pick": null,
+        "sensitivity_band_5comp_points": 2.0
+      },
       "provenance": {
-        "branch": "feat/phase3-gate2",
         "base_commit": "7b0ab651c7400a9a2ec949a433bc34d2d7205e33",
+        "branch": "feat/phase3-gate2",
         "gate1_tag": "gate1-2026-12-06",
         "license_lane": "permissive_core"
+      },
+      "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
+      "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
+      "status": "passed_within_band",
+      "thresholds": {
+        "lipophilic_artifact_band_nm": 10000.0,
+        "max_cellular_ic50_nm": 5000.0,
+        "max_pains_alerts": 0,
+        "max_target_binding_nm": 1000.0,
+        "min_normal_cell_selectivity_index": 3.0
       }
     }
   },
+  "license_lane": "permissive_core",
+  "repository": "cannabinoid-oncology-research",
+  "schema_version": "1.1",
   "steps": {
     "1a_ontologies": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1a_target_panel_standardized.json",
@@ -367,10 +365,10 @@
           "path": "data/curated/1a_tumor_tissue_ontologies.json",
           "sha256": "c3222b324d8c4057c5053fc12be827cee4b2e2b45928ce082655a0958f5b1ea1"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1b_clinical_trials": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1b_clinical_trials.json",
@@ -380,10 +378,10 @@
           "path": "data/curated/1b_clinical_trials_summary.json",
           "sha256": "5830e058d607b4a97561e1354b1c0b65b777a52ea0f07fa23803d1874dce6b66"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1c_literature": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1c_literature_mechanisms_ici.json",
@@ -393,10 +391,10 @@
           "path": "data/curated/1c_literature_summary.json",
           "sha256": "e203c0784d0523caeaaca29e044605e3b53624ab6cc7df35c1a8358ff739a5b0"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1d_openfda": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1d_openfda_labels_ddi.json",
@@ -406,28 +404,28 @@
           "path": "data/curated/1d_openfda_faers_signals.json",
           "sha256": "82cf644d018900f717fe7d546ad49dba19ec0194301c5a79d2fa415a0738f548"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1e_citation_audit": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1e_citation_audit_summary.json",
           "sha256": "c45a788d08c75c82484872d9cd46deb3bc9599c1b99795b6388f5fa9c651e40d"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2a_opentargets": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2a_opentargets_pancancer.json",
           "sha256": "b93fd65846d77422ea8cfc8ac25dc6052a180a844fe4f66b9a30eefb5be54afa"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2b_gtex_hpa": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2b_gtex_expression.json",
@@ -437,19 +435,19 @@
           "path": "data/curated/2b_hpa_cc_by_sa.json",
           "sha256": "f9f2bceb4b9efaaa9d38a983744e96bd1692a972e492bc8fe1fb1e5bf6817717"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2c_pathways_ppi": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2c_pathways_ppi_go.json",
           "sha256": "7af51fad81ab8a4a12b2d043d18e130d4acdc373e691a669ec4852b585a3a985"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2d_rust_somatic_bridge": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2d_somatic_tcga_cbioportal.json",
@@ -459,10 +457,10 @@
           "path": "data/curated/2d_somatic_tcga_cbioportal.sha256",
           "sha256": "bdca90bc8a7b0b5b9ef2208cb86b0084b8acdf4e5577e291ade74836a0419ad0"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2e_gate1_dossier": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2e_gate1_ranking_table.json",
@@ -472,10 +470,10 @@
           "path": "dossiers/gate1_pancancer_ranking.md",
           "sha256": "b884a4941cf4e7391280d894e91b20f4f7d4528a1e0021685c27fd34e322bbca"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3a_library_build": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:11:30Z",
       "outputs": [
         {
@@ -486,10 +484,10 @@
           "path": "data/curated/3a_target_pocket_context.json",
           "sha256": "d437a994ca7b9980524950d9fceea98f6721fbee2eb05f800b2bae6c02156973"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3b_bioactivity_curation": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
@@ -504,50 +502,50 @@
           "path": "data/curated/3b_chembl_congeneric_series.parquet",
           "sha256": "2473b7ff4ee55863cc42855adb37e0c9e2e8bae3efa2b7a62862079f69c03c40"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3c_admet_physchem": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:18:29Z",
       "outputs": [
         {
           "path": "data/curated/3c_admet_physchem.json",
           "sha256": "6cc9ee6c9525a74bfcfc77aa831c9779ab0f20fd6090335beaee986569eaca63"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3d_synthesis_precedents": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:23:55Z",
       "outputs": [
         {
           "path": "data/curated/3d_synthesis_precedents.json",
           "sha256": "7263009e31f2096269e135ae03715714ec91b752a679d765461df1430f18ce22"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3e_msms_chemotyping": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:24:01Z",
       "outputs": [
         {
           "path": "data/curated/3e_msms_chemotyping.json",
           "sha256": "a9040a61816bff8d503338e124756597bd0ac20b21b766de164daeb5303d77e6"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3f_gate2_filter": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
           "sha256": "c87a02d56f66cebce91b7ab32fe711c2f2038a78d2d25928b33796ebd0ae7528"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3g_gate2_dossier": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
@@ -562,10 +560,10 @@
           "path": "docs/gate_decisions/gate2.md",
           "sha256": "d1ef889585a2b289e64649fd6ac3eba9df1478fa20f5f0077cb2b8fd9a9475d1"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4a_qsar_dataset_assembly": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:48Z",
       "outputs": [
         {
@@ -576,10 +574,10 @@
           "path": "data/curated/4a_qsar_dataset_summary.json",
           "sha256": "d1b8863f3ac5a062f51f05ea2f9344754251fa9b0810cc3eea413365b89077e5"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4b_qsar_training": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -590,10 +588,10 @@
           "path": "data/curated/4b_qsar_holdout_predictions.parquet",
           "sha256": "3571da618820fd867c3ed76a4708c6e67c62616f86c5ebb5128259ecc74896fb"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4c_selectivity_mmpa": {
-      "status": "done",
       "completed_utc": "2026-12-06T23:30:46Z",
       "outputs": [
         {
@@ -604,10 +602,10 @@
           "path": "data/curated/4c_selectivity_mmpa_pairs.parquet",
           "sha256": "73930eaabe6fd0b51676410bc868123786ea40152acb35a197744be083141321"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4d_analogue_enumeration": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -618,10 +616,10 @@
           "path": "data/curated/4d_enumeration_summary.json",
           "sha256": "3ec723458a5c3e367be8ea917728cfd5d061b8ac34993cd9912e8d43cddce21c"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4e_rust_simd_screening": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -632,17 +630,49 @@
           "path": "data/curated/4e_rust_screened_shortlist.parquet",
           "sha256": "32859db72c13636835e6a71612186c9cf124062d62d99fddf9ab795ef430124e"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4f_phase4_shortlist": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:50:00Z",
       "outputs": [
         {
           "path": "dossiers/phase4_qsar_screening.md",
           "sha256": "b5e943a31f03b5a1ff9a9481481a70b8f2759e46089250fdc78ef83ee7835203"
         }
-      ]
+      ],
+      "status": "done"
+    },
+    "5a_pocket_selectivity_map": {
+      "completed_utc": "2026-12-07T13:58:00Z",
+      "outputs": [
+        {
+          "path": "data/curated/5a_pocket_selectivity_map.json",
+          "sha256": "1bb93d343aba92b7dd2e39da429a6a1466bec337b97ffa604784350f55e5b9c6"
+        }
+      ],
+      "status": "done"
+    },
+    "5b_docking_and_strain": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "5c_boltz2_cofolding_plif": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "5d_openmm_md_stability": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "5e_3d_visualization": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "5f_phase5_gate3_evidence_dossier": {
+      "outputs": [],
+      "status": "pending"
     }
-  }
+  },
+  "updated_utc": "2026-12-07T13:58:00Z"
 }

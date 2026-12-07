@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+cannabis-onc-compute = { path = "../cannabis-onc-compute" }
 cannabis-onc-core = { path = "../cannabis-onc-core" }
 chrono.workspace = true
 hex.workspace = true

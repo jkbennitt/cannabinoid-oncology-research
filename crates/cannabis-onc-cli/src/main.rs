@@ -26,6 +26,7 @@ use cannabis_onc_ingest::{
     phase3_library::run_phase3_library,
     phase3_msms::run_phase3_msms,
     phase3_synthesis::run_phase3_synthesis,
+    phase5_structures::{StructureFetchConfig, run_phase5_structure_ingest},
     run_somatic_bridge,
 };
 use clap::{Parser, Subcommand};
@@ -356,6 +357,19 @@ enum Commands {
         output_dir: PathBuf,
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
+    },
+    #[command(about = "Phase 5a: Fetch CB2/CB1/GPR55 structures, run Clustal Omega + Foldseek, and build pocket selectivity map.")]
+    IngestPhase5Structures {
+        #[arg(long, default_value = ".scratch/phase5/structures_raw")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/phase5_structures")]
+        structures_out_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        output_json: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/pixi-env/.pixi/envs/default/bin/clustalo")]
+        clustalo_bin: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/pixi-env/.pixi/envs/default/bin/foldseek")]
+        foldseek_bin: PathBuf,
     },
     #[command(about = "Run all integrity, boundary, comment, validator, and manifest checks concurrently.")]
     VerifyAll {
@@ -1890,6 +1904,23 @@ async fn main() -> Result<()> {
                 "STEP_3E_OK status={} spectra={} ref_rows={}",
                 res.status, res.spectra_count, res.ref_rows
             );
+        }
+        Commands::IngestPhase5Structures {
+            cache_dir,
+            structures_out_dir,
+            output_json,
+            clustalo_bin,
+            foldseek_bin,
+        } => {
+            let cfg = StructureFetchConfig {
+                cache_dir,
+                structures_out_dir,
+                output_json,
+                clustalo_bin,
+                foldseek_bin,
+            };
+            let out_path = run_phase5_structure_ingest(&cfg).await?;
+            println!("STEP_5A_OK output={}", out_path.display());
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
