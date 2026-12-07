@@ -13,11 +13,12 @@ Never declare a code change, data pipeline, QSAR model, or 3D docking run "done"
 
 ## 1. Engineering Verification (Mandatory for Code Changes)
 
-1. Run `python3 scripts/check_no_comments.py` — must pass with 0 violations.
-2. Run `cargo clippy --workspace --all-targets -- -D warnings` — must pass with 0 warnings.
-3. Run `cargo test --workspace` — all unit and behavioral tests must pass.
-4. For any shard manifest change, run `cargo run -p cannabis-onc-cli -- verify-manifest --manifest <path>` and record the deterministic SHA-256 digest.
-5. For pushes/PRs touching CI or verifiers, ensure `actions/checkout` keeps `fetch-depth: 0` when checks inspect historical commits, and confirm remote GitHub Actions CI passes on the pushed `HEAD` SHA before finishing.
+1. Run `cargo run -p cannabis-onc-cli -- check-rust-first-boundary` — must pass with 0 `.py` files tracked outside `kernels/`.
+2. Run `cargo run -p cannabis-onc-cli -- check-no-comments` — must pass with 0 violations.
+3. Run `cargo clippy --workspace --all-targets -- -D warnings` — must pass with 0 warnings.
+4. Run `cargo test --workspace --locked` — all unit and behavioral tests must pass.
+5. For any shard manifest change, run `cargo run -p cannabis-onc-cli -- verify-manifest --manifest <path>` and record the deterministic SHA-256 digest.
+6. For pushes/PRs touching CI or verifiers, ensure `actions/checkout` keeps `fetch-depth: 0` when checks inspect historical commits, and confirm remote GitHub Actions CI passes on the pushed `HEAD` SHA before finishing.
 
 ## 2. Scientific Positive & Negative Controls (Mandatory per Research Phase)
 

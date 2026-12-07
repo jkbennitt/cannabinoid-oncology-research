@@ -10,10 +10,13 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
+arrow-array.workspace = true
 cannabis-onc-compute = { path = "../cannabis-onc-compute" }
 cannabis-onc-core = { path = "../cannabis-onc-core" }
 cannabis-onc-ingest = { path = "../cannabis-onc-ingest" }
 clap.workspace = true
+rayon.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tempfile.workspace = true
 tokio.workspace = true

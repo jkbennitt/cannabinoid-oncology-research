@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "ct_fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,Phase,StudyType,ConditionsModule,ArmsInterventionsModule,PrimaryOutcome,SecondaryOutcome,BriefSummary,EnrollmentCount,StartDate,CompletionDate,LeadSponsorName,HasResults",
+  "interventions": [
+    "cannabis",
+    "cannabinoid",
+    "cannabidiol",
+    "tetrahydrocannabinol",
+    "dronabinol",
+    "nabiximols",
+    "Sativex",
+    "nabilone",
+    "dexanabinol",
+    "Epidiolex",
+    "cannabigerol",
+    "marijuana"
+  ],
+  "extra_cancer_queries": [
+    {
+      "condition": "cancer",
+      "intervention": "THC"
+    },
+    {
+      "condition": "cancer",
+      "intervention": "CBD"
+    },
+    {
+      "condition": "cancer",
+      "intervention": "TN-TC11G"
+    },
+    {
+      "condition": "glioblastoma",
+      "intervention": "cannabinoid"
+    },
+    {
+      "condition": "glioblastoma",
+      "intervention": "cannabidiol"
+    },
+    {
+      "condition": "glioblastoma",
+      "intervention": "nabiximols"
+    },
+    {
+      "condition": "cancer",
+      "intervention": "dexanabinol"
+    }
+  ],
+  "excluded_non_oncology_or_acronym_ncts": [
+    "NCT02054754",
+    "NCT02056756",
+    "NCT02071862",
+    "NCT04902092"
+  ],
+  "study_group_collapse": {
+    "NCT01812603": "GWCA1208",
+    "NCT01812616": "GWCA1208"
+  },
+  "verified_supportive_overrides": {
+    "NCT06538389": "pain_or_neuropathy",
+    "NCT05119244": "epidemiology_or_exposure_observational",
+    "NCT05407298": "cannabis_use_prevalence_observational",
+    "NCT07107607": "cannabis_use_registry_observational",
+    "NCT07661459": "ici_ancillary_avoidance_interventional"
+  },
+  "verified_antitumor_intent_ncts": [
+    "NCT04428203"
+  ],
+  "cohort_keyword_rules": [
+    {
+      "project": "TCGA-GBM",
+      "keywords": [
+        "glioblastoma",
+        "gbm",
+        "glioma",
+        "brain tumor",
+        "brain cancer",
+        "brain neoplasm",
+        "cns tumor"
+      ]
+    },
+    {
+      "project": "TCGA-BRCA",
+      "keywords": [
+        "breast cancer",
+        "breast neoplasm",
+        "breast carcinoma",
+        "mammary"
+      ]
+    },
+    {
+      "project": "TCGA-COAD",
+      "keywords": [
+        "colorectal",
+        "colon cancer",
+        "rectal cancer",
+        "cancer of colon",
+        "cancer of rectum"
+      ]
+    },
+    {
+      "project": "TCGA-PAAD",
+      "keywords": [
+        "pancreatic",
+        "pancreas"
+      ]
+    },
+    {
+      "project": "TCGA-LUAD",
+      "keywords": [
+        "lung cancer",
+        "non-small cell lung",
+        "nsclc"
+      ]
+    },
+    {
+      "project": "TCGA-PRAD",
+      "keywords": [
+        "prostate cancer",
+        "prostate neoplasm",
+        "prostatic",
+        "prostate adenocarcinoma"
+      ]
+    },
+    {
+      "project": "TCGA-SKCM",
+      "keywords": [
+        "melanoma"
+      ]
+    },
+    {
+      "project": "TCGA-LIHC",
+      "keywords": [
+        "hepatocellular",
+        "liver cancer",
+        "cancer of liver"
+      ]
+    },
+    {
+      "project": "TCGA-KIRC",
+      "keywords": [
+        "renal cell",
+        "kidney cancer"
+      ]
+    },
+    {
+      "project": "TCGA-OV",
+      "keywords": [
+        "ovarian"
+      ]
+    },
+    {
+      "project": "TCGA-HNSC",
+      "keywords": [
+        "head and neck",
+        "oral cancer",
+        "oropharyngeal",
+        "nasopharyngeal"
+      ]
+    },
+    {
+      "project": "TCGA-BLCA",
+      "keywords": [
+        "urinary bladder",
+        "bladder cancer",
+        "bladder neoplasm",
+        "bladder carcinoma",
+        "urothelial"
+      ]
+    },
+    {
+      "project": "TCGA-LAML",
+      "keywords": [
+        "acute myeloid leukemia",
+        "aml"
+      ]
+    },
+    {
+      "project": "TCGA-DLBC",
+      "keywords": [
+        "diffuse large b-cell lymphoma",
+        "dlbcl"
+      ]
+    }
+  ],
+  "tumor_group_rules": [
+    {
+      "label": "glioblastoma_or_cns",
+      "keywords": [
+        "glioblastoma",
+        "gbm",
+        "glioma",
+        "brain tumor",
+        "brain cancer",
+        "brain neoplasm",
+        "astrocytoma",
+        "cns tumor"
+      ]
+    },
+    {
+      "label": "breast_cancer",
+      "keywords": [
+        "breast cancer",
+        "breast neoplasm",
+        "breast carcinoma",
+        "mammary"
+      ]
+    },
+    {
+      "label": "colorectal_cancer",
+      "keywords": [
+        "colorectal",
+        "colon cancer",
+        "rectal cancer",
+        "cancer of colon",
+        "cancer of rectum"
+      ]
+    },
+    {
+      "label": "pancreatic_cancer",
+      "keywords": [
+        "pancreatic",
+        "pancreas"
+      ]
+    },
+    {
+      "label": "lung_cancer",
+      "keywords": [
+        "lung cancer",
+        "non-small cell lung",
+        "nsclc",
+        "small cell lung"
+      ]
+    },
+    {
+      "label": "prostate_cancer",
+      "keywords": [
+        "prostate cancer",
+        "prostate neoplasm",
+        "prostatic"
+      ]
+    },
+    {
+      "label": "melanoma",
+      "keywords": [
+        "melanoma"
+      ]
+    },
+    {
+      "label": "hepatocellular_carcinoma",
+      "keywords": [
+        "hepatocellular",
+        "liver cancer",
+        "cancer of liver"
+      ]
+    },
+    {
+      "label": "renal_cell_carcinoma",
+      "keywords": [
+        "renal cell",
+        "kidney cancer"
+      ]
+    },
+    {
+      "label": "ovarian_gynecologic",
+      "keywords": [
+        "ovarian",
+        "endometrial",
+        "cervical",
+        "gynecologic"
+      ]
+    },
+    {
+      "label": "hematologic_malignancy",
+      "keywords": [
+        "leukemia",
+        "leukaemia",
+        "lymphoma",
+        "myeloma",
+        "hematologic",
+        "haematologic",
+        "stem cell transplant",
+        "myelodysplastic"
+      ]
+    },
+    {
+      "label": "head_and_neck",
+      "keywords": [
+        "head and neck",
+        "oral cancer",
+        "oropharyngeal",
+        "nasopharyngeal"
+      ]
+    },
+    {
+      "label": "urothelial_bladder",
+      "keywords": [
+        "bladder",
+        "urothelial"
+      ]
+    },
+    {
+      "label": "solid_tumors_mixed",
+      "keywords": [
+        "solid tumor",
+        "solid tumour",
+        "advanced cancer",
+        "metastatic cancer",
+        "malignant neoplasm",
+        "cancer",
+        "neoplasm",
+        "oncology",
+        "tumor",
+        "tumour",
+        "malignancy"
+      ]
+    }
+  ]
+}

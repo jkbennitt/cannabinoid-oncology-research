@@ -1,3 +1,17 @@
+pub mod http;
+pub mod phase1_clinical_trials;
+pub mod phase1_literature;
+pub mod phase1_ontologies;
+pub mod phase1_openfda;
+pub mod phase2_gtex_hpa;
+pub mod phase2_opentargets;
+pub mod phase2_pathways_ppi;
+pub mod phase3_admet;
+pub mod phase3_bioactivity;
+pub mod phase3_library;
+pub mod phase3_msms;
+pub mod phase3_synthesis;
+
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::{CORE_TARGET_PANEL, LicenseLane, Provenance};
 use chrono::Utc;

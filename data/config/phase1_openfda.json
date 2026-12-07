@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "products": [
+    {
+      "brand": "EPIDIOLEX",
+      "generic": "CANNABIDIOL",
+      "endpoint_class": null
+    },
+    {
+      "brand": "MARINOL",
+      "generic": "DRONABINOL",
+      "endpoint_class": "supportive_care"
+    },
+    {
+      "brand": "SYNDROS",
+      "generic": "DRONABINOL",
+      "endpoint_class": "supportive_care"
+    },
+    {
+      "brand": "CESAMET",
+      "generic": "NABILONE",
+      "endpoint_class": "supportive_care"
+    }
+  ],
+  "faers_drugs": [
+    "CANNABIDIOL",
+    "DRONABINOL",
+    "NABILONE",
+    "NABIXIMOLS"
+  ],
+  "oncology_ddi_probes": [
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "EVEROLIMUS",
+      "probe_role": "CYP3A4+P-gp_substrate_mTORi"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "TACROLIMUS",
+      "probe_role": "CYP3A4+P-gp_calcineurin_inhibitor"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "TEMOZOLOMIDE",
+      "probe_role": "GBM_SOC_alkylator"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "PACLITAXEL",
+      "probe_role": "CYP2C8+CYP3A4+P-gp_taxane"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "TAMOXIFEN",
+      "probe_role": "CYP2D6+CYP3A4+CYP2C9_endocrine"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "PEMBROLIZUMAB",
+      "probe_role": "PD-1_checkpoint_inhibitor"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "NIVOLUMAB",
+      "probe_role": "PD-1_checkpoint_inhibitor"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "WARFARIN",
+      "probe_role": "CYP2C9_narrow_TI_control"
+    },
+    {
+      "cannabinoid": "CANNABIDIOL",
+      "partner_drug": "CLOBAZAM",
+      "probe_role": "CYP2C19_positive_control"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "partner_drug": "PACLITAXEL",
+      "probe_role": "CYP2C8+CYP3A4_taxane"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "partner_drug": "PEMBROLIZUMAB",
+      "probe_role": "PD-1_checkpoint_inhibitor"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "partner_drug": "NIVOLUMAB",
+      "probe_role": "PD-1_checkpoint_inhibitor"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "partner_drug": "WARFARIN",
+      "probe_role": "CYP2C9_narrow_TI_control"
+    },
+    {
+      "cannabinoid": "DRONABINOL",
+      "partner_drug": "TEMOZOLOMIDE",
+      "probe_role": "GBM_SOC_alkylator"
+    },
+    {
+      "cannabinoid": "NABILONE",
+      "partner_drug": "CISPLATIN",
+      "probe_role": "Oncology_CINV_coexposure"
+    }
+  ]
+}

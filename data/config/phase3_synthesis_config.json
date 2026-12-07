@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "decarb_pairs": [
+    {
+      "acid_id": "thca_a",
+      "neutral_id": "d9_thc",
+      "description": "Thermal decarboxylation of THCA-A to (-)-trans-Δ9-THC + CO2 (retaining (6aR,10aR) stereocenters)"
+    },
+    {
+      "acid_id": "cbda",
+      "neutral_id": "cbd",
+      "description": "Thermal decarboxylation of CBDA to (-)-CBD + CO2 (retaining (1'R,2'R) stereocenters)"
+    },
+    {
+      "acid_id": "cbga",
+      "neutral_id": "cbg",
+      "description": "Thermal decarboxylation of CBGA to CBG + CO2 (retaining (E)-geranyl geometry)"
+    }
+  ],
+  "precedent_named_ids": [
+    "jwh_133",
+    "hu_308",
+    "hu_910",
+    "am1241",
+    "gw405833",
+    "sr141716a",
+    "sr144528",
+    "am630",
+    "cbd",
+    "d9_thc",
+    "cbg",
+    "cannflavin_a",
+    "cannflavin_b"
+  ],
+  "literature_route_notes": {
+    "thca_a": [
+      {
+        "ref_id": "PMID:41545891",
+        "note": "Review of acidic cannabinoid biosynthesis and thermal decarboxylation to neutral cannabinoids."
+      },
+      {
+        "ref_id": "PMID:31649855",
+        "note": "THCA-A carboxylic stability and depsidic dimer stabilization."
+      }
+    ],
+    "cbda": [
+      {
+        "ref_id": "PMID:41545891",
+        "note": "CBDA thermal decarboxylation kinetics and acidic cannabinoid stability."
+      },
+      {
+        "ref_id": "PMID:35695545",
+        "note": "Ultrasonic-assisted extraction of CBDA from Cannabis biomass."
+      }
+    ],
+    "cbga": [
+      {
+        "ref_id": "PMID:37323510",
+        "note": "Biosynthesis of CBGA/CBG via olivetolic acid prenylation as central cannabinoid gateway."
+      }
+    ],
+    "cannflavin_a": [
+      {
+        "ref_id": "PMID:31151063",
+        "note": "Rea et al. 2019: enzymatic biosynthesis of cannflavins A and B via CsPT3 prenyltransferase in Cannabis sativa."
+      },
+      {
+        "ref_id": "PMID:36290320",
+        "note": "Gram-scale isolation/purification of cannflavin A from hemp aerial material."
+      }
+    ],
+    "cannflavin_b": [
+      {
+        "ref_id": "PMID:18454537",
+        "note": "Minassi et al. 2008 Org. Lett.: regiodivergent total synthesis of 6-prenylflavone cannflavin B via modified Robinson synthesis."
+      },
+      {
+        "ref_id": "PMID:31151063",
+        "note": "CsPT3 prenyltransferase biosynthesis of cannflavin B."
+      }
+    ]
+  }
+}

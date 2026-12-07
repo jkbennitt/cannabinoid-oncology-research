@@ -9,22 +9,25 @@ This repository firmly enforces the **`pstack` / Code-as-SSOT** engineering disc
 ## 1. Core Engineering Principles
 
 1. **Zero Code Comments (`no-comments`):**
-   - No narrative, phase-narration, restated-logic, or `TODO`/`FIXME` comments in `crates/**/*.rs`, `kernels/**/*.py`, or `scripts/**/*.py`.
+   - No narrative, phase-narration, restated-logic, or `TODO`/`FIXME` comments in `crates/**/*.rs` or `kernels/**/*.py`.
    - No lint or type suppression comments/attributes (`#[allow(...)]`, `# noqa`, `# type: ignore`, `# pyright: ignore`).
    - Express intent via domain types, named constants, explicit `clap` attributes (`#[command(about = "...")]`), and tests.
    - Sole machine-required exceptions: `#!/usr/bin/env ...` shebangs and PEP 723 `# /// script` headers in standalone `uv` scripts.
-2. **Fix Root Causes (`fix-root-causes`):**
+2. **Rust-First Boundary:**
+   - All public API ingestion, data curation, scoring, gate evaluation, checkpointing, dossier rendering, verification, linting, and orchestration live in `crates/`.
+   - Python is permitted **only** under `kernels/` strictly where C++/CUDA bindings require it (RDKit, scikit-learn, OpenMM, Boltz-2); tracked `.py` files anywhere outside `kernels/` fail CI (`cargo run -p cannabis-onc-cli -- check-rust-first-boundary`).
+3. **Fix Root Causes (`fix-root-causes`):**
    - Never hide broken data, invalid chiral SMILES, unit mismatches, or API pagination errors behind silent `try/except: continue` fallbacks or workarounds. Diagnose and fix the root cause structurally.
-3. **Test Behavior, Not Implementation (`tdd`):**
+4. **Test Behavior, Not Implementation (`tdd`):**
    - Write failing behavioral tests first for scientific invariants (Gate 2 artifact cutoffs, `uM`→`nM` normalization, chiral InChIKey fidelity, `PermissiveCore` license isolation, deterministic shard hashing).
-4. **Prove It Works (`prove-it-works`):**
+5. **Prove It Works (`prove-it-works`):**
    - Never claim a code or science step is done without executed command output and phase-specific positive/negative controls.
-5. **High-Signal Output (`unslop`):**
+6. **High-Signal Output (`unslop`):**
    - Keep `README.md`, PRs, and Wet-Lab Collaborator Dossiers concise, table-driven, provenance-backed, and free of AI filler or hype.
 
 ## 2. Workspace Skills (Activate Before Commit / PR)
 
-- `.agents/skills/no-comments/SKILL.md` — mandatory pre-commit Comment Sicko audit (`python3 scripts/check_no_comments.py`).
+- `.agents/skills/no-comments/SKILL.md` — mandatory pre-commit Comment Sicko audit (`cargo run -p cannabis-onc-cli -- check-no-comments` and `check-rust-first-boundary`).
 - `.agents/skills/prove-it-works/SKILL.md` — engineering & scientific control verification checklist.
 - `.agents/skills/unslop/SKILL.md` — prose and code tightness audit for public docs and dossiers.
 
@@ -38,8 +41,8 @@ This repository firmly enforces the **`pstack` / Code-as-SSOT** engineering disc
 ## 4. Gate Scoring & Scientific Audit Guardrails
 
 1. **Rule/Data Separation:** Never widen a Gate decision rule in the same commit as curated data that needs the widening. Any rule change requires a documented scientific rationale in `docs/RESEARCH_PLAN.md` and an independent behavioral test fixture before applying it to repository data.
-2. **De-Pinned Rule-Based Verification:** Integrity verifiers (`scripts/verify_*_integrity.py`), Rust CLI validators, and regression tests must recompute verdicts, summary counts, cohort dispositions, baseline (`beats_*`), and negative-control/gate booleans directly from raw inputs/metrics and thresholds — never trust stored boolean flags, pinned count tuples, verdict lookup maps, or forced winners. Fix CI history (`fetch-depth: 0`) rather than softening immutability checks when historical commits are inspected. Use `math.isclose(..., rel_tol=1e-12, abs_tol=1e-12)` when checking float metrics across architectures (`x86_64` vs. `arm64`).
+2. **De-Pinned Rule-Based Verification:** Integrity verifiers (`cargo run -p cannabis-onc-cli -- verify-gate1`, `verify-gate2`, `verify-phase4`), Rust CLI validators, and regression tests must recompute verdicts, summary counts, cohort dispositions, baseline (`beats_*`), and negative-control/gate booleans directly from raw inputs/metrics and thresholds — never trust stored boolean flags, pinned count tuples, verdict lookup maps, or forced winners. Fix CI history (`fetch-depth: 0`) rather than softening immutability checks when historical commits are inspected. Use `1e-12` relative/absolute float tolerance (`math.isclose` / `is_close`) when checking float metrics across architectures (`x86_64` vs. `arm64`).
 3. **Assay-Type & Evidence-Tier Hygiene:** Never place receptor affinities/EC50s in cellular `IC50_cell` tables. Tag every pathway anchor with its true `evidence_tier` (`in_vitro` vs. `in_vivo`), distinguish loss-of-function inhibition from receptor agonism, keep non-library probe hits marked `library_compound_matched: false`, and never conflate separate experimental arms or rescue conditions.
 4. **Within-Band Humility:** Survey competing indications with symmetric inclusion criteria, scope subtype liabilities (e.g., `HER2+`) strictly to that subtype alongside conflicting model studies, and leave peripheral/gate picks unlocked (`recommended_pick: null` / `within_band_pending_maintainer_approval`) for maintainer approval when candidates fall inside the sensitivity band.
-5. **Reproducible Pipelines & Canonical Row Hashing:** Commit the generating scripts (`scripts/pipeline_*.py`) and lockfiles (`Cargo.lock`, `uv.lock`) alongside every curated table (never leave generators only in scratch directories). Compute `provenance_sha256` over canonical sorted-key row content (excluding the hash field itself), never only `source|id|timestamp`.
+5. **Reproducible Pipelines & Canonical Row Hashing:** Commit all generating Rust code (`crates/`), hermetic compute kernels (`kernels/`), config tables (`data/config/*.json`), and lockfiles (`Cargo.lock`, `uv.lock`) alongside every curated table (never leave generators only in scratch directories). Compute `provenance_sha256` over canonical sorted-key row content (excluding the hash field itself), never only `source|id|timestamp`.
 6. **Primary-Metadata Literature & Trial Hygiene:** Classify publication types via official PubMed `esummary` `pubtype` so reviews, editorials, meta-analyses, and errata carry `evidence_tier: null` and never count as experimental evidence; leave undetermined tiers `null` rather than inferring from titles alone; verify receptor-antagonist/KO rescue flags against full abstracts and record published errata. Collapse multi-part registrations of the same trial into one `study_group_id`, apply one written rule to multi-tumor basket trials, and always report an objective data-only ranking alongside any subjective safety/regimen-compatibility or indication-specific sensitivity case.

@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "compounds": [
+    {
+      "id": "d9_thc",
+      "name": "(-)-trans-Δ9-THC",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 16078,
+      "chembl_id": "CHEMBL465",
+      "alternate_chembl_ids": [
+        "CHEMBL465"
+      ],
+      "stereochemistry_note": "(6aR,10aR)-trans phytocannabinoid isomer (dronabinol)",
+      "acid_neutral_pair": "thca_a"
+    },
+    {
+      "id": "d8_thc",
+      "name": "(-)-trans-Δ8-THC",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 638026,
+      "chembl_id": "CHEMBL267227",
+      "alternate_chembl_ids": [
+        "CHEMBL267227"
+      ],
+      "stereochemistry_note": "(6aR,10aR)-trans Δ8 regioisomer",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cbd",
+      "name": "(-)-CBD",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 644019,
+      "chembl_id": "CHEMBL190461",
+      "alternate_chembl_ids": [
+        "CHEMBL190461"
+      ],
+      "stereochemistry_note": "(1'R,2'R)-trans cannabidiol",
+      "acid_neutral_pair": "cbda"
+    },
+    {
+      "id": "cbg",
+      "name": "CBG",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 5315659,
+      "chembl_id": "CHEMBL497318",
+      "alternate_chembl_ids": [
+        "CHEMBL497318"
+      ],
+      "stereochemistry_note": "(E)-geranyl geometry",
+      "acid_neutral_pair": "cbga"
+    },
+    {
+      "id": "cbc",
+      "name": "CBC",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 30219,
+      "chembl_id": "CHEMBL422704",
+      "alternate_chembl_ids": [
+        "CHEMBL422704",
+        "CHEMBL5409297",
+        "CHEMBL5427635"
+      ],
+      "stereochemistry_note": "Natural Cannabis cannabichromene isolated as scalemic/racemic mixture at C2; stereodefined enantiomers CHEMBL5409297 (R) and CHEMBL5427635 (S) linked in alternate_chembl_ids",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cbn",
+      "name": "CBN",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 2543,
+      "chembl_id": "CHEMBL74415",
+      "alternate_chembl_ids": [
+        "CHEMBL74415"
+      ],
+      "stereochemistry_note": "Achiral aromatized dibenzopyran",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "d9_thcv",
+      "name": "(-)-trans-Δ9-THCV",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 93147,
+      "chembl_id": "CHEMBL2387541",
+      "alternate_chembl_ids": [
+        "CHEMBL2387541"
+      ],
+      "stereochemistry_note": "(6aR,10aR)-trans propyl homologue",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cbdv",
+      "name": "(-)-CBDV",
+      "tier": "neutral_phytocannabinoid",
+      "pubchem_cid": 11601669,
+      "chembl_id": "CHEMBL2387742",
+      "alternate_chembl_ids": [
+        "CHEMBL2387742"
+      ],
+      "stereochemistry_note": "(1'R,2'R)-trans propyl homologue",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "thca_a",
+      "name": "THCA-A",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 98523,
+      "chembl_id": "CHEMBL465718",
+      "alternate_chembl_ids": [
+        "CHEMBL465718"
+      ],
+      "stereochemistry_note": "(6aR,10aR)-2-carboxylic acid regioisomer A",
+      "acid_neutral_pair": "d9_thc"
+    },
+    {
+      "id": "cbda",
+      "name": "CBDA",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 160570,
+      "chembl_id": "CHEMBL498672",
+      "alternate_chembl_ids": [
+        "CHEMBL498672"
+      ],
+      "stereochemistry_note": "(1'R,2'R)-trans cannabidiolic acid",
+      "acid_neutral_pair": "cbd"
+    },
+    {
+      "id": "cbga",
+      "name": "CBGA",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 6449999,
+      "chembl_id": "CHEMBL463843",
+      "alternate_chembl_ids": [
+        "CHEMBL463843"
+      ],
+      "stereochemistry_note": "(E)-geranyl cannabigerolic acid",
+      "acid_neutral_pair": "cbg"
+    },
+    {
+      "id": "11_oh_d9_thc",
+      "name": "11-OH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 644022,
+      "chembl_id": "CHEMBL3229459",
+      "alternate_chembl_ids": [
+        "CHEMBL3229459"
+      ],
+      "stereochemistry_note": "(6aR,10aR) active human CYP2C9 primary metabolite",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "11_cooh_d9_thc",
+      "name": "11-COOH-Δ9-THC",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 108207,
+      "chembl_id": "CHEMBL3263381",
+      "alternate_chembl_ids": [
+        "CHEMBL3263381"
+      ],
+      "stereochemistry_note": "(6aR,10aR) terminal oxidized human metabolite",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "7_oh_cbd",
+      "name": "7-OH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 11301963,
+      "chembl_id": "CHEMBL5275502",
+      "alternate_chembl_ids": [
+        "CHEMBL5275502"
+      ],
+      "stereochemistry_note": "(1'R,2'R) active human CYP2C19 primary metabolite",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "7_cooh_cbd",
+      "name": "7-COOH-CBD",
+      "tier": "acidic_precursor_or_metabolite",
+      "pubchem_cid": 146592489,
+      "chembl_id": "CHEMBL6144591",
+      "alternate_chembl_ids": [
+        "CHEMBL6144591"
+      ],
+      "stereochemistry_note": "(1'R,2'R) major circulating human metabolite",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "b_caryophyllene",
+      "name": "(E)-β-caryophyllene",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 5281515,
+      "chembl_id": "CHEMBL445740",
+      "alternate_chembl_ids": [
+        "CHEMBL445740",
+        "CHEMBL448700"
+      ],
+      "stereochemistry_note": "(1R,4E,9S) sesquiterpene",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "a_humulene",
+      "name": "α-humulene",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 5281520,
+      "chembl_id": "CHEMBL251280",
+      "alternate_chembl_ids": [
+        "CHEMBL251280"
+      ],
+      "stereochemistry_note": "(1E,4E,8E) macrocyclic sesquiterpene",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "d_limonene",
+      "name": "D-limonene",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 440917,
+      "chembl_id": "CHEMBL449062",
+      "alternate_chembl_ids": [
+        "CHEMBL449062",
+        "CHEMBL15799"
+      ],
+      "stereochemistry_note": "(4R)-(+)-limonene monoterpene",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "linalool",
+      "name": "(R)-(-)-linalool",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 443158,
+      "chembl_id": "CHEMBL235672",
+      "alternate_chembl_ids": [
+        "CHEMBL235672",
+        "CHEMBL25306"
+      ],
+      "stereochemistry_note": "(3R)-(-)-linalool (licareol, major natural Cannabis enantiomer)",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "a_pinene",
+      "name": "(+)-α-pinene",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 82227,
+      "chembl_id": "CHEMBL1236329",
+      "alternate_chembl_ids": [
+        "CHEMBL1236329",
+        "CHEMBL442565"
+      ],
+      "stereochemistry_note": "(1R,5R)-(+)-α-pinene bicyclic monoterpene",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cannflavin_a",
+      "name": "Cannflavin A",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 10071695,
+      "chembl_id": "CHEMBL4098732",
+      "alternate_chembl_ids": [
+        "CHEMBL4098732"
+      ],
+      "stereochemistry_note": "(E)-6-geranyl prenylated flavone",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cannflavin_b",
+      "name": "Cannflavin B",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 403815,
+      "chembl_id": "CHEMBL1985794",
+      "alternate_chembl_ids": [
+        "CHEMBL1985794"
+      ],
+      "stereochemistry_note": "6-prenyl flavone (achiral)",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "cannflavin_c",
+      "name": "Cannflavin C",
+      "tier": "terpene_or_cannflavin",
+      "pubchem_cid": 25141335,
+      "chembl_id": "CHEMBL4293650",
+      "alternate_chembl_ids": [
+        "CHEMBL4293650"
+      ],
+      "stereochemistry_note": "(E)-8-geranyl prenylated flavone",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "jwh_133",
+      "name": "JWH-133",
+      "tier": "cb2_selective_analogue",
+      "pubchem_cid": 6918505,
+      "chembl_id": "CHEMBL371214",
+      "alternate_chembl_ids": [
+        "CHEMBL371214"
+      ],
+      "stereochemistry_note": "(6aR,10aR)-3-(1,1-dimethylbutyl)-1-deoxy-Δ8-THC",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "hu_308",
+      "name": "HU-308",
+      "tier": "cb2_selective_analogue",
+      "pubchem_cid": 11553430,
+      "chembl_id": "CHEMBL2179724",
+      "alternate_chembl_ids": [
+        "CHEMBL2179724"
+      ],
+      "stereochemistry_note": "(1R,2R,5R)-bicyclic pinene dimethoxy CB2 agonist",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "hu_910",
+      "name": "HU-910",
+      "tier": "cb2_selective_analogue",
+      "pubchem_cid": 67207173,
+      "chembl_id": "CHEMBL3921607",
+      "alternate_chembl_ids": [
+        "CHEMBL3921607"
+      ],
+      "stereochemistry_note": "(1S,4R)-bornene dimethoxy CB2 agonist",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "am1241",
+      "name": "(R)-AM1241",
+      "tier": "cb2_selective_analogue",
+      "pubchem_cid": 23583507,
+      "chembl_id": "CHEMBL408430",
+      "alternate_chembl_ids": [
+        "CHEMBL408430",
+        "CHEMBL3234670"
+      ],
+      "stereochemistry_note": "Active (2R)-enantiomer CID 23583507; ChEMBL bioactivities primarily indexed under racemate CHEMBL408430 and S-isomer CHEMBL3234670",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "gw405833",
+      "name": "GW405833",
+      "tier": "cb2_selective_analogue",
+      "pubchem_cid": 9911463,
+      "chembl_id": "CHEMBL73711",
+      "alternate_chembl_ids": [
+        "CHEMBL73711"
+      ],
+      "stereochemistry_note": "Achiral 2,3-dichlorobenzoyl indole CB2 partial agonist",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "sr141716a",
+      "name": "SR141716A (Rimonabant)",
+      "tier": "reference_antagonist",
+      "pubchem_cid": 104850,
+      "chembl_id": "CHEMBL111",
+      "alternate_chembl_ids": [
+        "CHEMBL111",
+        "CHEMBL558598"
+      ],
+      "stereochemistry_note": "Free base Rimonabant (SR141716A is HCl salt CHEMBL558598)",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "sr144528",
+      "name": "SR144528",
+      "tier": "reference_antagonist",
+      "pubchem_cid": 3081355,
+      "chembl_id": "CHEMBL381791",
+      "alternate_chembl_ids": [
+        "CHEMBL381791",
+        "CHEMBL381689"
+      ],
+      "stereochemistry_note": "(1S,2S,3S,5R) endo-fenchyl pyrazole CB2 inverse agonist",
+      "acid_neutral_pair": null
+    },
+    {
+      "id": "am630",
+      "name": "AM630",
+      "tier": "reference_antagonist",
+      "pubchem_cid": 4302963,
+      "chembl_id": "CHEMBL181633",
+      "alternate_chembl_ids": [
+        "CHEMBL181633"
+      ],
+      "stereochemistry_note": "Achiral 6-iodo-pravadoline CB2 inverse agonist",
+      "acid_neutral_pair": null
+    }
+  ],
+  "pocket_targets": [
+    "CNR2",
+    "CNR1",
+    "GPR55",
+    "TRPV1"
+  ],
+  "co2_exact_mass": 43.989829
+}
