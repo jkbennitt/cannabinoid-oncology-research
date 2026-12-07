@@ -688,13 +688,31 @@
       "status": "done"
     },
     "5e_3d_visualization": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-07T16:09:54Z",
+      "outputs": [
+        {
+          "path": "dossiers/figures/phase5_pocket_selectivity_cb2_cb1_gpr55.png",
+          "sha256": "a4a5d75d1444aca302b28526bc99a47cc73170645784242d37f1d8887b3d18f5"
+        },
+        {
+          "path": "dossiers/figures/phase5_top_gbm_cb2_complex.png",
+          "sha256": "4bdbae282c9bb2383345818a3a338bab2fbb4d301412702da79a962b4d6aac7b"
+        },
+        {
+          "path": "dossiers/figures/phase5_top_peripheral_cb2_complex.png",
+          "sha256": "e44a1551f67ff3b45e5d15157a23b50f2bc05d8aaa61216bc2af08ad08d4c71e"
+        },
+        {
+          "path": "dossiers/figures/phase5_gpr55_boltz2_cofold.png",
+          "sha256": "08e4db7cef951c52e7005de8d35d7d05065b7ed6925e6d569f44d43efdcf5391"
+        }
+      ],
+      "status": "done"
     },
     "5f_phase5_gate3_evidence_dossier": {
       "outputs": [],
       "status": "pending"
     }
   },
-  "updated_utc": "2026-12-07T16:07:57Z"
+  "updated_utc": "2026-12-07T16:09:54Z"
 }
