@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "repository": "cannabinoid-oncology-research",
   "license_lane": "permissive_core",
-  "updated_utc": "2026-12-06T11:05:22Z",
+  "updated_utc": "2026-12-07T05:50:00Z",
   "gates": {
     "gate1": {
       "gate_id": "gate1",
@@ -561,6 +561,86 @@
         {
           "path": "docs/gate_decisions/gate2.md",
           "sha256": "d1ef889585a2b289e64649fd6ac3eba9df1478fa20f5f0077cb2b8fd9a9475d1"
+        }
+      ]
+    },
+    "4a_qsar_dataset_assembly": {
+      "status": "done",
+      "completed_utc": "2026-12-07T05:49:48Z",
+      "outputs": [
+        {
+          "path": "data/curated/4a_qsar_datasets.parquet",
+          "sha256": "bffc7e4bda9355b1573c7c652446b482a021740492dc4ba3c712d35b90cfee9e"
+        },
+        {
+          "path": "data/curated/4a_qsar_dataset_summary.json",
+          "sha256": "d1b8863f3ac5a062f51f05ea2f9344754251fa9b0810cc3eea413365b89077e5"
+        }
+      ]
+    },
+    "4b_qsar_training": {
+      "status": "done",
+      "completed_utc": "2026-12-07T05:49:59Z",
+      "outputs": [
+        {
+          "path": "data/curated/4b_qsar_models_and_metrics.json",
+          "sha256": "7599b47893b769fd3a2b22a6e1cd10c9d766c1c0b942ff7cac749b53f3e0b0b3"
+        },
+        {
+          "path": "data/curated/4b_qsar_holdout_predictions.parquet",
+          "sha256": "3571da618820fd867c3ed76a4708c6e67c62616f86c5ebb5128259ecc74896fb"
+        }
+      ]
+    },
+    "4c_selectivity_mmpa": {
+      "status": "done",
+      "completed_utc": "2026-12-06T23:30:46Z",
+      "outputs": [
+        {
+          "path": "data/curated/4c_selectivity_mmpa.json",
+          "sha256": "84578314e5c7f51c9622bed80b521efa0e5b7f088605c3ab63fc9c2df0454cfa"
+        },
+        {
+          "path": "data/curated/4c_selectivity_mmpa_pairs.parquet",
+          "sha256": "73930eaabe6fd0b51676410bc868123786ea40152acb35a197744be083141321"
+        }
+      ]
+    },
+    "4d_analogue_enumeration": {
+      "status": "done",
+      "completed_utc": "2026-12-07T05:49:59Z",
+      "outputs": [
+        {
+          "path": "data/curated/4d_enumerated_analogues.parquet",
+          "sha256": "435b718262d9db75bc5467e5f1d1288114b93021798309b24379724206ecdd5d"
+        },
+        {
+          "path": "data/curated/4d_enumeration_summary.json",
+          "sha256": "3ec723458a5c3e367be8ea917728cfd5d061b8ac34993cd9912e8d43cddce21c"
+        }
+      ]
+    },
+    "4e_rust_simd_screening": {
+      "status": "done",
+      "completed_utc": "2026-12-07T05:49:59Z",
+      "outputs": [
+        {
+          "path": "data/curated/4e_rust_screened_shortlist.json",
+          "sha256": "d3d3c7c61bcbe222824d5dec25ab0d886e6823a9a169ac24194005767ad8c51c"
+        },
+        {
+          "path": "data/curated/4e_rust_screened_shortlist.parquet",
+          "sha256": "32859db72c13636835e6a71612186c9cf124062d62d99fddf9ab795ef430124e"
+        }
+      ]
+    },
+    "4f_phase4_shortlist": {
+      "status": "done",
+      "completed_utc": "2026-12-07T05:50:00Z",
+      "outputs": [
+        {
+          "path": "dossiers/phase4_qsar_screening.md",
+          "sha256": "b5e943a31f03b5a1ff9a9481481a70b8f2759e46089250fdc78ef83ee7835203"
         }
       ]
     }

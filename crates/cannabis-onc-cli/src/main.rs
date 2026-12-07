@@ -1,8 +1,12 @@
 use anyhow::{Context, Result, bail};
-use cannabis_onc_compute::load_and_verify_manifest;
+use cannabis_onc_compute::{
+    GPR55_MODEL_STATUS, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
+    load_and_verify_manifest, recompute_candidate_context_scores, round1, round_sigfigs_2,
+    screen_virtual_library, selectivity_tier, sha256_file_hex,
+};
 use cannabis_onc_core::{
-    BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, GateVerdict, LicenseLane,
-    Provenance, evaluate_gate2,
+    BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
+    LicenseLane, Phase5Context, PredictedDataset, Provenance, evaluate_gate2,
 };
 use cannabis_onc_ingest::run_somatic_bridge;
 use clap::{Parser, Subcommand};
@@ -62,6 +66,34 @@ enum Commands {
         #[arg(long, default_value = "data/curated/3f_gate2_filter_results.json")]
         gate2: PathBuf,
     },
+    #[command(about = "Run parallel rayon + SIMD Morgan/pharmacophore virtual screening and multi-context Phase 5 ranking.")]
+    ScreenPhase4 {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumerated_analogues.parquet")]
+        input_4d_parquet: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumeration_summary.json")]
+        input_4d_summary: PathBuf,
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        output: PathBuf,
+        #[arg(long, default_value_t = 20)]
+        top_per_context: usize,
+        #[arg(long, default_value_t = 3)]
+        max_per_parent: usize,
+        #[arg(long, default_value_t = 20261206)]
+        seed: u64,
+    },
+    #[command(about = "Validate Phase 4 QSAR model cards, negative controls, PermissiveCore isolation, and multi-context shortlist.")]
+    ValidatePhase4 {
+        #[arg(long, default_value = "data/curated/4b_qsar_models_and_metrics.json")]
+        models: PathBuf,
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        shortlist: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumerated_analogues.parquet")]
+        input_4d_parquet: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumeration_summary.json")]
+        input_4d_summary: PathBuf,
+    },
 }
 
 #[derive(Deserialize)]
@@ -87,6 +119,341 @@ struct BioactivityDoc {
 #[derive(Deserialize)]
 struct Gate2ResultsDoc {
     row_verdicts: HashMap<String, String>,
+}
+
+#[derive(Deserialize)]
+struct SplitProtocolDoc {
+    method: String,
+    n_test: usize,
+    train_year_max: i64,
+    test_year_min: i64,
+    no_test_compound_leakage: bool,
+    zero_inchikey_overlap: bool,
+}
+
+#[derive(Deserialize)]
+struct YScrambleDoc {
+    mean_scrambled_cv_r2: f64,
+    mean_scrambled_test_r2: f64,
+    max_scrambled_test_r2: f64,
+    negative_control_passed: bool,
+}
+
+#[derive(Deserialize)]
+struct AdStatsDoc {
+    test_total: usize,
+}
+
+#[derive(Deserialize)]
+struct RegMetricsDoc {
+    r2: f64,
+    rmse: f64,
+}
+
+#[derive(Deserialize)]
+struct BaselineDoc {
+    test_metrics: RegMetricsDoc,
+}
+
+#[derive(Deserialize)]
+struct ModelBaselinesDoc {
+    trivial_mean: BaselineDoc,
+    physchem_2d: BaselineDoc,
+}
+
+#[derive(Deserialize)]
+struct ModelCardDoc {
+    evidence_tier: EvidenceTier,
+    license_lane: LicenseLane,
+    split_protocol: SplitProtocolDoc,
+    applicability_domain: AdStatsDoc,
+    winning_held_out_test_all: RegMetricsDoc,
+    baselines: ModelBaselinesDoc,
+    beats_mean_baseline: bool,
+    beats_physchem_baseline: bool,
+    model_passed_gate: bool,
+    model_validation_status: String,
+    y_scrambling_negative_control: YScrambleDoc,
+}
+
+#[derive(Deserialize)]
+struct PairedHoldoutDoc {
+    regression_metrics: RegMetricsDoc,
+    baselines: ModelBaselinesDoc,
+    beats_mean_baseline: bool,
+    beats_physchem_baseline: bool,
+}
+
+#[derive(Deserialize)]
+struct Phase4ModelsDoc {
+    license_lane: LicenseLane,
+    evidence_tier: EvidenceTier,
+    models: HashMap<String, ModelCardDoc>,
+    cb2_over_cb1_paired_holdout: PairedHoldoutDoc,
+}
+
+fn run_screen_phase4(
+    input_path: &PathBuf,
+    input_4d_parquet_path: &PathBuf,
+    input_4d_summary_path: &PathBuf,
+    output_path: &PathBuf,
+    top_per_context: usize,
+    max_per_parent: usize,
+    seed: u64,
+) -> Result<()> {
+    let raw = fs::read_to_string(input_path)
+        .with_context(|| format!("Failed to read {}", input_path.display()))?;
+    let input: VirtualScreenInput = serde_json::from_str(&raw)
+        .with_context(|| format!("Failed to parse {}", input_path.display()))?;
+    let parquet_sha = sha256_file_hex(input_4d_parquet_path)?;
+    let summary_sha = sha256_file_hex(input_4d_summary_path)?;
+    let report = screen_virtual_library(
+        &input,
+        seed,
+        top_per_context,
+        max_per_parent,
+        parquet_sha,
+        summary_sha,
+    )?;
+    if let Some(parent) = output_path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let json_text = serde_json::to_string_pretty(&report)?;
+    fs::write(output_path, format!("{json_text}\n"))
+        .with_context(|| format!("Failed to write {}", output_path.display()))?;
+    println!(
+        "PHASE4_SCREEN_OK screened={} shortlist={} elapsed_ms={} throughput={:.1}/s digest={}",
+        report.total_screened,
+        report.shortlist.len(),
+        report.elapsed_ms,
+        report.throughput_compounds_per_sec,
+        report.deterministic_digest_sha256
+    );
+    Ok(())
+}
+
+fn run_validate_phase4(
+    models_path: &PathBuf,
+    shortlist_path: &PathBuf,
+    input_4d_parquet_path: &PathBuf,
+    input_4d_summary_path: &PathBuf,
+) -> Result<()> {
+    let m_raw = fs::read_to_string(models_path)
+        .with_context(|| format!("Failed to read {}", models_path.display()))?;
+    let m_doc: Phase4ModelsDoc = serde_json::from_str(&m_raw)
+        .with_context(|| format!("Failed to parse {}", models_path.display()))?;
+
+    if m_doc.license_lane != LicenseLane::PermissiveCore {
+        bail!("Phase 4 models doc must use permissive_core license_lane");
+    }
+    if m_doc.evidence_tier != EvidenceTier::InSilico {
+        bail!("Phase 4 models doc must carry evidence_tier = in_silico");
+    }
+    for target in ["CNR2", "CNR1", "GPR55", "TRPV1"] {
+        let card = m_doc
+            .models
+            .get(target)
+            .with_context(|| format!("Missing QSAR model card for {target}"))?;
+        if card.license_lane != LicenseLane::PermissiveCore {
+            bail!("Model card {target} violates PermissiveCore license lane");
+        }
+        if card.evidence_tier != EvidenceTier::InSilico {
+            bail!("Model card {target} must carry evidence_tier = in_silico");
+        }
+        if !card.split_protocol.no_test_compound_leakage
+            || !card.split_protocol.zero_inchikey_overlap
+            || card.split_protocol.train_year_max >= card.split_protocol.test_year_min
+            || card.split_protocol.method != "chronological_split_no_test_compound_leakage"
+        {
+            bail!("Chronological split leakage or invalid split_protocol in model card {target}");
+        }
+        if card.applicability_domain.test_total != card.split_protocol.n_test {
+            bail!("Applicability domain test_total mismatch in model card {target}");
+        }
+
+        let recomputed_beats_mean = card.winning_held_out_test_all.rmse
+            < card.baselines.trivial_mean.test_metrics.rmse
+            && card.winning_held_out_test_all.r2 > card.baselines.trivial_mean.test_metrics.r2;
+        if recomputed_beats_mean != card.beats_mean_baseline {
+            bail!("Recomputed beats_mean_baseline mismatch on {target}");
+        }
+        let recomputed_beats_2d = card.winning_held_out_test_all.rmse
+            < card.baselines.physchem_2d.test_metrics.rmse
+            && card.winning_held_out_test_all.r2 > card.baselines.physchem_2d.test_metrics.r2;
+        if recomputed_beats_2d != card.beats_physchem_baseline {
+            bail!("Recomputed beats_physchem_baseline mismatch on {target}");
+        }
+
+        let ys = &card.y_scrambling_negative_control;
+        let recomputed_neg_ctrl = ys.mean_scrambled_cv_r2 <= 0.05
+            && ys.mean_scrambled_test_r2 <= 0.05
+            && ys.max_scrambled_test_r2 <= 0.10;
+        if recomputed_neg_ctrl != ys.negative_control_passed {
+            bail!("Recomputed negative_control_passed mismatch on {target}");
+        }
+        let recomputed_gate = recomputed_beats_mean && recomputed_beats_2d && recomputed_neg_ctrl;
+        if recomputed_gate != card.model_passed_gate {
+            bail!("Recomputed model_passed_gate mismatch on {target}");
+        }
+        if matches!(target, "CNR2" | "CNR1" | "TRPV1") && !recomputed_gate {
+            bail!("Primary target {target} failed Phase 4 model gate");
+        }
+        if !recomputed_gate
+            && card.model_validation_status != "failed_disqualified_do_not_use_for_ranking"
+        {
+            bail!("Failed model {target} must be marked failed_disqualified_do_not_use_for_ranking");
+        }
+    }
+
+    let paired = &m_doc.cb2_over_cb1_paired_holdout;
+    let p_beats_mean = paired.regression_metrics.rmse < paired.baselines.trivial_mean.test_metrics.rmse
+        && paired.regression_metrics.r2 > paired.baselines.trivial_mean.test_metrics.r2;
+    let p_beats_2d = paired.regression_metrics.rmse < paired.baselines.physchem_2d.test_metrics.rmse
+        && paired.regression_metrics.r2 > paired.baselines.physchem_2d.test_metrics.r2;
+    if p_beats_mean != paired.beats_mean_baseline || p_beats_2d != paired.beats_physchem_baseline {
+        bail!("Paired selectivity baseline verdict mismatch");
+    }
+
+    let s_raw = fs::read_to_string(shortlist_path)
+        .with_context(|| format!("Failed to read {}", shortlist_path.display()))?;
+    let report: VirtualScreenReport = serde_json::from_str(&s_raw)
+        .with_context(|| format!("Failed to parse {}", shortlist_path.display()))?;
+
+    if report.license_lane != LicenseLane::PermissiveCore {
+        bail!("Shortlist report must use permissive_core license_lane");
+    }
+    if report.evidence_tier != EvidenceTier::InSilico {
+        bail!("Shortlist report must carry evidence_tier = in_silico");
+    }
+    if report.gpr55_scoring_weight != 0.0 {
+        bail!("Shortlist report must enforce gpr55_scoring_weight = 0.0");
+    }
+    if report.gpr55_model_status != GPR55_MODEL_STATUS {
+        bail!("Shortlist report must mark GPR55 as failed_disqualified_do_not_use_for_ranking");
+    }
+    report.selectivity_uncertainty.validate()?;
+    if (report.selectivity_uncertainty.paired_holdout_rmse
+        - paired.regression_metrics.rmse)
+        .abs()
+        > 1e-12
+    {
+        bail!("Shortlist selectivity uncertainty RMSE does not match the paired holdout model card");
+    }
+
+    let actual_4d_parquet_sha = sha256_file_hex(input_4d_parquet_path)?;
+    let actual_4d_summary_sha = sha256_file_hex(input_4d_summary_path)?;
+    if report.input_4d_parquet_sha256 != actual_4d_parquet_sha {
+        bail!(
+            "Shortlist input_4d_parquet_sha256 mismatch: expected {actual_4d_parquet_sha}, got {}",
+            report.input_4d_parquet_sha256
+        );
+    }
+    if report.input_4d_summary_sha256 != actual_4d_summary_sha {
+        bail!(
+            "Shortlist input_4d_summary_sha256 mismatch: expected {actual_4d_summary_sha}, got {}",
+            report.input_4d_summary_sha256
+        );
+    }
+
+    let expected_digest = compute_shortlist_digest(
+        report.seed,
+        &actual_4d_parquet_sha,
+        &actual_4d_summary_sha,
+        &report.shortlist,
+    );
+    if expected_digest != report.deterministic_digest_sha256 {
+        bail!(
+            "Shortlist deterministic_digest_sha256 mismatch: expected {expected_digest}, got {}",
+            report.deterministic_digest_sha256
+        );
+    }
+
+    for ctx in [
+        Phase5Context::GbmCns,
+        Phase5Context::BrcaPeripheral,
+        Phase5Context::PaadPeripheral,
+    ] {
+        let sum = report
+            .context_summaries
+            .iter()
+            .find(|s| s.context == ctx)
+            .with_context(|| format!("Missing context summary for {ctx:?}"))?;
+        if sum.shortlisted_count == 0 {
+            bail!("Context {ctx:?} has zero shortlisted candidates");
+        }
+    }
+
+    let mut predicted = PredictedDataset::new_permissive();
+    for cand in report.shortlist {
+        if cand.pred_gpr55_pactivity.is_some() {
+            bail!(
+                "Candidate {} must not publish a disqualified GPR55 prediction",
+                cand.candidate_id
+            );
+        }
+        let raw_delta = cand.pred_cb2_over_cb1_delta_pki_unrounded;
+        if !raw_delta.is_finite()
+            || raw_delta.abs() > report.selectivity_uncertainty.delta_pki_cap + 1e-12
+        {
+            bail!(
+                "Candidate {} unrounded delta_pki exceeds the held-out-error cap",
+                cand.candidate_id
+            );
+        }
+        if cand.pred_cb2_over_cb1_delta_pki.abs()
+            > report.selectivity_uncertainty.delta_pki_cap + 1e-12
+            || (cand.pred_cb2_over_cb1_delta_pki - round1(cand.pred_cb2_over_cb1_delta_pki))
+                .abs()
+                > 1e-12
+        {
+            bail!(
+                "Candidate {} delta_pki must be capped and rounded to one decimal place",
+                cand.candidate_id
+            );
+        }
+        if (cand.pred_cb2_over_cb1_delta_pki - raw_delta).abs() > 0.05 + 1e-9 {
+            bail!(
+                "Candidate {} display delta_pki does not match 1-decimal rounding of unrounded value",
+                cand.candidate_id
+            );
+        }
+        let expected_tier = selectivity_tier(raw_delta, &report.selectivity_uncertainty);
+        if cand.pred_cb2_over_cb1_selectivity_tier != expected_tier {
+            bail!(
+                "Candidate {} selectivity tier mismatch: {} != {expected_tier}",
+                cand.candidate_id,
+                cand.pred_cb2_over_cb1_selectivity_tier
+            );
+        }
+        let (re_gbm, re_brca, re_paad) =
+            recompute_candidate_context_scores(&cand, &report.selectivity_uncertainty);
+        if (re_gbm - cand.gbm_context.composite_score).abs() > 1e-12
+            || (re_brca - cand.brca_context.composite_score).abs() > 1e-12
+            || (re_paad - cand.paad_context.composite_score).abs() > 1e-12
+        {
+            bail!(
+                "Candidate {} composite score does not match published unrounded inputs",
+                cand.candidate_id
+            );
+        }
+        if (cand.pred_cnr2_ki_nm - round_sigfigs_2(cand.pred_cnr2_ki_nm)).abs() > 1e-12
+            || (cand.pred_cnr1_ki_nm - round_sigfigs_2(cand.pred_cnr1_ki_nm)).abs() > 1e-12
+        {
+            bail!(
+                "Candidate {} predicted Ki is not rounded to 2 significant figures",
+                cand.candidate_id
+            );
+        }
+        predicted.push(cand)?;
+    }
+
+    println!(
+        "PHASE4_RUST_VALIDATED models={} shortlist={} digest={}",
+        m_doc.models.len(),
+        predicted.records().len(),
+        report.deterministic_digest_sha256
+    );
+    Ok(())
 }
 
 fn verdict_label(verdict: &GateVerdict) -> &'static str {
@@ -243,6 +610,33 @@ async fn main() -> Result<()> {
             gate2,
         } => {
             run_validate_phase3(&library, &bioactivity, &gate2)?;
+        }
+        Commands::ScreenPhase4 {
+            input,
+            input_4d_parquet,
+            input_4d_summary,
+            output,
+            top_per_context,
+            max_per_parent,
+            seed,
+        } => {
+            run_screen_phase4(
+                &input,
+                &input_4d_parquet,
+                &input_4d_summary,
+                &output,
+                top_per_context,
+                max_per_parent,
+                seed,
+            )?;
+        }
+        Commands::ValidatePhase4 {
+            models,
+            shortlist,
+            input_4d_parquet,
+            input_4d_summary,
+        } => {
+            run_validate_phase4(&models, &shortlist, &input_4d_parquet, &input_4d_summary)?;
         }
     }
     Ok(())

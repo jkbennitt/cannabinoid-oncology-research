@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -39,3 +41,7 @@ jobs:
             echo "ERROR: Prohibited file tracked in public repository!"
             exit 1
           fi
+      - name: Verify Phase 4 QSAR, MMPA & Rust screening integrity
+        run: python3 scripts/verify_phase4_integrity.py
+      - name: Validate Phase 4 QSAR model cards and Rust shortlist in Rust
+        run: cargo run -p cannabis-onc-cli -- validate-phase4 --models data/curated/4b_qsar_models_and_metrics.json --shortlist data/curated/4e_rust_screened_shortlist.json

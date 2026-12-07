@@ -1,0 +1,2596 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-06T18:41:29Z",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "deterministic_seed": 20261206,
+  "scope_guardrail": "In silico predictions only. Cannot establish clinical efficacy, treatment, or experimental potency.",
+  "source_dataset": "data/curated/4a_qsar_datasets.parquet",
+  "holdout_predictions_parquet": "data/curated/4b_qsar_holdout_predictions.parquet",
+  "models": {
+    "CNR2": {
+      "target_symbol": "CNR2",
+      "target_chembl_id": "CHEMBL253",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "source_id": "4a_qsar_datasets:CNR2:cutoff_2016",
+      "split_protocol": {
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
+        "time_cutoff_year": 2016,
+        "n_train": 3355,
+        "n_test": 721,
+        "train_year_min": 1996,
+        "train_year_max": 2016,
+        "test_year_min": 2017,
+        "test_year_max": 2025,
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 68,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
+      },
+      "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
+      "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+      "winning_feature_set": "Morgan_FP_2048",
+      "winning_family": "TanimotoKernelRidge",
+      "winning_hyperparameters": {
+        "alpha": 0.2
+      },
+      "winning_nested_cv_train": {
+        "n": 3355,
+        "r2": 0.6579,
+        "rmse": 0.6849,
+        "mae": 0.516,
+        "pearson_r": 0.8117,
+        "spearman_rho": 0.8169
+      },
+      "winning_held_out_test_all": {
+        "n": 721,
+        "r2": 0.2651,
+        "rmse": 1.0194,
+        "mae": 0.816,
+        "pearson_r": 0.5273,
+        "spearman_rho": 0.5071
+      },
+      "winning_held_out_test_in_ad": {
+        "n": 558,
+        "r2": 0.3019,
+        "rmse": 0.9994,
+        "mae": 0.7982,
+        "pearson_r": 0.5667,
+        "spearman_rho": 0.564
+      },
+      "winning_held_out_test_fp_in_ad": {
+        "n": 579,
+        "r2": 0.3048,
+        "rmse": 1.0067,
+        "mae": 0.8041,
+        "pearson_r": 0.5684,
+        "spearman_rho": 0.5645
+      },
+      "winning_held_out_test_ood": {
+        "n": 163,
+        "r2": 0.0916,
+        "rmse": 1.0853,
+        "mae": 0.8768,
+        "pearson_r": 0.3442,
+        "spearman_rho": 0.1954
+      },
+      "winning_held_out_classification": {
+        "threshold_pchembl": 6.0,
+        "threshold_nm": 1000.0,
+        "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+        "test_positive_count": 557,
+        "test_negative_count": 164,
+        "roc_auc": 0.7208,
+        "pr_auc": 0.8975,
+        "f1": 0.85,
+        "balanced_accuracy": 0.6072,
+        "brier_score": 0.169,
+        "ece_10bin": 0.1098
+      },
+      "applicability_domain": {
+        "fp_metric": "morgan_ecfp4_r2_2048_max_tanimoto_to_train",
+        "min_tanimoto_threshold": 0.4,
+        "descriptor_metric": "williams_leverage_13_canonical_2d_with_intercept",
+        "h_star_threshold": 0.012519,
+        "p_parameters": 14,
+        "n_train": 3355,
+        "test_total": 721,
+        "test_fp_in_domain": 579,
+        "test_desc_in_domain": 677,
+        "test_combined_in_domain": 558,
+        "test_combined_out_of_domain": 163,
+        "test_median_max_tanimoto": 0.5976
+      },
+      "baselines": {
+        "trivial_mean": {
+          "name": "trivial_mean_baseline",
+          "train_mean_pchembl": 7.1084,
+          "nested_cv_metrics": {
+            "n": 3355,
+            "r2": 0.0,
+            "rmse": 1.1709,
+            "mae": 0.9685,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_metrics": {
+            "n": 721,
+            "r2": -0.0159,
+            "rmse": 1.1986,
+            "mae": 1.0219,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "majority_class_active": true,
+            "train_active_prevalence": 0.8077,
+            "roc_auc": 0.5,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.177
+          }
+        },
+        "physchem_2d": {
+          "name": "physchem_2d_ridge_baseline",
+          "selected_params": {
+            "alpha": 10.0
+          },
+          "nested_cv_metrics": {
+            "n": 3355,
+            "r2": 0.1171,
+            "rmse": 1.1003,
+            "mae": 0.8813,
+            "pearson_r": 0.3422,
+            "spearman_rho": 0.3673
+          },
+          "test_metrics": {
+            "n": 721,
+            "r2": 0.0675,
+            "rmse": 1.1484,
+            "mae": 0.9764,
+            "pearson_r": 0.3127,
+            "spearman_rho": 0.2904
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "threshold_nm": 1000.0,
+            "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+            "test_positive_count": 557,
+            "test_negative_count": 164,
+            "roc_auc": 0.6235,
+            "pr_auc": 0.8367,
+            "f1": 0.8728,
+            "balanced_accuracy": 0.5294,
+            "brier_score": 0.1725,
+            "ece_10bin": 0.0592
+          }
+        }
+      },
+      "beats_mean_baseline": true,
+      "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
+      "y_scrambling_negative_control": {
+        "n_permutations": 5,
+        "mean_scrambled_cv_r2": -0.2045,
+        "mean_scrambled_test_r2": -0.1901,
+        "max_scrambled_test_r2": -0.0158,
+        "mean_abs_scrambled_test_spearman": 0.1341,
+        "negative_control_passed": true,
+        "runs": [
+          {
+            "seed": 101,
+            "scrambled_cv_r2": -0.2048,
+            "scrambled_test_r2": -0.0158,
+            "scrambled_test_rmse": 1.1986,
+            "scrambled_test_spearman": 0.203
+          },
+          {
+            "seed": 102,
+            "scrambled_cv_r2": -0.2077,
+            "scrambled_test_r2": -0.2647,
+            "scrambled_test_rmse": 1.3373,
+            "scrambled_test_spearman": -0.1641
+          },
+          {
+            "seed": 103,
+            "scrambled_cv_r2": -0.1852,
+            "scrambled_test_r2": -0.221,
+            "scrambled_test_rmse": 1.3141,
+            "scrambled_test_spearman": -0.0964
+          },
+          {
+            "seed": 104,
+            "scrambled_cv_r2": -0.223,
+            "scrambled_test_r2": -0.2345,
+            "scrambled_test_rmse": 1.3213,
+            "scrambled_test_spearman": -0.1357
+          },
+          {
+            "seed": 105,
+            "scrambled_cv_r2": -0.2018,
+            "scrambled_test_r2": -0.2144,
+            "scrambled_test_rmse": 1.3105,
+            "scrambled_test_spearman": -0.0713
+          }
+        ]
+      },
+      "physical_descriptor_attribution": [
+        {
+          "descriptor": "Fsp3",
+          "standardized_beta": 0.42526,
+          "cv_fold_std": 0.02397,
+          "abs_beta": 0.42526,
+          "direction": "increases_potency",
+          "rank": 1
+        },
+        {
+          "descriptor": "HBD",
+          "standardized_beta": -0.27185,
+          "cv_fold_std": 0.01208,
+          "abs_beta": 0.27185,
+          "direction": "decreases_potency",
+          "rank": 2
+        },
+        {
+          "descriptor": "MW",
+          "standardized_beta": -0.23428,
+          "cv_fold_std": 0.01576,
+          "abs_beta": 0.23428,
+          "direction": "decreases_potency",
+          "rank": 3
+        },
+        {
+          "descriptor": "TPSA",
+          "standardized_beta": 0.22572,
+          "cv_fold_std": 0.0169,
+          "abs_beta": 0.22572,
+          "direction": "increases_potency",
+          "rank": 4
+        },
+        {
+          "descriptor": "HeavyAtoms",
+          "standardized_beta": 0.21834,
+          "cv_fold_std": 0.01802,
+          "abs_beta": 0.21834,
+          "direction": "increases_potency",
+          "rank": 5
+        },
+        {
+          "descriptor": "SA_Score",
+          "standardized_beta": 0.17463,
+          "cv_fold_std": 0.02583,
+          "abs_beta": 0.17463,
+          "direction": "increases_potency",
+          "rank": 6
+        },
+        {
+          "descriptor": "RotB",
+          "standardized_beta": -0.17278,
+          "cv_fold_std": 0.02059,
+          "abs_beta": 0.17278,
+          "direction": "decreases_potency",
+          "rank": 7
+        },
+        {
+          "descriptor": "AromaticRings",
+          "standardized_beta": 0.14425,
+          "cv_fold_std": 0.01579,
+          "abs_beta": 0.14425,
+          "direction": "increases_potency",
+          "rank": 8
+        },
+        {
+          "descriptor": "AliphaticRings",
+          "standardized_beta": -0.13283,
+          "cv_fold_std": 0.00766,
+          "abs_beta": 0.13283,
+          "direction": "decreases_potency",
+          "rank": 9
+        },
+        {
+          "descriptor": "HBA",
+          "standardized_beta": -0.09038,
+          "cv_fold_std": 0.01233,
+          "abs_beta": 0.09038,
+          "direction": "decreases_potency",
+          "rank": 10
+        },
+        {
+          "descriptor": "Rings",
+          "standardized_beta": -0.02762,
+          "cv_fold_std": 0.00761,
+          "abs_beta": 0.02762,
+          "direction": "decreases_potency",
+          "rank": 11
+        },
+        {
+          "descriptor": "QED",
+          "standardized_beta": -0.01165,
+          "cv_fold_std": 0.02044,
+          "abs_beta": 0.01165,
+          "direction": "decreases_potency",
+          "rank": 12
+        },
+        {
+          "descriptor": "cLogP",
+          "standardized_beta": -0.0031,
+          "cv_fold_std": 0.00845,
+          "abs_beta": 0.0031,
+          "direction": "decreases_potency",
+          "rank": 13
+        }
+      ],
+      "skill_congeneric_ml_benchmark": {
+        "best_model_512bit": "Morgan Circular FP__SVR (RBF)",
+        "test_r2": 0.246,
+        "test_rmse": 1.032,
+        "test_spearman_rho": 0.481,
+        "tukey_hsd_tiers": [
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__SVR (RBF)",
+            "Mean_Abs_Error": 0.5873,
+            "Tier": "Tier A",
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__RidgeCV",
+            "Mean_Abs_Error": 0.6931,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__ElasticNetCV",
+            "Mean_Abs_Error": 0.7028,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__SVR (RBF)",
+            "Mean_Abs_Error": 0.7441,
+            "Tier": "Tier C",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Random Forest",
+            "Mean_Abs_Error": 0.8233,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Gradient Boosting",
+            "Mean_Abs_Error": 0.8299,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Random Forest",
+            "Mean_Abs_Error": 0.8613,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Gradient Boosting",
+            "Mean_Abs_Error": 0.8768,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__RidgeCV",
+            "Mean_Abs_Error": 0.9043,
+            "Tier": "Tier F",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__ElasticNetCV",
+            "Mean_Abs_Error": 0.9148,
+            "Tier": "Tier F",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          }
+        ]
+      },
+      "nested_cv_benchmark_table": [
+        {
+          "model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "TanimotoKernelRidge",
+          "selected_params": {
+            "alpha": 0.2
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.6579,
+            "rmse": 0.6849,
+            "mae": 0.516,
+            "pearson_r": 0.8117,
+            "spearman_rho": 0.8169
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.2651,
+            "rmse": 1.0194,
+            "mae": 0.816,
+            "pearson_r": 0.5273,
+            "spearman_rho": 0.5071
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__SVR_RBF",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 2.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.6384,
+            "rmse": 0.7041,
+            "mae": 0.5276,
+            "pearson_r": 0.8006,
+            "spearman_rho": 0.8082
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.2554,
+            "rmse": 1.0261,
+            "mae": 0.8126,
+            "pearson_r": 0.5213,
+            "spearman_rho": 0.4813
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__RandomForest",
+          "feature_set": "Morgan_FP_2048",
+          "family": "RandomForest",
+          "selected_params": {
+            "max_depth": null,
+            "min_samples_leaf": 2
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.5972,
+            "rmse": 0.7431,
+            "mae": 0.5832,
+            "pearson_r": 0.7787,
+            "spearman_rho": 0.7843
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.2585,
+            "rmse": 1.024,
+            "mae": 0.8284,
+            "pearson_r": 0.513,
+            "spearman_rho": 0.4777
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__Ridge",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.5458,
+            "rmse": 0.7892,
+            "mae": 0.6167,
+            "pearson_r": 0.7388,
+            "spearman_rho": 0.7485
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.1488,
+            "rmse": 1.0972,
+            "mae": 0.899,
+            "pearson_r": 0.4686,
+            "spearman_rho": 0.455
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__Ridge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.544,
+            "rmse": 0.7907,
+            "mae": 0.6188,
+            "pearson_r": 0.7377,
+            "spearman_rho": 0.7466
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.1217,
+            "rmse": 1.1145,
+            "mae": 0.9097,
+            "pearson_r": 0.452,
+            "spearman_rho": 0.4405
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__ElasticNet",
+          "feature_set": "Morgan_FP_2048",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.01,
+            "l1_ratio": 0.5
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.5373,
+            "rmse": 0.7964,
+            "mae": 0.6252,
+            "pearson_r": 0.7331,
+            "spearman_rho": 0.7424
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.1466,
+            "rmse": 1.0986,
+            "mae": 0.8919,
+            "pearson_r": 0.4487,
+            "spearman_rho": 0.4275
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__SVR_RBF",
+          "feature_set": "2D_PhysChem",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 15.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.4191,
+            "rmse": 0.8925,
+            "mae": 0.6801,
+            "pearson_r": 0.6515,
+            "spearman_rho": 0.6619
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": -0.068,
+            "rmse": 1.229,
+            "mae": 0.9756,
+            "pearson_r": 0.3721,
+            "spearman_rho": 0.3466
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__Ridge",
+          "feature_set": "2D_PhysChem",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 10.0
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.1171,
+            "rmse": 1.1003,
+            "mae": 0.8813,
+            "pearson_r": 0.3422,
+            "spearman_rho": 0.3673
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.0675,
+            "rmse": 1.1484,
+            "mae": 0.9764,
+            "pearson_r": 0.3127,
+            "spearman_rho": 0.2904
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__ElasticNet",
+          "feature_set": "2D_PhysChem",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.005,
+            "l1_ratio": 0.1
+          },
+          "nested_cv_train": {
+            "n": 3355,
+            "r2": 0.117,
+            "rmse": 1.1003,
+            "mae": 0.8815,
+            "pearson_r": 0.3422,
+            "spearman_rho": 0.3674
+          },
+          "held_out_test": {
+            "n": 721,
+            "r2": 0.0678,
+            "rmse": 1.1482,
+            "mae": 0.9767,
+            "pearson_r": 0.3124,
+            "spearman_rho": 0.2899
+          }
+        }
+      ],
+      "caveats": [
+        "Out-of-AD test molecules (n=163) show degraded performance (R2=0.0916, RMSE=1.0853) vs in-AD (n=558, R2=0.3019, RMSE=0.9994).",
+        "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
+      ],
+      "provenance_sha256": "5a07341c5ff17f67019391a0a76cf25b70667973e2077e8ee2cadf9a474e6e4f"
+    },
+    "CNR1": {
+      "target_symbol": "CNR1",
+      "target_chembl_id": "CHEMBL218",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "source_id": "4a_qsar_datasets:CNR1:cutoff_2016",
+      "split_protocol": {
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
+        "time_cutoff_year": 2016,
+        "n_train": 2516,
+        "n_test": 512,
+        "train_year_min": 1996,
+        "train_year_max": 2016,
+        "test_year_min": 2017,
+        "test_year_max": 2025,
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 41,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
+      },
+      "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
+      "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+      "winning_feature_set": "Morgan_FP_2048",
+      "winning_family": "TanimotoKernelRidge",
+      "winning_hyperparameters": {
+        "alpha": 0.2
+      },
+      "winning_nested_cv_train": {
+        "n": 2516,
+        "r2": 0.629,
+        "rmse": 0.6761,
+        "mae": 0.5223,
+        "pearson_r": 0.7933,
+        "spearman_rho": 0.7863
+      },
+      "winning_held_out_test_all": {
+        "n": 512,
+        "r2": 0.4149,
+        "rmse": 0.988,
+        "mae": 0.7621,
+        "pearson_r": 0.6707,
+        "spearman_rho": 0.6712
+      },
+      "winning_held_out_test_in_ad": {
+        "n": 427,
+        "r2": 0.3944,
+        "rmse": 0.9652,
+        "mae": 0.7347,
+        "pearson_r": 0.6933,
+        "spearman_rho": 0.6873
+      },
+      "winning_held_out_test_fp_in_ad": {
+        "n": 430,
+        "r2": 0.3918,
+        "rmse": 0.9683,
+        "mae": 0.7372,
+        "pearson_r": 0.688,
+        "spearman_rho": 0.6833
+      },
+      "winning_held_out_test_ood": {
+        "n": 85,
+        "r2": -0.3536,
+        "rmse": 1.0954,
+        "mae": 0.8998,
+        "pearson_r": -0.008,
+        "spearman_rho": -0.1004
+      },
+      "winning_held_out_classification": {
+        "threshold_pchembl": 6.0,
+        "threshold_nm": 1000.0,
+        "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+        "test_positive_count": 419,
+        "test_negative_count": 93,
+        "roc_auc": 0.7752,
+        "pr_auc": 0.9451,
+        "f1": 0.8754,
+        "balanced_accuracy": 0.6046,
+        "brier_score": 0.1373,
+        "ece_10bin": 0.0749
+      },
+      "applicability_domain": {
+        "fp_metric": "morgan_ecfp4_r2_2048_max_tanimoto_to_train",
+        "min_tanimoto_threshold": 0.4,
+        "descriptor_metric": "williams_leverage_13_canonical_2d_with_intercept",
+        "h_star_threshold": 0.016693,
+        "p_parameters": 14,
+        "n_train": 2516,
+        "test_total": 512,
+        "test_fp_in_domain": 430,
+        "test_desc_in_domain": 500,
+        "test_combined_in_domain": 427,
+        "test_combined_out_of_domain": 85,
+        "test_median_max_tanimoto": 0.6471
+      },
+      "baselines": {
+        "trivial_mean": {
+          "name": "trivial_mean_baseline",
+          "train_mean_pchembl": 6.8475,
+          "nested_cv_metrics": {
+            "n": 2516,
+            "r2": 0.0,
+            "rmse": 1.11,
+            "mae": 0.9274,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_metrics": {
+            "n": 512,
+            "r2": -0.1489,
+            "rmse": 1.3846,
+            "mae": 1.1764,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "majority_class_active": true,
+            "train_active_prevalence": 0.7369,
+            "roc_auc": 0.5,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.1553
+          }
+        },
+        "physchem_2d": {
+          "name": "physchem_2d_ridge_baseline",
+          "selected_params": {
+            "alpha": 10.0
+          },
+          "nested_cv_metrics": {
+            "n": 2516,
+            "r2": 0.1676,
+            "rmse": 1.0127,
+            "mae": 0.8177,
+            "pearson_r": 0.4096,
+            "spearman_rho": 0.4295
+          },
+          "test_metrics": {
+            "n": 512,
+            "r2": 0.0643,
+            "rmse": 1.2495,
+            "mae": 1.0145,
+            "pearson_r": 0.3522,
+            "spearman_rho": 0.406
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "threshold_nm": 1000.0,
+            "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+            "test_positive_count": 419,
+            "test_negative_count": 93,
+            "roc_auc": 0.67,
+            "pr_auc": 0.8793,
+            "f1": 0.8844,
+            "balanced_accuracy": 0.5287,
+            "brier_score": 0.1476,
+            "ece_10bin": 0.0535
+          }
+        }
+      },
+      "beats_mean_baseline": true,
+      "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
+      "y_scrambling_negative_control": {
+        "n_permutations": 5,
+        "mean_scrambled_cv_r2": -0.2105,
+        "mean_scrambled_test_r2": -0.2957,
+        "max_scrambled_test_r2": -0.2078,
+        "mean_abs_scrambled_test_spearman": 0.0835,
+        "negative_control_passed": true,
+        "runs": [
+          {
+            "seed": 101,
+            "scrambled_cv_r2": -0.2037,
+            "scrambled_test_r2": -0.2848,
+            "scrambled_test_rmse": 1.4642,
+            "scrambled_test_spearman": -0.102
+          },
+          {
+            "seed": 102,
+            "scrambled_cv_r2": -0.1944,
+            "scrambled_test_r2": -0.2976,
+            "scrambled_test_rmse": 1.4715,
+            "scrambled_test_spearman": -0.105
+          },
+          {
+            "seed": 103,
+            "scrambled_cv_r2": -0.1897,
+            "scrambled_test_r2": -0.3519,
+            "scrambled_test_rmse": 1.5019,
+            "scrambled_test_spearman": -0.0942
+          },
+          {
+            "seed": 104,
+            "scrambled_cv_r2": -0.2294,
+            "scrambled_test_r2": -0.2078,
+            "scrambled_test_rmse": 1.4196,
+            "scrambled_test_spearman": 0.0398
+          },
+          {
+            "seed": 105,
+            "scrambled_cv_r2": -0.2353,
+            "scrambled_test_r2": -0.3363,
+            "scrambled_test_rmse": 1.4932,
+            "scrambled_test_spearman": -0.0766
+          }
+        ]
+      },
+      "physical_descriptor_attribution": [
+        {
+          "descriptor": "RotB",
+          "standardized_beta": -0.66685,
+          "cv_fold_std": 0.0391,
+          "abs_beta": 0.66685,
+          "direction": "decreases_potency",
+          "rank": 1
+        },
+        {
+          "descriptor": "QED",
+          "standardized_beta": -0.28467,
+          "cv_fold_std": 0.01919,
+          "abs_beta": 0.28467,
+          "direction": "decreases_potency",
+          "rank": 2
+        },
+        {
+          "descriptor": "HeavyAtoms",
+          "standardized_beta": 0.27836,
+          "cv_fold_std": 0.0425,
+          "abs_beta": 0.27836,
+          "direction": "increases_potency",
+          "rank": 3
+        },
+        {
+          "descriptor": "cLogP",
+          "standardized_beta": 0.18234,
+          "cv_fold_std": 0.02563,
+          "abs_beta": 0.18234,
+          "direction": "increases_potency",
+          "rank": 4
+        },
+        {
+          "descriptor": "Fsp3",
+          "standardized_beta": 0.13725,
+          "cv_fold_std": 0.0254,
+          "abs_beta": 0.13725,
+          "direction": "increases_potency",
+          "rank": 5
+        },
+        {
+          "descriptor": "SA_Score",
+          "standardized_beta": 0.10954,
+          "cv_fold_std": 0.02071,
+          "abs_beta": 0.10954,
+          "direction": "increases_potency",
+          "rank": 6
+        },
+        {
+          "descriptor": "AliphaticRings",
+          "standardized_beta": -0.1046,
+          "cv_fold_std": 0.02621,
+          "abs_beta": 0.1046,
+          "direction": "decreases_potency",
+          "rank": 7
+        },
+        {
+          "descriptor": "Rings",
+          "standardized_beta": -0.09976,
+          "cv_fold_std": 0.01347,
+          "abs_beta": 0.09976,
+          "direction": "decreases_potency",
+          "rank": 8
+        },
+        {
+          "descriptor": "HBD",
+          "standardized_beta": 0.09097,
+          "cv_fold_std": 0.01709,
+          "abs_beta": 0.09097,
+          "direction": "increases_potency",
+          "rank": 9
+        },
+        {
+          "descriptor": "MW",
+          "standardized_beta": -0.07237,
+          "cv_fold_std": 0.03093,
+          "abs_beta": 0.07237,
+          "direction": "decreases_potency",
+          "rank": 10
+        },
+        {
+          "descriptor": "TPSA",
+          "standardized_beta": 0.06395,
+          "cv_fold_std": 0.03732,
+          "abs_beta": 0.06395,
+          "direction": "increases_potency",
+          "rank": 11
+        },
+        {
+          "descriptor": "HBA",
+          "standardized_beta": -0.02631,
+          "cv_fold_std": 0.01538,
+          "abs_beta": 0.02631,
+          "direction": "decreases_potency",
+          "rank": 12
+        },
+        {
+          "descriptor": "AromaticRings",
+          "standardized_beta": -0.00742,
+          "cv_fold_std": 0.01571,
+          "abs_beta": 0.00742,
+          "direction": "decreases_potency",
+          "rank": 13
+        }
+      ],
+      "skill_congeneric_ml_benchmark": {
+        "best_model_512bit": "Morgan Circular FP__SVR (RBF)",
+        "test_r2": 0.345,
+        "test_rmse": 1.046,
+        "test_spearman_rho": 0.635,
+        "tukey_hsd_tiers": [
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__SVR (RBF)",
+            "Mean_Abs_Error": 0.5857,
+            "Tier": "Tier A",
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__RidgeCV",
+            "Mean_Abs_Error": 0.6716,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__ElasticNetCV",
+            "Mean_Abs_Error": 0.6935,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__SVR (RBF)",
+            "Mean_Abs_Error": 0.7053,
+            "Tier": "Tier C",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Random Forest",
+            "Mean_Abs_Error": 0.7953,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Gradient Boosting",
+            "Mean_Abs_Error": 0.8185,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Random Forest",
+            "Mean_Abs_Error": 0.8429,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Gradient Boosting",
+            "Mean_Abs_Error": 0.8566,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__RidgeCV",
+            "Mean_Abs_Error": 0.8654,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__ElasticNetCV",
+            "Mean_Abs_Error": 0.8728,
+            "Tier": "Tier F",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          }
+        ]
+      },
+      "nested_cv_benchmark_table": [
+        {
+          "model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "TanimotoKernelRidge",
+          "selected_params": {
+            "alpha": 0.2
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.629,
+            "rmse": 0.6761,
+            "mae": 0.5223,
+            "pearson_r": 0.7933,
+            "spearman_rho": 0.7863
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.4149,
+            "rmse": 0.988,
+            "mae": 0.7621,
+            "pearson_r": 0.6707,
+            "spearman_rho": 0.6712
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__SVR_RBF",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 2.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.6278,
+            "rmse": 0.6772,
+            "mae": 0.5153,
+            "pearson_r": 0.7924,
+            "spearman_rho": 0.79
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.3215,
+            "rmse": 1.064,
+            "mae": 0.811,
+            "pearson_r": 0.6285,
+            "spearman_rho": 0.6281
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__RandomForest",
+          "feature_set": "Morgan_FP_2048",
+          "family": "RandomForest",
+          "selected_params": {
+            "max_depth": null,
+            "min_samples_leaf": 2
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.5714,
+            "rmse": 0.7267,
+            "mae": 0.573,
+            "pearson_r": 0.7631,
+            "spearman_rho": 0.7557
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.3329,
+            "rmse": 1.055,
+            "mae": 0.8085,
+            "pearson_r": 0.6287,
+            "spearman_rho": 0.642
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__Ridge",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 1000.0
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.5343,
+            "rmse": 0.7576,
+            "mae": 0.6004,
+            "pearson_r": 0.7311,
+            "spearman_rho": 0.7207
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.335,
+            "rmse": 1.0534,
+            "mae": 0.8183,
+            "pearson_r": 0.6078,
+            "spearman_rho": 0.6056
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__Ridge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 1000.0
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.53,
+            "rmse": 0.761,
+            "mae": 0.6036,
+            "pearson_r": 0.7283,
+            "spearman_rho": 0.718
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.3314,
+            "rmse": 1.0562,
+            "mae": 0.8228,
+            "pearson_r": 0.603,
+            "spearman_rho": 0.6012
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__ElasticNet",
+          "feature_set": "Morgan_FP_2048",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.01,
+            "l1_ratio": 0.5
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.5237,
+            "rmse": 0.7661,
+            "mae": 0.6095,
+            "pearson_r": 0.7239,
+            "spearman_rho": 0.7114
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.2867,
+            "rmse": 1.091,
+            "mae": 0.8477,
+            "pearson_r": 0.5867,
+            "spearman_rho": 0.5929
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__SVR_RBF",
+          "feature_set": "2D_PhysChem",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 5.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.4166,
+            "rmse": 0.8478,
+            "mae": 0.6514,
+            "pearson_r": 0.6524,
+            "spearman_rho": 0.6528
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.2255,
+            "rmse": 1.1368,
+            "mae": 0.8779,
+            "pearson_r": 0.5909,
+            "spearman_rho": 0.6064
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__Ridge",
+          "feature_set": "2D_PhysChem",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 10.0
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.1676,
+            "rmse": 1.0127,
+            "mae": 0.8177,
+            "pearson_r": 0.4096,
+            "spearman_rho": 0.4295
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.0643,
+            "rmse": 1.2495,
+            "mae": 1.0145,
+            "pearson_r": 0.3522,
+            "spearman_rho": 0.406
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__ElasticNet",
+          "feature_set": "2D_PhysChem",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.005,
+            "l1_ratio": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2516,
+            "r2": 0.1675,
+            "rmse": 1.0128,
+            "mae": 0.8187,
+            "pearson_r": 0.4093,
+            "spearman_rho": 0.4287
+          },
+          "held_out_test": {
+            "n": 512,
+            "r2": 0.0647,
+            "rmse": 1.2493,
+            "mae": 1.0148,
+            "pearson_r": 0.3526,
+            "spearman_rho": 0.4071
+          }
+        }
+      ],
+      "caveats": [
+        "Out-of-AD test molecules (n=85) show degraded performance (R2=-0.3536, RMSE=1.0954) vs in-AD (n=427, R2=0.3944, RMSE=0.9652).",
+        "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
+      ],
+      "provenance_sha256": "0b0971f2abc065cfddcb85c2e76111007cde312a4c2be90d5ec7d786f2ad51be"
+    },
+    "GPR55": {
+      "target_symbol": "GPR55",
+      "target_chembl_id": "CHEMBL1075322",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "source_id": "4a_qsar_datasets:GPR55:cutoff_2021",
+      "split_protocol": {
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
+        "time_cutoff_year": 2021,
+        "n_train": 104,
+        "n_test": 44,
+        "train_year_min": 2010,
+        "train_year_max": 2021,
+        "test_year_min": 2023,
+        "test_year_max": 2023,
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 1,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
+      },
+      "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
+      "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+      "winning_feature_set": "Morgan_FP_2048",
+      "winning_family": "TanimotoKernelRidge",
+      "winning_hyperparameters": {
+        "alpha": 0.05
+      },
+      "winning_nested_cv_train": {
+        "n": 104,
+        "r2": 0.8124,
+        "rmse": 0.5409,
+        "mae": 0.3912,
+        "pearson_r": 0.9038,
+        "spearman_rho": 0.7859
+      },
+      "winning_held_out_test_all": {
+        "n": 44,
+        "r2": -0.1653,
+        "rmse": 1.273,
+        "mae": 0.9777,
+        "pearson_r": -0.4375,
+        "spearman_rho": -0.4641
+      },
+      "winning_held_out_test_in_ad": {
+        "n": 0,
+        "r2": null,
+        "rmse": null,
+        "mae": null,
+        "pearson_r": null,
+        "spearman_rho": null
+      },
+      "winning_held_out_test_fp_in_ad": {
+        "n": 0,
+        "r2": null,
+        "rmse": null,
+        "mae": null,
+        "pearson_r": null,
+        "spearman_rho": null
+      },
+      "winning_held_out_test_ood": {
+        "n": 44,
+        "r2": -0.1653,
+        "rmse": 1.273,
+        "mae": 0.9777,
+        "pearson_r": -0.4375,
+        "spearman_rho": -0.4641
+      },
+      "winning_held_out_classification": {
+        "threshold_pchembl": 6.0,
+        "threshold_nm": 1000.0,
+        "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+        "test_positive_count": 23,
+        "test_negative_count": 21,
+        "roc_auc": 0.3706,
+        "pr_auc": 0.5126,
+        "f1": 0.4615,
+        "balanced_accuracy": 0.3561,
+        "brier_score": 0.283,
+        "ece_10bin": 0.2352
+      },
+      "applicability_domain": {
+        "fp_metric": "morgan_ecfp4_r2_2048_max_tanimoto_to_train",
+        "min_tanimoto_threshold": 0.4,
+        "descriptor_metric": "williams_leverage_13_canonical_2d_with_intercept",
+        "h_star_threshold": 0.403846,
+        "p_parameters": 14,
+        "n_train": 104,
+        "test_total": 44,
+        "test_fp_in_domain": 0,
+        "test_desc_in_domain": 40,
+        "test_combined_in_domain": 0,
+        "test_combined_out_of_domain": 44,
+        "test_median_max_tanimoto": 0.2094
+      },
+      "baselines": {
+        "trivial_mean": {
+          "name": "trivial_mean_baseline",
+          "train_mean_pchembl": 6.1391,
+          "nested_cv_metrics": {
+            "n": 104,
+            "r2": 0.0,
+            "rmse": 1.2487,
+            "mae": 1.0941,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_metrics": {
+            "n": 44,
+            "r2": -0.0367,
+            "rmse": 1.2007,
+            "mae": 0.8683,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "majority_class_active": false,
+            "train_active_prevalence": 0.4519,
+            "roc_auc": 0.5,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2545
+          }
+        },
+        "physchem_2d": {
+          "name": "physchem_2d_ridge_baseline",
+          "selected_params": {
+            "alpha": 1.0
+          },
+          "nested_cv_metrics": {
+            "n": 104,
+            "r2": 0.4362,
+            "rmse": 0.9376,
+            "mae": 0.7124,
+            "pearson_r": 0.6625,
+            "spearman_rho": 0.6376
+          },
+          "test_metrics": {
+            "n": 44,
+            "r2": -1.2746,
+            "rmse": 1.7785,
+            "mae": 1.4561,
+            "pearson_r": -0.4922,
+            "spearman_rho": -0.4679
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "threshold_nm": 1000.0,
+            "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+            "test_positive_count": 23,
+            "test_negative_count": 21,
+            "roc_auc": 0.3116,
+            "pr_auc": 0.4212,
+            "f1": 0.3182,
+            "balanced_accuracy": 0.3188,
+            "brier_score": 0.4917,
+            "ece_10bin": 0.514
+          }
+        }
+      },
+      "beats_mean_baseline": false,
+      "beats_physchem_baseline": true,
+      "model_passed_gate": false,
+      "model_validation_status": "failed_disqualified_do_not_use_for_ranking",
+      "y_scrambling_negative_control": {
+        "n_permutations": 5,
+        "mean_scrambled_cv_r2": -0.5,
+        "mean_scrambled_test_r2": -0.1011,
+        "max_scrambled_test_r2": 0.2122,
+        "mean_abs_scrambled_test_spearman": 0.2992,
+        "negative_control_passed": false,
+        "runs": [
+          {
+            "seed": 101,
+            "scrambled_cv_r2": -0.5549,
+            "scrambled_test_r2": 0.0074,
+            "scrambled_test_rmse": 1.1748,
+            "scrambled_test_spearman": 0.2167
+          },
+          {
+            "seed": 102,
+            "scrambled_cv_r2": -0.3255,
+            "scrambled_test_r2": -0.1456,
+            "scrambled_test_rmse": 1.2622,
+            "scrambled_test_spearman": 0.0968
+          },
+          {
+            "seed": 103,
+            "scrambled_cv_r2": -0.5405,
+            "scrambled_test_r2": 0.2122,
+            "scrambled_test_rmse": 1.0467,
+            "scrambled_test_spearman": 0.5957
+          },
+          {
+            "seed": 104,
+            "scrambled_cv_r2": -0.6788,
+            "scrambled_test_r2": -0.4657,
+            "scrambled_test_rmse": 1.4276,
+            "scrambled_test_spearman": -0.391
+          },
+          {
+            "seed": 105,
+            "scrambled_cv_r2": -0.4005,
+            "scrambled_test_r2": -0.1139,
+            "scrambled_test_rmse": 1.2446,
+            "scrambled_test_spearman": -0.1957
+          }
+        ]
+      },
+      "physical_descriptor_attribution": [
+        {
+          "descriptor": "HeavyAtoms",
+          "standardized_beta": 1.30985,
+          "cv_fold_std": 0.16726,
+          "abs_beta": 1.30985,
+          "direction": "increases_potency",
+          "rank": 1
+        },
+        {
+          "descriptor": "HBD",
+          "standardized_beta": 0.8402,
+          "cv_fold_std": 0.09469,
+          "abs_beta": 0.8402,
+          "direction": "increases_potency",
+          "rank": 2
+        },
+        {
+          "descriptor": "RotB",
+          "standardized_beta": -0.71132,
+          "cv_fold_std": 0.05645,
+          "abs_beta": 0.71132,
+          "direction": "decreases_potency",
+          "rank": 3
+        },
+        {
+          "descriptor": "TPSA",
+          "standardized_beta": -0.56649,
+          "cv_fold_std": 0.09276,
+          "abs_beta": 0.56649,
+          "direction": "decreases_potency",
+          "rank": 4
+        },
+        {
+          "descriptor": "cLogP",
+          "standardized_beta": -0.52493,
+          "cv_fold_std": 0.09101,
+          "abs_beta": 0.52493,
+          "direction": "decreases_potency",
+          "rank": 5
+        },
+        {
+          "descriptor": "Fsp3",
+          "standardized_beta": 0.49726,
+          "cv_fold_std": 0.13785,
+          "abs_beta": 0.49726,
+          "direction": "increases_potency",
+          "rank": 6
+        },
+        {
+          "descriptor": "QED",
+          "standardized_beta": -0.39734,
+          "cv_fold_std": 0.03747,
+          "abs_beta": 0.39734,
+          "direction": "decreases_potency",
+          "rank": 7
+        },
+        {
+          "descriptor": "HBA",
+          "standardized_beta": -0.38048,
+          "cv_fold_std": 0.16075,
+          "abs_beta": 0.38048,
+          "direction": "decreases_potency",
+          "rank": 8
+        },
+        {
+          "descriptor": "MW",
+          "standardized_beta": -0.34312,
+          "cv_fold_std": 0.11417,
+          "abs_beta": 0.34312,
+          "direction": "decreases_potency",
+          "rank": 9
+        },
+        {
+          "descriptor": "Rings",
+          "standardized_beta": 0.22486,
+          "cv_fold_std": 0.02721,
+          "abs_beta": 0.22486,
+          "direction": "increases_potency",
+          "rank": 10
+        },
+        {
+          "descriptor": "AromaticRings",
+          "standardized_beta": 0.22283,
+          "cv_fold_std": 0.04428,
+          "abs_beta": 0.22283,
+          "direction": "increases_potency",
+          "rank": 11
+        },
+        {
+          "descriptor": "SA_Score",
+          "standardized_beta": 0.09722,
+          "cv_fold_std": 0.12286,
+          "abs_beta": 0.09722,
+          "direction": "increases_potency",
+          "rank": 12
+        },
+        {
+          "descriptor": "AliphaticRings",
+          "standardized_beta": -0.01986,
+          "cv_fold_std": 0.02617,
+          "abs_beta": 0.01986,
+          "direction": "decreases_potency",
+          "rank": 13
+        }
+      ],
+      "skill_congeneric_ml_benchmark": {
+        "best_model_512bit": "Morgan Circular FP__SVR (RBF)",
+        "test_r2": -0.125,
+        "test_rmse": 1.251,
+        "test_spearman_rho": -0.33,
+        "tukey_hsd_tiers": [
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__SVR (RBF)",
+            "Mean_Abs_Error": 0.6113,
+            "Tier": "Tier A",
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__RidgeCV",
+            "Mean_Abs_Error": 0.6312,
+            "Tier": "Tier A",
+            "p_vs_Best": 1.0,
+            "Distinguishable_From_Best": false
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Gradient Boosting",
+            "Mean_Abs_Error": 0.6376,
+            "Tier": "Tier A",
+            "p_vs_Best": 0.9998,
+            "Distinguishable_From_Best": false
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Random Forest",
+            "Mean_Abs_Error": 0.6397,
+            "Tier": "Tier A",
+            "p_vs_Best": 0.9996,
+            "Distinguishable_From_Best": false
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__ElasticNetCV",
+            "Mean_Abs_Error": 0.6899,
+            "Tier": "Tier A",
+            "p_vs_Best": 0.6649,
+            "Distinguishable_From_Best": false
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Random Forest",
+            "Mean_Abs_Error": 0.7794,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0019,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Gradient Boosting",
+            "Mean_Abs_Error": 0.7802,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0018,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__SVR (RBF)",
+            "Mean_Abs_Error": 0.8283,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__RidgeCV",
+            "Mean_Abs_Error": 0.8309,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__ElasticNetCV",
+            "Mean_Abs_Error": 0.8539,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          }
+        ]
+      },
+      "nested_cv_benchmark_table": [
+        {
+          "model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "TanimotoKernelRidge",
+          "selected_params": {
+            "alpha": 0.05
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.8124,
+            "rmse": 0.5409,
+            "mae": 0.3912,
+            "pearson_r": 0.9038,
+            "spearman_rho": 0.7859
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.1653,
+            "rmse": 1.273,
+            "mae": 0.9777,
+            "pearson_r": -0.4375,
+            "spearman_rho": -0.4641
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__SVR_RBF",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 8.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.8122,
+            "rmse": 0.5412,
+            "mae": 0.404,
+            "pearson_r": 0.907,
+            "spearman_rho": 0.79
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.3358,
+            "rmse": 1.3629,
+            "mae": 1.0542,
+            "pearson_r": -0.5219,
+            "spearman_rho": -0.5202
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__ElasticNet",
+          "feature_set": "Morgan_FP_2048",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.2,
+            "l1_ratio": 0.2
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.8093,
+            "rmse": 0.5452,
+            "mae": 0.4068,
+            "pearson_r": 0.9047,
+            "spearman_rho": 0.7908
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.4304,
+            "rmse": 1.4103,
+            "mae": 1.0276,
+            "pearson_r": -0.4271,
+            "spearman_rho": -0.5241
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__Ridge",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.8078,
+            "rmse": 0.5474,
+            "mae": 0.4154,
+            "pearson_r": 0.9024,
+            "spearman_rho": 0.773
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.2802,
+            "rmse": 1.3342,
+            "mae": 1.0526,
+            "pearson_r": -0.4391,
+            "spearman_rho": -0.4846
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__Ridge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.8077,
+            "rmse": 0.5476,
+            "mae": 0.4183,
+            "pearson_r": 0.9015,
+            "spearman_rho": 0.7599
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.2057,
+            "rmse": 1.2948,
+            "mae": 1.0201,
+            "pearson_r": -0.388,
+            "spearman_rho": -0.437
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__RandomForest",
+          "feature_set": "Morgan_FP_2048",
+          "family": "RandomForest",
+          "selected_params": {
+            "max_depth": 16,
+            "min_samples_leaf": 2
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.7541,
+            "rmse": 0.6192,
+            "mae": 0.4293,
+            "pearson_r": 0.8699,
+            "spearman_rho": 0.767
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -0.3463,
+            "rmse": 1.3682,
+            "mae": 0.9558,
+            "pearson_r": -0.4215,
+            "spearman_rho": -0.5157
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__SVR_RBF",
+          "feature_set": "2D_PhysChem",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 1.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.6402,
+            "rmse": 0.749,
+            "mae": 0.4989,
+            "pearson_r": 0.8017,
+            "spearman_rho": 0.751
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -1.4746,
+            "rmse": 1.855,
+            "mae": 1.5202,
+            "pearson_r": -0.4929,
+            "spearman_rho": -0.4379
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__ElasticNet",
+          "feature_set": "2D_PhysChem",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.02,
+            "l1_ratio": 0.1
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.5118,
+            "rmse": 0.8725,
+            "mae": 0.6423,
+            "pearson_r": 0.7162,
+            "spearman_rho": 0.6937
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -1.2198,
+            "rmse": 1.7569,
+            "mae": 1.431,
+            "pearson_r": -0.4944,
+            "spearman_rho": -0.4595
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__Ridge",
+          "feature_set": "2D_PhysChem",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 1.0
+          },
+          "nested_cv_train": {
+            "n": 104,
+            "r2": 0.4362,
+            "rmse": 0.9376,
+            "mae": 0.7124,
+            "pearson_r": 0.6625,
+            "spearman_rho": 0.6376
+          },
+          "held_out_test": {
+            "n": 44,
+            "r2": -1.2746,
+            "rmse": 1.7785,
+            "mae": 1.4561,
+            "pearson_r": -0.4922,
+            "spearman_rho": -0.4679
+          }
+        }
+      ],
+      "caveats": [
+        "GPR55 winning CV architecture (Morgan_FP_2048__TanimotoKernelRidge) did NOT outperform both baselines on the time-held-out test split (beats_mean=False, beats_physchem=True; test_r2=-0.1653).",
+        "GPR55 FAILED the tightened y-scrambling negative control (mean_cv=-0.5, mean_test=-0.1011, max_test=0.2122 > 0.10); model is DISQUALIFIED from scoring/ranking.",
+        "Zero GPR55 time-held-out test molecules fell inside the combined applicability domain (0/44 with Tanimoto >= 0.4); predictions represent severe scaffold extrapolation.",
+        "GPR55 has small sample size (N_train=104, N_test=44), mixes EC50/IC50 receptor functional readouts, and 2023 test compounds share <0.40 Tanimoto similarity to <=2021 training leads.",
+        "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
+      ],
+      "provenance_sha256": "1d486ffd8973e5a5fe0ba896eb4086643ebafaf638ff719aec1b5706eedc325c"
+    },
+    "TRPV1": {
+      "target_symbol": "TRPV1",
+      "target_chembl_id": "CHEMBL4794",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "source_id": "4a_qsar_datasets:TRPV1:cutoff_2016",
+      "split_protocol": {
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
+        "time_cutoff_year": 2016,
+        "n_train": 2794,
+        "n_test": 632,
+        "train_year_min": 1995,
+        "train_year_max": 2016,
+        "test_year_min": 2017,
+        "test_year_max": 2024,
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 486,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
+      },
+      "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
+      "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+      "winning_feature_set": "Morgan_FP_2048",
+      "winning_family": "TanimotoKernelRidge",
+      "winning_hyperparameters": {
+        "alpha": 0.2
+      },
+      "winning_nested_cv_train": {
+        "n": 2794,
+        "r2": 0.6785,
+        "rmse": 0.6469,
+        "mae": 0.4945,
+        "pearson_r": 0.8245,
+        "spearman_rho": 0.8097
+      },
+      "winning_held_out_test_all": {
+        "n": 632,
+        "r2": 0.3288,
+        "rmse": 0.9625,
+        "mae": 0.7702,
+        "pearson_r": 0.6992,
+        "spearman_rho": 0.7381
+      },
+      "winning_held_out_test_in_ad": {
+        "n": 491,
+        "r2": 0.2664,
+        "rmse": 0.9132,
+        "mae": 0.7202,
+        "pearson_r": 0.6838,
+        "spearman_rho": 0.6993
+      },
+      "winning_held_out_test_fp_in_ad": {
+        "n": 504,
+        "r2": 0.2737,
+        "rmse": 0.9286,
+        "mae": 0.7322,
+        "pearson_r": 0.676,
+        "spearman_rho": 0.6991
+      },
+      "winning_held_out_test_ood": {
+        "n": 141,
+        "r2": -0.1387,
+        "rmse": 1.1173,
+        "mae": 0.9442,
+        "pearson_r": 0.3031,
+        "spearman_rho": 0.3268
+      },
+      "winning_held_out_classification": {
+        "threshold_pchembl": 6.0,
+        "threshold_nm": 1000.0,
+        "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+        "test_positive_count": 560,
+        "test_negative_count": 72,
+        "roc_auc": 0.8035,
+        "pr_auc": 0.9732,
+        "f1": 0.8703,
+        "balanced_accuracy": 0.6287,
+        "brier_score": 0.1441,
+        "ece_10bin": 0.1241
+      },
+      "applicability_domain": {
+        "fp_metric": "morgan_ecfp4_r2_2048_max_tanimoto_to_train",
+        "min_tanimoto_threshold": 0.4,
+        "descriptor_metric": "williams_leverage_13_canonical_2d_with_intercept",
+        "h_star_threshold": 0.015032,
+        "p_parameters": 14,
+        "n_train": 2794,
+        "test_total": 632,
+        "test_fp_in_domain": 504,
+        "test_desc_in_domain": 597,
+        "test_combined_in_domain": 491,
+        "test_combined_out_of_domain": 141,
+        "test_median_max_tanimoto": 0.5468
+      },
+      "baselines": {
+        "trivial_mean": {
+          "name": "trivial_mean_baseline",
+          "train_mean_pchembl": 7.1525,
+          "nested_cv_metrics": {
+            "n": 2794,
+            "r2": 0.0,
+            "rmse": 1.141,
+            "mae": 0.9085,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_metrics": {
+            "n": 632,
+            "r2": -0.06,
+            "rmse": 1.2095,
+            "mae": 1.0038,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "majority_class_active": true,
+            "train_active_prevalence": 0.8429,
+            "roc_auc": 0.5,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.1028
+          }
+        },
+        "physchem_2d": {
+          "name": "physchem_2d_ridge_baseline",
+          "selected_params": {
+            "alpha": 1.0
+          },
+          "nested_cv_metrics": {
+            "n": 2794,
+            "r2": 0.2044,
+            "rmse": 1.0178,
+            "mae": 0.811,
+            "pearson_r": 0.4523,
+            "spearman_rho": 0.4442
+          },
+          "test_metrics": {
+            "n": 632,
+            "r2": 0.2857,
+            "rmse": 0.9929,
+            "mae": 0.7929,
+            "pearson_r": 0.5679,
+            "spearman_rho": 0.5734
+          },
+          "test_classification": {
+            "threshold_pchembl": 6.0,
+            "threshold_nm": 1000.0,
+            "calibration_method": "platt_sigmoid_fit_on_train_outer_cv",
+            "test_positive_count": 560,
+            "test_negative_count": 72,
+            "roc_auc": 0.8186,
+            "pr_auc": 0.9633,
+            "f1": 0.9402,
+            "balanced_accuracy": 0.519,
+            "brier_score": 0.0847,
+            "ece_10bin": 0.0423
+          }
+        }
+      },
+      "beats_mean_baseline": true,
+      "beats_physchem_baseline": true,
+      "model_passed_gate": true,
+      "model_validation_status": "passed_for_prospective_scoring",
+      "y_scrambling_negative_control": {
+        "n_permutations": 5,
+        "mean_scrambled_cv_r2": -0.1779,
+        "mean_scrambled_test_r2": -0.1485,
+        "max_scrambled_test_r2": -0.1093,
+        "mean_abs_scrambled_test_spearman": 0.0828,
+        "negative_control_passed": true,
+        "runs": [
+          {
+            "seed": 101,
+            "scrambled_cv_r2": -0.1987,
+            "scrambled_test_r2": -0.1455,
+            "scrambled_test_rmse": 1.2574,
+            "scrambled_test_spearman": 0.0386
+          },
+          {
+            "seed": 102,
+            "scrambled_cv_r2": -0.1412,
+            "scrambled_test_r2": -0.2642,
+            "scrambled_test_rmse": 1.3209,
+            "scrambled_test_spearman": -0.0233
+          },
+          {
+            "seed": 103,
+            "scrambled_cv_r2": -0.2052,
+            "scrambled_test_r2": -0.1093,
+            "scrambled_test_rmse": 1.2373,
+            "scrambled_test_spearman": 0.1187
+          },
+          {
+            "seed": 104,
+            "scrambled_cv_r2": -0.1878,
+            "scrambled_test_r2": -0.1105,
+            "scrambled_test_rmse": 1.238,
+            "scrambled_test_spearman": 0.1705
+          },
+          {
+            "seed": 105,
+            "scrambled_cv_r2": -0.1565,
+            "scrambled_test_r2": -0.1128,
+            "scrambled_test_rmse": 1.2393,
+            "scrambled_test_spearman": 0.0629
+          }
+        ]
+      },
+      "physical_descriptor_attribution": [
+        {
+          "descriptor": "MW",
+          "standardized_beta": 0.97763,
+          "cv_fold_std": 0.06063,
+          "abs_beta": 0.97763,
+          "direction": "increases_potency",
+          "rank": 1
+        },
+        {
+          "descriptor": "HeavyAtoms",
+          "standardized_beta": -0.41126,
+          "cv_fold_std": 0.08652,
+          "abs_beta": 0.41126,
+          "direction": "decreases_potency",
+          "rank": 2
+        },
+        {
+          "descriptor": "HBA",
+          "standardized_beta": -0.29908,
+          "cv_fold_std": 0.01558,
+          "abs_beta": 0.29908,
+          "direction": "decreases_potency",
+          "rank": 3
+        },
+        {
+          "descriptor": "AliphaticRings",
+          "standardized_beta": -0.24302,
+          "cv_fold_std": 0.00875,
+          "abs_beta": 0.24302,
+          "direction": "decreases_potency",
+          "rank": 4
+        },
+        {
+          "descriptor": "QED",
+          "standardized_beta": 0.21454,
+          "cv_fold_std": 0.03208,
+          "abs_beta": 0.21454,
+          "direction": "increases_potency",
+          "rank": 5
+        },
+        {
+          "descriptor": "cLogP",
+          "standardized_beta": 0.21342,
+          "cv_fold_std": 0.02167,
+          "abs_beta": 0.21342,
+          "direction": "increases_potency",
+          "rank": 6
+        },
+        {
+          "descriptor": "SA_Score",
+          "standardized_beta": 0.1862,
+          "cv_fold_std": 0.0254,
+          "abs_beta": 0.1862,
+          "direction": "increases_potency",
+          "rank": 7
+        },
+        {
+          "descriptor": "AromaticRings",
+          "standardized_beta": 0.16527,
+          "cv_fold_std": 0.0111,
+          "abs_beta": 0.16527,
+          "direction": "increases_potency",
+          "rank": 8
+        },
+        {
+          "descriptor": "TPSA",
+          "standardized_beta": 0.12838,
+          "cv_fold_std": 0.02109,
+          "abs_beta": 0.12838,
+          "direction": "increases_potency",
+          "rank": 9
+        },
+        {
+          "descriptor": "Rings",
+          "standardized_beta": -0.09734,
+          "cv_fold_std": 0.01133,
+          "abs_beta": 0.09734,
+          "direction": "decreases_potency",
+          "rank": 10
+        },
+        {
+          "descriptor": "Fsp3",
+          "standardized_beta": 0.08516,
+          "cv_fold_std": 0.00572,
+          "abs_beta": 0.08516,
+          "direction": "increases_potency",
+          "rank": 11
+        },
+        {
+          "descriptor": "RotB",
+          "standardized_beta": -0.08459,
+          "cv_fold_std": 0.02744,
+          "abs_beta": 0.08459,
+          "direction": "decreases_potency",
+          "rank": 12
+        },
+        {
+          "descriptor": "HBD",
+          "standardized_beta": 0.03353,
+          "cv_fold_std": 0.01163,
+          "abs_beta": 0.03353,
+          "direction": "increases_potency",
+          "rank": 13
+        }
+      ],
+      "skill_congeneric_ml_benchmark": {
+        "best_model_512bit": "Morgan Circular FP__ElasticNetCV",
+        "test_r2": 0.422,
+        "test_rmse": 0.893,
+        "test_spearman_rho": 0.688,
+        "tukey_hsd_tiers": [
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__SVR (RBF)",
+            "Mean_Abs_Error": 0.5797,
+            "Tier": "Tier A",
+            "p_vs_Best": null,
+            "Distinguishable_From_Best": null
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__RidgeCV",
+            "Mean_Abs_Error": 0.6331,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__ElasticNetCV",
+            "Mean_Abs_Error": 0.6542,
+            "Tier": "Tier B",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__SVR (RBF)",
+            "Mean_Abs_Error": 0.6679,
+            "Tier": "Tier C",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Random Forest",
+            "Mean_Abs_Error": 0.7297,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "Morgan Circular FP__Gradient Boosting",
+            "Mean_Abs_Error": 0.731,
+            "Tier": "Tier D",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Random Forest",
+            "Mean_Abs_Error": 0.7744,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__Gradient Boosting",
+            "Mean_Abs_Error": 0.7947,
+            "Tier": "Tier E",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__RidgeCV",
+            "Mean_Abs_Error": 0.7987,
+            "Tier": "Tier F",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          },
+          {
+            "Target": "pchembl_value",
+            "Model_Key": "2D Descriptors__ElasticNetCV",
+            "Mean_Abs_Error": 0.7988,
+            "Tier": "Tier F",
+            "p_vs_Best": 0.0,
+            "Distinguishable_From_Best": true
+          }
+        ]
+      },
+      "nested_cv_benchmark_table": [
+        {
+          "model_key": "Morgan_FP_2048__TanimotoKernelRidge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "TanimotoKernelRidge",
+          "selected_params": {
+            "alpha": 0.2
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.6785,
+            "rmse": 0.6469,
+            "mae": 0.4945,
+            "pearson_r": 0.8245,
+            "spearman_rho": 0.8097
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.3288,
+            "rmse": 0.9625,
+            "mae": 0.7702,
+            "pearson_r": 0.6992,
+            "spearman_rho": 0.7381
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__SVR_RBF",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 2.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.6632,
+            "rmse": 0.6622,
+            "mae": 0.5029,
+            "pearson_r": 0.8148,
+            "spearman_rho": 0.7986
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.3137,
+            "rmse": 0.9733,
+            "mae": 0.7807,
+            "pearson_r": 0.6984,
+            "spearman_rho": 0.7344
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__RandomForest",
+          "feature_set": "Morgan_FP_2048",
+          "family": "RandomForest",
+          "selected_params": {
+            "max_depth": null,
+            "min_samples_leaf": 2
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.6161,
+            "rmse": 0.707,
+            "mae": 0.5549,
+            "pearson_r": 0.7884,
+            "spearman_rho": 0.7753
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.4008,
+            "rmse": 0.9094,
+            "mae": 0.7262,
+            "pearson_r": 0.7001,
+            "spearman_rho": 0.7275
+          }
+        },
+        {
+          "model_key": "Hybrid_2D_FP__Ridge",
+          "feature_set": "Hybrid_2D_FP",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.6015,
+            "rmse": 0.7203,
+            "mae": 0.5643,
+            "pearson_r": 0.7761,
+            "spearman_rho": 0.7631
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.2081,
+            "rmse": 1.0454,
+            "mae": 0.812,
+            "pearson_r": 0.681,
+            "spearman_rho": 0.7275
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__Ridge",
+          "feature_set": "Morgan_FP_2048",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 200.0
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.5959,
+            "rmse": 0.7253,
+            "mae": 0.57,
+            "pearson_r": 0.7724,
+            "spearman_rho": 0.7583
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.2121,
+            "rmse": 1.0428,
+            "mae": 0.8093,
+            "pearson_r": 0.6841,
+            "spearman_rho": 0.7301
+          }
+        },
+        {
+          "model_key": "Morgan_FP_2048__ElasticNet",
+          "feature_set": "Morgan_FP_2048",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.01,
+            "l1_ratio": 0.5
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.5873,
+            "rmse": 0.733,
+            "mae": 0.5769,
+            "pearson_r": 0.7664,
+            "spearman_rho": 0.7504
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.3287,
+            "rmse": 0.9625,
+            "mae": 0.7533,
+            "pearson_r": 0.7023,
+            "spearman_rho": 0.7409
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__SVR_RBF",
+          "feature_set": "2D_PhysChem",
+          "family": "SVR_RBF",
+          "selected_params": {
+            "C": 15.0,
+            "epsilon": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.5196,
+            "rmse": 0.7909,
+            "mae": 0.6101,
+            "pearson_r": 0.7228,
+            "spearman_rho": 0.6888
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.0403,
+            "rmse": 1.1509,
+            "mae": 0.9374,
+            "pearson_r": 0.6043,
+            "spearman_rho": 0.6259
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__Ridge",
+          "feature_set": "2D_PhysChem",
+          "family": "Ridge",
+          "selected_params": {
+            "alpha": 1.0
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.2044,
+            "rmse": 1.0178,
+            "mae": 0.811,
+            "pearson_r": 0.4523,
+            "spearman_rho": 0.4442
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.2857,
+            "rmse": 0.9929,
+            "mae": 0.7929,
+            "pearson_r": 0.5679,
+            "spearman_rho": 0.5734
+          }
+        },
+        {
+          "model_key": "2D_PhysChem__ElasticNet",
+          "feature_set": "2D_PhysChem",
+          "family": "ElasticNet",
+          "selected_params": {
+            "alpha": 0.005,
+            "l1_ratio": 0.1
+          },
+          "nested_cv_train": {
+            "n": 2794,
+            "r2": 0.2039,
+            "rmse": 1.018,
+            "mae": 0.8108,
+            "pearson_r": 0.4516,
+            "spearman_rho": 0.4449
+          },
+          "held_out_test": {
+            "n": 632,
+            "r2": 0.2872,
+            "rmse": 0.9919,
+            "mae": 0.7921,
+            "pearson_r": 0.577,
+            "spearman_rho": 0.5861
+          }
+        }
+      ],
+      "caveats": [
+        "Out-of-AD test molecules (n=141) show degraded performance (R2=-0.1387, RMSE=1.1173) vs in-AD (n=491, R2=0.2664, RMSE=0.9132).",
+        "TRPV1 mixes IC50_receptor (n=2474) and Ki (n=952); across 266 overlapping compounds Ki vs IC50 agreement is r=0.4511, MAE=1.2823 pChEMBL units.",
+        "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
+      ],
+      "provenance_sha256": "113495de443f77f90370821b6f32d2e8411200b0785ddfed53d4fa6a7a9b28f6"
+    }
+  },
+  "cb2_over_cb1_paired_holdout": {
+    "description": "Strict time-held-out paired CB2-over-CB1 selectivity (both CNR2 and CNR1 document_year > 2016)",
+    "n_paired_train": 1767,
+    "n_paired_holdout": 343,
+    "selective_ge_10x_count": 81,
+    "regression_metrics": {
+      "n": 343,
+      "r2": 0.6704,
+      "rmse": 0.9335,
+      "mae": 0.7188,
+      "pearson_r": 0.8196,
+      "spearman_rho": 0.7115
+    },
+    "selective_ge_10x_roc_auc": 0.7963,
+    "baselines": {
+      "trivial_mean": {
+        "name": "paired_selectivity_trivial_mean",
+        "train_mean_delta_pki": 0.4399,
+        "test_metrics": {
+          "n": 343,
+          "r2": -0.1848,
+          "rmse": 1.7698,
+          "mae": 1.3464,
+          "pearson_r": 0.0,
+          "spearman_rho": 0.0
+        },
+        "selective_ge_10x_roc_auc": 0.5
+      },
+      "physchem_2d": {
+        "name": "paired_selectivity_physchem_2d_ridge",
+        "selected_params": {
+          "alpha": 0.1
+        },
+        "test_metrics": {
+          "n": 343,
+          "r2": 0.1484,
+          "rmse": 1.5005,
+          "mae": 1.1743,
+          "pearson_r": 0.5446,
+          "spearman_rho": 0.5621
+        },
+        "selective_ge_10x_roc_auc": 0.7745
+      }
+    },
+    "beats_mean_baseline": true,
+    "beats_physchem_baseline": true,
+    "evidence_tier": "in_silico"
+  }
+}

@@ -5,6 +5,9 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
 
+pub mod screening;
+pub use screening::*;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ComputeEngine {
@@ -30,6 +33,15 @@ pub struct ShardManifest {
     pub engine: ComputeEngine,
     pub license_lane: LicenseLane,
     pub tasks: Vec<ShardTask>,
+}
+
+pub fn sha256_file_hex(path: impl AsRef<Path>) -> Result<String> {
+    let path_ref = path.as_ref();
+    let bytes =
+        fs::read(path_ref).with_context(|| format!("reading file for sha256 {}", path_ref.display()))?;
+    let mut hasher = Sha256::new();
+    hasher.update(&bytes);
+    Ok(hex::encode(hasher.finalize()))
 }
 
 pub fn manifest_sha256(manifest: &ShardManifest) -> Result<String> {
