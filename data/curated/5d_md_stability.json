@@ -1,0 +1,1545 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-07T16:07:56Z",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "scope_guardrail": "In silico OpenMM + OpenFF Sage GBn2 implicit-solvent complex dynamics only; explicit POPC bilayer shards provided for GPU follow-up. Not clinical efficacy or treatment guidance.",
+  "gpr55_scoring_weight": 0.0,
+  "stability_thresholds": {
+    "max_mean_ligand_rmsd_angstrom": 2.5,
+    "min_pocket_contact_persistence": 0.5
+  },
+  "total_complexes": 6,
+  "stable_complex_count": 6,
+  "positive_control_stable": true,
+  "trajectories": [
+    {
+      "complex_id": "MD_CTRL_CB2_WIN55212_2",
+      "receptor_symbol": "CNR2",
+      "receptor_source": "6PT0",
+      "ligand_id": "CTRL_6PT0_WI5",
+      "ligand_name": "WIN 55,212-2",
+      "role": "positive_control",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 13358.39,
+      "final_potential_energy_kj_mol": -21312.73,
+      "ligand_rmsd_mean_angstrom": 0.876,
+      "ligand_rmsd_sd_angstrom": 0.202,
+      "ligand_rmsd_max_angstrom": 1.401,
+      "ligand_rmsd_final_angstrom": 0.867,
+      "pocket_ca_rmsd_mean_angstrom": 0.659,
+      "pocket_contact_persistence": 0.9442,
+      "persistent_contacts": [
+        "CYS288",
+        "ILE110",
+        "ILE186",
+        "LEU182",
+        "LEU191",
+        "MET265",
+        "PHE117",
+        "PHE183",
+        "PHE281",
+        "PHE87",
+        "PHE91",
+        "PHE94",
+        "PRO184",
+        "SER285",
+        "SER90",
+        "THR114",
+        "TRP194",
+        "TYR190",
+        "VAL113",
+        "VAL261"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_CTRL_CB2_WIN55212_2.pdb",
+      "medoid_pdb_sha256": "d729fad595e0b39a16d7368abf3147f6f8d19a4e50637bf44a732c29a106e8dc",
+      "medoid_plif": {
+        "hbond_count": 1,
+        "hydrophobic_count": 13,
+        "pi_stacking_count": 8,
+        "halogen_count": 0,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 22,
+        "interacting_residues": [
+          "ILE110",
+          "ILE186",
+          "LEU191",
+          "PHE117",
+          "PHE183",
+          "PHE281",
+          "PHE87",
+          "PHE91",
+          "PHE94",
+          "SER285",
+          "SER90",
+          "THR114",
+          "TRP194",
+          "TYR190",
+          "VAL261"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 87,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.64
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 87,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.64
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 90,
+            "res_name": "SER",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.896
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.271
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.804
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.804
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 110,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.716
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 114,
+            "res_name": "THR",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.15
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 114,
+            "res_name": "THR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.848
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.36
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.782
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.782
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 186,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.959
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 190,
+            "res_name": "TYR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.783
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 190,
+            "res_name": "TYR",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.783
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 191,
+            "res_name": "LEU",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.551
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.46
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.495
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 261,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.664
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.666
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.666
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 285,
+            "res_name": "SER",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.744
+          }
+        ]
+      },
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_CTRL_CB2_WIN55212_2",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fe192720d8252900eaa73a2845df1edad98209b2b83d8e8cbade3c616eef872f"
+    },
+    {
+      "complex_id": "MD_CB2_vcan_05934",
+      "receptor_symbol": "CNR2",
+      "receptor_source": "6PT0_docked",
+      "ligand_id": "vcan_05934",
+      "ligand_name": "vcan_05934",
+      "role": "gbm_lead",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 6884.34,
+      "final_potential_energy_kj_mol": -21778.94,
+      "ligand_rmsd_mean_angstrom": 0.939,
+      "ligand_rmsd_sd_angstrom": 0.242,
+      "ligand_rmsd_max_angstrom": 1.726,
+      "ligand_rmsd_final_angstrom": 1.15,
+      "pocket_ca_rmsd_mean_angstrom": 0.566,
+      "pocket_contact_persistence": 0.878,
+      "persistent_contacts": [
+        "CYS288",
+        "ILE110",
+        "ILE186",
+        "LEU191",
+        "MET265",
+        "PHE106",
+        "PHE117",
+        "PHE183",
+        "PHE281",
+        "PHE87",
+        "PHE91",
+        "PHE94",
+        "PRO184",
+        "SER285",
+        "SER90",
+        "THR114",
+        "TRP194",
+        "TRP258",
+        "TYR190",
+        "VAL113",
+        "VAL261"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_CB2_vcan_05934.pdb",
+      "medoid_pdb_sha256": "083ed31740d26619179bd66f43051db4d886ba122fd3b0513393f224df67478d",
+      "medoid_plif": {
+        "hbond_count": 2,
+        "hydrophobic_count": 10,
+        "pi_stacking_count": 11,
+        "halogen_count": 0,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 23,
+        "interacting_residues": [
+          "CYS288",
+          "HIS95",
+          "ILE186",
+          "LEU191",
+          "PHE106",
+          "PHE117",
+          "PHE183",
+          "PHE281",
+          "PHE87",
+          "PHE91",
+          "PHE94",
+          "SER285",
+          "TRP194",
+          "TRP258",
+          "TYR190",
+          "VAL113"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 87,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.165
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.885
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.885
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.664
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.664
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 95,
+            "res_name": "HIS",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.57
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 106,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.551
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 113,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.934
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.578
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.625
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.542
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.542
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 186,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.808
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 190,
+            "res_name": "TYR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.798
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 190,
+            "res_name": "TYR",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.533
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 191,
+            "res_name": "LEU",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.977
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.096
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 258,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.496
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.937
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.937
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 285,
+            "res_name": "SER",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 2.626
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 288,
+            "res_name": "CYS",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.118
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 288,
+            "res_name": "CYS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.873
+          }
+        ]
+      },
+      "cb2_driver_contacts": [],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_CB2_vcan_05934",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "51a49b92cc3f4956dd5bbbcebc05fd32a984966662cf53e711476e5378a43b81"
+    },
+    {
+      "complex_id": "MD_CB2_vcan_01482",
+      "receptor_symbol": "CNR2",
+      "receptor_source": "6PT0_docked",
+      "ligand_id": "vcan_01482",
+      "ligand_name": "vcan_01482",
+      "role": "peripheral_brca_lead",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 21334.17,
+      "final_potential_energy_kj_mol": -21177.28,
+      "ligand_rmsd_mean_angstrom": 1.376,
+      "ligand_rmsd_sd_angstrom": 0.299,
+      "ligand_rmsd_max_angstrom": 2.259,
+      "ligand_rmsd_final_angstrom": 1.408,
+      "pocket_ca_rmsd_mean_angstrom": 0.832,
+      "pocket_contact_persistence": 0.923,
+      "persistent_contacts": [
+        "ALA282",
+        "CYS288",
+        "ILE110",
+        "ILE186",
+        "ILE27",
+        "LEU182",
+        "LEU191",
+        "LYS278",
+        "MET26",
+        "MET265",
+        "PHE117",
+        "PHE183",
+        "PHE281",
+        "PHE87",
+        "PHE91",
+        "PHE94",
+        "PRO184",
+        "SER285",
+        "THR114",
+        "TRP194",
+        "TRP258",
+        "TYR25",
+        "VAL113",
+        "VAL261"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_CB2_vcan_01482.pdb",
+      "medoid_pdb_sha256": "b7a2ef15a41e4e953ec7df33ad22b93adae3f61cc10ed95bdf5e679e17fd6c5a",
+      "medoid_plif": {
+        "hbond_count": 1,
+        "hydrophobic_count": 14,
+        "pi_stacking_count": 8,
+        "halogen_count": 3,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 26,
+        "interacting_residues": [
+          "ALA282",
+          "CYS288",
+          "ILE110",
+          "ILE27",
+          "LYS278",
+          "PHE117",
+          "PHE183",
+          "PHE281",
+          "PHE91",
+          "PHE94",
+          "PRO184",
+          "SER285",
+          "THR114",
+          "TRP194",
+          "TRP258",
+          "TYR190",
+          "TYR25",
+          "VAL261"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 25,
+            "res_name": "TYR",
+            "interaction_type": "halogen_bond",
+            "min_distance_angstrom": 3.464
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 25,
+            "res_name": "TYR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.928
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 27,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.516
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.947
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.947
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.133
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 110,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.841
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 114,
+            "res_name": "THR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.864
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.611
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.611
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.297
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.297
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 184,
+            "res_name": "PRO",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.717
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 190,
+            "res_name": "TYR",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.789
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.736
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.853
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 258,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.967
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 258,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.967
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 261,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.694
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 278,
+            "res_name": "LYS",
+            "interaction_type": "halogen_bond",
+            "min_distance_angstrom": 2.987
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 278,
+            "res_name": "LYS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.628
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.879
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.133
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 282,
+            "res_name": "ALA",
+            "interaction_type": "halogen_bond",
+            "min_distance_angstrom": 3.871
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 285,
+            "res_name": "SER",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.34
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 288,
+            "res_name": "CYS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.582
+          }
+        ]
+      },
+      "cb2_driver_contacts": [
+        "ILE110",
+        "TYR25",
+        "VAL261"
+      ],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_CB2_vcan_01482",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "daaad174acb1e894630ab5aca747255d504e1c8f9ea6f2d52bba3bff2c1c4601"
+    },
+    {
+      "complex_id": "MD_CB2_vcan_02660",
+      "receptor_symbol": "CNR2",
+      "receptor_source": "6PT0_docked",
+      "ligand_id": "vcan_02660",
+      "ligand_name": "vcan_02660",
+      "role": "gbm_runner_up_lead",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 14171.47,
+      "final_potential_energy_kj_mol": -21622.04,
+      "ligand_rmsd_mean_angstrom": 1.695,
+      "ligand_rmsd_sd_angstrom": 0.347,
+      "ligand_rmsd_max_angstrom": 2.323,
+      "ligand_rmsd_final_angstrom": 1.209,
+      "pocket_ca_rmsd_mean_angstrom": 0.709,
+      "pocket_contact_persistence": 0.9095,
+      "persistent_contacts": [
+        "ALA282",
+        "CYS288",
+        "HIS95",
+        "ILE110",
+        "LEU182",
+        "MET265",
+        "PHE106",
+        "PHE117",
+        "PHE183",
+        "PHE281",
+        "PHE87",
+        "PHE91",
+        "PHE94",
+        "PRO184",
+        "SER285",
+        "SER90",
+        "THR114",
+        "TRP194",
+        "TRP258",
+        "TYR25",
+        "VAL113",
+        "VAL261"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_CB2_vcan_02660.pdb",
+      "medoid_pdb_sha256": "3467310b35f21c6957eb202d96c1ebad756e58d96a70fcc648fa9927358fc13e",
+      "medoid_plif": {
+        "hbond_count": 2,
+        "hydrophobic_count": 14,
+        "pi_stacking_count": 9,
+        "halogen_count": 0,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 25,
+        "interacting_residues": [
+          "ALA282",
+          "HIS95",
+          "ILE110",
+          "PHE117",
+          "PHE183",
+          "PHE281",
+          "PHE87",
+          "PHE91",
+          "PHE94",
+          "SER285",
+          "THR114",
+          "TRP194",
+          "TRP258",
+          "VAL113",
+          "VAL261"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 87,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.999
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 87,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.999
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 91,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.681
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.408
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 94,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.408
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 95,
+            "res_name": "HIS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.643
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 95,
+            "res_name": "HIS",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.643
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 110,
+            "res_name": "ILE",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.423
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 110,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.369
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 113,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.531
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 114,
+            "res_name": "THR",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 2.549
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 114,
+            "res_name": "THR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.783
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.449
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 117,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.449
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.415
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 183,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.415
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.669
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 194,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.669
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 258,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.721
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 258,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.739
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 261,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.641
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.566
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 281,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.566
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 282,
+            "res_name": "ALA",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.806
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 285,
+            "res_name": "SER",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.766
+          }
+        ]
+      },
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_CB2_vcan_02660",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5b4b0c47c4300399fc593925cd33a4b3cb999daf4976fc3b38ca3bfcfec49177"
+    },
+    {
+      "complex_id": "MD_CB1_vcan_05934",
+      "receptor_symbol": "CNR1",
+      "receptor_source": "5XRA_docked",
+      "ligand_id": "vcan_05934",
+      "ligand_name": "vcan_05934",
+      "role": "cb1_offtarget_comparison",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 4223558.46,
+      "final_potential_energy_kj_mol": -21058.34,
+      "ligand_rmsd_mean_angstrom": 1.223,
+      "ligand_rmsd_sd_angstrom": 0.301,
+      "ligand_rmsd_max_angstrom": 2.277,
+      "ligand_rmsd_final_angstrom": 1.457,
+      "pocket_ca_rmsd_mean_angstrom": 0.575,
+      "pocket_contact_persistence": 0.9369,
+      "persistent_contacts": [
+        "ALA380",
+        "CYS386",
+        "HIS178",
+        "LEU193",
+        "LEU359",
+        "LYS192",
+        "MET363",
+        "PHE170",
+        "PHE174",
+        "PHE177",
+        "PHE189",
+        "PHE200",
+        "PHE268",
+        "PHE379",
+        "SER173",
+        "SER383",
+        "THR197",
+        "TRP279",
+        "VAL196"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_CB1_vcan_05934.pdb",
+      "medoid_pdb_sha256": "446d3d82c7e24046c38bd5cdf7130837b96a265ba0ee73da2ffb62e629ef22e1",
+      "medoid_plif": {
+        "hbond_count": 2,
+        "hydrophobic_count": 13,
+        "pi_stacking_count": 9,
+        "halogen_count": 0,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 24,
+        "interacting_residues": [
+          "ALA380",
+          "CYS386",
+          "HIS178",
+          "LEU193",
+          "LEU359",
+          "MET363",
+          "PHE170",
+          "PHE174",
+          "PHE177",
+          "PHE189",
+          "PHE200",
+          "PHE268",
+          "PHE379",
+          "SER173",
+          "THR197",
+          "TRP279",
+          "VAL196"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 170,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.064
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 173,
+            "res_name": "SER",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.407
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 174,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.061
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 177,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.916
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 177,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.111
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 178,
+            "res_name": "HIS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.541
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 178,
+            "res_name": "HIS",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.541
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 189,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.613
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 189,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.613
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 193,
+            "res_name": "LEU",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.464
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 193,
+            "res_name": "LEU",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.771
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 196,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.743
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 197,
+            "res_name": "THR",
+            "interaction_type": "hbond",
+            "min_distance_angstrom": 3.327
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 200,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.939
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 200,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.939
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 268,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.932
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 268,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.932
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 279,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.296
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 359,
+            "res_name": "LEU",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.801
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 363,
+            "res_name": "MET",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.788
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 379,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.9
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 379,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.9
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 380,
+            "res_name": "ALA",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.951
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 386,
+            "res_name": "CYS",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.89
+          }
+        ]
+      },
+      "cb2_driver_contacts": [],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_CB1_vcan_05934",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6ce8a6a4e4959bbd6f4ff79c25855f487f401a3a7883028248476eb3e72b46ed"
+    },
+    {
+      "complex_id": "MD_GPR55_vcan_02660",
+      "receptor_symbol": "GPR55",
+      "receptor_source": "Boltz2_cofold",
+      "ligand_id": "vcan_02660",
+      "ligand_name": "vcan_02660",
+      "role": "gpr55_cofold_stability",
+      "engine": "OpenMM 8.6.1",
+      "force_field_protein": "amber14-all.xml",
+      "force_field_ligand": "openff-2.2.0.offxml",
+      "charge_method": "RDKit-MMFF94",
+      "solvent_model": "OBC2_Cutoff1.2nm",
+      "platform": "OpenCL",
+      "temperature_k": 300.0,
+      "timestep_fs": 4.0,
+      "equilibration_ps": 50.0,
+      "production_ps": 500.0,
+      "n_frames": 100,
+      "initial_potential_energy_kj_mol": 22662.8,
+      "final_potential_energy_kj_mol": -28183.63,
+      "ligand_rmsd_mean_angstrom": 1.642,
+      "ligand_rmsd_sd_angstrom": 0.472,
+      "ligand_rmsd_max_angstrom": 2.651,
+      "ligand_rmsd_final_angstrom": 1.109,
+      "pocket_ca_rmsd_mean_angstrom": 0.725,
+      "pocket_contact_persistence": 0.9156,
+      "persistent_contacts": [
+        "GLY152",
+        "GLY189",
+        "HIS243",
+        "ILE156",
+        "LEU185",
+        "LYS180",
+        "MET105",
+        "MET172",
+        "MET274",
+        "PHE102",
+        "PHE239",
+        "PHE246",
+        "PRO155",
+        "PRO184",
+        "TRP177",
+        "TYR101",
+        "TYR106",
+        "VAL109",
+        "VAL181",
+        "VAL242"
+      ],
+      "medoid_pdb_relpath": "data/curated/phase5_structures/md_medoid_MD_GPR55_vcan_02660.pdb",
+      "medoid_pdb_sha256": "67b9a1603f23c2764ac3e5ddbf0227092652b11d16dffe846110ac3ad44d258a",
+      "medoid_plif": {
+        "hbond_count": 0,
+        "hydrophobic_count": 13,
+        "pi_stacking_count": 8,
+        "halogen_count": 0,
+        "salt_bridge_count": 0,
+        "clash_count": 0,
+        "total_contacts": 21,
+        "interacting_residues": [
+          "HIS243",
+          "ILE156",
+          "LEU185",
+          "MET105",
+          "MET172",
+          "PHE102",
+          "PHE188",
+          "PHE239",
+          "PHE246",
+          "PRO155",
+          "PRO184",
+          "SER153",
+          "TRP177",
+          "TYR101",
+          "TYR106",
+          "VAL109",
+          "VAL242"
+        ],
+        "contacts": [
+          {
+            "chain_id": "A",
+            "res_seq": 101,
+            "res_name": "TYR",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.775
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 102,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.38
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 102,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.38
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 105,
+            "res_name": "MET",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.603
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 106,
+            "res_name": "TYR",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.643
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 106,
+            "res_name": "TYR",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.643
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 109,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.575
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 153,
+            "res_name": "SER",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.913
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 155,
+            "res_name": "PRO",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.663
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 156,
+            "res_name": "ILE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.75
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 172,
+            "res_name": "MET",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.996
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 177,
+            "res_name": "TRP",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.64
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 177,
+            "res_name": "TRP",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.64
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 184,
+            "res_name": "PRO",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.368
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 185,
+            "res_name": "LEU",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.492
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 188,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.364
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 239,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.25
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 242,
+            "res_name": "VAL",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.979
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 243,
+            "res_name": "HIS",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 4.309
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 246,
+            "res_name": "PHE",
+            "interaction_type": "hydrophobic",
+            "min_distance_angstrom": 3.939
+          },
+          {
+            "chain_id": "A",
+            "res_seq": 246,
+            "res_name": "PHE",
+            "interaction_type": "pi_stacking",
+            "min_distance_angstrom": 3.939
+          }
+        ]
+      },
+      "cb2_driver_contacts": [],
+      "md_stable_pass": true,
+      "source_id": "OpenMM_Sage_GBn2:MD_GPR55_vcan_02660",
+      "evidence_tier": "in_silico",
+      "endpoint_class": null,
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0b6baa0bbb4a5b31a5cd85c66f98943c7858e32a4b826d48660c61b0dc9d80a1"
+    }
+  ],
+  "deterministic_digest_sha256": "2efe702b7b3a190f4c781f35cdf22f0a5bbcefcb79b43259dc05c7b17817abed"
+}

@@ -678,8 +678,14 @@
       "status": "done"
     },
     "5d_openmm_md_stability": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-07T16:07:57Z",
+      "outputs": [
+        {
+          "path": "data/curated/5d_md_stability.json",
+          "sha256": "d2819033a1bf8ed1bf7969f46b412da35aaac164ef3d0a33a9a9a5fcecf06063"
+        }
+      ],
+      "status": "done"
     },
     "5e_3d_visualization": {
       "outputs": [],
@@ -690,5 +696,5 @@
       "status": "pending"
     }
   },
-  "updated_utc": "2026-12-07T15:29:25Z"
+  "updated_utc": "2026-12-07T16:07:57Z"
 }
