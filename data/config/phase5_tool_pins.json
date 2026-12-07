@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "phase5_steps": [
+    "5a_pocket_selectivity_map",
+    "5b_docking_and_strain",
+    "5c_boltz2_cofolding_plif",
+    "5d_openmm_md_stability",
+    "5e_3d_visualization",
+    "5f_phase5_gate3_evidence_dossier"
+  ],
+  "phase4_baseline_commit": "f1b832105c1761ea13ed52d2982abd81456d6401",
+  "forbidden_clinical_or_hype_phrases": [
+    "breakthrough",
+    "miracle",
+    "revolutionary",
+    "clinical cure",
+    "dosing regimen",
+    "prescribe",
+    "prescribed",
+    "therapeutic efficacy in patients",
+    "treats cancer",
+    "cures cancer",
+    "/Users/"
+  ],
+  "required_license_files": [
+    ".licenses/autodock_vina_LICENSE.txt",
+    ".licenses/boltz2_LICENSE.txt",
+    ".licenses/openmm_LICENSE.txt",
+    ".licenses/openff_sage_LICENSE.txt",
+    ".licenses/openbabel_LICENSE.txt",
+    ".licenses/pymol_LICENSE.txt",
+    ".licenses/foldseek_LICENSE.txt",
+    ".licenses/clustalo_LICENSE.txt",
+    ".licenses/alphafold_db_LICENSE.txt",
+    ".licenses/uniprot_database_LICENSE.txt",
+    ".licenses/pdb_database_LICENSE.txt",
+    ".licenses/interpro_database_LICENSE.txt"
+  ],
+  "pinned_tools": {
+    "autodock_vina": {
+      "version": "1.2.7",
+      "binary_artifact": "vina_1.2.7_mac_aarch64",
+      "binary_sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+      "license": "Apache-2.0"
+    },
+    "clustal_omega": {
+      "version": "1.2.4",
+      "license": "GPL-2.0"
+    },
+    "foldseek": {
+      "version": "11.b853a93",
+      "license": "GPL-3.0"
+    },
+    "rdkit": {
+      "version": "2026.3.5",
+      "license": "BSD-3-Clause"
+    },
+    "meeko": {
+      "version": "0.8.0",
+      "license": "LGPL-2.1"
+    },
+    "openbabel": {
+      "version": "3.2.1",
+      "license": "GPL-2.0"
+    },
+    "openmm": {
+      "version": "8.6.1",
+      "license": "MIT/LGPL"
+    },
+    "pdbfixer": {
+      "version": "1.12.0",
+      "license": "MIT"
+    },
+    "openff_toolkit": {
+      "version": "0.18.0",
+      "force_field": "openff-2.2.0.offxml",
+      "license": "MIT"
+    },
+    "openmmforcefields": {
+      "version": "0.16.0",
+      "license": "MIT"
+    },
+    "boltz2": {
+      "version": "2.2.1",
+      "license": "MIT"
+    },
+    "pymol_open_source": {
+      "version": "3.2.0.3",
+      "license": "PyMOL-Open-Source-BSD-Like"
+    }
+  }
+}

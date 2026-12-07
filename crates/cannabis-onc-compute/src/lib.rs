@@ -7,12 +7,18 @@ use std::path::Path;
 
 pub mod docking;
 pub mod fp_index;
+pub mod phase5_cofolding;
 pub mod phase5_docking;
+pub mod phase5_md;
+pub mod phase5_verify;
 pub mod screening;
 pub mod structure3d;
 pub use docking::*;
 pub use fp_index::*;
+pub use phase5_cofolding::*;
 pub use phase5_docking::*;
+pub use phase5_md::*;
+pub use phase5_verify::*;
 pub use screening::*;
 pub use structure3d::*;
 

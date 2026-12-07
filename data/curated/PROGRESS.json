@@ -654,8 +654,18 @@
       "status": "done"
     },
     "5b_docking_and_strain": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-07T14:35:58Z",
+      "outputs": [
+        {
+          "path": "data/curated/5b_docking_rankings.json",
+          "sha256": "d1849b934c0f42566c8f17ff88c3caa86cc410d55e4efde14d0062a14ee875ff"
+        },
+        {
+          "path": "data/curated/5b_docking_poses.parquet",
+          "sha256": "f9f0c725a17c9676319736c9597d447770411bf8d2cf88f289b7dce78476f79d"
+        }
+      ],
+      "status": "done"
     },
     "5c_boltz2_cofolding_plif": {
       "outputs": [],
@@ -674,5 +684,5 @@
       "status": "pending"
     }
   },
-  "updated_utc": "2026-12-07T13:58:00Z"
+  "updated_utc": "2026-12-07T14:35:58Z"
 }
