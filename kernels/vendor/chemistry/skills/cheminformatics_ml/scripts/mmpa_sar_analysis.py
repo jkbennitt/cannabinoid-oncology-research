@@ -10,6 +10,7 @@
 #     "seaborn==0.13.2",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 
 """Matched Molecular Pair Analysis (MMPA), Topological Pair Matching, and SALI Cliffs.
 

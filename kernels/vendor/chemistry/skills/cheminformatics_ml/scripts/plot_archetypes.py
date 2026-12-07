@@ -10,6 +10,7 @@
 #     "scikit-learn==1.9.1",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 """Reusable multi-panel plotting routines with strict anti-overlap and complete evidence formatting."""
 
 import argparse

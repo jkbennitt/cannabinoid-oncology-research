@@ -11,6 +11,7 @@
 #     "seaborn==0.13.2",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 """Inference engine for small-N congeneric series QSAR and ML models.
 
 Loads serialized model bundles (.joblib) produced by congeneric_series_ml.py,

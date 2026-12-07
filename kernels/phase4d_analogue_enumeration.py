@@ -553,7 +553,7 @@ def enumerate_and_score(scratch_dir: Path, curated_dir: Path) -> None:
     cand_df["pred_cb2_over_cb1_delta_pki"] = display_delta_arr
     cand_df["pred_cb2_over_cb1_delta_pki_capped"] = True
     cand_df["pred_cb2_over_cb1_selectivity_tier"] = [
-        selectivity_tier(float(d), uncertainty) for d in display_delta_arr
+        selectivity_tier(float(d), uncertainty) for d in raw_delta_pki
     ]
     cand_df["pred_gpr55_pactivity"] = np.round(scores["GPR55"]["pred"], 4)
     cand_df["pred_trpv1_pactivity"] = np.round(scores["TRPV1"]["pred"], 4)

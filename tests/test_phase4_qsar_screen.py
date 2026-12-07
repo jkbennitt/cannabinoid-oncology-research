@@ -136,10 +136,12 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
         self.assertAlmostEqual(uncertainty["delta_pki_cap"], 2.8)
         tiers = set()
         for row in d4e["shortlist"]:
+            raw_delta = float(row["pred_cb2_over_cb1_delta_pki_unrounded"])
             delta = float(row["pred_cb2_over_cb1_delta_pki"])
+            self.assertLessEqual(abs(raw_delta), uncertainty["delta_pki_cap"])
             self.assertLessEqual(abs(delta), uncertainty["delta_pki_cap"])
             self.assertEqual(delta, round(delta, 1))
-            expected = v4.expected_selectivity_tier(delta, uncertainty)
+            expected = v4.expected_selectivity_tier(raw_delta, uncertainty)
             self.assertEqual(row["pred_cb2_over_cb1_selectivity_tier"], expected)
             tiers.add(expected)
             self.assertIsNone(row["pred_gpr55_pactivity"])
@@ -165,8 +167,12 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
 
     def test_vendored_phase4_dependency_graph_is_hermetic(self) -> None:
         v4.verify_vendored_phase4_dependencies()
-        predictor = REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills" / "cheminformatics_ml" / "scripts" / "predict_potency.py"
-        self.assertTrue(predictor.is_file())
+        vendor_py = list((REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills").rglob("*.py"))
+        self.assertEqual(len(vendor_py), 12)
+        for p in vendor_py:
+            rel = p.relative_to(REPO_ROOT).as_posix()
+            self.assertIn(rel, v4.VENDORED_ENGINE_SHA256)
+            self.assertIn("Modified from upstream Chemistry plugin 1.0.2", p.read_text(encoding="utf-8"))
         for rel in (
             "kernels/phase4a_dataset_assembly.py",
             "kernels/phase4b_qsar_train.py",
@@ -175,6 +181,46 @@ class Phase4QsarScreeningIntegrityTests(unittest.TestCase):
             "scripts/pipeline_4b_qsar_train.py",
         ):
             self.assertNotIn(".gemini", (REPO_ROOT / rel).read_text(encoding="utf-8"))
+
+    def test_rejects_band_edge_tier_mismatch_and_4d_digest_or_score_drift(self) -> None:
+        d4e_tier = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
+        for row in d4e_tier["shortlist"]:
+            if abs(float(row["pred_cb2_over_cb1_delta_pki_unrounded"]) - 2.7841) < 0.01:
+                row["pred_cb2_over_cb1_selectivity_tier"] = "predicted_selectivity_ge_3x_heldout_rmse"
+                row["provenance_sha256"] = cp.canonical_row_sha256(row)
+                break
+        with self.assertRaises(AssertionError):
+            v4.verify_shortlist(d4e_tier, self.paired_rmse)
+
+        d4e_4d_sha = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
+        d4e_4d_sha["input_4d_parquet_sha256"] = "0" * 64
+        with self.assertRaises(AssertionError):
+            v4.verify_shortlist(d4e_4d_sha, self.paired_rmse)
+
+        d4e_drift = copy.deepcopy(self.loaded["4e_rust_screened_shortlist.json"])
+        d4e_drift["shortlist"][0]["gbm_context"]["composite_score"] = round(
+            float(d4e_drift["shortlist"][0]["gbm_context"]["composite_score"]) + 0.0001,
+            4,
+        )
+        d4e_drift["shortlist"][0]["provenance_sha256"] = cp.canonical_row_sha256(d4e_drift["shortlist"][0])
+        with self.assertRaises(AssertionError):
+            v4.verify_shortlist(d4e_drift, self.paired_rmse)
+
+    def test_rejects_overclaimed_temporal_or_membership_dossier_claims(self) -> None:
+        with self.assertRaises(AssertionError):
+            v4.verify_dossier(
+                self.loaded["4b_qsar_models_and_metrics.json"],
+                self.loaded["4c_selectivity_mmpa.json"],
+                self.loaded["4e_rust_screened_shortlist.json"],
+                self.dossier_text.replace("no test-compound leakage", "zero temporal overlap"),
+            )
+        with self.assertRaises(AssertionError):
+            v4.verify_dossier(
+                self.loaded["4b_qsar_models_and_metrics.json"],
+                self.loaded["4c_selectivity_mmpa.json"],
+                self.loaded["4e_rust_screened_shortlist.json"],
+                self.dossier_text.replace("cannot change eligibility", "cannot change shortlist membership"),
+            )
 
     def test_mmpa_positive_control_sources_are_patents(self) -> None:
         pc = self.loaded["4c_selectivity_mmpa.json"]["positive_control"]

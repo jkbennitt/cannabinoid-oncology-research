@@ -1,7 +1,8 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
     GPR55_MODEL_STATUS, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
-    load_and_verify_manifest, round1, round_sigfigs_2, screen_virtual_library, selectivity_tier,
+    load_and_verify_manifest, recompute_candidate_context_scores, round1, round_sigfigs_2,
+    screen_virtual_library, selectivity_tier, sha256_file_hex,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -69,6 +70,10 @@ enum Commands {
     ScreenPhase4 {
         #[arg(long)]
         input: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumerated_analogues.parquet")]
+        input_4d_parquet: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumeration_summary.json")]
+        input_4d_summary: PathBuf,
         #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
         output: PathBuf,
         #[arg(long, default_value_t = 20)]
@@ -84,6 +89,10 @@ enum Commands {
         models: PathBuf,
         #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
         shortlist: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumerated_analogues.parquet")]
+        input_4d_parquet: PathBuf,
+        #[arg(long, default_value = "data/curated/4d_enumeration_summary.json")]
+        input_4d_summary: PathBuf,
     },
 }
 
@@ -114,10 +123,11 @@ struct Gate2ResultsDoc {
 
 #[derive(Deserialize)]
 struct SplitProtocolDoc {
+    method: String,
     n_test: usize,
     train_year_max: i64,
     test_year_min: i64,
-    zero_temporal_overlap: bool,
+    no_test_compound_leakage: bool,
     zero_inchikey_overlap: bool,
 }
 
@@ -184,6 +194,8 @@ struct Phase4ModelsDoc {
 
 fn run_screen_phase4(
     input_path: &PathBuf,
+    input_4d_parquet_path: &PathBuf,
+    input_4d_summary_path: &PathBuf,
     output_path: &PathBuf,
     top_per_context: usize,
     max_per_parent: usize,
@@ -193,7 +205,16 @@ fn run_screen_phase4(
         .with_context(|| format!("Failed to read {}", input_path.display()))?;
     let input: VirtualScreenInput = serde_json::from_str(&raw)
         .with_context(|| format!("Failed to parse {}", input_path.display()))?;
-    let report = screen_virtual_library(&input, seed, top_per_context, max_per_parent)?;
+    let parquet_sha = sha256_file_hex(input_4d_parquet_path)?;
+    let summary_sha = sha256_file_hex(input_4d_summary_path)?;
+    let report = screen_virtual_library(
+        &input,
+        seed,
+        top_per_context,
+        max_per_parent,
+        parquet_sha,
+        summary_sha,
+    )?;
     if let Some(parent) = output_path.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -211,7 +232,12 @@ fn run_screen_phase4(
     Ok(())
 }
 
-fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Result<()> {
+fn run_validate_phase4(
+    models_path: &PathBuf,
+    shortlist_path: &PathBuf,
+    input_4d_parquet_path: &PathBuf,
+    input_4d_summary_path: &PathBuf,
+) -> Result<()> {
     let m_raw = fs::read_to_string(models_path)
         .with_context(|| format!("Failed to read {}", models_path.display()))?;
     let m_doc: Phase4ModelsDoc = serde_json::from_str(&m_raw)
@@ -234,11 +260,12 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
         if card.evidence_tier != EvidenceTier::InSilico {
             bail!("Model card {target} must carry evidence_tier = in_silico");
         }
-        if !card.split_protocol.zero_temporal_overlap
+        if !card.split_protocol.no_test_compound_leakage
             || !card.split_protocol.zero_inchikey_overlap
             || card.split_protocol.train_year_max >= card.split_protocol.test_year_min
+            || card.split_protocol.method != "chronological_split_no_test_compound_leakage"
         {
-            bail!("Chronological split leakage detected in model card {target}");
+            bail!("Chronological split leakage or invalid split_protocol in model card {target}");
         }
         if card.applicability_domain.test_total != card.split_protocol.n_test {
             bail!("Applicability domain test_total mismatch in model card {target}");
@@ -313,7 +340,27 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
         bail!("Shortlist selectivity uncertainty RMSE does not match the paired holdout model card");
     }
 
-    let expected_digest = compute_shortlist_digest(report.seed, &report.shortlist);
+    let actual_4d_parquet_sha = sha256_file_hex(input_4d_parquet_path)?;
+    let actual_4d_summary_sha = sha256_file_hex(input_4d_summary_path)?;
+    if report.input_4d_parquet_sha256 != actual_4d_parquet_sha {
+        bail!(
+            "Shortlist input_4d_parquet_sha256 mismatch: expected {actual_4d_parquet_sha}, got {}",
+            report.input_4d_parquet_sha256
+        );
+    }
+    if report.input_4d_summary_sha256 != actual_4d_summary_sha {
+        bail!(
+            "Shortlist input_4d_summary_sha256 mismatch: expected {actual_4d_summary_sha}, got {}",
+            report.input_4d_summary_sha256
+        );
+    }
+
+    let expected_digest = compute_shortlist_digest(
+        report.seed,
+        &actual_4d_parquet_sha,
+        &actual_4d_summary_sha,
+        &report.shortlist,
+    );
     if expected_digest != report.deterministic_digest_sha256 {
         bail!(
             "Shortlist deterministic_digest_sha256 mismatch: expected {expected_digest}, got {}",
@@ -344,6 +391,15 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
                 cand.candidate_id
             );
         }
+        let raw_delta = cand.pred_cb2_over_cb1_delta_pki_unrounded;
+        if !raw_delta.is_finite()
+            || raw_delta.abs() > report.selectivity_uncertainty.delta_pki_cap + 1e-12
+        {
+            bail!(
+                "Candidate {} unrounded delta_pki exceeds the held-out-error cap",
+                cand.candidate_id
+            );
+        }
         if cand.pred_cb2_over_cb1_delta_pki.abs()
             > report.selectivity_uncertainty.delta_pki_cap + 1e-12
             || (cand.pred_cb2_over_cb1_delta_pki - round1(cand.pred_cb2_over_cb1_delta_pki))
@@ -355,15 +411,29 @@ fn run_validate_phase4(models_path: &PathBuf, shortlist_path: &PathBuf) -> Resul
                 cand.candidate_id
             );
         }
-        let expected_tier = selectivity_tier(
-            cand.pred_cb2_over_cb1_delta_pki,
-            &report.selectivity_uncertainty,
-        );
+        if (cand.pred_cb2_over_cb1_delta_pki - raw_delta).abs() > 0.05 + 1e-9 {
+            bail!(
+                "Candidate {} display delta_pki does not match 1-decimal rounding of unrounded value",
+                cand.candidate_id
+            );
+        }
+        let expected_tier = selectivity_tier(raw_delta, &report.selectivity_uncertainty);
         if cand.pred_cb2_over_cb1_selectivity_tier != expected_tier {
             bail!(
                 "Candidate {} selectivity tier mismatch: {} != {expected_tier}",
                 cand.candidate_id,
                 cand.pred_cb2_over_cb1_selectivity_tier
+            );
+        }
+        let (re_gbm, re_brca, re_paad) =
+            recompute_candidate_context_scores(&cand, &report.selectivity_uncertainty);
+        if (re_gbm - cand.gbm_context.composite_score).abs() > 1e-12
+            || (re_brca - cand.brca_context.composite_score).abs() > 1e-12
+            || (re_paad - cand.paad_context.composite_score).abs() > 1e-12
+        {
+            bail!(
+                "Candidate {} composite score does not match published unrounded inputs",
+                cand.candidate_id
             );
         }
         if (cand.pred_cnr2_ki_nm - round_sigfigs_2(cand.pred_cnr2_ki_nm)).abs() > 1e-12
@@ -543,15 +613,30 @@ async fn main() -> Result<()> {
         }
         Commands::ScreenPhase4 {
             input,
+            input_4d_parquet,
+            input_4d_summary,
             output,
             top_per_context,
             max_per_parent,
             seed,
         } => {
-            run_screen_phase4(&input, &output, top_per_context, max_per_parent, seed)?;
+            run_screen_phase4(
+                &input,
+                &input_4d_parquet,
+                &input_4d_summary,
+                &output,
+                top_per_context,
+                max_per_parent,
+                seed,
+            )?;
         }
-        Commands::ValidatePhase4 { models, shortlist } => {
-            run_validate_phase4(&models, &shortlist)?;
+        Commands::ValidatePhase4 {
+            models,
+            shortlist,
+            input_4d_parquet,
+            input_4d_summary,
+        } => {
+            run_validate_phase4(&models, &shortlist, &input_4d_parquet, &input_4d_summary)?;
         }
     }
     Ok(())

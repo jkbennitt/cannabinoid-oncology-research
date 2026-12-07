@@ -340,6 +340,7 @@ def assemble_datasets(scratch_datasets_dir: Path, curated_dir: Path) -> None:
             stamped_records.append(rec)
         all_target_frames.append(pd.DataFrame(stamped_records))
 
+        train_post_cutoff_count = int((tr_df["latest_document_year"] > int(cutoff)).sum())
         target_summaries[target_symbol] = {
             "target_symbol": target_symbol,
             "target_chembl_id": str(t_df["target_chembl_id"].iloc[0]),
@@ -354,8 +355,14 @@ def assemble_datasets(scratch_datasets_dir: Path, curated_dir: Path) -> None:
             "train_year_max": max_train_yr,
             "test_year_min": min_test_yr,
             "test_year_max": int(te_df["document_year"].max()),
-            "zero_temporal_overlap": True,
+            "split_key": "earliest_document_year",
+            "no_test_compound_leakage": True,
             "zero_inchikey_overlap": True,
+            "train_labels_with_post_cutoff_documents": train_post_cutoff_count,
+            "train_label_temporal_note": (
+                "Each compound label is the median across all curated documents; train compounds with later follow-up "
+                "documents embed post-cutoff measurements, while no test compound appears in train."
+            ),
             "train_active_le_1000nm_count": int(tr_df["active_le_1000nm"].sum()),
             "test_active_le_1000nm_count": int(te_df["active_le_1000nm"].sum()),
             "train_pchembl_mean": round(float(tr_df["pchembl_value"].mean()), 4),

@@ -1,3 +1,4 @@
+# Modified from upstream Chemistry plugin 1.0.2; Apache-2.0 section 4(b) modification notice added.
 import importlib.util, os, sys
 
 _MODULE_CACHE = {}

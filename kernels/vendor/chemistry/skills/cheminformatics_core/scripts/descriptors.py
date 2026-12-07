@@ -6,6 +6,7 @@
 #     "numpy==2.5.5",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 
 """Standardized Molecular Descriptor Engine & Column Normalization Hub.
 

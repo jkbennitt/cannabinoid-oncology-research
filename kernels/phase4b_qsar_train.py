@@ -748,6 +748,12 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
             for k, v in sorted(evals.items(), key=lambda item: item[1]["nested_cv_metrics"]["rmse"])
         ]
 
+        cutoff_yr = int(t_df["time_cutoff_year"].iloc[0])
+        train_post_cutoff_count = (
+            int((train_df["latest_document_year"] > cutoff_yr).sum())
+            if "latest_document_year" in train_df.columns
+            else 0
+        )
         card = {
             "target_symbol": target_symbol,
             "target_chembl_id": str(t_df["target_chembl_id"].iloc[0]),
@@ -756,16 +762,22 @@ def train_and_evaluate(scratch_dir: Path, curated_dir: Path) -> None:
             "license_lane": LICENSE_LANE_PERMISSIVE,
             "source_id": f"4a_qsar_datasets:{target_symbol}:cutoff_{max_tr_yr}",
             "split_protocol": {
-                "method": "chronological_time_split",
-                "time_cutoff_year": int(t_df["time_cutoff_year"].iloc[0]),
+                "method": "chronological_split_no_test_compound_leakage",
+                "split_key": "earliest_document_year",
+                "time_cutoff_year": cutoff_yr,
                 "n_train": int(len(train_df)),
                 "n_test": int(len(test_df)),
                 "train_year_min": int(train_df["document_year"].min()),
                 "train_year_max": max_tr_yr,
                 "test_year_min": min_te_yr,
                 "test_year_max": int(test_df["document_year"].max()),
-                "zero_temporal_overlap": True,
+                "no_test_compound_leakage": True,
                 "zero_inchikey_overlap": True,
+                "train_labels_with_post_cutoff_documents": train_post_cutoff_count,
+                "train_label_temporal_note": (
+                    "Each compound label is the median across all curated documents; train compounds with later follow-up "
+                    "documents embed post-cutoff measurements, while no test compound appears in train."
+                ),
             },
             "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
             "winning_model_key": winner_key,

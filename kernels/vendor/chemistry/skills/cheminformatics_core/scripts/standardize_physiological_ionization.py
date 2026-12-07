@@ -9,6 +9,7 @@
 #     "matplotlib==3.11.2",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 
 """Standardize molecules to physiological ionization states (pH 7.4).
 

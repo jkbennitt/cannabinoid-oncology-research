@@ -2,6 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 
 """Locates skill script directories so any script can import a sibling skill.
 

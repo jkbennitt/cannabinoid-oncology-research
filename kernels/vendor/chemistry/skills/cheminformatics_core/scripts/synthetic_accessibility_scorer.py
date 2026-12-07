@@ -9,6 +9,7 @@
 #     "matplotlib==3.11.2",
 # ]
 # ///
+# Modified from upstream Chemistry plugin 1.0.2; comments removed and PEP 723 dependencies re-pinned.
 
 """Calculates Ertl & Schuffenhauer Synthetic Accessibility Score (SA_Score 1-10)."""
 

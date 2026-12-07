@@ -24,17 +24,47 @@ REQUIRED_TARGETS: tuple[str, ...] = ("CNR2", "CNR1", "GPR55", "TRPV1")
 PRIMARY_GATED_TARGETS: tuple[str, ...] = ("CNR2", "CNR1", "TRPV1")
 REQUIRED_CONTEXTS: tuple[str, ...] = ("TCGA-GBM", "TCGA-BRCA", "TCGA-PAAD")
 VENDORED_ENGINE_SHA256: dict[str, str] = {
-    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py": (
-        "e186333ffc808899250203c1bd045a290c796a97a2a50d386624d0ff3ac49091"
+    "kernels/vendor/chemistry/LICENSE": (
+        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     ),
-    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py": (
-        "c170e15a6b5e8ceee66cd9e914da459d2c6ca529573002c2699806c0abf0ba8d"
-    ),
-    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py": (
-        "145171e8a00d28deaf5b66e9966923acd42616cc7799c57ed0256d1442b800d7"
+    "kernels/vendor/chemistry/SKILL_LICENSES.md": (
+        "59e7720129723ea6f21b1bacaaf81a99c868296c0e6bc31e3735d17634bbea29"
     ),
     "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/descriptors.py": (
-        "dd228e58d27089d05f702f61a3da13fd85f625017321d94b7663f972ca82db85"
+        "3bba8e0e62b65240717e1e7a22a5bf73801d5b1d106a8ae4cf608e09103cab3c"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/filter_catalogs.py": (
+        "92d902214f9fcd23b16b2775e88f7cfd6405f52be9bb1bfa19918dd5ec042763"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/standardize_physiological_ionization.py": (
+        "c6d1efe550d984c241c2199ecb721fdbfc9c2df8ecd178fe8ff877dcfa8861dc"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/synthetic_accessibility_scorer.py": (
+        "bd9b4049af391fc2dfabd26f2f36d599ebe4c6fcd01ef73f6312d11565e10fa5"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/__init__.py": (
+        "1a7fc9c820bc2189cc0cddabcf7e5a0ff04e9b6f497c94fa084118749510b28d"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py": (
+        "36305b4e3927a7de640684eb1ef9b67963d3a02ade90e2fd5ff99fbdc2550143"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py": (
+        "f3da74cd5dada46b8940e8ea6a3506dee9c6df8cfc5e2bfcfb55da4fb137bdd4"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/plot_archetypes.py": (
+        "5cda26447661d818019b0d5da4c0c0fd27c55a05aae34906dc102840b5493c00"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py": (
+        "30a0fdcf70c55b1487c82827e7335c2f22f5c6c416501dd841e9b766d172d542"
+    ),
+    "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/scaffold_splitter.py": (
+        "27af267d5a77ef043ac6345b50d5a6795d2463eb4f3a775f332886788fb2bbd4"
+    ),
+    "kernels/vendor/chemistry/skills/rdkit_general/scripts/compat.py": (
+        "77908809ad85a57f66a7c2349f23849d231cec367b9f5db3e013bd63d40ad185"
+    ),
+    "kernels/vendor/chemistry/skills/rdkit_general/scripts/skill_paths.py": (
+        "10099916b52dcffdef23574a2cac0fdeb231baba6c990d53dd874e3635e9d023"
     ),
 }
 
@@ -70,16 +100,33 @@ def expected_selectivity_tier(delta_pki: float, uncertainty: dict[str, Any]) -> 
 
 def verify_vendored_phase4_dependencies() -> None:
     required = (
+        "kernels/vendor/VENDOR.md",
         "kernels/vendor/chemistry/LICENSE",
-        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/predict_potency.py",
-        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/congeneric_series_ml.py",
-        "kernels/vendor/chemistry/skills/cheminformatics_ml/scripts/mmpa_sar_analysis.py",
-        "kernels/vendor/chemistry/skills/cheminformatics_core/scripts/descriptors.py",
+        "kernels/vendor/chemistry/SKILL_LICENSES.md",
         ".licenses/antigravity_chemistry_plugin_LICENSE.txt",
+        *sorted(k for k in VENDORED_ENGINE_SHA256 if k.endswith(".py")),
     )
     for rel in required:
         if not (REPO_ROOT / rel).is_file():
             raise AssertionError(f"Missing vendored Phase 4 dependency: {rel}")
+
+    vendor_py_rels = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "kernels" / "vendor" / "chemistry" / "skills").rglob("*.py")
+    )
+    if len(vendor_py_rels) != 12:
+        raise AssertionError(f"Expected 12 vendored Python files, found {len(vendor_py_rels)}")
+    for rel in vendor_py_rels:
+        if rel not in VENDORED_ENGINE_SHA256:
+            raise AssertionError(f"Vendored Python file {rel} is not SHA-pinned in VENDORED_ENGINE_SHA256")
+        if "Modified from upstream Chemistry plugin 1.0.2" not in (REPO_ROOT / rel).read_text(encoding="utf-8"):
+            raise AssertionError(f"Vendored Python file {rel} missing Apache-2.0 §4(b) modification header")
+
+    vendor_md = (REPO_ROOT / "kernels" / "vendor" / "VENDOR.md").read_text(encoding="utf-8")
+    for token in ("community mirror", "THIRD-PARTY-NOTICES.md", "no named copyright holder", "SKILL_LICENSES.md"):
+        if token not in vendor_md:
+            raise AssertionError(f"kernels/vendor/VENDOR.md missing required attribution token: {token!r}")
+
     for rel, expected in VENDORED_ENGINE_SHA256.items():
         actual = sha256_file(REPO_ROOT / rel)
         if actual != expected:
@@ -188,8 +235,14 @@ def verify_model_cards(d4a: dict[str, Any], d4b: dict[str, Any]) -> None:
             raise AssertionError(f"{target} model card provenance_sha256 mismatch")
 
         sp = card.get("split_protocol", {})
-        if not sp.get("zero_temporal_overlap") or not sp.get("zero_inchikey_overlap"):
+        if "zero_temporal_overlap" in sp:
+            raise AssertionError(f"{target} split_protocol must not overclaim zero_temporal_overlap")
+        if sp.get("method") != "chronological_split_no_test_compound_leakage":
+            raise AssertionError(f"{target} split_protocol method must be chronological_split_no_test_compound_leakage")
+        if not sp.get("no_test_compound_leakage") or not sp.get("zero_inchikey_overlap"):
             raise AssertionError(f"{target} chronological split leakage flags failed")
+        if int(sp.get("train_labels_with_post_cutoff_documents", -1)) < 0:
+            raise AssertionError(f"{target} missing train_labels_with_post_cutoff_documents count")
         if int(sp.get("train_year_max", 9999)) >= int(sp.get("test_year_min", 0)):
             raise AssertionError(f"{target} train_year_max >= test_year_min")
 
@@ -251,7 +304,10 @@ def verify_model_cards(d4a: dict[str, Any], d4b: dict[str, Any]) -> None:
                 raise AssertionError(f"{target} attribution contains anonymous fingerprint bit {name}")
 
         if target in d4a.get("targets", {}):
-            if int(d4a["targets"][target]["n_test"]) != int(sp["n_test"]):
+            t4a = d4a["targets"][target]
+            if "zero_temporal_overlap" in t4a or not t4a.get("no_test_compound_leakage"):
+                raise AssertionError(f"{target} 4a summary split flags inaccurate")
+            if int(t4a["n_test"]) != int(sp["n_test"]):
                 raise AssertionError(f"{target} n_test disagrees between 4a and 4b")
 
     paired = d4b.get("cb2_over_cb1_paired_holdout", {})
@@ -293,7 +349,55 @@ def verify_mmpa(d4c: dict[str, Any]) -> None:
             raise AssertionError(f"4c transform[{idx}] provenance_sha256 mismatch")
 
 
-def verify_shortlist(d4e: dict[str, Any], paired_holdout_rmse: float) -> None:
+def recompute_context_scores(row: dict[str, Any], uncertainty: dict[str, Any]) -> tuple[float, float, float]:
+    def clamp01(x: float) -> float:
+        return min(max(float(x), 0.0), 1.0)
+
+    def round4(x: float) -> float:
+        return math.floor(float(x) * 10000.0 + 0.5) / 10000.0
+
+    sim = clamp01(0.6 * float(row["morgan_tanimoto_max"]) + 0.4 * float(row["pharmacophore_tanimoto_max"]))
+    sa_norm = clamp01((5.0 - float(row["sa_score"])) / 3.0)
+    prec = (
+        1.0
+        if (
+            bool(row.get("parent_has_pubchem_vendors"))
+            or int(row.get("parent_ord_hits", 0)) > 0
+            or int(row.get("parent_patent_hits", 0)) > 0
+        )
+        else 0.0
+    )
+    sa_prec = 0.75 * sa_norm + 0.25 * prec
+    sel_norm = clamp01(float(row["pred_cb2_over_cb1_delta_pki"]) / float(uncertainty["delta_pki_cap"]))
+    pot = clamp01((float(row["pred_cnr2_pki"]) - 6.0) / 4.0)
+    cns_mpo = float(row["cns_mpo"])
+    tpsa = float(row["tpsa"])
+    mpo_norm = clamp01(cns_mpo / 6.0)
+    periph_norm = clamp01(0.5 * (1.0 - cns_mpo / 6.0) + 0.5 * ((tpsa - 60.0) / 70.0))
+
+    gbm = (
+        round4(0.30 * pot + 0.25 * sel_norm + 0.20 * mpo_norm + 0.15 * sim + 0.10 * sa_prec)
+        if row["gbm_context"]["eligible"]
+        else 0.0
+    )
+    brca = (
+        round4(0.30 * pot + 0.30 * sel_norm + 0.15 * periph_norm + 0.15 * sim + 0.10 * sa_prec)
+        if row["brca_context"]["eligible"]
+        else 0.0
+    )
+    paad = (
+        round4(0.35 * pot + 0.25 * sel_norm + 0.20 * periph_norm + 0.10 * sim + 0.10 * sa_prec)
+        if row["paad_context"]["eligible"]
+        else 0.0
+    )
+    return gbm, brca, paad
+
+
+def verify_shortlist(
+    d4e: dict[str, Any],
+    paired_holdout_rmse: float,
+    curated_dir: Path = CURATED_DIR,
+) -> None:
     if d4e.get("license_lane") != LICENSE_LANE_PERMISSIVE:
         raise AssertionError("4e shortlist must use permissive_core")
     if d4e.get("evidence_tier") != "in_silico":
@@ -305,6 +409,13 @@ def verify_shortlist(d4e: dict[str, Any], paired_holdout_rmse: float) -> None:
     expected_uncertainty = build_selectivity_uncertainty(paired_holdout_rmse)
     if d4e.get("selectivity_uncertainty") != expected_uncertainty:
         raise AssertionError("4e selectivity_uncertainty does not match the paired holdout RMSE")
+
+    expected_4d_pq_sha = sha256_file(curated_dir / "4d_enumerated_analogues.parquet")
+    expected_4d_sum_sha = sha256_file(curated_dir / "4d_enumeration_summary.json")
+    if d4e.get("input_4d_parquet_sha256") != expected_4d_pq_sha:
+        raise AssertionError("4e input_4d_parquet_sha256 does not match 4d_enumerated_analogues.parquet")
+    if d4e.get("input_4d_summary_sha256") != expected_4d_sum_sha:
+        raise AssertionError("4e input_4d_summary_sha256 does not match 4d_enumeration_summary.json")
 
     ctx_map = {s["context"]: s for s in d4e.get("context_summaries", [])}
     for ctx in REQUIRED_CONTEXTS:
@@ -332,16 +443,34 @@ def verify_shortlist(d4e: dict[str, Any], paired_holdout_rmse: float) -> None:
             raise AssertionError(f"4e shortlist[{idx}] license_lane must be permissive_core")
         if int(row.get("pains_alerts", 1)) != 0:
             raise AssertionError(f"4e shortlist[{idx}] has PAINS alerts")
+        if "pred_cb2_over_cb1_delta_pki_unrounded" not in row:
+            raise AssertionError(f"4e shortlist[{idx}] missing pred_cb2_over_cb1_delta_pki_unrounded")
+        raw_delta_pki = float(row["pred_cb2_over_cb1_delta_pki_unrounded"])
+        if not math.isfinite(raw_delta_pki) or abs(raw_delta_pki) > float(expected_uncertainty["delta_pki_cap"]) + 1e-12:
+            raise AssertionError(f"4e shortlist[{idx}] unrounded delta_pki exceeds the held-out-error cap")
         delta_pki = float(row["pred_cb2_over_cb1_delta_pki"])
         if abs(delta_pki) > float(expected_uncertainty["delta_pki_cap"]) + 1e-12:
             raise AssertionError(f"4e shortlist[{idx}] delta_pki exceeds the held-out-error cap")
         if delta_pki != round(delta_pki, 1):
             raise AssertionError(f"4e shortlist[{idx}] delta_pki must be rounded to one decimal place")
+        if abs(delta_pki - raw_delta_pki) > 0.05 + 1e-9:
+            raise AssertionError(f"4e shortlist[{idx}] display delta_pki diverges from unrounded value")
         if row.get("pred_gpr55_pactivity") is not None:
             raise AssertionError(f"4e shortlist[{idx}] must not publish a disqualified GPR55 prediction")
-        expected_tier = expected_selectivity_tier(delta_pki, expected_uncertainty)
+        expected_tier = expected_selectivity_tier(raw_delta_pki, expected_uncertainty)
         if row.get("pred_cb2_over_cb1_selectivity_tier") != expected_tier:
             raise AssertionError(f"4e shortlist[{idx}] selectivity tier mismatch")
+        re_gbm, re_brca, re_paad = recompute_context_scores(row, expected_uncertainty)
+        for ctx_key, expected_score in (
+            ("gbm_context", re_gbm),
+            ("brca_context", re_brca),
+            ("paad_context", re_paad),
+        ):
+            got_score = float(row[ctx_key]["composite_score"])
+            if not math.isclose(got_score, expected_score, rel_tol=1e-12, abs_tol=1e-12):
+                raise AssertionError(
+                    f"4e shortlist[{idx}] {ctx_key} composite_score {got_score} != recomputed {expected_score}"
+                )
         if float(row["pred_cnr2_ki_nm"]) != round_sigfigs(float(row["pred_cnr2_ki_nm"]), 2):
             raise AssertionError(f"4e shortlist[{idx}] pred_cnr2_ki_nm exceeds 2 significant figures")
         if float(row["pred_cnr1_ki_nm"]) != round_sigfigs(float(row["pred_cnr1_ki_nm"]), 2):
@@ -360,9 +489,9 @@ def verify_shortlist(d4e: dict[str, Any], paired_holdout_rmse: float) -> None:
 
 def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any], dossier_text: str) -> None:
     lower_text = dossier_text.lower()
-    for phrase in FORBIDDEN_HYPE_PHRASES:
+    for phrase in FORBIDDEN_HYPE_PHRASES + ("zero temporal overlap", "cannot change shortlist membership"):
         if phrase in lower_text:
-            raise AssertionError(f"Forbidden hype/lock phrase {phrase!r} found in Phase 4 dossier")
+            raise AssertionError(f"Forbidden hype/overclaim phrase {phrase!r} found in Phase 4 dossier")
 
     pc = d4c["positive_control"]
     overlap_token = f"{d4e['brca_paad_top20_overlap']}/20"
@@ -373,6 +502,12 @@ def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any]
         "TCGA-BRCA",
         "TCGA-PAAD",
         "no peripheral lock",
+        "no test-compound leakage",
+        "earliest document year",
+        "train + test",
+        "applicability-domain reference",
+        "cannot change eligibility",
+        "pred_cb2_over_cb1_delta_pki_unrounded",
         "25855725",
         "HTRF",
         "radioligand",
@@ -391,6 +526,7 @@ def verify_dossier(d4b: dict[str, Any], d4c: dict[str, Any], d4e: dict[str, Any]
         "held-out RMSE",
         "pred_gpr55_pactivity",
         "null",
+        d4e["input_4d_parquet_sha256"],
         d4e["deterministic_digest_sha256"],
         pc["from_chembl_id"],
         pc["to_chembl_id"],

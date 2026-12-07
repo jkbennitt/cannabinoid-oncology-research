@@ -16,7 +16,8 @@
       "license_lane": "permissive_core",
       "source_id": "4a_qsar_datasets:CNR2:cutoff_2016",
       "split_protocol": {
-        "method": "chronological_time_split",
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
         "time_cutoff_year": 2016,
         "n_train": 3355,
         "n_test": 721,
@@ -24,8 +25,10 @@
         "train_year_max": 2016,
         "test_year_min": 2017,
         "test_year_max": 2025,
-        "zero_temporal_overlap": true,
-        "zero_inchikey_overlap": true
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 68,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
       },
       "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
       "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
@@ -636,7 +639,7 @@
         "Out-of-AD test molecules (n=163) show degraded performance (R2=0.0916, RMSE=1.0853) vs in-AD (n=558, R2=0.3019, RMSE=0.9994).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "4b25a7d7f4bc01ae6dc7918d54f44440f26c498eb996a21ce5d5a90ca6a89189"
+      "provenance_sha256": "5a07341c5ff17f67019391a0a76cf25b70667973e2077e8ee2cadf9a474e6e4f"
     },
     "CNR1": {
       "target_symbol": "CNR1",
@@ -646,7 +649,8 @@
       "license_lane": "permissive_core",
       "source_id": "4a_qsar_datasets:CNR1:cutoff_2016",
       "split_protocol": {
-        "method": "chronological_time_split",
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
         "time_cutoff_year": 2016,
         "n_train": 2516,
         "n_test": 512,
@@ -654,8 +658,10 @@
         "train_year_max": 2016,
         "test_year_min": 2017,
         "test_year_max": 2025,
-        "zero_temporal_overlap": true,
-        "zero_inchikey_overlap": true
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 41,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
       },
       "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
       "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
@@ -1266,7 +1272,7 @@
         "Out-of-AD test molecules (n=85) show degraded performance (R2=-0.3536, RMSE=1.0954) vs in-AD (n=427, R2=0.3944, RMSE=0.9652).",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "4a1c29146fc7f9260bfa1a34a8af6474b1d1006b14ffbd67567e882875b6304e"
+      "provenance_sha256": "0b0971f2abc065cfddcb85c2e76111007cde312a4c2be90d5ec7d786f2ad51be"
     },
     "GPR55": {
       "target_symbol": "GPR55",
@@ -1276,7 +1282,8 @@
       "license_lane": "permissive_core",
       "source_id": "4a_qsar_datasets:GPR55:cutoff_2021",
       "split_protocol": {
-        "method": "chronological_time_split",
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
         "time_cutoff_year": 2021,
         "n_train": 104,
         "n_test": 44,
@@ -1284,8 +1291,10 @@
         "train_year_max": 2021,
         "test_year_min": 2023,
         "test_year_max": 2023,
-        "zero_temporal_overlap": true,
-        "zero_inchikey_overlap": true
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 1,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
       },
       "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
       "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
@@ -1899,7 +1908,7 @@
         "GPR55 has small sample size (N_train=104, N_test=44), mixes EC50/IC50 receptor functional readouts, and 2023 test compounds share <0.40 Tanimoto similarity to <=2021 training leads.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "5f7c92b181407df245e6f1ccbbd19f0d36e9488675b26e562eedb3491a9cee92"
+      "provenance_sha256": "1d486ffd8973e5a5fe0ba896eb4086643ebafaf638ff719aec1b5706eedc325c"
     },
     "TRPV1": {
       "target_symbol": "TRPV1",
@@ -1909,7 +1918,8 @@
       "license_lane": "permissive_core",
       "source_id": "4a_qsar_datasets:TRPV1:cutoff_2016",
       "split_protocol": {
-        "method": "chronological_time_split",
+        "method": "chronological_split_no_test_compound_leakage",
+        "split_key": "earliest_document_year",
         "time_cutoff_year": 2016,
         "n_train": 2794,
         "n_test": 632,
@@ -1917,8 +1927,10 @@
         "train_year_max": 2016,
         "test_year_min": 2017,
         "test_year_max": 2024,
-        "zero_temporal_overlap": true,
-        "zero_inchikey_overlap": true
+        "no_test_compound_leakage": true,
+        "zero_inchikey_overlap": true,
+        "train_labels_with_post_cutoff_documents": 486,
+        "train_label_temporal_note": "Each compound label is the median across all curated documents; train compounds with later follow-up documents embed post-cutoff measurements, while no test compound appears in train."
       },
       "selection_criterion": "minimum_outer_5fold_nested_cv_rmse_on_train_only",
       "winning_model_key": "Morgan_FP_2048__TanimotoKernelRidge",
@@ -2530,7 +2542,7 @@
         "TRPV1 mixes IC50_receptor (n=2474) and Ki (n=952); across 266 overlapping compounds Ki vs IC50 agreement is r=0.4511, MAE=1.2823 pChEMBL units.",
         "All QSAR outputs are in_silico predictions and cannot substitute for experimental assay measurements."
       ],
-      "provenance_sha256": "76a8c24d085e8b5a74b6f2e5c6a7351c68df9f7a628cd3f0486180cb2abb906f"
+      "provenance_sha256": "113495de443f77f90370821b6f32d2e8411200b0785ddfed53d4fa6a7a9b28f6"
     }
   },
   "cb2_over_cb1_paired_holdout": {

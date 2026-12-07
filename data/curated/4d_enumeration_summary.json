@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-06T23:30:15Z",
+  "generated_utc": "2026-12-07T05:49:14Z",
   "license_lane": "permissive_core",
   "evidence_tier": "in_silico",
   "deterministic_seed": 20261206,
@@ -47,10 +47,10 @@
     "tier_rule": "round(k * paired_holdout_rmse, 1), k=1,2; tier_3 equals cap"
   },
   "selectivity_tier_counts": {
-    "predicted_selectivity_ge_1x_heldout_rmse": 3578,
-    "predicted_selectivity_ge_2x_heldout_rmse": 1584,
-    "predicted_selectivity_below_1x_heldout_rmse": 1385,
-    "predicted_selectivity_ge_3x_heldout_rmse": 472
+    "predicted_selectivity_ge_1x_heldout_rmse": 3696,
+    "predicted_selectivity_below_1x_heldout_rmse": 1480,
+    "predicted_selectivity_ge_2x_heldout_rmse": 1373,
+    "predicted_selectivity_ge_3x_heldout_rmse": 470
   },
   "gpr55_model_status": "failed_disqualified_do_not_use_for_ranking",
   "gpr55_prediction_suppressed_in_shortlist": true,

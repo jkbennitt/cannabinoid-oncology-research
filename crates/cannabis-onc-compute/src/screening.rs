@@ -230,6 +230,8 @@ pub struct VirtualScreenReport {
     pub query_reference_count: usize,
     pub elapsed_ms: u128,
     pub throughput_compounds_per_sec: f64,
+    pub input_4d_parquet_sha256: String,
+    pub input_4d_summary_sha256: String,
     pub deterministic_digest_sha256: String,
     pub gpr55_scoring_weight: f64,
     pub gpr55_model_status: String,
@@ -519,19 +521,91 @@ fn select_diverse_top(
     (selected, total_eligible)
 }
 
-pub fn compute_shortlist_digest(seed: u64, shortlist: &[VirtualScreeningCandidate]) -> String {
+pub fn recompute_candidate_context_scores(
+    c: &VirtualScreeningCandidate,
+    uncertainty: &SelectivityUncertainty,
+) -> (f64, f64, f64) {
+    let sim_score = clamp01(0.6 * c.morgan_tanimoto_max + 0.4 * c.pharmacophore_tanimoto_max);
+    let sa_norm = clamp01((5.0 - c.sa_score) / 3.0);
+    let prec_bonus = if c.parent_has_pubchem_vendors || c.parent_ord_hits > 0 || c.parent_patent_hits > 0 {
+        1.0
+    } else {
+        0.0
+    };
+    let sa_prec_score = 0.75 * sa_norm + 0.25 * prec_bonus;
+    let sel_norm = clamp01(c.pred_cb2_over_cb1_delta_pki / uncertainty.delta_pki_cap);
+    let potency_norm = clamp01((c.pred_cnr2_pki - 6.0) / 4.0);
+    let mpo_norm = clamp01(c.cns_mpo / 6.0);
+    let periph_norm = clamp01(0.5 * (1.0 - c.cns_mpo / 6.0) + 0.5 * ((c.tpsa - 60.0) / 70.0));
+
+    let gbm = if c.gbm_context.eligible {
+        round4(
+            0.30 * potency_norm
+                + 0.25 * sel_norm
+                + 0.20 * mpo_norm
+                + 0.15 * sim_score
+                + 0.10 * sa_prec_score,
+        )
+    } else {
+        0.0
+    };
+    let brca = if c.brca_context.eligible {
+        round4(
+            0.30 * potency_norm
+                + 0.30 * sel_norm
+                + 0.15 * periph_norm
+                + 0.15 * sim_score
+                + 0.10 * sa_prec_score,
+        )
+    } else {
+        0.0
+    };
+    let paad = if c.paad_context.eligible {
+        round4(
+            0.35 * potency_norm
+                + 0.25 * sel_norm
+                + 0.20 * periph_norm
+                + 0.10 * sim_score
+                + 0.10 * sa_prec_score,
+        )
+    } else {
+        0.0
+    };
+    (gbm, brca, paad)
+}
+
+pub fn compute_shortlist_digest(
+    seed: u64,
+    input_4d_parquet_sha256: &str,
+    input_4d_summary_sha256: &str,
+    shortlist: &[VirtualScreeningCandidate],
+) -> String {
     let mut hasher = Sha256::new();
     hasher.update(seed.to_le_bytes());
+    hasher.update(input_4d_parquet_sha256.as_bytes());
+    hasher.update(b"|");
+    hasher.update(input_4d_summary_sha256.as_bytes());
+    hasher.update(b"\n");
     for row in shortlist {
         let line = format!(
-            "{}|{:?}|{:.4}|{:?}|{:.4}|{:?}|{:.4}\n",
+            "{}|{:?}|{:.4}|{:?}|{:.4}|{:?}|{:.4}|{:.12}|{:.12}|{:.12}|{:.12}|{}|{:.12}|{:.12}|{:.12}|{:.12}|{:.12}\n",
             row.candidate_id,
             row.gbm_context.rank,
             row.gbm_context.composite_score,
             row.brca_context.rank,
             row.brca_context.composite_score,
             row.paad_context.rank,
-            row.paad_context.composite_score
+            row.paad_context.composite_score,
+            row.pred_cnr2_pki,
+            row.pred_cnr1_pki,
+            row.pred_cb2_over_cb1_delta_pki_unrounded,
+            row.pred_cb2_over_cb1_delta_pki,
+            row.pred_cb2_over_cb1_selectivity_tier,
+            row.morgan_tanimoto_max,
+            row.pharmacophore_tanimoto_max,
+            row.cns_mpo,
+            row.tpsa,
+            row.sa_score
         );
         hasher.update(line.as_bytes());
     }
@@ -543,6 +617,8 @@ pub fn screen_virtual_library(
     seed: u64,
     top_per_context: usize,
     max_per_parent: usize,
+    input_4d_parquet_sha256: String,
+    input_4d_summary_sha256: String,
 ) -> Result<VirtualScreenReport> {
     if input.license_lane != LicenseLane::PermissiveCore {
         bail!("Phase 4 screening input must use permissive_core license_lane");
@@ -667,9 +743,10 @@ pub fn screen_virtual_library(
                 pred_cnr2_ki_nm: round_sigfigs_2(c.pred_cnr2_ki_nm),
                 pred_cnr1_pki: c.pred_cnr1_pki,
                 pred_cnr1_ki_nm: round_sigfigs_2(c.pred_cnr1_ki_nm),
+                pred_cb2_over_cb1_delta_pki_unrounded: c.pred_cb2_over_cb1_delta_pki_unrounded,
                 pred_cb2_over_cb1_delta_pki: c.pred_cb2_over_cb1_delta_pki,
                 pred_cb2_over_cb1_selectivity_tier: selectivity_tier(
-                    c.pred_cb2_over_cb1_delta_pki,
+                    c.pred_cb2_over_cb1_delta_pki_unrounded,
                     &input.selectivity_uncertainty,
                 )
                 .to_string(),
@@ -691,9 +768,9 @@ pub fn screen_virtual_library(
                 brenk_alerts: c.brenk_alerts,
                 ph74_formal_charge: c.ph74_formal_charge,
                 ph74_ionization_class: c.ph74_ionization_class.clone(),
-                morgan_tanimoto_max: round4(best_morgan_sim),
+                morgan_tanimoto_max: best_morgan_sim,
                 morgan_best_query_id: best_morgan_id,
-                pharmacophore_tanimoto_max: round4(best_pharm_sim),
+                pharmacophore_tanimoto_max: best_pharm_sim,
                 pharmacophore_best_query_id: best_pharm_id,
                 gbm_context,
                 brca_context,
@@ -790,7 +867,12 @@ pub fn screen_virtual_library(
 
     let brca_set: HashSet<usize> = brca_sel.iter().copied().collect();
     let brca_paad_top20_overlap = paad_sel.iter().filter(|idx| brca_set.contains(idx)).count();
-    let digest = compute_shortlist_digest(seed, &shortlist);
+    let digest = compute_shortlist_digest(
+        seed,
+        &input_4d_parquet_sha256,
+        &input_4d_summary_sha256,
+        &shortlist,
+    );
 
     Ok(VirtualScreenReport {
         schema_version: "1.0".to_string(),
@@ -803,6 +885,8 @@ pub fn screen_virtual_library(
         query_reference_count: queries.len(),
         elapsed_ms,
         throughput_compounds_per_sec: round4(throughput),
+        input_4d_parquet_sha256,
+        input_4d_summary_sha256,
         deterministic_digest_sha256: digest,
         gpr55_scoring_weight: GPR55_SCORING_WEIGHT,
         gpr55_model_status: GPR55_MODEL_STATUS.to_string(),
@@ -947,8 +1031,24 @@ mod tests {
             ],
         };
 
-        let report1 = screen_virtual_library(&input, 20261206, 20, 2).unwrap();
-        let report2 = screen_virtual_library(&input, 20261206, 20, 2).unwrap();
+        let report1 = screen_virtual_library(
+            &input,
+            20261206,
+            20,
+            2,
+            "pq_sha".to_string(),
+            "sum_sha".to_string(),
+        )
+        .unwrap();
+        let report2 = screen_virtual_library(
+            &input,
+            20261206,
+            20,
+            2,
+            "pq_sha".to_string(),
+            "sum_sha".to_string(),
+        )
+        .unwrap();
         assert_eq!(
             report1.deterministic_digest_sha256,
             report2.deterministic_digest_sha256
@@ -1084,8 +1184,15 @@ mod tests {
         kept.pred_cb2_over_cb1_delta_pki = 1.0;
         kept.pred_cb2_over_cb1_delta_pki_unrounded = 1.04;
 
-        let report =
-            screen_virtual_library(&screen_input(vec![rounded_up, kept]), 20261206, 20, 3).unwrap();
+        let report = screen_virtual_library(
+            &screen_input(vec![rounded_up, kept]),
+            20261206,
+            20,
+            3,
+            "pq_sha".to_string(),
+            "sum_sha".to_string(),
+        )
+        .unwrap();
         let gbm = report
             .context_summaries
             .iter()
@@ -1109,8 +1216,42 @@ mod tests {
         let mut drifted = base_candidate("c_drift", "pA", 4.5, 40.0);
         drifted.pred_cb2_over_cb1_delta_pki = 2.8;
         drifted.pred_cb2_over_cb1_delta_pki_unrounded = 0.4;
-        let err =
-            screen_virtual_library(&screen_input(vec![drifted]), 20261206, 20, 3).unwrap_err();
+        let err = screen_virtual_library(
+            &screen_input(vec![drifted]),
+            20261206,
+            20,
+            3,
+            "pq_sha".to_string(),
+            "sum_sha".to_string(),
+        )
+        .unwrap_err();
         assert!(err.to_string().contains("1-decimal rounding"));
+    }
+
+    #[test]
+    fn tier_keys_off_unrounded_delta_and_recompute_scores_match() {
+        let mut band_edge = base_candidate("c_band", "pA", 4.5, 40.0);
+        band_edge.pred_cb2_over_cb1_delta_pki = 2.8;
+        band_edge.pred_cb2_over_cb1_delta_pki_unrounded = 2.7841;
+        let report = screen_virtual_library(
+            &screen_input(vec![band_edge]),
+            20261206,
+            20,
+            3,
+            "pq_sha".to_string(),
+            "sum_sha".to_string(),
+        )
+        .unwrap();
+        let cand = &report.shortlist[0];
+        assert_eq!(cand.pred_cb2_over_cb1_delta_pki, 2.8);
+        assert_eq!(cand.pred_cb2_over_cb1_delta_pki_unrounded, 2.7841);
+        assert_eq!(
+            cand.pred_cb2_over_cb1_selectivity_tier,
+            "predicted_selectivity_ge_2x_heldout_rmse"
+        );
+        let (gbm, brca, paad) = recompute_candidate_context_scores(cand, &report.selectivity_uncertainty);
+        assert!((gbm - cand.gbm_context.composite_score).abs() < 1e-12);
+        assert!((brca - cand.brca_context.composite_score).abs() < 1e-12);
+        assert!((paad - cand.paad_context.composite_score).abs() < 1e-12);
     }
 }
