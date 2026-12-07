@@ -2,6 +2,7 @@ use crate::provenance::{
     LICENSE_LANE_PERMISSIVE, canonical_row_sha256, is_close, py_round, sha256_file,
 };
 use anyhow::{Context, Result, bail};
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -149,12 +150,14 @@ pub fn verify_vendored_phase4_dependencies(repo_root: &Path) -> Result<()> {
         }
     }
 
-    for (rel, expected) in &config.vendored_engine_sha256 {
+    let pin_entries: Vec<(&String, &String)> = config.vendored_engine_sha256.iter().collect();
+    pin_entries.par_iter().try_for_each(|(rel, expected)| {
         let actual = sha256_file(&repo_root.join(rel))?;
-        if &actual != expected {
+        if actual != **expected {
             bail!("Vendored engine sha256 mismatch for {rel}: {actual} != {expected}");
         }
-    }
+        Ok(())
+    })?;
 
     for rel in [
         "kernels/phase4a_dataset_assembly.py",
@@ -220,6 +223,7 @@ pub fn verify_phase4_manifest_and_progress(
     }
 
     let manifest_lines = fs::read_to_string(curated_dir.join("MANIFEST.sha256"))?;
+    let mut manifest_pairs: Vec<(String, String)> = Vec::new();
     let mut manifest_map: BTreeMap<String, String> = BTreeMap::new();
     for line in manifest_lines.lines() {
         let trimmed = line.trim();
@@ -229,16 +233,20 @@ pub fn verify_phase4_manifest_and_progress(
         let mut parts = trimmed.split_whitespace();
         let digest = parts.next().context("bad manifest line")?;
         let name = parts.next().context("bad manifest name")?;
+        manifest_pairs.push((name.to_string(), digest.to_string()));
+        manifest_map.insert(name.to_string(), digest.to_string());
+    }
+    manifest_pairs.par_iter().try_for_each(|(name, digest)| {
         let target = curated_dir.join(name);
         if !target.exists() {
             bail!("MANIFEST.sha256 points to missing file: {name}");
         }
         let actual = sha256_file(&target)?;
-        if actual != digest {
+        if actual != *digest {
             bail!("MANIFEST.sha256 mismatch for {name}: {actual} != {digest}");
         }
-        manifest_map.insert(name.to_string(), digest.to_string());
-    }
+        Ok(())
+    })?;
 
     let mut expected_names = BTreeSet::new();
     for entry in fs::read_dir(curated_dir)? {
@@ -254,6 +262,7 @@ pub fn verify_phase4_manifest_and_progress(
         bail!("MANIFEST.sha256 does not cover all files in data/curated");
     }
 
+    let mut step_checks: Vec<(String, String)> = Vec::new();
     for step_name in &config.phase4_steps {
         let step = progress["steps"]
             .get(step_name)
@@ -267,16 +276,20 @@ pub fn verify_phase4_manifest_and_progress(
             .with_context(|| format!("Phase 4 step {step_name} has empty outputs"))?;
         for out in outputs {
             let rel = out["path"].as_str().context("missing output path")?;
-            let full = repo_root.join(rel);
-            if !full.exists() {
-                bail!("Missing Phase 4 output: {rel}");
-            }
             let expected_sha = out["sha256"].as_str().context("missing output sha256")?;
-            if sha256_file(&full)? != expected_sha {
-                bail!("PROGRESS.json hash mismatch for {rel}");
-            }
+            step_checks.push((rel.to_string(), expected_sha.to_string()));
         }
     }
+    step_checks.par_iter().try_for_each(|(rel, expected_sha)| {
+        let full = repo_root.join(rel);
+        if !full.exists() {
+            bail!("Missing Phase 4 output: {rel}");
+        }
+        if sha256_file(&full)? != *expected_sha {
+            bail!("PROGRESS.json hash mismatch for {rel}");
+        }
+        Ok(())
+    })?;
 
     let files = [
         "4a_qsar_dataset_summary.json",
@@ -514,7 +527,7 @@ pub fn verify_mmpa(d4c: &Value) -> Result<()> {
         .as_array()
         .filter(|a| !a.is_empty())
         .context("4c recurring transforms must not be empty")?;
-    for (idx, t) in transforms.iter().enumerate() {
+    transforms.par_iter().enumerate().try_for_each(|(idx, t)| {
         let obj = t.as_object().unwrap();
         if t["n_pairs"].as_u64().unwrap_or(0) < 3 {
             bail!("4c transform[{idx}] has n_pairs < 3");
@@ -531,7 +544,8 @@ pub fn verify_mmpa(d4c: &Value) -> Result<()> {
         if t["provenance_sha256"].as_str() != Some(canonical_row_sha256(obj).as_str()) {
             bail!("4c transform[{idx}] provenance_sha256 mismatch");
         }
-    }
+        Ok(())
+    })?;
     Ok(())
 }
 

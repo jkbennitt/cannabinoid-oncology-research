@@ -1,8 +1,13 @@
 use anyhow::{Context, Result, bail};
+use rayon::prelude::*;
 use regex::Regex;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::LazyLock;
+
+static ALLOW_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"#!?\s*\[\s*allow\s*\(").unwrap());
 
 pub fn is_vendored_third_party(repo_root: &Path, path: &Path) -> bool {
     let vendor_root = repo_root.join("kernels").join("vendor");
@@ -175,9 +180,8 @@ pub fn scan_rust_source(rel_path: &str, text: &str) -> Vec<String> {
         i += 1;
     }
 
-    let allow_re = Regex::new(r"#!?\s*\[\s*allow\s*\(").unwrap();
     for (idx, raw_line) in code_only.lines().enumerate() {
-        if allow_re.is_match(raw_line) {
+        if ALLOW_RE.is_match(raw_line) {
             violations.push(format!(
                 "{rel_path}:{}: #[allow(...)] suppression prohibited",
                 idx + 1
@@ -322,16 +326,27 @@ pub fn scan_python_file(repo_root: &Path, path: &Path) -> Result<Vec<String>> {
 }
 
 pub fn check_no_comments(repo_root: &Path) -> Result<Vec<String>> {
-    let mut violations = Vec::new();
     let crates_dir = repo_root.join("crates");
     let mut rs_files = Vec::new();
     collect_files_recursive(&crates_dir, "rs", &mut rs_files)?;
-    for rs_file in rs_files {
-        violations.extend(scan_rust_file(repo_root, &rs_file)?);
-    }
-    for py_file in iter_first_party_python_files(repo_root)? {
-        violations.extend(scan_python_file(repo_root, &py_file)?);
-    }
+    let py_files = iter_first_party_python_files(repo_root)?;
+
+    let (rs_res, py_res) = rayon::join(
+        || -> Result<Vec<Vec<String>>> {
+            rs_files
+                .par_iter()
+                .map(|f| scan_rust_file(repo_root, f))
+                .collect()
+        },
+        || -> Result<Vec<Vec<String>>> {
+            py_files
+                .par_iter()
+                .map(|f| scan_python_file(repo_root, f))
+                .collect()
+        },
+    );
+    let mut violations: Vec<String> = rs_res?.into_iter().chain(py_res?).flatten().collect();
+    violations.sort();
     Ok(violations)
 }
 

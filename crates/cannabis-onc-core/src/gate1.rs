@@ -3,6 +3,7 @@ use crate::provenance::{
     format_python_float, is_close, py_round, sha256_file, stamp_row_provenance,
 };
 use anyhow::{Context, Result, bail};
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -986,7 +987,7 @@ pub fn verify_row_list(name: &str, rows: &[Value], expected_lane: &str) -> Resul
         "license_lane",
         "provenance_sha256",
     ];
-    for (idx, row) in rows.iter().enumerate() {
+    rows.par_iter().enumerate().try_for_each(|(idx, row)| {
         let obj = row
             .as_object()
             .with_context(|| format!("{name}[{idx}] must be JSON object"))?;
@@ -1026,8 +1027,8 @@ pub fn verify_row_list(name: &str, rows: &[Value], expected_lane: &str) -> Resul
         if actual_hash != expected_hash {
             bail!("{name}[{idx}] row content hash mismatch: {actual_hash} != {expected_hash}");
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 pub fn verify_gate1_decision_record(
@@ -1754,24 +1755,30 @@ pub fn verify_gate1_integrity(repo_root: &Path) -> Result<()> {
     }
 
     let manifest_text = fs::read_to_string(out.join("MANIFEST.sha256"))?;
-    for line in manifest_text.lines() {
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        let mut parts = trimmed.split_whitespace();
-        let digest = parts.next().context("bad manifest line")?;
-        let name = parts.next().context("bad manifest filename")?;
+    let manifest_pairs: Vec<(&str, &str)> = manifest_text
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .map(|trimmed| {
+            let mut parts = trimmed.split_whitespace();
+            let digest = parts.next().context("bad manifest line")?;
+            let name = parts.next().context("bad manifest filename")?;
+            Ok((digest, name))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    manifest_pairs.par_iter().try_for_each(|(digest, name)| {
         let actual = sha256_file(&out.join(name))?;
-        if actual != digest {
+        if actual != *digest {
             bail!("MANIFEST.sha256 mismatch for {name}");
         }
-    }
+        Ok(())
+    })?;
 
     let progress = read_json_file(&out.join("PROGRESS.json"))?;
     let mirror_text =
         fs::read_to_string(repo_root.join("docs").join("gate_decisions").join("gate1.md"))?;
     verify_gate1_decision_record(&progress, &d2e, &mirror_text)?;
+    let mut progress_checks: Vec<(&str, &str)> = Vec::new();
     for step in progress["steps"]
         .as_object()
         .context("PROGRESS.steps must be object")?
@@ -1782,13 +1789,17 @@ pub fn verify_gate1_integrity(repo_root: &Path) -> Result<()> {
             .context("step outputs must be array")?
         {
             let rel = output["path"].as_str().context("missing output path")?;
-            let actual = sha256_file(&repo_root.join(rel))?;
             let expected = output["sha256"].as_str().context("missing output sha256")?;
-            if actual != expected {
-                bail!("PROGRESS.json hash mismatch for {rel}");
-            }
+            progress_checks.push((rel, expected));
         }
     }
+    progress_checks.par_iter().try_for_each(|(rel, expected)| {
+        let actual = sha256_file(&repo_root.join(rel))?;
+        if actual != *expected {
+            bail!("PROGRESS.json hash mismatch for {rel}");
+        }
+        Ok(())
+    })?;
 
     Ok(())
 }

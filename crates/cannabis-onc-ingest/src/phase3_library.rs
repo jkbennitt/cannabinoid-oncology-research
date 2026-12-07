@@ -1,5 +1,6 @@
 use crate::http::{
-    IngestHttp, build_url, load_config_json, run_uv_command, stamp_value, write_pretty_json,
+    IngestHttp, build_url, load_config_json, run_bounded_concurrent, run_uv_command, stamp_value,
+    write_pretty_json,
 };
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::provenance::{LICENSE_LANE_PERMISSIVE, py_round, utc_now_iso};
@@ -8,6 +9,7 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct CompoundSpec {
@@ -319,37 +321,42 @@ pub async fn run_phase3_library(
     fs::create_dir_all(output_dir)?;
     let config: Phase3CompoundLibraryConfig =
         load_config_json(repo_root, "phase3_compound_library.json")?;
-    let http = IngestHttp::new(150)?;
+    let http = Arc::new(IngestHttp::new(150)?);
     let now = utc_now_iso();
+    let cache_buf = cache_dir.to_path_buf();
 
-    let mut raw_records = Vec::with_capacity(config.compounds.len() + 1);
-    for spec in &config.compounds {
-        let pc_props = fetch_pubchem_props(&http, spec.pubchem_cid, cache_dir).await?;
-        let ch_mol = fetch_chembl_mol(&http, &spec.chembl_id, cache_dir).await?;
-        let pc_smiles = pc_props
-            .get("SMILES")
-            .or_else(|| pc_props.get("IsomericSMILES"))
-            .cloned()
-            .unwrap_or(Value::Null);
-        let ch_struct = ch_mol
-            .get("molecule_structures")
-            .cloned()
-            .unwrap_or_else(|| json!({}));
-        raw_records.push(json!({
-            "id": spec.id,
-            "name": spec.name,
-            "tier": spec.tier,
-            "pubchem_cid": spec.pubchem_cid,
-            "chembl_id": spec.chembl_id,
-            "alternate_chembl_ids": spec.alternate_chembl_ids,
-            "stereochemistry_note": spec.stereochemistry_note,
-            "acid_neutral_pair": spec.acid_neutral_pair,
-            "input_smiles": pc_smiles,
-            "pubchem_inchikey": pc_props.get("InChIKey").cloned().unwrap_or(Value::Null),
-            "chembl_pref_name": ch_mol.get("pref_name").cloned().unwrap_or(Value::Null),
-            "chembl_inchikey": ch_struct.get("standard_inchi_key").cloned().unwrap_or(Value::Null),
-        }));
-    }
+    let mut raw_records = run_bounded_concurrent(config.compounds, 4, |spec| {
+        let http_c = Arc::clone(&http);
+        let cdir = cache_buf.clone();
+        async move {
+            let pc_props = fetch_pubchem_props(&http_c, spec.pubchem_cid, &cdir).await?;
+            let ch_mol = fetch_chembl_mol(&http_c, &spec.chembl_id, &cdir).await?;
+            let pc_smiles = pc_props
+                .get("SMILES")
+                .or_else(|| pc_props.get("IsomericSMILES"))
+                .cloned()
+                .unwrap_or(Value::Null);
+            let ch_struct = ch_mol
+                .get("molecule_structures")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
+            Ok(json!({
+                "id": spec.id,
+                "name": spec.name,
+                "tier": spec.tier,
+                "pubchem_cid": spec.pubchem_cid,
+                "chembl_id": spec.chembl_id,
+                "alternate_chembl_ids": spec.alternate_chembl_ids,
+                "stereochemistry_note": spec.stereochemistry_note,
+                "acid_neutral_pair": spec.acid_neutral_pair,
+                "input_smiles": pc_smiles,
+                "pubchem_inchikey": pc_props.get("InChIKey").cloned().unwrap_or(Value::Null),
+                "chembl_pref_name": ch_mol.get("pref_name").cloned().unwrap_or(Value::Null),
+                "chembl_inchikey": ch_struct.get("standard_inchi_key").cloned().unwrap_or(Value::Null),
+            }))
+        }
+    })
+    .await?;
 
     let plus_d9 = fetch_pubchem_props(&http, 134740, cache_dir).await?;
     raw_records.push(json!({
@@ -492,55 +499,58 @@ pub async fn run_phase3_library(
         .get("targets")
         .and_then(|v| v.as_array())
         .context("1a targets missing")?;
-    let pocket_set: HashSet<&str> = config.pocket_targets.iter().map(String::as_str).collect();
-    let mut target_rows = Vec::with_capacity(panel_targets.len());
-
-    for t in panel_targets {
-        let sym = t.get("symbol").and_then(|v| v.as_str()).context("missing symbol")?;
-        let acc = t
-            .get("uniprot_accession")
-            .and_then(|v| v.as_str())
-            .context("missing uniprot_accession")?;
-        let ch_t = fetch_chembl_target(&http, sym, acc, cache_dir).await?;
-        let queried = pocket_set.contains(sym);
-        let (pdb_entries, pdb_total, ipr_domains) = if queried {
-            fetch_pdb_and_interpro(&http, sym, acc, cache_dir).await?
-        } else {
-            (Vec::new(), 0, Vec::new())
-        };
-        let ens_id = t
-            .get("ensembl_gene_id")
-            .and_then(|v| v.as_str())
-            .unwrap_or("");
-        let ch_tid = ch_t
-            .get("target_chembl_id")
-            .and_then(|v| v.as_str())
-            .unwrap_or("");
-        let src_id = format!("{ens_id}|{acc}|{ch_tid}");
-        let row = stamp_value(
-            json!({
-                "symbol": sym,
-                "panel_category": t.get("panel_category").cloned().unwrap_or(Value::Null),
-                "panel_description": t.get("panel_description").cloned().unwrap_or(Value::Null),
-                "ensembl_gene_id": ens_id,
-                "uniprot_accession": acc,
-                "protein_length_aa": t.get("protein_length_aa").cloned().unwrap_or(Value::Null),
-                "chembl_target_id": ch_tid,
-                "chembl_target_pref_name": ch_t.get("pref_name").cloned().unwrap_or(Value::Null),
-                "chembl_target_organism": ch_t.get("organism").cloned().unwrap_or(Value::Null),
-                "chembl_target_type": ch_t.get("target_type").cloned().unwrap_or(Value::Null),
-                "pocket_context_queried": queried,
-                "pdb_total_entries": pdb_total,
-                "pdb_sample_entries": pdb_entries,
-                "interpro_domains": ipr_domains,
-            }),
-            &src_id,
-            Some("in_silico"),
-            None,
-            LICENSE_LANE_PERMISSIVE,
-        )?;
-        target_rows.push(row);
-    }
+    let pocket_set: Arc<HashSet<String>> = Arc::new(config.pocket_targets.iter().cloned().collect());
+    let target_rows = run_bounded_concurrent(panel_targets.clone(), 4, |t| {
+        let http_c = Arc::clone(&http);
+        let cdir = cache_buf.clone();
+        let pset = Arc::clone(&pocket_set);
+        async move {
+            let sym = t.get("symbol").and_then(|v| v.as_str()).context("missing symbol")?;
+            let acc = t
+                .get("uniprot_accession")
+                .and_then(|v| v.as_str())
+                .context("missing uniprot_accession")?;
+            let ch_t = fetch_chembl_target(&http_c, sym, acc, &cdir).await?;
+            let queried = pset.contains(sym);
+            let (pdb_entries, pdb_total, ipr_domains) = if queried {
+                fetch_pdb_and_interpro(&http_c, sym, acc, &cdir).await?
+            } else {
+                (Vec::new(), 0, Vec::new())
+            };
+            let ens_id = t
+                .get("ensembl_gene_id")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            let ch_tid = ch_t
+                .get("target_chembl_id")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            let src_id = format!("{ens_id}|{acc}|{ch_tid}");
+            stamp_value(
+                json!({
+                    "symbol": sym,
+                    "panel_category": t.get("panel_category").cloned().unwrap_or(Value::Null),
+                    "panel_description": t.get("panel_description").cloned().unwrap_or(Value::Null),
+                    "ensembl_gene_id": ens_id,
+                    "uniprot_accession": acc,
+                    "protein_length_aa": t.get("protein_length_aa").cloned().unwrap_or(Value::Null),
+                    "chembl_target_id": ch_tid,
+                    "chembl_target_pref_name": ch_t.get("pref_name").cloned().unwrap_or(Value::Null),
+                    "chembl_target_organism": ch_t.get("organism").cloned().unwrap_or(Value::Null),
+                    "chembl_target_type": ch_t.get("target_type").cloned().unwrap_or(Value::Null),
+                    "pocket_context_queried": queried,
+                    "pdb_total_entries": pdb_total,
+                    "pdb_sample_entries": pdb_entries,
+                    "interpro_domains": ipr_domains,
+                }),
+                &src_id,
+                Some("in_silico"),
+                None,
+                LICENSE_LANE_PERMISSIVE,
+            )
+        }
+    })
+    .await?;
 
     write_pretty_json(
         &output_dir.join("3a_target_pocket_context.json"),

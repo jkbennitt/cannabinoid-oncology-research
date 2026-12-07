@@ -1,8 +1,10 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
     GPR55_MODEL_STATUS, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
-    load_and_verify_manifest, recompute_candidate_context_scores, round1, round_sigfigs_2,
-    screen_virtual_library, selectivity_tier, sha256_file_hex,
+    load_and_verify_manifest, max_tanimoto_pruned, popcount_words,
+    recompute_candidate_context_scores, round1, round_sigfigs_2, screen_virtual_library,
+    selectivity_tier, sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar,
+    tanimoto_simd_chunks,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -17,7 +19,7 @@ use cannabis_onc_ingest::{
     phase2_gtex_hpa::run_phase2_gtex_hpa,
     phase2_opentargets::run_phase2_opentargets,
     phase2_pathways_ppi::run_phase2_pathways_ppi,
-    phase3_admet::run_phase3_admet,
+    phase3_admet::{is_valid_cas_mod10, run_phase3_admet},
     phase3_bioactivity::run_phase3_bioactivity,
     phase3_library::run_phase3_library,
     phase3_msms::run_phase3_msms,
@@ -25,12 +27,15 @@ use cannabis_onc_ingest::{
     run_somatic_bridge,
 };
 use clap::{Parser, Subcommand};
+use rayon::prelude::*;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::collections::HashMap;
 use std::fs;
-use std::path::PathBuf;
+use std::hint::black_box;
+use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::Instant;
 
 #[derive(Parser)]
 #[command(
@@ -325,6 +330,16 @@ enum Commands {
         input_dir: PathBuf,
         #[arg(long, default_value = "data/curated")]
         output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Run all integrity, boundary, comment, validator, and manifest checks concurrently.")]
+    VerifyAll {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Run reproducible compute, canonical hashing, CAS validation, and verify-all benchmarks.")]
+    Bench {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
@@ -1457,6 +1472,250 @@ async fn main() -> Result<()> {
                 res.status, res.spectra_count, res.ref_rows
             );
         }
+        Commands::VerifyAll { repo_root } => {
+            let ms = run_verify_all(&repo_root)?;
+            println!("VERIFY_ALL_PASSED checks=8 elapsed_ms={ms:.2}");
+        }
+        Commands::Bench { repo_root } => {
+            let report = run_bench(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
     }
     Ok(())
+}
+
+fn run_verify_all(repo_root: &Path) -> Result<f64> {
+    let t0 = Instant::now();
+    std::thread::scope(|scope| -> Result<()> {
+        let h_boundary = scope.spawn(|| -> Result<()> {
+            let v = no_comments::check_rust_first_boundary(repo_root)?;
+            if !v.is_empty() {
+                bail!("tracked Python outside kernels/: {v:?}");
+            }
+            Ok(())
+        });
+        let h_comments = scope.spawn(|| -> Result<()> {
+            let v = no_comments::check_no_comments(repo_root)?;
+            if !v.is_empty() {
+                bail!("no-comments violations: {v:?}");
+            }
+            Ok(())
+        });
+        let h_g1 = scope.spawn(|| gate1::verify_gate1_integrity(repo_root));
+        let h_g2 = scope.spawn(|| gate2::verify_gate2_integrity(repo_root));
+        let h_p4 = scope.spawn(|| phase4::verify_phase4_integrity(repo_root));
+        let h_v3 = scope.spawn(|| -> Result<()> {
+            let c = repo_root.join("data").join("curated");
+            run_validate_phase3(
+                &c.join("3a_compound_library.json"),
+                &c.join("3b_bioactivity_curated.json"),
+                &c.join("3f_gate2_filter_results.json"),
+            )
+        });
+        let h_v4 = scope.spawn(|| -> Result<()> {
+            let c = repo_root.join("data").join("curated");
+            run_validate_phase4(
+                &c.join("4b_qsar_models_and_metrics.json"),
+                &c.join("4e_rust_screened_shortlist.json"),
+                &c.join("4d_enumerated_analogues.parquet"),
+                &c.join("4d_enumeration_summary.json"),
+            )
+        });
+        let h_man = scope.spawn(|| -> Result<()> {
+            let shards_dir = repo_root.join("data").join("manifests").join("shards");
+            for entry in fs::read_dir(&shards_dir)? {
+                let p = entry?.path();
+                if p.extension().and_then(|s| s.to_str()) == Some("json") {
+                    let _ = load_and_verify_manifest(&p)?;
+                }
+            }
+            Ok(())
+        });
+
+        h_boundary.join().expect("boundary thread")?;
+        h_comments.join().expect("comments thread")?;
+        h_g1.join().expect("gate1 thread")?;
+        h_g2.join().expect("gate2 thread")?;
+        h_p4.join().expect("phase4 thread")?;
+        h_v3.join().expect("validate3 thread")?;
+        h_v4.join().expect("validate4 thread")?;
+        h_man.join().expect("manifest thread")?;
+        Ok(())
+    })?;
+    Ok(t0.elapsed().as_secs_f64() * 1000.0)
+}
+
+fn lcg_next(state: &mut u64) -> u64 {
+    *state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+    *state
+}
+
+fn gen_sparse_fps(seed: u64, count: usize, bits_per_fp: usize) -> Vec<([u64; 32], u32)> {
+    let mut state = seed;
+    let mut out = Vec::with_capacity(count);
+    for _ in 0..count {
+        let mut w = [0u64; 32];
+        for _ in 0..bits_per_fp {
+            let bit = (lcg_next(&mut state) >> 32) as usize % 2048;
+            w[bit / 64] |= 1u64 << (bit % 64);
+        }
+        let pop = popcount_words(&w);
+        out.push((w, pop));
+    }
+    out
+}
+
+fn gen_dense_fps(seed: u64, count: usize) -> Vec<([u64; 32], u32)> {
+    let mut state = seed;
+    let mut out = Vec::with_capacity(count);
+    for _ in 0..count {
+        let mut w = [0u64; 32];
+        for slot in &mut w {
+            *slot = lcg_next(&mut state);
+        }
+        let pop = popcount_words(&w);
+        out.push((w, pop));
+    }
+    out
+}
+
+fn run_bench(repo_root: &Path) -> Result<Value> {
+    let sparse_cands = gen_sparse_fps(20261207, 4000, 64);
+    let sparse_queries = gen_sparse_fps(9911, 200, 64);
+    let dense_cands = gen_dense_fps(20261207, 2000);
+    let dense_queries = gen_dense_fps(9911, 100);
+
+    let pairs_sparse = sparse_cands.len() * sparse_queries.len();
+    let pairs_dense = dense_cands.len() * dense_queries.len();
+
+    let t0 = Instant::now();
+    let mut chk_scalar = 0.0f64;
+    for (ca, _) in &dense_cands {
+        for (qb, _) in &dense_queries {
+            chk_scalar += tanimoto_scalar(ca, qb);
+        }
+    }
+    black_box(chk_scalar);
+    let dt_scalar = t0.elapsed().as_secs_f64();
+
+    let t1 = Instant::now();
+    let mut chk_simd = 0.0f64;
+    for (ca, _) in &dense_cands {
+        for (qb, _) in &dense_queries {
+            chk_simd += tanimoto_simd_chunks(ca, qb);
+        }
+    }
+    black_box(chk_simd);
+    let dt_simd = t1.elapsed().as_secs_f64();
+
+    let t2 = Instant::now();
+    let mut chk_pop = 0.0f64;
+    for (ca, pa) in &dense_cands {
+        for (qb, pb) in &dense_queries {
+            chk_pop += tanimoto_popcount_simd(ca, *pa, qb, *pb);
+        }
+    }
+    black_box(chk_pop);
+    let dt_pop = t2.elapsed().as_secs_f64();
+
+    let t3 = Instant::now();
+    let chk_pruned_1t: f64 = sparse_cands
+        .iter()
+        .map(|(ca, pa)| max_tanimoto_pruned(ca, *pa, &sparse_queries).0)
+        .sum();
+    black_box(chk_pruned_1t);
+    let dt_pruned_1t = t3.elapsed().as_secs_f64();
+
+    let t4 = Instant::now();
+    let chk_pruned_par: f64 = sparse_cands
+        .par_iter()
+        .map(|(ca, pa)| max_tanimoto_pruned(ca, *pa, &sparse_queries).0)
+        .sum();
+    black_box(chk_pruned_par);
+    let dt_pruned_par = t4.elapsed().as_secs_f64();
+
+    let bio_path = repo_root
+        .join("data")
+        .join("curated")
+        .join("3b_bioactivity_curated.json");
+    let bio_val: Value = serde_json::from_str(&fs::read_to_string(&bio_path)?)?;
+    let mut row_objs: Vec<&Map<String, Value>> = Vec::new();
+    for key in [
+        "compound_target_summaries",
+        "named_target_measurements",
+        "cellular_oncology_measurements",
+        "preclinical_pathway_evidence",
+    ] {
+        if let Some(arr) = bio_val[key].as_array() {
+            for r in arr {
+                if let Some(obj) = r.as_object() {
+                    row_objs.push(obj);
+                }
+            }
+        }
+    }
+    let sha_reps = 20usize;
+    let t5 = Instant::now();
+    let mut sha_ok = 0usize;
+    for _ in 0..sha_reps {
+        for obj in &row_objs {
+            sha_ok += provenance::canonical_row_sha256(obj).len();
+        }
+    }
+    black_box(sha_ok);
+    let dt_sha_1t = t5.elapsed().as_secs_f64();
+
+    let t6 = Instant::now();
+    let sha_par_sum: usize = (0..sha_reps)
+        .into_par_iter()
+        .map(|_| {
+            row_objs
+                .par_iter()
+                .map(|obj| provenance::canonical_row_sha256(obj).len())
+                .sum::<usize>()
+        })
+        .sum();
+    black_box(sha_par_sum);
+    let dt_sha_par = t6.elapsed().as_secs_f64();
+
+    let cas_samples = ["13956-29-1", "1972-08-3", "25654-31-3", "not-cas", "13956-29-9"];
+    let cas_iters = 500_000usize;
+    let t7 = Instant::now();
+    let mut cas_hits = 0usize;
+    for _ in 0..cas_iters {
+        for s in cas_samples {
+            if is_valid_cas_mod10(black_box(s)) {
+                cas_hits += 1;
+            }
+        }
+    }
+    black_box(cas_hits);
+    let dt_cas = t7.elapsed().as_secs_f64();
+
+    let verify_all_ms = run_verify_all(repo_root)?;
+    let total_sha_rows = row_objs.len() * sha_reps;
+    let total_cas = cas_iters * cas_samples.len();
+
+    Ok(json!({
+        "tanimoto_2048b": {
+            "scalar_1t_mcmp_s": (pairs_dense as f64 / dt_scalar / 1e6 * 100.0).round() / 100.0,
+            "simd_chunks_1t_mcmp_s": (pairs_dense as f64 / dt_simd / 1e6 * 100.0).round() / 100.0,
+            "popcount_simd_1t_mcmp_s": (pairs_dense as f64 / dt_pop / 1e6 * 100.0).round() / 100.0,
+            "baldi_pruned_sparse_1t_effective_mcmp_s": (pairs_sparse as f64 / dt_pruned_1t / 1e6 * 100.0).round() / 100.0,
+            "baldi_pruned_sparse_rayon_effective_mcmp_s": (pairs_sparse as f64 / dt_pruned_par / 1e6 * 100.0).round() / 100.0,
+        },
+        "canonical_row_sha256": {
+            "rows_per_pass": row_objs.len(),
+            "total_hashed": total_sha_rows,
+            "rows_per_sec_1t": (total_sha_rows as f64 / dt_sha_1t).round(),
+            "rows_per_sec_rayon": (total_sha_rows as f64 / dt_sha_par).round(),
+            "ms_per_pass_1t": (dt_sha_1t * 1000.0 / sha_reps as f64 * 100.0).round() / 100.0,
+            "ms_per_pass_rayon": (dt_sha_par * 1000.0 / sha_reps as f64 * 100.0).round() / 100.0,
+        },
+        "cas_mod10_validation": {
+            "total_checks": total_cas,
+            "m_checks_per_sec": (total_cas as f64 / dt_cas / 1e6 * 100.0).round() / 100.0,
+        },
+        "verify_all_ms": (verify_all_ms * 100.0).round() / 100.0,
+    }))
 }

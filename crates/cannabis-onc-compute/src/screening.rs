@@ -15,22 +15,37 @@ pub struct MorganFp2048(pub [u64; 32]);
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PharmacophoreFp256(pub [u64; 4]);
 
+#[inline]
+fn decode_hex_nibble(b: u8) -> Option<u64> {
+    match b {
+        b'0'..=b'9' => Some((b - b'0') as u64),
+        b'a'..=b'f' => Some((b - b'a' + 10) as u64),
+        b'A'..=b'F' => Some((b - b'A' + 10) as u64),
+        _ => None,
+    }
+}
+
 fn parse_u64_words<const N: usize>(hex_str: &str, label: &str) -> Result<[u64; N]> {
     let expected_len = N * 16;
-    if hex_str.len() != expected_len {
+    let bytes = hex_str.as_bytes();
+    if bytes.len() != expected_len {
         bail!(
             "{} hex length {} != expected {}",
             label,
-            hex_str.len(),
+            bytes.len(),
             expected_len
         );
     }
     let mut words = [0u64; N];
     for (idx, word) in words.iter_mut().enumerate() {
-        let start = idx * 16;
-        let slice = &hex_str[start..start + 16];
-        *word = u64::from_str_radix(slice, 16)
-            .with_context(|| format!("invalid hex word at index {} in {}", idx, label))?;
+        let base = idx * 16;
+        let mut acc = 0u64;
+        for &b in &bytes[base..base + 16] {
+            let nib = decode_hex_nibble(b)
+                .with_context(|| format!("invalid hex byte at word {} in {}", idx, label))?;
+            acc = (acc << 4) | nib;
+        }
+        *word = acc;
     }
     Ok(words)
 }
@@ -59,6 +74,80 @@ pub fn tanimoto_scalar(a: &[u64], b: &[u64]) -> f64 {
     } else {
         f64::from(inter) / f64::from(union)
     }
+}
+
+#[inline]
+pub fn popcount_words<const N: usize>(words: &[u64; N]) -> u32 {
+    let mut lanes = [0u32; 4];
+    let (chunks, rem) = words.as_chunks::<4>();
+    for c in chunks {
+        for lane in 0..4 {
+            lanes[lane] += c[lane].count_ones();
+        }
+    }
+    let mut rem_sum = 0u32;
+    for &x in rem {
+        rem_sum += x.count_ones();
+    }
+    lanes.iter().sum::<u32>() + rem_sum
+}
+
+#[inline]
+pub fn tanimoto_popcount_simd<const N: usize>(
+    a: &[u64; N],
+    pop_a: u32,
+    b: &[u64; N],
+    pop_b: u32,
+) -> f64 {
+    if pop_a == 0 && pop_b == 0 {
+        return 0.0;
+    }
+    let mut lanes = [0u32; 4];
+    let (a_chunks, a_rem) = a.as_chunks::<4>();
+    let (b_chunks, b_rem) = b.as_chunks::<4>();
+    for (ca, cb) in a_chunks.iter().zip(b_chunks.iter()) {
+        for lane in 0..4 {
+            lanes[lane] += (ca[lane] & cb[lane]).count_ones();
+        }
+    }
+    let mut rem_inter = 0u32;
+    for (&xa, &xb) in a_rem.iter().zip(b_rem.iter()) {
+        rem_inter += (xa & xb).count_ones();
+    }
+    let inter = lanes.iter().sum::<u32>() + rem_inter;
+    let union = pop_a + pop_b - inter;
+    if union == 0 {
+        0.0
+    } else {
+        f64::from(inter) / f64::from(union)
+    }
+}
+
+#[inline]
+pub fn max_tanimoto_pruned<const N: usize>(
+    cand: &[u64; N],
+    cand_pop: u32,
+    queries: &[([u64; N], u32)],
+) -> (f64, usize) {
+    let mut best_sim = -1.0f64;
+    let mut best_idx = 0usize;
+    for (idx, (q_words, q_pop)) in queries.iter().enumerate() {
+        let max_p = cand_pop.max(*q_pop);
+        if max_p > 0 {
+            let ub = f64::from(cand_pop.min(*q_pop)) / f64::from(max_p);
+            if ub <= best_sim {
+                continue;
+            }
+        } else if best_sim >= 0.0 {
+            continue;
+        }
+        let sim = tanimoto_popcount_simd(cand, cand_pop, q_words, *q_pop);
+        if sim > best_sim {
+            best_sim = sim;
+            best_idx = idx;
+        }
+    }
+    (best_sim, best_idx)
 }
 
 pub fn tanimoto_simd_chunks<const N: usize>(a: &[u64; N], b: &[u64; N]) -> f64 {
@@ -154,12 +243,6 @@ pub struct VirtualScreenInput {
     pub gpr55_model_status: String,
     pub query_references: Vec<QueryReferenceInput>,
     pub candidates: Vec<VirtualCandidateInput>,
-}
-
-struct ParsedQuery {
-    query_id: String,
-    morgan: MorganFp2048,
-    pharm: PharmacophoreFp256,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -665,17 +748,19 @@ pub fn screen_virtual_library(
         }
     }
 
-    let queries: Vec<ParsedQuery> = input
+    let query_ids: Vec<String> = input
         .query_references
         .iter()
-        .map(|q| {
-            Ok(ParsedQuery {
-                query_id: q.query_id.clone(),
-                morgan: MorganFp2048::from_hex(&q.morgan_fp_hex)?,
-                pharm: PharmacophoreFp256::from_hex(&q.pharmacophore_fp_hex)?,
-            })
-        })
-        .collect::<Result<Vec<_>>>()?;
+        .map(|q| q.query_id.clone())
+        .collect();
+    let mut morgan_queries: Vec<([u64; 32], u32)> = Vec::with_capacity(input.query_references.len());
+    let mut pharm_queries: Vec<([u64; 4], u32)> = Vec::with_capacity(input.query_references.len());
+    for q in &input.query_references {
+        let m = MorganFp2048::from_hex(&q.morgan_fp_hex)?;
+        let p = PharmacophoreFp256::from_hex(&q.pharmacophore_fp_hex)?;
+        morgan_queries.push((m.0, popcount_words(&m.0)));
+        pharm_queries.push((p.0, popcount_words(&p.0)));
+    }
 
     let t0 = Instant::now();
 
@@ -685,24 +770,15 @@ pub fn screen_virtual_library(
         .map(|c| {
             let c_morgan = MorganFp2048::from_hex(&c.morgan_fp_hex)?;
             let c_pharm = PharmacophoreFp256::from_hex(&c.pharmacophore_fp_hex)?;
+            let c_morgan_pop = popcount_words(&c_morgan.0);
+            let c_pharm_pop = popcount_words(&c_pharm.0);
 
-            let mut best_morgan_sim = -1.0f64;
-            let mut best_morgan_id = String::new();
-            let mut best_pharm_sim = -1.0f64;
-            let mut best_pharm_id = String::new();
-
-            for q in &queries {
-                let m_sim = tanimoto_simd_chunks(&c_morgan.0, &q.morgan.0);
-                if m_sim > best_morgan_sim {
-                    best_morgan_sim = m_sim;
-                    best_morgan_id.clone_from(&q.query_id);
-                }
-                let p_sim = tanimoto_simd_chunks(&c_pharm.0, &q.pharm.0);
-                if p_sim > best_pharm_sim {
-                    best_pharm_sim = p_sim;
-                    best_pharm_id.clone_from(&q.query_id);
-                }
-            }
+            let (best_morgan_sim, best_m_idx) =
+                max_tanimoto_pruned(&c_morgan.0, c_morgan_pop, &morgan_queries);
+            let (best_pharm_sim, best_p_idx) =
+                max_tanimoto_pruned(&c_pharm.0, c_pharm_pop, &pharm_queries);
+            let best_morgan_id = query_ids[best_m_idx].clone();
+            let best_pharm_id = query_ids[best_p_idx].clone();
 
             let sim_score = clamp01(0.6 * best_morgan_sim + 0.4 * best_pharm_sim);
             let sa_norm = clamp01((5.0 - c.sa_score) / 3.0);
@@ -882,7 +958,7 @@ pub fn screen_virtual_library(
         scope_guardrail: "In silico virtual screening predictions only. Not experimental potency, clinical efficacy, or treatment guidance; carries TCGA-GBM + TCGA-BRCA + TCGA-PAAD jointly to Phase 5.".to_string(),
         seed,
         total_screened: ranked_pool.len(),
-        query_reference_count: queries.len(),
+        query_reference_count: query_ids.len(),
         elapsed_ms,
         throughput_compounds_per_sec: round4(throughput),
         input_4d_parquet_sha256,
@@ -972,6 +1048,16 @@ mod tests {
         let disjoint_a = [0x0f0f_0f0f_0f0f_0f0fu64; 4];
         let disjoint_b = [0xf0f0_f0f0_f0f0_f0f0u64; 4];
         assert_eq!(tanimoto_simd_chunks(&disjoint_a, &disjoint_b), 0.0);
+
+        let pa = popcount_words(&a);
+        let pb = popcount_words(&b);
+        assert!(
+            (tanimoto_popcount_simd(&a, pa, &b, pb) - tanimoto_scalar(&a, &b)).abs() < 1e-12
+        );
+        let q_set = vec![(b, pb), (a, pa)];
+        let (best_sim, best_idx) = max_tanimoto_pruned(&a, pa, &q_set);
+        assert_eq!(best_idx, 1);
+        assert!((best_sim - 1.0).abs() < 1e-12);
     }
 
     #[test]

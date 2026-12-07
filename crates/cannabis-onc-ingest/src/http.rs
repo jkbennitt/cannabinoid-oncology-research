@@ -5,10 +5,43 @@ use serde::de::DeserializeOwned;
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::fs;
+use std::future::Future;
 use std::path::Path;
 use std::process::Command;
+use std::sync::Arc;
 use std::time::Duration;
+use tokio::sync::Semaphore;
+use tokio::task::JoinSet;
 use tokio::time::sleep;
+
+pub async fn run_bounded_concurrent<I, Fut, R>(
+    items: Vec<I>,
+    concurrency: usize,
+    mut f: impl FnMut(I) -> Fut,
+) -> Result<Vec<R>>
+where
+    I: Send + 'static,
+    Fut: Future<Output = Result<R>> + Send + 'static,
+    R: Send + 'static,
+{
+    let sem = Arc::new(Semaphore::new(concurrency.max(1)));
+    let mut set: JoinSet<Result<(usize, R)>> = JoinSet::new();
+    for (idx, item) in items.into_iter().enumerate() {
+        let permit = sem.clone().acquire_owned().await?;
+        let fut = f(item);
+        set.spawn(async move {
+            let _permit = permit;
+            let res = fut.await?;
+            Ok((idx, res))
+        });
+    }
+    let mut ordered = Vec::new();
+    while let Some(joined) = set.join_next().await {
+        ordered.push(joined.context("concurrent task panicked")??);
+    }
+    ordered.sort_by_key(|(idx, _)| *idx);
+    Ok(ordered.into_iter().map(|(_, r)| r).collect())
+}
 
 pub struct IngestHttp {
     client: Client,

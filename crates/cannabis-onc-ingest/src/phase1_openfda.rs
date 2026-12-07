@@ -7,6 +7,16 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
+use std::sync::LazyLock;
+
+static CYP_TRANSPORTER_RE: LazyLock<Regex> = LazyLock::new(|| {
+    RegexBuilder::new(
+        r"\b(CYP2C9|CYP2C19|CYP3A4|CYP1A2|CYP2B6|CYP2C8|UGT1A9|UGT2B7|P-gp|P-glycoprotein|ABCB1|BCRP|ABCG2|BSEP)\b",
+    )
+    .case_insensitive(true)
+    .build()
+    .expect("valid CYP transporter regex")
+});
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct FdaProductSpec {
@@ -36,18 +46,8 @@ pub struct OpenFdaSummary {
     pub probes: usize,
 }
 
-pub fn cyp_transporter_regex() -> Regex {
-    RegexBuilder::new(
-        r"\b(CYP2C9|CYP2C19|CYP3A4|CYP1A2|CYP2B6|CYP2C8|UGT1A9|UGT2B7|P-gp|P-glycoprotein|ABCB1|BCRP|ABCG2|BSEP)\b",
-    )
-    .case_insensitive(true)
-    .build()
-    .expect("valid CYP transporter regex")
-}
-
 pub fn extract_cyp_and_transporter_flags(text: &str) -> Vec<String> {
-    let re = cyp_transporter_regex();
-    let set: BTreeSet<String> = re
+    let set: BTreeSet<String> = CYP_TRANSPORTER_RE
         .find_iter(text)
         .map(|m| m.as_str().to_string())
         .collect();

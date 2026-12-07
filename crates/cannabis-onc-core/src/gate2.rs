@@ -4,6 +4,7 @@ use crate::provenance::{
     sha256_file, stamp_row_provenance, utc_now_iso,
 };
 use anyhow::{Context, Result, bail};
+use rayon::prelude::*;
 use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
@@ -861,7 +862,7 @@ pub fn verify_row_list_permissive(rows: &[Value], label: &str) -> Result<()> {
     if rows.is_empty() {
         bail!("Expected non-empty curated rows for {label}");
     }
-    for (idx, row) in rows.iter().enumerate() {
+    rows.par_iter().enumerate().try_for_each(|(idx, row)| {
         let obj = row
             .as_object()
             .with_context(|| format!("{label}[{idx}] must be JSON object"))?;
@@ -874,8 +875,8 @@ pub fn verify_row_list_permissive(rows: &[Value], label: &str) -> Result<()> {
         if actual != Some(expected.as_str()) {
             bail!("{label}[{idx}] provenance_sha256 mismatch: {actual:?} != {expected}");
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 pub fn verify_phase3_provenance_and_manifest(
@@ -888,6 +889,7 @@ pub fn verify_phase3_provenance_and_manifest(
     }
 
     let manifest_lines = fs::read_to_string(curated_dir.join("MANIFEST.sha256"))?;
+    let mut manifest_pairs: Vec<(String, String)> = Vec::new();
     let mut manifest_map: BTreeMap<String, String> = BTreeMap::new();
     for line in manifest_lines.lines() {
         let trimmed = line.trim();
@@ -897,16 +899,20 @@ pub fn verify_phase3_provenance_and_manifest(
         let mut parts = trimmed.split_whitespace();
         let digest = parts.next().context("malformed MANIFEST.sha256 line")?;
         let name = parts.next().context("missing filename in MANIFEST.sha256")?;
+        manifest_pairs.push((name.to_string(), digest.to_string()));
+        manifest_map.insert(name.to_string(), digest.to_string());
+    }
+    manifest_pairs.par_iter().try_for_each(|(name, digest)| {
         let target = curated_dir.join(name);
         if !target.exists() {
             bail!("MANIFEST.sha256 points to missing file: {name}");
         }
         let actual = sha256_file(&target)?;
-        if actual != digest {
+        if actual != *digest {
             bail!("MANIFEST.sha256 mismatch for {name}: {actual} != {digest}");
         }
-        manifest_map.insert(name.to_string(), digest.to_string());
-    }
+        Ok(())
+    })?;
 
     let mut expected_names = BTreeSet::new();
     for entry in fs::read_dir(curated_dir)? {
@@ -923,6 +929,7 @@ pub fn verify_phase3_provenance_and_manifest(
         bail!("MANIFEST.sha256 does not cover all data/curated files");
     }
 
+    let mut step_checks: Vec<(String, String)> = Vec::new();
     for step_name in EXPECTED_PHASE3_STEPS {
         let step = progress["steps"]
             .get(*step_name)
@@ -936,16 +943,20 @@ pub fn verify_phase3_provenance_and_manifest(
             .with_context(|| format!("Phase 3 step {step_name} has empty outputs"))?;
         for out in outputs {
             let rel = out["path"].as_str().context("missing output path")?;
-            let full = repo_root.join(rel);
-            if !full.exists() {
-                bail!("Missing step output {rel}");
-            }
             let expected_sha = out["sha256"].as_str().context("missing output sha256")?;
-            if sha256_file(&full)? != expected_sha {
-                bail!("PROGRESS.json hash mismatch for {rel}");
-            }
+            step_checks.push((rel.to_string(), expected_sha.to_string()));
         }
     }
+    step_checks.par_iter().try_for_each(|(rel, expected_sha)| {
+        let full = repo_root.join(rel);
+        if !full.exists() {
+            bail!("Missing step output {rel}");
+        }
+        if sha256_file(&full)? != *expected_sha {
+            bail!("PROGRESS.json hash mismatch for {rel}");
+        }
+        Ok(())
+    })?;
 
     let files = [
         "3a_compound_library.json",

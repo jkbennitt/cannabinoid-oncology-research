@@ -1,9 +1,12 @@
-use crate::http::{IngestHttp, build_url, load_config_json, stamp_value, write_pretty_json};
+use crate::http::{
+    IngestHttp, build_url, load_config_json, run_bounded_concurrent, stamp_value, write_pretty_json,
+};
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::provenance::{CORE_PANEL_WITH_CATEGORIES, LICENSE_LANE_PERMISSIVE, utc_now_iso};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::path::Path;
+use std::sync::Arc;
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct TumorPanelEntry {
@@ -217,239 +220,242 @@ pub async fn run_phase1_ontologies(
     std::fs::create_dir_all(cache_dir)?;
     std::fs::create_dir_all(output_dir)?;
     let config: Phase1OntologiesConfig = load_config_json(repo_root, "phase1_ontologies.json")?;
-    let http = IngestHttp::new(80)?;
+    let http = Arc::new(IngestHttp::new(80)?);
     let now = utc_now_iso();
+    let cache_buf = cache_dir.to_path_buf();
 
-    let mut targets_out = Vec::with_capacity(CORE_PANEL_WITH_CATEGORIES.len());
-    for &(sym, category, desc) in CORE_PANEL_WITH_CATEGORIES {
-        let mut ed = resolve_ensembl_gene(&http, cache_dir, sym).await?;
-        let mut ens_id = ed
-            .get("id")
-            .and_then(|v| v.as_str())
-            .map(str::to_string);
-        if ens_id.is_none()
-            && let Some(matches) = ed.get("matches").and_then(|v| v.as_array())
-        {
-            for m in matches {
-                let id_ok = m
+    let targets_out = run_bounded_concurrent(
+        CORE_PANEL_WITH_CATEGORIES.to_vec(),
+        4,
+        |(sym, category, desc)| {
+            let http_c = Arc::clone(&http);
+            let cdir = cache_buf.clone();
+            let now_c = now.clone();
+            async move {
+                let mut ed = resolve_ensembl_gene(&http_c, &cdir, sym).await?;
+                let mut ens_id = ed
                     .get("id")
                     .and_then(|v| v.as_str())
-                    .map(|s| s.starts_with("ENSG"))
-                    .unwrap_or(false);
-                let chr_ok = is_standard_chromosome(
-                    m.get("seq_region_name").and_then(|v| v.as_str()),
-                );
-                if id_ok && chr_ok {
-                    ens_id = m.get("id").and_then(|v| v.as_str()).map(str::to_string);
-                    ed = m.clone();
-                    break;
-                }
-            }
-        }
-        let ens_id = ens_id.with_context(|| format!("missing Ensembl gene ID for {sym}"))?;
-
-        let tx_path = cache_dir.join(format!("tx_{sym}.json"));
-        let tx_url = format!(
-            "https://rest.ensembl.org/lookup/id/{ens_id}?expand=1;mane=1;content-type=application/json"
-        );
-        let td = http.get_json_cached(&tx_path, &tx_url).await?;
-        let (mane_tx, mane_refseq, ensp_id) = select_mane_or_canonical_transcript(&td);
-
-        let up_path = cache_dir.join(format!("up_{sym}.json"));
-        let up_query = format!("gene_exact:{sym} AND organism_id:9606 AND reviewed:true");
-        let up_url = build_url(
-            "https://rest.uniprot.org/uniprotkb/search",
-            &[("query", &up_query), ("format", "json"), ("size", "5")],
-        )?;
-        let ud = http.get_json_cached(&up_path, &up_url).await?;
-        let r0 = pick_primary_uniprot_entry(&ud, sym)?;
-        let uniprot_acc = r0
-            .get("primaryAccession")
-            .and_then(|v| v.as_str())
-            .context("missing primaryAccession in UniProt entry")?;
-        let hgnc_id = r0
-            .get("uniProtKBCrossReferences")
-            .and_then(|v| v.as_array())
-            .and_then(|arr| {
-                arr.iter().find_map(|x| {
-                    if x.get("database").and_then(|d| d.as_str()) == Some("HGNC") {
-                        x.get("id").and_then(|i| i.as_str()).map(str::to_string)
-                    } else {
-                        None
+                    .map(str::to_string);
+                if ens_id.is_none()
+                    && let Some(matches) = ed.get("matches").and_then(|v| v.as_array())
+                {
+                    for m in matches {
+                        let id_ok = m
+                            .get("id")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.starts_with("ENSG"))
+                            .unwrap_or(false);
+                        let chr_ok = is_standard_chromosome(
+                            m.get("seq_region_name").and_then(|v| v.as_str()),
+                        );
+                        if id_ok && chr_ok {
+                            ens_id = m.get("id").and_then(|v| v.as_str()).map(str::to_string);
+                            ed = m.clone();
+                            break;
+                        }
                     }
-                })
+                }
+                let ens_id = ens_id.with_context(|| format!("missing Ensembl gene ID for {sym}"))?;
+
+                let tx_path = cdir.join(format!("tx_{sym}.json"));
+                let tx_url = format!(
+                    "https://rest.ensembl.org/lookup/id/{ens_id}?expand=1;mane=1;content-type=application/json"
+                );
+                let td = http_c.get_json_cached(&tx_path, &tx_url).await?;
+                let (mane_tx, mane_refseq, ensp_id) = select_mane_or_canonical_transcript(&td);
+
+                let up_path = cdir.join(format!("up_{sym}.json"));
+                let up_query = format!("gene_exact:{sym} AND organism_id:9606 AND reviewed:true");
+                let up_url = build_url(
+                    "https://rest.uniprot.org/uniprotkb/search",
+                    &[("query", &up_query), ("format", "json"), ("size", "5")],
+                )?;
+                let ud = http_c.get_json_cached(&up_path, &up_url).await?;
+                let r0 = pick_primary_uniprot_entry(&ud, sym)?;
+                let uniprot_acc = r0
+                    .get("primaryAccession")
+                    .and_then(|v| v.as_str())
+                    .context("missing primaryAccession in UniProt entry")?;
+                let hgnc_id = r0
+                    .get("uniProtKBCrossReferences")
+                    .and_then(|v| v.as_array())
+                    .and_then(|arr| {
+                        arr.iter().find_map(|x| {
+                            if x.get("database").and_then(|d| d.as_str()) == Some("HGNC") {
+                                x.get("id").and_then(|i| i.as_str()).map(str::to_string)
+                            } else {
+                                None
+                            }
+                        })
+                    });
+                let source_id = format!("{ens_id}|{uniprot_acc}");
+                let row = json!({
+                    "symbol": sym,
+                    "panel_category": category,
+                    "panel_description": desc,
+                    "hgnc_id": hgnc_id,
+                    "ensembl_gene_id": ens_id,
+                    "mane_or_canonical_transcript": mane_tx,
+                    "mane_refseq_match": mane_refseq,
+                    "ensembl_protein_id": ensp_id,
+                    "chromosome": ed.get("seq_region_name").cloned().unwrap_or(Value::Null),
+                    "grch38_start": ed.get("start").cloned().unwrap_or(Value::Null),
+                    "grch38_end": ed.get("end").cloned().unwrap_or(Value::Null),
+                    "strand": ed.get("strand").cloned().unwrap_or(Value::Null),
+                    "biotype": ed.get("biotype").cloned().unwrap_or(Value::Null),
+                    "ensembl_description": ed.get("description").cloned().unwrap_or(Value::Null),
+                    "uniprot_accession": uniprot_acc,
+                    "uniprot_entry_name": r0.get("uniProtkbId").cloned().unwrap_or(Value::Null),
+                    "uniprot_protein_name": r0.get("proteinDescription")
+                        .and_then(|pd| pd.get("recommendedName"))
+                        .and_then(|rn| rn.get("fullName"))
+                        .and_then(|fnm| fnm.get("value"))
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                    "protein_length_aa": r0.get("sequence")
+                        .and_then(|seq| seq.get("length"))
+                        .cloned()
+                        .unwrap_or(Value::Null),
+                    "provenance": {
+                        "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
+                        "source_id": source_id,
+                        "retrieved_utc": now_c,
+                        "license_lane": LICENSE_LANE_PERMISSIVE,
+                        "upstream_license": "Apache-2.0/CC-BY-4.0",
+                    },
+                });
+                stamp_value(row, &source_id, Some("in_silico"), None, LICENSE_LANE_PERMISSIVE)
+            }
+        },
+    )
+    .await?;
+
+    let tumors_out = run_bounded_concurrent(config.tumor_panel, 4, |tumor| {
+        let http_c = Arc::clone(&http);
+        let cdir = cache_buf.clone();
+        let now_c = now.clone();
+        async move {
+            let slug = tumor.name.replace([' ', '-'], "_");
+            let exact_m = cdir.join(format!("mondo_{slug}_exact.json"));
+            let m_path = if exact_m.exists() {
+                exact_m
+            } else {
+                cdir.join(format!("mondo_{slug}.json"))
+            };
+            let m_data = fetch_ols_cached(
+                &http_c,
+                &m_path,
+                &tumor.name,
+                "mondo",
+                tumor.name == "astrocytoma",
+            )
+            .await?;
+
+            let exact_e = cdir.join(format!("efo_{slug}_exact.json"));
+            let e_path = if exact_e.exists() {
+                exact_e
+            } else {
+                cdir.join(format!("efo_{slug}.json"))
+            };
+            let e_data = fetch_ols_cached(
+                &http_c,
+                &e_path,
+                &tumor.name,
+                "efo",
+                tumor.name == "astrocytoma",
+            )
+            .await?;
+
+            let m = pick_best_ols_term(&m_data, &tumor.name, "MONDO")
+                .with_context(|| format!("no MONDO OLS term for {}", tumor.name))?;
+            let e = pick_best_ols_term(&e_data, &tumor.name, "EFO");
+            let mondo_id = m
+                .get("obo_id")
+                .and_then(|v| v.as_str())
+                .with_context(|| format!("MONDO term missing obo_id for {}", tumor.name))?
+                .to_string();
+            let mondo_label = m
+                .get("label")
+                .and_then(|v| v.as_str())
+                .unwrap_or(&tumor.name)
+                .to_string();
+            let efo_id = if tumor.name == "clear cell renal cell carcinoma" {
+                mondo_id.clone()
+            } else {
+                e.as_ref()
+                    .and_then(|et| et.get("obo_id").or_else(|| et.get("short_form")))
+                    .and_then(|v| v.as_str())
+                    .map(str::to_string)
+                    .unwrap_or_else(|| mondo_id.clone())
+            };
+            let efo_label = if tumor.name == "clear cell renal cell carcinoma" {
+                mondo_label.clone()
+            } else {
+                e.as_ref()
+                    .and_then(|et| et.get("label"))
+                    .and_then(|v| v.as_str())
+                    .map(str::to_string)
+                    .unwrap_or_else(|| mondo_label.clone())
+            };
+            let source_id = format!("{mondo_id}|{efo_id}");
+            let row = json!({
+                "query_term": tumor.name,
+                "compartment": tumor.compartment,
+                "mondo_id": mondo_id,
+                "mondo_label": mondo_label,
+                "efo_id": efo_id,
+                "efo_label": efo_label,
+                "opentargets_disease_id": mondo_id.replace(':', "_"),
+                "provenance": {
+                    "source_db": "EMBL-EBI_OLS4",
+                    "source_id": source_id,
+                    "retrieved_utc": now_c,
+                    "license_lane": LICENSE_LANE_PERMISSIVE,
+                    "upstream_license": "CC-BY-4.0",
+                },
             });
-        let source_id = format!("{ens_id}|{uniprot_acc}");
-        let row = json!({
-            "symbol": sym,
-            "panel_category": category,
-            "panel_description": desc,
-            "hgnc_id": hgnc_id,
-            "ensembl_gene_id": ens_id,
-            "mane_or_canonical_transcript": mane_tx,
-            "mane_refseq_match": mane_refseq,
-            "ensembl_protein_id": ensp_id,
-            "chromosome": ed.get("seq_region_name").cloned().unwrap_or(Value::Null),
-            "grch38_start": ed.get("start").cloned().unwrap_or(Value::Null),
-            "grch38_end": ed.get("end").cloned().unwrap_or(Value::Null),
-            "strand": ed.get("strand").cloned().unwrap_or(Value::Null),
-            "biotype": ed.get("biotype").cloned().unwrap_or(Value::Null),
-            "ensembl_description": ed.get("description").cloned().unwrap_or(Value::Null),
-            "uniprot_accession": uniprot_acc,
-            "uniprot_entry_name": r0.get("uniProtkbId").cloned().unwrap_or(Value::Null),
-            "uniprot_protein_name": r0.get("proteinDescription")
-                .and_then(|pd| pd.get("recommendedName"))
-                .and_then(|rn| rn.get("fullName"))
-                .and_then(|fnm| fnm.get("value"))
-                .cloned()
-                .unwrap_or(Value::Null),
-            "protein_length_aa": r0.get("sequence")
-                .and_then(|seq| seq.get("length"))
-                .cloned()
-                .unwrap_or(Value::Null),
-            "provenance": {
-                "source_db": "Ensembl_GRCh38+UniProtKB_SwissProt",
-                "source_id": source_id,
-                "retrieved_utc": now,
-                "license_lane": LICENSE_LANE_PERMISSIVE,
-                "upstream_license": "Apache-2.0/CC-BY-4.0",
-            },
-        });
-        targets_out.push(stamp_value(
-            row,
-            &source_id,
-            Some("in_silico"),
-            None,
-            LICENSE_LANE_PERMISSIVE,
-        )?);
-    }
+            stamp_value(row, &source_id, Some("in_silico"), None, LICENSE_LANE_PERMISSIVE)
+        }
+    })
+    .await?;
 
-    let mut tumors_out = Vec::with_capacity(config.tumor_panel.len());
-    for tumor in &config.tumor_panel {
-        let slug = tumor.name.replace([' ', '-'], "_");
-        let exact_m = cache_dir.join(format!("mondo_{slug}_exact.json"));
-        let m_path = if exact_m.exists() {
-            exact_m
-        } else {
-            cache_dir.join(format!("mondo_{slug}.json"))
-        };
-        let m_data = fetch_ols_cached(
-            &http,
-            &m_path,
-            &tumor.name,
-            "mondo",
-            tumor.name == "astrocytoma",
-        )
-        .await?;
-
-        let exact_e = cache_dir.join(format!("efo_{slug}_exact.json"));
-        let e_path = if exact_e.exists() {
-            exact_e
-        } else {
-            cache_dir.join(format!("efo_{slug}.json"))
-        };
-        let e_data = fetch_ols_cached(
-            &http,
-            &e_path,
-            &tumor.name,
-            "efo",
-            tumor.name == "astrocytoma",
-        )
-        .await?;
-
-        let m = pick_best_ols_term(&m_data, &tumor.name, "MONDO")
-            .with_context(|| format!("no MONDO OLS term for {}", tumor.name))?;
-        let e = pick_best_ols_term(&e_data, &tumor.name, "EFO");
-        let mondo_id = m
-            .get("obo_id")
-            .and_then(|v| v.as_str())
-            .with_context(|| format!("MONDO term missing obo_id for {}", tumor.name))?
-            .to_string();
-        let mondo_label = m
-            .get("label")
-            .and_then(|v| v.as_str())
-            .unwrap_or(&tumor.name)
-            .to_string();
-        let efo_id = if tumor.name == "clear cell renal cell carcinoma" {
-            mondo_id.clone()
-        } else {
-            e.as_ref()
-                .and_then(|et| et.get("obo_id").or_else(|| et.get("short_form")))
+    let tissues_out = run_bounded_concurrent(config.tissue_panel, 4, |tissue| {
+        let http_c = Arc::clone(&http);
+        let cdir = cache_buf.clone();
+        let now_c = now.clone();
+        async move {
+            let slug = tissue.name.replace(' ', "_");
+            let tf_path = cdir.join(format!("{}_{}.json", tissue.ontology, slug));
+            let t_data =
+                fetch_ols_cached(&http_c, &tf_path, &tissue.name, &tissue.ontology, false).await?;
+            let prefix = tissue.ontology.to_uppercase();
+            let best = pick_best_ols_term(&t_data, &tissue.name, &prefix)
+                .with_context(|| format!("no OLS term for {} ({})", tissue.name, prefix))?;
+            let obo_id = best
+                .get("obo_id")
                 .and_then(|v| v.as_str())
-                .map(str::to_string)
-                .unwrap_or_else(|| mondo_id.clone())
-        };
-        let efo_label = if tumor.name == "clear cell renal cell carcinoma" {
-            mondo_label.clone()
-        } else {
-            e.as_ref()
-                .and_then(|et| et.get("label"))
-                .and_then(|v| v.as_str())
-                .map(str::to_string)
-                .unwrap_or_else(|| mondo_label.clone())
-        };
-        let source_id = format!("{mondo_id}|{efo_id}");
-        let row = json!({
-            "query_term": tumor.name,
-            "compartment": tumor.compartment,
-            "mondo_id": mondo_id,
-            "mondo_label": mondo_label,
-            "efo_id": efo_id,
-            "efo_label": efo_label,
-            "opentargets_disease_id": mondo_id.replace(':', "_"),
-            "provenance": {
-                "source_db": "EMBL-EBI_OLS4",
-                "source_id": source_id,
-                "retrieved_utc": now,
-                "license_lane": LICENSE_LANE_PERMISSIVE,
-                "upstream_license": "CC-BY-4.0",
-            },
-        });
-        tumors_out.push(stamp_value(
-            row,
-            &source_id,
-            Some("in_silico"),
-            None,
-            LICENSE_LANE_PERMISSIVE,
-        )?);
-    }
-
-    let mut tissues_out = Vec::with_capacity(config.tissue_panel.len());
-    for tissue in &config.tissue_panel {
-        let slug = tissue.name.replace(' ', "_");
-        let tf_path = cache_dir.join(format!("{}_{}.json", tissue.ontology, slug));
-        let t_data = fetch_ols_cached(&http, &tf_path, &tissue.name, &tissue.ontology, false).await?;
-        let prefix = tissue.ontology.to_uppercase();
-        let best = pick_best_ols_term(&t_data, &tissue.name, &prefix)
-            .with_context(|| format!("no OLS term for {} ({})", tissue.name, prefix))?;
-        let obo_id = best
-            .get("obo_id")
-            .and_then(|v| v.as_str())
-            .with_context(|| format!("OLS term missing obo_id for {}", tissue.name))?
-            .to_string();
-        let row = json!({
-            "query_term": tissue.name,
-            "ontology": prefix,
-            "compartment": tissue.category,
-            "obo_id": obo_id,
-            "label": best.get("label").cloned().unwrap_or(Value::Null),
-            "iri": best.get("iri").cloned().unwrap_or(Value::Null),
-            "provenance": {
-                "source_db": "EMBL-EBI_OLS4",
-                "source_id": obo_id,
-                "retrieved_utc": now,
-                "license_lane": LICENSE_LANE_PERMISSIVE,
-                "upstream_license": "CC-BY-3.0/CC-BY-4.0",
-            },
-        });
-        tissues_out.push(stamp_value(
-            row,
-            &obo_id,
-            Some("in_silico"),
-            None,
-            LICENSE_LANE_PERMISSIVE,
-        )?);
-    }
+                .with_context(|| format!("OLS term missing obo_id for {}", tissue.name))?
+                .to_string();
+            let row = json!({
+                "query_term": tissue.name,
+                "ontology": prefix,
+                "compartment": tissue.category,
+                "obo_id": obo_id,
+                "label": best.get("label").cloned().unwrap_or(Value::Null),
+                "iri": best.get("iri").cloned().unwrap_or(Value::Null),
+                "provenance": {
+                    "source_db": "EMBL-EBI_OLS4",
+                    "source_id": obo_id,
+                    "retrieved_utc": now_c,
+                    "license_lane": LICENSE_LANE_PERMISSIVE,
+                    "upstream_license": "CC-BY-3.0/CC-BY-4.0",
+                },
+            });
+            stamp_value(row, &obo_id, Some("in_silico"), None, LICENSE_LANE_PERMISSIVE)
+        }
+    })
+    .await?;
 
     write_pretty_json(
         &output_dir.join("1a_target_panel_standardized.json"),

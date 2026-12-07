@@ -1,11 +1,13 @@
-use crate::http::{IngestHttp, run_uv_command, stamp_value, write_pretty_json};
+use crate::http::{
+    IngestHttp, run_bounded_concurrent, run_uv_command, stamp_value, write_pretty_json,
+};
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::provenance::{LICENSE_LANE_PERMISSIVE, py_round, utc_now_iso};
-use regex::Regex;
 use serde_json::{Map, Value, json};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 
 pub const RHODANINE_PAINS_CONTROL_SMILES: &str = "O=C1NC(=S)SC1=Cc2ccccc2";
 pub const ACIDIC_COMPOUND_IDS: &[&str] =
@@ -23,22 +25,30 @@ pub struct AdmetSummary {
 }
 
 pub fn is_valid_cas_mod10(cas: &str) -> bool {
-    let re = Regex::new(r"^\d{2,7}-\d{2}-\d$").expect("valid CAS regex");
-    if !re.is_match(cas) {
+    let bytes = cas.as_bytes();
+    let n = bytes.len();
+    if !(6..=12).contains(&n) || bytes[n - 2] != b'-' || bytes[n - 5] != b'-' {
         return false;
     }
-    let digits: String = cas.chars().filter(|c| c.is_ascii_digit()).collect();
-    let bytes = digits.as_bytes();
-    if bytes.is_empty() {
+    if !bytes[n - 1].is_ascii_digit()
+        || !bytes[n - 3].is_ascii_digit()
+        || !bytes[n - 4].is_ascii_digit()
+    {
         return false;
     }
-    let check_digit = (bytes[bytes.len() - 1] - b'0') as usize;
-    let total: usize = bytes[..bytes.len() - 1]
-        .iter()
-        .rev()
-        .enumerate()
-        .map(|(idx, &b)| (idx + 1) * ((b - b'0') as usize))
-        .sum();
+    let prefix = &bytes[..n - 5];
+    if !(2..=7).contains(&prefix.len()) || !prefix.iter().all(u8::is_ascii_digit) {
+        return false;
+    }
+    let check_digit = (bytes[n - 1] - b'0') as usize;
+    let mut weight = 1usize;
+    let mut total = ((bytes[n - 3] - b'0') as usize) * weight;
+    weight += 1;
+    total += ((bytes[n - 4] - b'0') as usize) * weight;
+    for &b in prefix.iter().rev() {
+        weight += 1;
+        total += ((b - b'0') as usize) * weight;
+    }
     (total % 10) == check_digit
 }
 
@@ -241,14 +251,25 @@ pub async fn run_phase3_admet(
     )?;
 
     let admet_results: Vec<Value> = serde_json::from_str(&fs::read_to_string(&admet_out)?)?;
-    let mut vendor_by_cid = HashMap::new();
-    for c in lib {
-        let cid = c["pubchem_cid"].as_u64().context("missing pubchem_cid")?;
-        if let std::collections::hash_map::Entry::Vacant(e) = vendor_by_cid.entry(cid) {
-            let vinfo = fetch_vendor_and_cas(&http, cid, cache_dir).await?;
-            e.insert(vinfo);
+    let unique_cids: Vec<u64> = lib
+        .iter()
+        .map(|c| c["pubchem_cid"].as_u64().context("missing pubchem_cid"))
+        .collect::<Result<BTreeSet<_>>>()?
+        .into_iter()
+        .collect();
+    let http_arc = Arc::new(http);
+    let cache_buf = cache_dir.to_path_buf();
+    let vendor_rows = run_bounded_concurrent(unique_cids, 4, |cid| {
+        let http_c = Arc::clone(&http_arc);
+        let cdir = cache_buf.clone();
+        async move {
+            let vinfo = fetch_vendor_and_cas(&http_c, cid, &cdir).await?;
+            Ok((cid, vinfo))
         }
-    }
+    })
+    .await?;
+    let vendor_by_cid: HashMap<u64, (Vec<String>, Option<String>, bool, String)> =
+        vendor_rows.into_iter().collect();
 
     let mut lib_by_id = HashMap::new();
     for c in lib {

@@ -2,9 +2,10 @@ use anyhow::{Context, Result};
 use chrono::Utc;
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, HashSet};
-use std::fmt::Write as _;
-use std::fs;
+use std::collections::HashSet;
+use std::fmt;
+use std::fs::File;
+use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
 pub const LICENSE_LANE_PERMISSIVE: &str = "permissive_core";
@@ -49,9 +50,20 @@ pub fn sha256_bytes(bytes: &[u8]) -> String {
 }
 
 pub fn sha256_file(path: &Path) -> Result<String> {
-    let data = fs::read(path)
-        .with_context(|| format!("failed to read file for sha256: {}", path.display()))?;
-    Ok(sha256_bytes(&data))
+    let mut file = File::open(path)
+        .with_context(|| format!("failed to open file for sha256: {}", path.display()))?;
+    let mut hasher = Sha256::new();
+    let mut buf = [0u8; 65536];
+    loop {
+        let n = file
+            .read(&mut buf)
+            .with_context(|| format!("failed to read file for sha256: {}", path.display()))?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buf[..n]);
+    }
+    Ok(hex::encode(hasher.finalize()))
 }
 
 pub fn is_close(a: f64, b: f64, rel_tol: f64, abs_tol: f64) -> bool {
@@ -241,21 +253,91 @@ pub fn format_python_float(val: f64) -> String {
     }
 }
 
-fn push_python_escaped_str(out: &mut String, s: &str) {
-    out.push('"');
+struct Sha256BufWriter {
+    hasher: Sha256,
+    buf: [u8; 4096],
+    pos: usize,
+}
+
+impl Sha256BufWriter {
+    fn new() -> Self {
+        Self {
+            hasher: Sha256::new(),
+            buf: [0u8; 4096],
+            pos: 0,
+        }
+    }
+
+    fn write_all_bytes(&mut self, mut bytes: &[u8]) {
+        while !bytes.is_empty() {
+            if self.pos == 0 && bytes.len() >= self.buf.len() {
+                self.hasher.update(bytes);
+                return;
+            }
+            let space = self.buf.len() - self.pos;
+            let take = space.min(bytes.len());
+            self.buf[self.pos..self.pos + take].copy_from_slice(&bytes[..take]);
+            self.pos += take;
+            bytes = &bytes[take..];
+            if self.pos == self.buf.len() {
+                self.hasher.update(self.buf);
+                self.pos = 0;
+            }
+        }
+    }
+
+    fn finish_hex(mut self) -> String {
+        if self.pos > 0 {
+            self.hasher.update(&self.buf[..self.pos]);
+        }
+        hex::encode(self.hasher.finalize())
+    }
+}
+
+impl fmt::Write for Sha256BufWriter {
+    fn write_str(&mut self, s: &str) -> fmt::Result {
+        self.write_all_bytes(s.as_bytes());
+        Ok(())
+    }
+
+    fn write_char(&mut self, c: char) -> fmt::Result {
+        let mut tmp = [0u8; 4];
+        self.write_all_bytes(c.encode_utf8(&mut tmp).as_bytes());
+        Ok(())
+    }
+}
+
+fn push_python_escaped_str<W: fmt::Write>(out: &mut W, s: &str) {
+    let _ = out.write_char('"');
     for ch in s.chars() {
         match ch {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\u{0008}' => out.push_str("\\b"),
-            '\u{000c}' => out.push_str("\\f"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
+            '"' => {
+                let _ = out.write_str("\\\"");
+            }
+            '\\' => {
+                let _ = out.write_str("\\\\");
+            }
+            '\u{0008}' => {
+                let _ = out.write_str("\\b");
+            }
+            '\u{000c}' => {
+                let _ = out.write_str("\\f");
+            }
+            '\n' => {
+                let _ = out.write_str("\\n");
+            }
+            '\r' => {
+                let _ = out.write_str("\\r");
+            }
+            '\t' => {
+                let _ = out.write_str("\\t");
+            }
             c if (c as u32) < 0x20 || (c as u32) == 0x7f => {
                 let _ = write!(out, "\\u{:04x}", c as u32);
             }
-            c if (c as u32) <= 0x7e => out.push(c),
+            c if (c as u32) <= 0x7e => {
+                let _ = out.write_char(c);
+            }
             c if (c as u32) <= 0xffff => {
                 let _ = write!(out, "\\u{:04x}", c as u32);
             }
@@ -267,64 +349,80 @@ fn push_python_escaped_str(out: &mut String, s: &str) {
             }
         }
     }
-    out.push('"');
+    let _ = out.write_char('"');
 }
 
-fn write_canonical_ascii(out: &mut String, val: &Value) {
+fn write_canonical_object_entries<W: fmt::Write>(
+    out: &mut W,
+    map: &Map<String, Value>,
+    skip_provenance_sha256: bool,
+) {
+    let _ = out.write_char('{');
+    let mut entries: Vec<(&str, &Value)> = Vec::with_capacity(map.len());
+    for (k, v) in map {
+        if skip_provenance_sha256 && k == "provenance_sha256" {
+            continue;
+        }
+        entries.push((k.as_str(), v));
+    }
+    entries.sort_unstable_by(|a, b| a.0.cmp(b.0));
+    for (i, (k, v)) in entries.iter().enumerate() {
+        if i > 0 {
+            let _ = out.write_char(',');
+        }
+        push_python_escaped_str(out, k);
+        let _ = out.write_char(':');
+        write_canonical_ascii_to(out, v, false);
+    }
+    let _ = out.write_char('}');
+}
+
+fn write_canonical_ascii_to<W: fmt::Write>(
+    out: &mut W,
+    val: &Value,
+    skip_top_provenance: bool,
+) {
     match val {
-        Value::Null => out.push_str("null"),
-        Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+        Value::Null => {
+            let _ = out.write_str("null");
+        }
+        Value::Bool(b) => {
+            let _ = out.write_str(if *b { "true" } else { "false" });
+        }
         Value::Number(n) => {
             if let Some(i) = n.as_i64() {
                 let _ = write!(out, "{i}");
             } else if let Some(u) = n.as_u64() {
                 let _ = write!(out, "{u}");
             } else if let Some(f) = n.as_f64() {
-                out.push_str(&format_python_float(f));
+                let _ = out.write_str(&format_python_float(f));
             }
         }
         Value::String(s) => push_python_escaped_str(out, s),
         Value::Array(arr) => {
-            out.push('[');
+            let _ = out.write_char('[');
             for (i, item) in arr.iter().enumerate() {
                 if i > 0 {
-                    out.push(',');
+                    let _ = out.write_char(',');
                 }
-                write_canonical_ascii(out, item);
+                write_canonical_ascii_to(out, item, false);
             }
-            out.push(']');
+            let _ = out.write_char(']');
         }
-        Value::Object(map) => {
-            out.push('{');
-            let sorted: BTreeMap<&String, &Value> = map.iter().collect();
-            for (i, (k, v)) in sorted.iter().enumerate() {
-                if i > 0 {
-                    out.push(',');
-                }
-                push_python_escaped_str(out, k);
-                out.push(':');
-                write_canonical_ascii(out, v);
-            }
-            out.push('}');
-        }
+        Value::Object(map) => write_canonical_object_entries(out, map, skip_top_provenance),
     }
 }
 
 pub fn canonical_json_ascii(val: &Value) -> String {
-    let mut out = String::new();
-    write_canonical_ascii(&mut out, val);
+    let mut out = String::with_capacity(256);
+    write_canonical_ascii_to(&mut out, val, false);
     out
 }
 
 pub fn canonical_row_sha256(row: &Map<String, Value>) -> String {
-    let mut content = Map::new();
-    for (k, v) in row {
-        if k != "provenance_sha256" {
-            content.insert(k.clone(), v.clone());
-        }
-    }
-    let payload = canonical_json_ascii(&Value::Object(content));
-    sha256_bytes(payload.as_bytes())
+    let mut hasher = Sha256BufWriter::new();
+    write_canonical_object_entries(&mut hasher, row, true);
+    hasher.finish_hex()
 }
 
 pub fn canonical_value_sha256(val: &Value) -> Result<String> {
