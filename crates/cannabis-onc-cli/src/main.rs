@@ -2106,7 +2106,7 @@ async fn main() -> Result<()> {
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=8 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=9 elapsed_ms={ms:.2}");
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
@@ -2136,6 +2136,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         let h_g1 = scope.spawn(|| gate1::verify_gate1_integrity(repo_root));
         let h_g2 = scope.spawn(|| gate2::verify_gate2_integrity(repo_root));
         let h_p4 = scope.spawn(|| phase4::verify_phase4_integrity(repo_root));
+        let h_p5 = scope.spawn(|| verify_phase5_integrity(repo_root).map(|_| ()));
         let h_v3 = scope.spawn(|| -> Result<()> {
             let c = repo_root.join("data").join("curated");
             run_validate_phase3(
@@ -2169,6 +2170,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_g1.join().expect("gate1 thread")?;
         h_g2.join().expect("gate2 thread")?;
         h_p4.join().expect("phase4 thread")?;
+        h_p5.join().expect("phase5 thread")?;
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;

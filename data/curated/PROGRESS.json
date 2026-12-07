@@ -710,9 +710,19 @@
       "status": "done"
     },
     "5f_phase5_gate3_evidence_dossier": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-07T16:12:17Z",
+      "outputs": [
+        {
+          "path": "data/curated/5e_gate3_evidence_package.json",
+          "sha256": "6e2cf66b708c8922bc6ae017e49438d7a375c479bb5a288b2c47456ba826dee1"
+        },
+        {
+          "path": "dossiers/phase5_3d_physics_gate3_evidence.md",
+          "sha256": "e995fcdab8caa86e702cd868a334dca60afbc22108dd63abc05a12a78ff46b3a"
+        }
+      ],
+      "status": "done"
     }
   },
-  "updated_utc": "2026-12-07T16:09:54Z"
+  "updated_utc": "2026-12-07T16:12:17Z"
 }

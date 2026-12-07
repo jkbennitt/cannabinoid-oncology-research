@@ -132,3 +132,116 @@ HETATM    4  C1  LIG L   1      13.600  20.000  30.000  1.00 80.00           C
     fs::write(&p_file, sample_obj.to_string()).unwrap();
     assert_eq!(sha256_file(&p_file).unwrap().len(), 64);
 }
+
+fn copy_dir_recursive(src: &std::path::Path, dst: &std::path::Path) {
+    fs::create_dir_all(dst).unwrap();
+    for entry in fs::read_dir(src).unwrap() {
+        let entry = entry.unwrap();
+        let path = entry.path();
+        let target = dst.join(entry.file_name());
+        if path.is_dir() {
+            copy_dir_recursive(&path, &target);
+        } else {
+            fs::copy(&path, &target).unwrap();
+        }
+    }
+}
+
+fn clone_phase5_validation_fixture(real_root: &std::path::Path) -> tempfile::TempDir {
+    let tmp = tempfile::tempdir().unwrap();
+    let dst = tmp.path();
+    copy_dir_recursive(&real_root.join(".licenses"), &dst.join(".licenses"));
+    copy_dir_recursive(&real_root.join("data/config"), &dst.join("data/config"));
+    copy_dir_recursive(&real_root.join("data/curated"), &dst.join("data/curated"));
+    copy_dir_recursive(&real_root.join("dossiers"), &dst.join("dossiers"));
+    tmp
+}
+
+#[test]
+fn phase5_negative_tamper_checks_reject_faked_flags_plifs_weights_and_clinical_claims() {
+    let real_root = repo_root();
+    if !real_root
+        .join("data/curated/5e_gate3_evidence_package.json")
+        .is_file()
+    {
+        return;
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        validate_phase5_offline(root).unwrap();
+
+        let p5b = root.join("data/curated/5b_docking_rankings.json");
+        let mut s5b: Value = serde_json::from_str(&fs::read_to_string(&p5b).unwrap()).unwrap();
+        s5b["gpr55_scoring_weight"] = json!(0.15);
+        fs::write(&p5b, serde_json::to_string_pretty(&s5b).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5b = root.join("data/curated/5b_docking_rankings.json");
+        let mut s5b: Value = serde_json::from_str(&fs::read_to_string(&p5b).unwrap()).unwrap();
+        s5b["candidates"][0]["structural_score"] = json!(0.9999);
+        fs::write(&p5b, serde_json::to_string_pretty(&s5b).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5c = root.join("data/curated/5c_cofolding_plif.json");
+        let mut s5c: Value = serde_json::from_str(&fs::read_to_string(&p5c).unwrap()).unwrap();
+        s5c["complexes"][0]["complex_plddt"] = json!(0.40);
+        s5c["positive_controls_passed"] = json!(true);
+        fs::write(&p5c, serde_json::to_string_pretty(&s5c).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5c: Value = serde_json::from_str(
+            &fs::read_to_string(root.join("data/curated/5c_cofolding_plif.json")).unwrap(),
+        )
+        .unwrap();
+        let rel_pdb = p5c["complexes"][0]["cofolded_pdb_relpath"]
+            .as_str()
+            .unwrap();
+        fs::write(root.join(rel_pdb), "ATOM      1  CA  ALA A   1       0.000   0.000   0.000\n")
+            .unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5d = root.join("data/curated/5d_md_stability.json");
+        let mut s5d: Value = serde_json::from_str(&fs::read_to_string(&p5d).unwrap()).unwrap();
+        s5d["trajectories"][0]["ligand_rmsd_mean_angstrom"] = json!(6.5);
+        fs::write(&p5d, serde_json::to_string_pretty(&s5d).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let dossier = root.join("dossiers/phase5_3d_physics_gate3_evidence.md");
+        let mut txt = fs::read_to_string(&dossier).unwrap();
+        txt.push_str("\nThis compound will cure cancer at recommended clinical dosing.\n");
+        fs::write(&dossier, txt).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5e = root.join("data/curated/5e_gate3_evidence_package.json");
+        let mut v: Value = serde_json::from_str(&fs::read_to_string(&p5e).unwrap()).unwrap();
+        v["recommended_pick"] = json!("vcan_05934");
+        fs::write(&p5e, serde_json::to_string_pretty(&v).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+}

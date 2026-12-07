@@ -353,12 +353,32 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
     if s5c.engine != "boltz2" || s5c.engine_license != "MIT" || s5c.gpr55_scoring_weight != 0.0 {
         bail!("5c must enforce MIT boltz2 engine and zero GPR55 weight");
     }
-    if s5c.gpr55_complex_count == 0 || !s5c.positive_controls_passed {
-        bail!("5c must include >= 1 GPR55 complex and pass structural positive controls");
+    if s5c.total_complexes != s5c.complexes.len() {
+        bail!(
+            "5c total_complexes mismatch: {} != {}",
+            s5c.total_complexes,
+            s5c.complexes.len()
+        );
     }
+    let mut recomputed_gpr55 = 0usize;
+    let mut c5_ctrl_count = 0usize;
+    let mut c5_ctrl_ok = true;
     for entry in &s5c.complexes {
         if entry.engine != "boltz2" || entry.engine_license != "MIT" {
             bail!("5c entry {} violates MIT boltz2 rule", entry.complex_id);
+        }
+        if entry.receptor_symbol == "GPR55" {
+            recomputed_gpr55 += 1;
+        }
+        if entry.role == "structural_positive_control" {
+            c5_ctrl_count += 1;
+            let pass = entry.complex_plddt >= 0.70
+                && entry
+                    .receptor_ca_rmsd_vs_crystal_angstrom
+                    .is_some_and(|r| r <= 3.5);
+            if !pass {
+                c5_ctrl_ok = false;
+            }
         }
         let pdb_path = repo_root.join(&entry.cofolded_pdb_relpath);
         if sha256_file(&pdb_path)? != entry.cofolded_pdb_sha256 {
@@ -371,6 +391,15 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
         let eval = serde_json::to_value(entry)?;
         verify_row_hash(&eval, &format!("5c.complexes.{}", entry.complex_id))?;
     }
+    if recomputed_gpr55 != s5c.gpr55_complex_count || recomputed_gpr55 == 0 {
+        bail!(
+            "5c gpr55_complex_count recomputation failed: {recomputed_gpr55} vs {}",
+            s5c.gpr55_complex_count
+        );
+    }
+    if c5_ctrl_count == 0 || !c5_ctrl_ok || !s5c.positive_controls_passed {
+        bail!("5c positive_controls_passed recomputation failed");
+    }
     if recompute_cofolding_digest(&s5c)? != s5c.deterministic_digest_sha256 {
         bail!("5c deterministic_digest_sha256 mismatch");
     }
@@ -380,10 +409,19 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
     if s5d.license_lane != LicenseLane::PermissiveCore || s5d.evidence_tier != EvidenceTier::InSilico {
         bail!("5d violates PermissiveCore or in_silico tier");
     }
-    if s5d.gpr55_scoring_weight != 0.0 || !s5d.positive_control_stable {
-        bail!("5d must keep gpr55_scoring_weight == 0.0 and pass positive_control_stable");
+    if s5d.gpr55_scoring_weight != 0.0 {
+        bail!("5d must keep gpr55_scoring_weight == 0.0");
+    }
+    if s5d.total_complexes != s5d.trajectories.len() {
+        bail!(
+            "5d total_complexes mismatch: {} != {}",
+            s5d.total_complexes,
+            s5d.trajectories.len()
+        );
     }
     let mut recomputed_md_ok = 0usize;
+    let mut md_ctrl_count = 0usize;
+    let mut md_ctrl_ok = true;
     for tr in &s5d.trajectories {
         let pdb_path = repo_root.join(&tr.medoid_pdb_relpath);
         if sha256_file(&pdb_path)? != tr.medoid_pdb_sha256 {
@@ -401,6 +439,12 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
         if tr.md_stable_pass != exp_stable {
             bail!("5d md_stable_pass recomputation mismatch for {}", tr.complex_id);
         }
+        if tr.role == "positive_control" {
+            md_ctrl_count += 1;
+            if !exp_stable {
+                md_ctrl_ok = false;
+            }
+        }
         if exp_stable {
             recomputed_md_ok += 1;
         }
@@ -409,6 +453,9 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
     }
     if recomputed_md_ok != s5d.stable_complex_count {
         bail!("5d stable_complex_count mismatch");
+    }
+    if md_ctrl_count == 0 || !md_ctrl_ok || !s5d.positive_control_stable {
+        bail!("5d positive_control_stable recomputation failed");
     }
     if recompute_md_digest(&s5d)? != s5d.deterministic_digest_sha256 {
         bail!("5d deterministic_digest_sha256 mismatch");
@@ -901,8 +948,16 @@ pub fn render_phase5_dossier(repo_root: &Path) -> Result<String> {
     md.push_str("\n![Boltz-2 Co-Folded GPR55 Complex vs Experimental 9GE2](figures/phase5_gpr55_boltz2_cofold.png)\n\n");
 
     md.push_str("## 4. Stage 5d — OpenMM + OpenFF Sage Molecular Dynamics Stability\n\n");
+    let tr0 = &s5d.trajectories[0];
     md.push_str(&format!(
-        "- **Protocol:** `amber14-all.xml` protein + `openff-2.2.0.offxml` (OpenFF Sage) ligand in GBn2 implicit solvent (`300 K`, `2 fs`, non-pocket transmembrane Cα backbone restraint, pocket sidechains & ligand 100% unrestrained). Stable pass rule: `mean_ligand_rmsd <= {:.1} Å` and `contact_persistence >= {:.2}`.\n\n",
+        "- **Protocol:** `{}` protein + `{}` (OpenFF Sage) ligand in `{}` implicit solvent (`{:.0} K`, `{:.0} fs` HMR, `{}` charges, OpenMM `platform={}`, non-pocket transmembrane Cα backbone restraint, pocket sidechains & ligand 100% unrestrained). Stable pass rule: `mean_ligand_rmsd <= {:.1} Å` and `contact_persistence >= {:.2}`.\n\n",
+        tr0.force_field_protein,
+        tr0.force_field_ligand,
+        tr0.solvent_model,
+        tr0.temperature_k,
+        tr0.timestep_fs,
+        tr0.charge_method,
+        tr0.platform,
         s5d.stability_thresholds.max_mean_ligand_rmsd_angstrom,
         s5d.stability_thresholds.min_pocket_contact_persistence,
     ));
