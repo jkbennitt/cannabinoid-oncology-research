@@ -16,8 +16,10 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Enforce Rust-First boundary (Python only under kernels/)
+        run: cargo run --locked -p cannabis-onc-cli -- check-rust-first-boundary
       - name: Enforce no-comments / Code-as-SSOT policy
-        run: cargo run -p cannabis-onc-cli -- check-no-comments
+        run: cargo run --locked -p cannabis-onc-cli -- check-no-comments
       - name: Lint Rust workspace (zero warnings)
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace

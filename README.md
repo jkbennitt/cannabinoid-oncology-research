@@ -10,24 +10,33 @@ See the full 6-phase blueprint and quantitative Go/No-Go gates in [docs/RESEARCH
 
 ## Architecture
 
-- `crates/cannabis-onc-core`: Strongly-typed schemas (`Compound`, `BioactivityNm`, `Provenance`, Gate 1/2/3 verdicts) and compile-time `LicenseLane` separation (`PermissiveCore` vs. `NonCommercialExploratory`).
-- `crates/cannabis-onc-ingest`: Async ingestion & Arrow/Parquet lake builders for public somatic oncology datasets (TCGA/GDC, cBioPortal, DepMap).
+- `crates/cannabis-onc-core`: Strongly-typed schemas (`Compound`, `BioactivityNm`, `Provenance`, Gate 1/2/3 verdicts), Gate 1/2/4 integrity verifiers, checkpointing, dossier rendering, `check-no-comments`, and compile-time `LicenseLane` separation (`PermissiveCore` vs. `NonCommercialExploratory`).
+- `crates/cannabis-onc-ingest`: Async ingestion & curation for public biomedical APIs (Ensembl, UniProt, OLS4, ClinicalTrials.gov, PubMed/OpenAlex/EuropePMC/bioRxiv, openFDA, Open Targets, GTEx/HPA, Reactome/STRING/QuickGO, PubChem, ChEMBL, RCSB PDB, InterPro, TCGA/GDC, cBioPortal, DepMap).
 - `crates/cannabis-onc-compute`: Native C++ AutoDock Vina shard driver (zero Python required for CPU docking volunteers), SIMD similarity/pocket kernels, and SHA-256 shard verification.
 - `crates/cannabis-onc-cli`: Unified cross-platform CLI (`cannabis-onc`).
-- `kernels/`: Hermetic `uv`-managed physics & ML scripts (RDKit, QSAR/MMPA, Boltz-2, OpenMM, PyMOL).
+- `kernels/`: Hermetic `uv`-managed chemistry & ML scripts (RDKit, QSAR/MMPA, Boltz-2, OpenMM, PyMOL); tracked Python exists strictly under `kernels/`.
 - `exploratory_noncommercial/`: Strictly isolated directory for optional non-commercial-only exploratory analyses (e.g., AlphaGenome).
 
 ## Quick Start
 
 ```bash
 # Build and run the Rust test suite
-cargo test --workspace
+cargo test --workspace --locked
+
+# Enforce zero-comment policy and Rust-First boundary
+cargo run --locked -p cannabis-onc-cli -- check-rust-first-boundary
+cargo run --locked -p cannabis-onc-cli -- check-no-comments
+
+# Verify Gate 1, Gate 2, and Phase 4 integrity
+cargo run --locked -p cannabis-onc-cli -- verify-gate1
+cargo run --locked -p cannabis-onc-cli -- verify-gate2
+cargo run --locked -p cannabis-onc-cli -- verify-phase4
 
 # Inspect the CLI
-cargo run -p cannabis-onc-cli -- --help
+cargo run --locked -p cannabis-onc-cli -- --help
 
 # Verify the example Phase 5 shard manifest
-cargo run -p cannabis-onc-cli -- verify-manifest --manifest data/manifests/shards/example_shard.json
+cargo run --locked -p cannabis-onc-cli -- verify-manifest --manifest data/manifests/shards/example_shard.json
 ```
 
 ## Licensing

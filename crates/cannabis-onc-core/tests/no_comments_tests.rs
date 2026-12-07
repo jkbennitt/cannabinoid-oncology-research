@@ -1,8 +1,10 @@
 use cannabis_onc_core::no_comments::{
-    check_no_comments, is_vendored_third_party, iter_first_party_python_files, scan_python_source,
-    scan_rust_source,
+    check_no_comments, check_rust_first_boundary, is_vendored_third_party,
+    iter_first_party_python_files, scan_python_source, scan_rust_source,
 };
 use std::path::{Path, PathBuf};
+use std::process::Command;
+use tempfile::TempDir;
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -83,4 +85,43 @@ fn repository_audit_passes_with_vendor_excluded() {
     let root = repo_root();
     let violations = check_no_comments(&root).unwrap();
     assert!(violations.is_empty(), "violations found: {violations:?}");
+}
+
+#[test]
+fn rust_first_boundary_enforces_kernels_only_python() {
+    let root = repo_root();
+    let repo_violations = check_rust_first_boundary(&root).unwrap();
+    assert!(
+        repo_violations.is_empty(),
+        "Python files outside kernels/: {repo_violations:?}"
+    );
+
+    let tmp = TempDir::new().unwrap();
+    let init = Command::new("git")
+        .args(["init"])
+        .current_dir(tmp.path())
+        .output()
+        .unwrap();
+    assert!(init.status.success());
+
+    std::fs::create_dir_all(tmp.path().join("kernels")).unwrap();
+    std::fs::write(tmp.path().join("kernels/ok.py"), "x = 1\n").unwrap();
+    let add_ok = Command::new("git")
+        .args(["add", "kernels/ok.py"])
+        .current_dir(tmp.path())
+        .output()
+        .unwrap();
+    assert!(add_ok.status.success());
+    assert!(check_rust_first_boundary(tmp.path()).unwrap().is_empty());
+
+    std::fs::create_dir_all(tmp.path().join("scripts")).unwrap();
+    std::fs::write(tmp.path().join("scripts/rogue.py"), "x = 2\n").unwrap();
+    let add_rogue = Command::new("git")
+        .args(["add", "scripts/rogue.py"])
+        .current_dir(tmp.path())
+        .output()
+        .unwrap();
+    assert!(add_rogue.status.success());
+    let violations = check_rust_first_boundary(tmp.path()).unwrap();
+    assert_eq!(violations, vec!["scripts/rogue.py".to_string()]);
 }

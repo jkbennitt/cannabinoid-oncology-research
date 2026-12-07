@@ -2,20 +2,20 @@
 
 > **Research-Use-Only Scope:** This specification documents the reproducible formulas generating `data/curated/2e_gate1_ranking_table.json` and `dossiers/gate1_pancancer_ranking.md`. It is preclinical hypothesis prioritization, not clinical efficacy, treatment, or dosing guidance. All scoring inputs originate from `LicenseLane::PermissiveCore` artifacts. Human Protein Atlas (`CC-BY-SA-3.0`) data is isolated in `data/curated/2b_hpa_cc_by_sa.json`; zero inputs come from `exploratory_noncommercial/`.
 
-## 1. Generating Scripts and Review Policy
+## 1. Generating CLI Commands and Review Policy
 
-| Stage | Script | Output(s) |
+| Stage | CLI Command | Output(s) |
 | :--- | :--- | :--- |
-| 1a | `scripts/pipeline_1a_ontologies.py` | `1a_target_panel_standardized.json`, `1a_tumor_tissue_ontologies.json` |
-| 1b | `scripts/pipeline_1b_clinical_trials.py` | `1b_clinical_trials.json`, `1b_clinical_trials_summary.json` |
-| 1c | `scripts/pipeline_1c_literature.py` | `1c_literature_mechanisms_ici.json`, `1c_literature_summary.json` |
-| 1d | `scripts/pipeline_1d_openfda.py` | `1d_openfda_labels_ddi.json`, `1d_openfda_faers_signals.json` |
-| 2a | `scripts/pipeline_2a_opentargets.py` | `2a_opentargets_pancancer.json` with default and direct association rows |
-| 2b | `scripts/pipeline_2b_gtex_hpa.py` | `2b_gtex_expression.json`, `2b_hpa_cc_by_sa.json` |
-| 2c | `scripts/pipeline_2c_pathways_ppi.py` | `2c_pathways_ppi_go.json` |
+| 1a | `cannabis-onc ingest-ontologies` | `1a_target_panel_standardized.json`, `1a_tumor_tissue_ontologies.json` |
+| 1b | `cannabis-onc ingest-trials` | `1b_clinical_trials.json`, `1b_clinical_trials_summary.json` |
+| 1c | `cannabis-onc ingest-literature` | `1c_literature_mechanisms_ici.json`, `1c_literature_summary.json` |
+| 1d | `cannabis-onc ingest-openfda` | `1d_openfda_labels_ddi.json`, `1d_openfda_faers_signals.json` |
+| 2a | `cannabis-onc ingest-opentargets` | `2a_opentargets_pancancer.json` with default and direct association rows |
+| 2b | `cannabis-onc ingest-gtex-hpa` | `2b_gtex_expression.json`, `2b_hpa_cc_by_sa.json` |
+| 2c | `cannabis-onc ingest-pathways` | `2c_pathways_ppi_go.json` |
 | 2d | `cannabis-onc ingest-somatic` | `2d_somatic_tcga_cbioportal.json`, `2d_somatic_tcga_cbioportal.sha256` |
-| 2e | `scripts/pipeline_2e_gate1_score.py` | `2e_gate1_ranking_table.json` |
-| QC | `scripts/verify_gate1_integrity.py` | Row hashes, review regressions, license isolation, recomputed-ranking agreement, sensitivity presence, provisional within-band decision, manifest/provenance hashes, and JSON/Markdown drift |
+| 2e | `cannabis-onc score-gate1` | `2e_gate1_ranking_table.json` |
+| QC | `cannabis-onc verify-gate1` | Row hashes, review regressions, license isolation, recomputed-ranking agreement, sensitivity presence, provisional within-band decision, manifest/provenance hashes, and JSON/Markdown drift |
 
 The primary literature policy is deliberately conservative:
 
@@ -35,7 +35,7 @@ S^{(4)}_i = 100(0.25s_{trial,i}+0.25s_{lit,i}+0.20s_{OT,i}+0.30s_{bulkRNA,i})
 S^{(5)}_i = 100(0.20s_{trial,i}+0.20s_{lit,i}+0.15s_{OT,i}+0.25s_{bulkRNA,i}+0.20s_{safety,i})
 \]
 
-JSON stores full-precision scores. Human-readable tables round totals to 1 decimal, subscores to 3 decimals, Breast-minus-PDAC margins to 3 decimals, and OT-weight break-evens to 4 decimals through `display_rounded` in `scripts/pipeline_2e_gate1_score.py`. Ranks use full-precision scores. The 4-component score remains the primary sort because the safety rubric is not compound-specific. That sort is not a hard peripheral lock.
+JSON stores full-precision scores. Human-readable tables round totals to 1 decimal, subscores to 3 decimals, Breast-minus-PDAC margins to 3 decimals, and OT-weight break-evens to 4 decimals through `display_rounded` in `crates/cannabis-onc-core/src/gate1.rs`. Ranks use full-precision scores. The 4-component score remains the primary sort because the safety rubric is not compound-specific. That sort is not a hard peripheral lock.
 
 ### Component Definitions and Limits
 

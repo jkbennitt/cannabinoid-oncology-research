@@ -16,42 +16,27 @@ Run from the repository root. `PHASE4_SCRATCH` may be any writable scratch direc
 export PHASE4_SCRATCH="${PHASE4_SCRATCH:-.scratch/phase4}"
 mkdir -p "$PHASE4_SCRATCH"
 
-uv run kernels/phase4a_dataset_assembly.py \
-  --scratch-dir "$PHASE4_SCRATCH" \
-  --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- run-kernel --stage 4a --scratch-dir "$PHASE4_SCRATCH" --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- run-kernel --stage 4b --scratch-dir "$PHASE4_SCRATCH" --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- run-kernel --stage 4c --scratch-dir "$PHASE4_SCRATCH" --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- run-kernel --stage 4d --scratch-dir "$PHASE4_SCRATCH" --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- run-kernel --stage 4e --scratch-dir "$PHASE4_SCRATCH" --curated-dir data/curated
+cargo run -p cannabis-onc-cli -- render-dossier --phase 4 --curated-dir data/curated
 
-python3 scripts/pipeline_4b_qsar_train.py \
-  --scratch-dir "$PHASE4_SCRATCH" \
-  --curated-dir data/curated
-
-uv run kernels/phase4c_selectivity_mmpa.py \
-  --scratch-dir "$PHASE4_SCRATCH" \
-  --curated-dir data/curated
-
-uv run kernels/phase4d_analogue_enumeration.py \
-  --scratch-dir "$PHASE4_SCRATCH" \
-  --curated-dir data/curated
-
-python3 scripts/pipeline_4e_rust_screen.py \
-  --scratch-dir "$PHASE4_SCRATCH" \
-  --curated-dir data/curated
-
-python3 scripts/pipeline_4f_dossier.py
-
-python3 scripts/phase4_checkpoint.py --complete 4a_qsar_dataset_assembly \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4a_qsar_dataset_assembly \
   --outputs data/curated/4a_qsar_datasets.parquet data/curated/4a_qsar_dataset_summary.json
-python3 scripts/phase4_checkpoint.py --complete 4b_qsar_training \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4b_qsar_training \
   --outputs data/curated/4b_qsar_models_and_metrics.json data/curated/4b_qsar_holdout_predictions.parquet
-python3 scripts/phase4_checkpoint.py --complete 4c_selectivity_mmpa \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4c_selectivity_mmpa \
   --outputs data/curated/4c_selectivity_mmpa.json data/curated/4c_selectivity_mmpa_pairs.parquet
-python3 scripts/phase4_checkpoint.py --complete 4d_analogue_enumeration \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4d_analogue_enumeration \
   --outputs data/curated/4d_enumerated_analogues.parquet data/curated/4d_enumeration_summary.json
-python3 scripts/phase4_checkpoint.py --complete 4e_rust_simd_screening \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4e_rust_simd_screening \
   --outputs data/curated/4e_rust_screened_shortlist.json data/curated/4e_rust_screened_shortlist.parquet
-python3 scripts/phase4_checkpoint.py --complete 4f_phase4_shortlist \
+cargo run -p cannabis-onc-cli -- checkpoint --phase 4 --complete 4f_phase4_shortlist \
   --outputs dossiers/phase4_qsar_screening.md
 
-python3 scripts/verify_phase4_integrity.py
+cargo run -p cannabis-onc-cli -- verify-phase4
 cargo run -p cannabis-onc-cli -- validate-phase4 \
   --models data/curated/4b_qsar_models_and_metrics.json \
   --shortlist data/curated/4e_rust_screened_shortlist.json

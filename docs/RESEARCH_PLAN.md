@@ -164,5 +164,5 @@ cannabinoid-oncology-research/
 ### Day-1 Launch Sequence (Once Main Chat Finishes)
 1. Open a fresh chat pointing to this blueprint (consider `/boost` or `/goal` for multi-phase execution) and share your preferred GitHub repo name.
 - **Workspace Path:** `/Users/jkb/Projects/cannabinoid-oncology-research`
-- **Code Quality & SSOT Policy:** Enforced via `AGENTS.md`, `.agents/skills/no-comments/SKILL.md`, and `scripts/check_no_comments.py` in CI (Lauren Tan / `@poteto` `no-comments` discipline: zero inline/suppression comments; code, types, and tests are the SSOT).
+- **Code Quality & SSOT Policy:** Enforced via `AGENTS.md`, `.agents/skills/no-comments/SKILL.md`, and `cargo run -p cannabis-onc-cli -- check-no-comments` / `check-rust-first-boundary` in CI (Lauren Tan / `@poteto` `no-comments` discipline: zero inline/suppression comments; code, types, and tests are the SSOT).
 3. Execute **Phases 1 & 2** in parallel (`ClinicalTrials.gov` + `PubMed/OpenAlex` + `openFDA` + `Open Targets` + `GTEx/HPA` + Rust `TCGA/DepMap` ingester) and review **Gate 1** together to lock the top 2 tumor types.

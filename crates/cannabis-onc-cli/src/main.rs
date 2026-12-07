@@ -116,6 +116,11 @@ enum Commands {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
+    #[command(about = "Enforce Rust-First boundary (fail if any tracked .py file lives outside kernels/).")]
+    CheckRustFirstBoundary {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
     #[command(about = "Verify Gate 1 scientific integrity, row hashes, recomputed rankings, sensitivity cases, and dossier parity.")]
     VerifyGate1 {
         #[arg(long, default_value = ".")]
@@ -1132,6 +1137,22 @@ async fn main() -> Result<()> {
             }
             println!(
                 "NO-COMMENTS AUDIT PASSED: 0 comments and 0 lint suppressions in first-party Rust and Python files."
+            );
+        }
+        Commands::CheckRustFirstBoundary { repo_root } => {
+            let violations = no_comments::check_rust_first_boundary(&repo_root)?;
+            if !violations.is_empty() {
+                eprintln!("RUST-FIRST BOUNDARY FAILED (tracked Python outside kernels/):");
+                for v in &violations {
+                    eprintln!("  - {v}");
+                }
+                bail!(
+                    "{} tracked Python files found outside kernels/",
+                    violations.len()
+                );
+            }
+            println!(
+                "RUST_FIRST_BOUNDARY_PASSED: 0 Python files tracked outside kernels/."
             );
         }
         Commands::VerifyGate1 { repo_root } => {

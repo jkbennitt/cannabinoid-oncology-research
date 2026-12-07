@@ -167,13 +167,6 @@ pub fn verify_vendored_phase4_dependencies(repo_root: &Path) -> Result<()> {
             bail!("Machine-local plugin dependency remains in {rel}");
         }
     }
-    let legacy_4b = repo_root.join("scripts").join("pipeline_4b_qsar_train.py");
-    if legacy_4b.exists() {
-        let text = fs::read_to_string(&legacy_4b)?;
-        if text.contains(".gemini") || text.contains("AGY_PLUGINS_DIR") {
-            bail!("Machine-local plugin dependency remains in scripts/pipeline_4b_qsar_train.py");
-        }
-    }
 
     Ok(())
 }
