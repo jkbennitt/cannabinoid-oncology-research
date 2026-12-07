@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "tumor_panel": [
+    {
+      "name": "glioblastoma",
+      "compartment": "cns"
+    },
+    {
+      "name": "astrocytoma",
+      "compartment": "cns"
+    },
+    {
+      "name": "breast carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "triple-negative breast cancer",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "colorectal carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "pancreatic ductal adenocarcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "non-small cell lung carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "prostate carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "melanoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "hepatocellular carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "clear cell renal cell carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "ovarian carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "acute myeloid leukemia",
+      "compartment": "hematologic_immune"
+    },
+    {
+      "name": "diffuse large B-cell lymphoma",
+      "compartment": "hematologic_immune"
+    },
+    {
+      "name": "head and neck squamous cell carcinoma",
+      "compartment": "peripheral"
+    },
+    {
+      "name": "urothelial carcinoma",
+      "compartment": "peripheral"
+    }
+  ],
+  "tissue_panel": [
+    {
+      "name": "brain",
+      "ontology": "uberon",
+      "category": "cns"
+    },
+    {
+      "name": "cerebral cortex",
+      "ontology": "uberon",
+      "category": "cns"
+    },
+    {
+      "name": "hippocampal formation",
+      "ontology": "uberon",
+      "category": "cns"
+    },
+    {
+      "name": "cerebellum",
+      "ontology": "uberon",
+      "category": "cns"
+    },
+    {
+      "name": "striatum",
+      "ontology": "uberon",
+      "category": "cns"
+    },
+    {
+      "name": "spleen",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "lymph node",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "blood",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "bone marrow",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "thymus",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "palatine tonsil",
+      "ontology": "uberon",
+      "category": "immune"
+    },
+    {
+      "name": "liver",
+      "ontology": "uberon",
+      "category": "adme_metabolic"
+    },
+    {
+      "name": "small intestine",
+      "ontology": "uberon",
+      "category": "adme_metabolic"
+    },
+    {
+      "name": "colon",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "lung",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "mammary gland",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "pancreas",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "prostate gland",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "kidney",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "skin of body",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "ovary",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "heart",
+      "ontology": "uberon",
+      "category": "safety_organ"
+    },
+    {
+      "name": "testis",
+      "ontology": "uberon",
+      "category": "peripheral"
+    },
+    {
+      "name": "B cell",
+      "ontology": "cl",
+      "category": "immune_cell"
+    },
+    {
+      "name": "T cell",
+      "ontology": "cl",
+      "category": "immune_cell"
+    },
+    {
+      "name": "macrophage",
+      "ontology": "cl",
+      "category": "immune_cell"
+    },
+    {
+      "name": "microglial cell",
+      "ontology": "cl",
+      "category": "cns_immune_cell"
+    },
+    {
+      "name": "astrocyte",
+      "ontology": "cl",
+      "category": "cns_cell"
+    },
+    {
+      "name": "neuron",
+      "ontology": "cl",
+      "category": "cns_cell"
+    },
+    {
+      "name": "natural killer cell",
+      "ontology": "cl",
+      "category": "immune_cell"
+    }
+  ]
+}

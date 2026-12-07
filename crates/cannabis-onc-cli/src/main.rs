@@ -9,7 +9,21 @@ use cannabis_onc_core::{
     LicenseLane, Phase5Context, PredictedDataset, Provenance, checkpoint, evaluate_gate2, gate1,
     gate2, no_comments, phase4, provenance,
 };
-use cannabis_onc_ingest::run_somatic_bridge;
+use cannabis_onc_ingest::{
+    phase1_clinical_trials::run_phase1_clinical_trials,
+    phase1_literature::run_phase1_literature,
+    phase1_ontologies::run_phase1_ontologies,
+    phase1_openfda::run_phase1_openfda,
+    phase2_gtex_hpa::run_phase2_gtex_hpa,
+    phase2_opentargets::run_phase2_opentargets,
+    phase2_pathways_ppi::run_phase2_pathways_ppi,
+    phase3_admet::run_phase3_admet,
+    phase3_bioactivity::run_phase3_bioactivity,
+    phase3_library::run_phase3_library,
+    phase3_msms::run_phase3_msms,
+    phase3_synthesis::run_phase3_synthesis,
+    run_somatic_bridge,
+};
 use clap::{Parser, Subcommand};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
@@ -198,6 +212,116 @@ enum Commands {
         max_per_parent: usize,
         #[arg(long, default_value_t = 20261206)]
         seed: u64,
+    },
+    #[command(about = "Phase 1a: Standardize 17 core human targets and MONDO/EFO/UBERON/CL ontologies.")]
+    IngestOntologies {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 1b: Fetch, filter, and classify ClinicalTrials.gov cannabinoid oncology studies.")]
+    IngestTrials {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 1c: Curate and audit mechanistic/ICI literature metadata without abstract prose.")]
+    IngestLiterature {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        pubtypes_json: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 1d: Curate openFDA SPL labels and FAERS oncology DDI probes.")]
+    IngestOpenfda {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 2a: Fetch direct Open Targets GraphQL disease-target associations and tractability.")]
+    IngestOpentargets {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long)]
+        drug_cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+    },
+    #[command(about = "Phase 2b: Curate GTEx v2 (permissive_core) and HPA (isolated CC-BY-SA-3.0) tissue expression.")]
+    IngestGtexHpa {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+    },
+    #[command(about = "Phase 2c: Curate Reactome, STRING (taxon 9606), and QuickGO (ECO:0000269) annotations.")]
+    IngestPathways {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+    },
+    #[command(about = "Phase 3a: Build stereochemical 4-tier compound library and target pocket context.")]
+    IngestLibrary {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 3b: Curate human ChEMBL bioactivities, congeneric series Parquet, and cellular/pathway evidence.")]
+    IngestBioactivity {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 3c: Compute RDKit ADMET, pH 7.4 ionization, CNS MPO, PAINS/Brenk, and PubChem CAS/vendors.")]
+    IngestAdmet {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long)]
+        grid_html: Option<PathBuf>,
+    },
+    #[command(about = "Phase 3d: Verify cannabinoid acid decarboxylation stoichiometry and collect synthesis precedents.")]
+    IngestSynthesis {
+        #[arg(long)]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = ".gemini/plugins")]
+        plugins_dir: PathBuf,
+    },
+    #[command(about = "Phase 3e: Optional extract LC-MS/MS chemotyping status and precursor m/z table.")]
+    IngestMsms {
+        #[arg(long, default_value = "data/raw/msms")]
+        input_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
     },
 }
 
@@ -1163,6 +1287,154 @@ async fn main() -> Result<()> {
                 max_per_parent,
                 seed,
             })?;
+        }
+        Commands::IngestOntologies {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase1_ontologies(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "1a complete: {} targets, {} tumors, {} tissues/cells",
+                res.targets, res.tumors, res.tissues_and_cells
+            );
+        }
+        Commands::IngestTrials {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase1_clinical_trials(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "1b complete: {} trials | {} antitumor-intent NCTs ({} distinct study groups, {} with safety/DLT/MTD primary endpoints)",
+                res.total_trials,
+                res.antitumor_count,
+                res.distinct_antitumor_groups,
+                res.safety_primary_count
+            );
+        }
+        Commands::IngestLiterature {
+            cache_dir,
+            pubtypes_json,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase1_literature(&repo_root, &cache_dir, &pubtypes_json, &output_dir)
+                .await?;
+            println!(
+                "1c complete: {} total | {} primary-scored | rescue={} | concordant={}",
+                res.total_records, res.primary_scored, res.rescue_count, res.concordant_count
+            );
+        }
+        Commands::IngestOpenfda {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase1_openfda(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "1d complete: {} labels, {} drug summaries, {} co-exposure probes",
+                res.labels, res.drug_summaries, res.probes
+            );
+        }
+        Commands::IngestOpentargets {
+            cache_dir,
+            drug_cache_dir,
+            output_dir,
+        } => {
+            let res =
+                run_phase2_opentargets(&cache_dir, &drug_cache_dir, &output_dir).await?;
+            println!(
+                "2a complete: {} targets, {} tumors with official untruncated Open Targets scores",
+                res.targets, res.tumors
+            );
+        }
+        Commands::IngestGtexHpa {
+            cache_dir,
+            output_dir,
+        } => {
+            let res = run_phase2_gtex_hpa(&cache_dir, &output_dir).await?;
+            println!(
+                "2b complete: {} GTEx permissive_core rows, {} HPA CC-BY-SA-3.0 rows isolated",
+                res.gtex_rows, res.hpa_rows
+            );
+        }
+        Commands::IngestPathways {
+            cache_dir,
+            output_dir,
+        } => {
+            let res = run_phase2_pathways_ppi(&cache_dir, &output_dir).await?;
+            println!(
+                "2c complete: {} QuickGO target entries (reactome all17={}, ther12={})",
+                res.quickgo_targets, res.reactome_all17, res.reactome_ther12
+            );
+        }
+        Commands::IngestLibrary {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase3_library(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "STEP_3A_OK compounds={} targets={} controls_passed={}",
+                res.compound_count, res.target_count, res.controls_passed
+            );
+        }
+        Commands::IngestBioactivity {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase3_bioactivity(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "STEP_3B_OK named_targets={} cellular={} series_rows={} series_unique={} cb2_sel_scaffolds={}",
+                res.named_targets,
+                res.cellular,
+                res.series_rows,
+                res.series_unique,
+                res.cb2_sel_scaffolds
+            );
+        }
+        Commands::IngestAdmet {
+            cache_dir,
+            output_dir,
+            repo_root,
+            grid_html,
+        } => {
+            let res =
+                run_phase3_admet(&repo_root, &cache_dir, &output_dir, grid_html.as_deref())
+                    .await?;
+            println!(
+                "STEP_3C_OK named={} series_admet={} mpo_ge_4={} pains_clean={} vendors={}",
+                res.named, res.series_admet, res.mpo_ge_4, res.pains_clean, res.vendors
+            );
+        }
+        Commands::IngestSynthesis {
+            cache_dir,
+            output_dir,
+            repo_root,
+            plugins_dir,
+        } => {
+            let res =
+                run_phase3_synthesis(&repo_root, &cache_dir, &output_dir, &plugins_dir).await?;
+            println!(
+                "STEP_3D_OK decarb_conserved={} targets={} ord_hits={} patent_hits={}",
+                res.decarb_conserved,
+                res.targets_evaluated,
+                res.targets_with_ord,
+                res.targets_with_patents
+            );
+        }
+        Commands::IngestMsms {
+            input_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let res = run_phase3_msms(&repo_root, &input_dir, &output_dir)?;
+            println!(
+                "STEP_3E_OK status={} spectra={} ref_rows={}",
+                res.status, res.spectra_count, res.ref_rows
+            );
         }
     }
     Ok(())

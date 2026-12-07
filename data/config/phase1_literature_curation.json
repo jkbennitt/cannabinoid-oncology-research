@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "pubmed_queries": [
+    {
+      "bucket": "er_stress_autophagy_glioma",
+      "query": "(cannabinoid*[tiab] OR tetrahydrocannabinol[tiab] OR cannabidiol[tiab]) AND (glioblastoma[tiab] OR glioma[tiab]) AND (autophagy[tiab] OR \"endoplasmic reticulum\"[tiab] OR TRIB3[tiab] OR apoptosis[tiab])",
+      "retmax": 20
+    },
+    {
+      "bucket": "angiogenesis_metastasis_breast",
+      "query": "(cannabinoid*[tiab] OR cannabidiol[tiab] OR JWH-133[tiab]) AND (\"breast cancer\"[tiab] OR melanoma[tiab] OR \"pancreatic cancer\"[tiab] OR colorectal[tiab]) AND (angiogenesis[tiab] OR metastasis[tiab] OR Id-1[tiab] OR GPR55[tiab] OR CB2[tiab])",
+      "retmax": 20
+    },
+    {
+      "bucket": "ici_checkpoint_interaction",
+      "query": "(cannabis[tiab] OR cannabinoid*[tiab] OR THC[tiab] OR CB2[tiab] OR CNR2[tiab]) AND (\"immune checkpoint\"[tiab] OR nivolumab[tiab] OR pembrolizumab[tiab] OR \"PD-1\"[tiab] OR \"PD-L1\"[tiab] OR immunotherapy[tiab]) AND (cancer[tiab] OR tumor[tiab] OR tumour[tiab] OR melanoma[tiab] OR \"lung cancer\"[tiab])",
+      "retmax": 25
+    },
+    {
+      "bucket": "gbm_clinical_trials_pub",
+      "query": "(nabiximols[tiab] OR sativex[tiab] OR tetrahydrocannabinol[tiab] OR cannabidiol[tiab]) AND glioblastoma[tiab] AND (temozolomide[tiab] OR \"clinical trial\"[pt] OR pilot[tiab] OR randomized[tiab])",
+      "retmax": 15
+    },
+    {
+      "bucket": "pdac_gpr55_cb2_trpv",
+      "query": "(GPR55[tiab] OR TRPV1[tiab] OR TRPV2[tiab] OR PPARG[tiab] OR FAAH[tiab] OR MGLL[tiab]) AND (cannabidiol[tiab] OR cannabinoid*[tiab]) AND (pancreatic[tiab] OR glioblastoma[tiab] OR colorectal[tiab] OR prostate[tiab] OR leukemia[tiab] OR lymphoma[tiab])",
+      "retmax": 20
+    }
+  ],
+  "non_experimental_pubtypes": [
+    "comment",
+    "editorial",
+    "erratum",
+    "introductory journal article",
+    "letter",
+    "meta-analysis",
+    "news",
+    "practice guideline",
+    "published erratum",
+    "review",
+    "systematic review"
+  ],
+  "manual_review_or_commentary_pmids": [
+    "17952650",
+    "24039449",
+    "26389781",
+    "27607913",
+    "29055040",
+    "31024307",
+    "32673642",
+    "33623077",
+    "34850894",
+    "35322459",
+    "36854495",
+    "37830595",
+    "38457018",
+    "38621244",
+    "40109334",
+    "40166425",
+    "41257868",
+    "43090672"
+  ],
+  "receptor_rescue_or_ko_pmids": [
+    "36880938"
+  ],
+  "concordant_target_validation_pmids": [
+    "30061636"
+  ],
+  "rescue_ko_definition": "receptor_rescue_or_ko means a receptor antagonist or knockout reverses a cannabinoid effect and receives the 2x literature bonus. concordant_target_validation means antagonist or knockout acts in the same direction as the cannabinoid and does not receive that bonus. PMID:30061636 (Ferro 2018) is concordant GPR55 target validation with CBD plus gemcitabine, not a rescue. PMID:36880938 is the SR144528 CB2 antagonist rescue.",
+  "out_of_scope_pmids": {
+    "37062216": "CellDex encapsulated engineered-cell study without a cannabinoid intervention.",
+    "38683724": "Fluorescent mast-cell imaging probe study without a cannabinoid intervention."
+  },
+  "indirect_scope_pmids": {
+    "42613898": "Berberine intervention with endocannabinoid-system readouts; not a cannabinoid intervention."
+  },
+  "curated_multi_tumor_attributions": {
+    "36254639": [
+      "pancreatic_cancer",
+      "breast_cancer"
+    ],
+    "36880938": [
+      "pancreatic_cancer",
+      "prostate_cancer"
+    ]
+  },
+  "curated_direction_overrides": {
+    "33477420": "mixed"
+  },
+  "curated_direction_notes": {
+    "33477420": "In-vitro cytotoxicity was observed, but orthotopic medulloblastoma/ependymoma models showed no survival advantage."
+  },
+  "curated_ici_signal_overrides": {
+    "30670598": "potential_blunting_or_worse_outcome",
+    "32872248": "potential_blunting_or_worse_outcome"
+  },
+  "supplemental_pubmed_articles": [
+    {
+      "pmid": "30061636",
+      "title": "GPR55 signalling promotes proliferation of pancreatic cancer cells and tumour growth in mice, and its inhibition increases effects of gemcitabine.",
+      "abstract": "",
+      "doi": "10.1038/s41388-018-0390-1",
+      "pubdate": "2018 Dec",
+      "authors": [
+        "Ferro R",
+        "Adamska A",
+        "Lattanzio R",
+        "Mavrommati I",
+        "Edling CE",
+        "Arifin SA"
+      ],
+      "journal": "Oncogene",
+      "query_buckets": [
+        "pdac_gpr55_cb2_trpv"
+      ],
+      "pubtypes": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    }
+  ],
+  "curated_primary_tumor_overrides": {
+    "25974027": "melanoma",
+    "23499687": "non_oncology",
+    "26494286": "non_oncology",
+    "27607913": "non_oncology",
+    "32673642": "non_oncology",
+    "14979873": "non_oncology",
+    "20143779": "non_oncology",
+    "21719698": "non_oncology",
+    "31878942": "non_oncology",
+    "34916909": "non_oncology",
+    "38690023": "non_oncology",
+    "34384982": "non_oncology",
+    "19509271": "sarcoma_other",
+    "41008526": "non_oncology",
+    "41393573": "glioblastoma_or_cns",
+    "33477420": "cns_other"
+  },
+  "curated_tier_endpoint_overrides": {
+    "39516685": [
+      "in_vitro",
+      "antitumor"
+    ],
+    "35383142": [
+      "in_vivo",
+      "antitumor"
+    ],
+    "40109334": [
+      null,
+      null
+    ],
+    "30670598": [
+      "clinical",
+      "ici_interaction"
+    ],
+    "32872248": [
+      "clinical",
+      "ici_interaction"
+    ],
+    "19425170": [
+      "in_vivo",
+      "antitumor"
+    ],
+    "21566064": [
+      "in_vitro",
+      "antitumor"
+    ],
+    "33477420": [
+      "in_vivo",
+      "antitumor"
+    ],
+    "36497400": [
+      "in_vitro",
+      "antitumor"
+    ],
+    "37887294": [
+      "in_vitro",
+      "antitumor"
+    ],
+    "41233461": [
+      "in_vitro",
+      "antitumor"
+    ],
+    "37062216": [
+      "in_vivo",
+      null
+    ],
+    "38683724": [
+      "in_vivo",
+      null
+    ],
+    "42613898": [
+      "in_vivo",
+      null
+    ],
+    "40766353": [
+      "in_vivo",
+      "antitumor"
+    ],
+    "42603608": [
+      "in_vivo",
+      "supportive_care"
+    ],
+    "41393573": [
+      "clinical",
+      null
+    ],
+    "35779108": [
+      "clinical",
+      "supportive_care"
+    ],
+    "36525104": [
+      "clinical",
+      "supportive_care"
+    ],
+    "32134708": [
+      "clinical",
+      "supportive_care"
+    ],
+    "37703852": [
+      "in_vitro",
+      "antitumor"
+    ]
+  }
+}
