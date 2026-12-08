@@ -16,7 +16,7 @@ cargo run --locked -p cannabis-onc-cli -- verify-all
 
 What the offline verifier checks directly from committed inputs without invoking external engines:
 - **5a:** Recomputes MSA pairwise overlap identity from the committed `aligned_fasta`, recomputes all `5` Kabsch Cα RMSDs against the committed receptor PDBs, and recomputes `6PT0`/`5ZTY` pocket contact flags and minimum heavy-atom distances.
-- **5b:** Reads every row and value of `5b_docking_poses.parquet` (`2,517` rows), verifies `delta_e_strain` arithmetic and JSON-to-Parquet consistency across all `46` shortlist candidates, `5` positive controls, and `10` negative decoy comparisons, recomputes `5` redocked crystal heavy-atom RMSDs from `redocked_*.pdb`, and recomputes CB2 driver PLIF contacts from `docked_*.pdb`.
+- **5b:** Reads every row and value of `5b_docking_poses.parquet` (`2,517` rows), verifies `delta_e_strain` arithmetic and JSON-to-Parquet consistency across all `46` shortlist candidates (including top-level-to-nested pose agreement), `5` positive controls, and `10` negative decoy comparisons, recomputes `5` redocked crystal heavy-atom RMSDs from `redocked_*.pdb`, and fail-closed recomputes CB2 active-pocket PLIFs and driver contacts for all `46/46` shortlist candidates from `docked_lig_CNR2_active_agonist__*.pdb`.
 - **5c:** Recomputes all `14` receptor Cα RMSDs, `2` crystal control ligand RMSDs, `12` Vina-vs-Boltz ligand RMSDs, and `14` Rust 3D PLIF contact summaries directly from committed `cofold_*.pdb` files.
 - **5d:** Recomputes `6` medoid PLIFs and initial-vs-medoid ligand displacements directly from committed `md_medoid_*.pdb` files.
 - **Licenses & isolation:** Enforces every tool's upstream license file in `.licenses/`, committed `kernels/phase5_env/pixi.lock`, and zero direct `openbabel` (`GPL-2.0`) or `meeko` (`LGPL-2.1`) Python imports in `kernels/phase5*.py`.
@@ -58,15 +58,15 @@ cargo run --locked -p cannabis-onc-cli -- score-phase5-docking
 ```
 
 ### Stage 5c — Boltz-2 (MIT) Co-Folding & Native Rust 3D PLIF Cross-Check
-To avoid remote MMseqs2 MSA server drift during offline reruns, export cached `.csv` MSAs (`CNR2.csv`, `CNR1.csv`, `GPR55.csv` matching `boltz2_msa_reference_sha256`) and pass `--msa-dir`:
+Pinned reference MSAs (`data/curated/phase5_msa/{CNR2,CNR1,GPR55}.csv`) are committed in the repository and verified against `boltz2_msa_reference_sha256` before inference:
 ```bash
 "$PHASE5_PY" kernels/phase5c_boltz2_cofold.py \
-  --accelerator gpu --msa-dir .scratch/phase5/cofold/pinned_msa \
+  --accelerator gpu --msa-dir data/curated/phase5_msa \
   --recycling-steps 1 --sampling-steps 20 \
   --max-msa-seqs 64 --num-subsampled-msa 64
 cargo run --locked -p cannabis-onc-cli -- score-phase5-cofolding
 ```
-For initial MSA generation without cached `.csv` files, replace `--msa-dir ...` with `--use-msa-server`. Use `--accelerator cpu` if no GPU/MPS device is available. To scale Boltz-2 across all `46` shortlist candidates × `3` receptors (`138` complexes) on a cloud GPU, use `data/manifests/shards/phase5_boltz2_all46.json` via `notebooks/colab/run_gpu_shard.ipynb`.
+To regenerate MSAs from remote MMseqs2 instead of using the committed offline CSVs, pass `--use-msa-server`. Use `--accelerator cpu` if no GPU/MPS device is available. To scale Boltz-2 across all `46` shortlist candidates × `3` receptors (`138` complexes) on a cloud GPU, use `data/manifests/shards/phase5_boltz2_all46.json` via `notebooks/colab/run_gpu_shard.ipynb`.
 
 ### Stage 5d — OpenMM + OpenFF Sage Complex MD Stability
 ```bash

@@ -1,10 +1,11 @@
 use cannabis_onc_compute::phase5_cofolding::{CofoldRawRecord, assemble_cofolding_report};
-use cannabis_onc_compute::phase5_md::{MdRawRecord, assemble_md_stability_report};
+use cannabis_onc_compute::phase5_docking::{compute_structural_score, recompute_docking_digest};
+use cannabis_onc_compute::phase5_md::{MdRawRecord, assemble_md_stability_report, recompute_md_digest};
 use cannabis_onc_compute::phase5_verify::{
     load_phase5_tool_pins, render_phase5_dossier, validate_phase5_offline,
     verify_immutable_record_vs_baseline,
 };
-use cannabis_onc_core::provenance::{canonical_row_sha256, sha256_file};
+use cannabis_onc_core::provenance::{canonical_row_sha256, py_round, sha256_file};
 use cannabis_onc_core::tabular;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -156,7 +157,17 @@ fn clone_phase5_validation_fixture(real_root: &std::path::Path) -> tempfile::Tem
     copy_dir_recursive(&real_root.join("data/config"), &dst.join("data/config"));
     copy_dir_recursive(&real_root.join("data/curated"), &dst.join("data/curated"));
     copy_dir_recursive(&real_root.join("dossiers"), &dst.join("dossiers"));
-    copy_dir_recursive(&real_root.join("kernels/phase5_env"), &dst.join("kernels/phase5_env"));
+    fs::create_dir_all(dst.join("kernels/phase5_env")).unwrap();
+    fs::copy(
+        real_root.join("kernels/phase5_env/pixi.toml"),
+        dst.join("kernels/phase5_env/pixi.toml"),
+    )
+    .unwrap();
+    fs::copy(
+        real_root.join("kernels/phase5_env/pixi.lock"),
+        dst.join("kernels/phase5_env/pixi.lock"),
+    )
+    .unwrap();
     for entry in fs::read_dir(real_root.join("kernels")).unwrap() {
         let entry = entry.unwrap();
         let name = entry.file_name();
@@ -354,5 +365,159 @@ fn phase5_negative_tamper_checks_reject_faked_flags_plifs_weights_and_clinical_c
         s5c["complexes"] = json!([]);
         fs::write(&p5c, serde_json::to_string_pretty(&s5c).unwrap()).unwrap();
         assert!(render_phase5_dossier(root).is_err());
+    }
+}
+
+#[test]
+fn phase5_second_pass_fail_closed_tamper_tests() {
+    let real_root = repo_root();
+    if !real_root
+        .join("data/curated/5e_gate3_evidence_package.json")
+        .is_file()
+    {
+        return;
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5b = root.join("data/curated/5b_docking_rankings.json");
+        let mut s5b_val: Value =
+            serde_json::from_str(&fs::read_to_string(&p5b).unwrap()).unwrap();
+        let top_idx = s5b_val["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .enumerate()
+            .max_by(|(_, a), (_, b)| {
+                a["structural_score"]
+                    .as_f64()
+                    .unwrap()
+                    .total_cmp(&b["structural_score"].as_f64().unwrap())
+            })
+            .unwrap()
+            .0;
+        {
+            let cand = s5b_val["candidates"][top_idx].as_object_mut().unwrap();
+            let new_cb2_dg = cand["cb2_active_dg"].as_f64().unwrap() - 0.5;
+            let cb1_dg = cand["cb1_active_dg"].as_f64().unwrap();
+            let cb2_inact_dg = cand["cb2_inactive_dg"].as_f64().unwrap();
+            let strain = cand["cb2_active_strain_kcal"].as_f64().unwrap();
+            let drv = cand["cb2_driver_contact_count"].as_u64().unwrap() as usize;
+            let strain_pass = cand["cb2_active_strain_pass"].as_bool().unwrap();
+            let ddg = py_round(new_cb2_dg - cb1_dg, 3);
+            let ag_ant = py_round(new_cb2_dg - cb2_inact_dg, 3);
+            let score = compute_structural_score(new_cb2_dg, ddg, strain, drv, strain_pass);
+            cand.insert("cb2_active_dg".to_string(), json!(new_cb2_dg));
+            cand.insert("ddg_cb2_over_cb1_active".to_string(), json!(ddg));
+            cand.insert("ddg_cb2_agonist_over_antagonist".to_string(), json!(ag_ant));
+            cand.insert("structural_score".to_string(), json!(score));
+            let row_hash = canonical_row_sha256(cand);
+            cand.insert("provenance_sha256".to_string(), json!(row_hash));
+        }
+        let report: cannabis_onc_compute::phase5_docking::DockingRankingsReport =
+            serde_json::from_value(s5b_val.clone()).unwrap();
+        let new_digest = recompute_docking_digest(&report).unwrap();
+        s5b_val["deterministic_digest_sha256"] = json!(new_digest);
+        fs::write(&p5b, serde_json::to_string_pretty(&s5b_val).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        fs::remove_file(
+            root.join("data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_04045.pdb"),
+        )
+        .unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        fs::remove_file(
+            root.join("data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_05934.pdb"),
+        )
+        .unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5d = root.join("data/curated/5d_md_stability.json");
+        let mut s5d_val: Value =
+            serde_json::from_str(&fs::read_to_string(&p5d).unwrap()).unwrap();
+        {
+            let tr = s5d_val["trajectories"][1].as_object_mut().unwrap();
+            tr.insert("receptor_source".to_string(), json!("unknown_source"));
+            let row_hash = canonical_row_sha256(tr);
+            tr.insert("provenance_sha256".to_string(), json!(row_hash));
+        }
+        let report: cannabis_onc_compute::phase5_md::MdStabilityReport =
+            serde_json::from_value(s5d_val.clone()).unwrap();
+        let new_digest = recompute_md_digest(&report).unwrap();
+        s5d_val["deterministic_digest_sha256"] = json!(new_digest);
+        fs::write(&p5d, serde_json::to_string_pretty(&s5d_val).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5a = root.join("data/curated/5a_pocket_selectivity_map.json");
+        let mut s5a_val: Value =
+            serde_json::from_str(&fs::read_to_string(&p5a).unwrap()).unwrap();
+        let filtered: Vec<Value> = s5a_val["experimental_templates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|t| t["pdb_id"].as_str() != Some("5ZTY"))
+            .cloned()
+            .collect();
+        s5a_val["experimental_templates"] = json!(filtered);
+        let obj = s5a_val.as_object_mut().unwrap();
+        obj.remove("deterministic_digest_sha256");
+        let dig = canonical_row_sha256(obj);
+        obj.insert("deterministic_digest_sha256".to_string(), json!(dig));
+        fs::write(&p5a, serde_json::to_string_pretty(&s5a_val).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let kpath = root.join("kernels/phase5b_pose_strain.py");
+        let orig = fs::read_to_string(&kpath).unwrap();
+        fs::write(&kpath, format!("import os, openbabel\n{orig}")).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+
+        fs::write(
+            &kpath,
+            format!("import importlib\nm = importlib.import_module(\"meeko\")\n{orig}"),
+        )
+        .unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let ppath = root.join("data/config/phase5_tool_pins.json");
+        let mut pins_val: Value =
+            serde_json::from_str(&fs::read_to_string(&ppath).unwrap()).unwrap();
+        pins_val["pinned_tools"]["openff_toolkit"]["license_files"] =
+            json!([".licenses/openff_sage_LICENSE.txt"]);
+        fs::write(&ppath, serde_json::to_string_pretty(&pins_val).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        fs::write(root.join("data/curated/phase5_msa/CNR2.csv"), "key,sequence\n-1,AAAA\n")
+            .unwrap();
+        assert!(validate_phase5_offline(root).is_err());
     }
 }

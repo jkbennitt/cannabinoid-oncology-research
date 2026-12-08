@@ -370,9 +370,9 @@ enum Commands {
         structures_out_dir: PathBuf,
         #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
         output_json: PathBuf,
-        #[arg(long, default_value = ".scratch/phase5/pixi-env/.pixi/envs/default/bin/clustalo")]
+        #[arg(long, default_value = "kernels/phase5_env/.pixi/envs/default/bin/clustalo")]
         clustalo_bin: PathBuf,
-        #[arg(long, default_value = ".scratch/phase5/pixi-env/.pixi/envs/default/bin/foldseek")]
+        #[arg(long, default_value = "kernels/phase5_env/.pixi/envs/default/bin/foldseek")]
         foldseek_bin: PathBuf,
     },
     #[command(about = "Phase 5b: Plan deterministic multi-receptor Vina docking shards across shortlist and controls.")]
@@ -2870,10 +2870,62 @@ fn run_score_phase5_docking(
     for entry in fs::read_dir(structures_dir)? {
         let p = entry?.path();
         if let Some(name) = p.file_name().and_then(|s| s.to_str())
-            && name.starts_with("docked_")
+            && (name.starts_with("docked_")
+                || name.starts_with("docked_lig_")
+                || name.starts_with("redocked_"))
             && name.ends_with(".pdb")
         {
             fs::remove_file(&p)?;
+        }
+    }
+    for c in &report.candidates {
+        if let Some(rp) = c.receptor_poses.get("CNR2_active_agonist")
+            && let Some(lig_struct) = pose_structures.get(&(
+                "CNR2_active_agonist".to_string(),
+                c.candidate_id.clone(),
+                rp.selected_mode,
+            ))
+        {
+            let mut lig_only = lig_struct.clone();
+            for a in &mut lig_only.atoms {
+                a.record_kind = "HETATM".to_string();
+                a.chain_id = "L".to_string();
+                a.res_name = "LIG".to_string();
+                a.res_seq = 1;
+            }
+            let out_pdb = structures_dir.join(format!("docked_lig_CNR2_active_agonist__{}.pdb", c.candidate_id));
+            fs::write(&out_pdb, lig_only.to_pdb_string())?;
+        }
+    }
+    for pc in &report.positive_controls {
+        if let Some(best_mode) = poses
+            .iter()
+            .filter(|p| {
+                p.receptor_key == pc.receptor_key
+                    && p.ligand_id == pc.ligand_id
+                    && p.heavy_atom_rmsd_vs_crystal.is_some()
+            })
+            .min_by(|a, b| {
+                a.heavy_atom_rmsd_vs_crystal
+                    .unwrap_or(f64::INFINITY)
+                    .total_cmp(&b.heavy_atom_rmsd_vs_crystal.unwrap_or(f64::INFINITY))
+            })
+            .map(|p| p.mode)
+            && let Some(lig_struct) = pose_structures.get(&(
+                pc.receptor_key.clone(),
+                pc.ligand_id.clone(),
+                best_mode,
+            ))
+        {
+            let mut lig_only = lig_struct.clone();
+            for a in &mut lig_only.atoms {
+                a.record_kind = "HETATM".to_string();
+                a.chain_id = "L".to_string();
+                a.res_name = "LIG".to_string();
+                a.res_seq = 1;
+            }
+            let out_pdb = structures_dir.join(format!("redocked_{}__{}.pdb", pc.receptor_key, pc.ligand_id));
+            fs::write(&out_pdb, lig_only.to_pdb_string())?;
         }
     }
     for (rk, cid, mode) in top_keep {

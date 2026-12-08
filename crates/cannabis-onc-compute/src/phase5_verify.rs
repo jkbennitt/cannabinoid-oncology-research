@@ -5,8 +5,8 @@ use crate::phase5_docking::{
 };
 use crate::phase5_md::{MdStabilityReport, evaluate_md_stability, recompute_md_digest};
 use crate::structure3d::{
-    PocketContactResidue, Structure3D, detect_pocket_residues, kabsch_superpose,
-    map_pdb_residues_to_uniprot, parse_aligned_fasta,
+    PocketContactResidue, Structure3D, compute_plif_contacts, detect_pocket_residues,
+    kabsch_superpose, map_pdb_residues_to_uniprot, parse_aligned_fasta,
 };
 use crate::{VirtualScreenReport, load_and_verify_manifest};
 use anyhow::{Context, Result, bail};
@@ -31,6 +31,8 @@ pub struct Phase5ToolPinsConfig {
     pub phase4_baseline_commit: String,
     pub forbidden_clinical_or_hype_phrases: Vec<String>,
     pub required_license_files: Vec<String>,
+    pub boltz2_weight_sha256: BTreeMap<String, String>,
+    pub boltz2_msa_reference_sha256: BTreeMap<String, String>,
     pub pinned_tools: BTreeMap<String, Value>,
 }
 
@@ -136,10 +138,15 @@ fn verify_licenses_env_and_subprocess_isolation(
             .filter(|s| !s.trim().is_empty())
             .with_context(|| format!("pinned_tools.{tool_name} missing non-empty license_scope"))?;
         let _ = scope;
+        let declared_license = info["license"]
+            .as_str()
+            .filter(|s| !s.trim().is_empty())
+            .with_context(|| format!("pinned_tools.{tool_name} missing license string"))?;
         let files = info["license_files"]
             .as_array()
             .filter(|a| !a.is_empty())
             .with_context(|| format!("pinned_tools.{tool_name} missing license_files array"))?;
+        let mut combined_license = String::new();
         for fval in files {
             let rel = fval
                 .as_str()
@@ -151,6 +158,58 @@ fn verify_licenses_env_and_subprocess_isolation(
             if !fp.is_file() || fs::metadata(&fp)?.len() < 200 {
                 bail!("pinned_tools.{tool_name} license file invalid: {rel}");
             }
+            combined_license.push_str(&fs::read_to_string(&fp)?.to_ascii_lowercase());
+            combined_license.push('\n');
+        }
+        let decl_upper = declared_license.to_ascii_uppercase();
+        if decl_upper.contains("MIT")
+            && !combined_license.contains("mit license")
+            && !combined_license.contains("permission is hereby granted, free of charge")
+        {
+            bail!("pinned_tools.{tool_name} declares MIT but license_files lack MIT text");
+        }
+        if decl_upper.contains("LGPL") && !combined_license.contains("lesser general public license") {
+            bail!("pinned_tools.{tool_name} declares LGPL but license_files lack LGPL text");
+        }
+        if decl_upper.replace("LGPL", "").contains("GPL")
+            && !combined_license.contains("gnu general public license")
+        {
+            bail!("pinned_tools.{tool_name} declares GPL but license_files lack GPL text");
+        }
+        if decl_upper.contains("APACHE") && !combined_license.contains("apache license") {
+            bail!("pinned_tools.{tool_name} declares Apache but license_files lack Apache text");
+        }
+        if decl_upper.contains("BSD")
+            && !decl_upper.contains("PYMOL")
+            && !combined_license.contains("redistribution and use")
+        {
+            bail!("pinned_tools.{tool_name} declares BSD but license_files lack BSD text");
+        }
+        if decl_upper.contains("MPL") && !combined_license.contains("mozilla public license") {
+            bail!("pinned_tools.{tool_name} declares MPL but license_files lack MPL text");
+        }
+        if decl_upper.contains("PYMOL") && !combined_license.contains("pymol") {
+            bail!("pinned_tools.{tool_name} declares PyMOL license but license_files lack PyMOL text");
+        }
+    }
+    if pins.boltz2_msa_reference_sha256.len() < 3 {
+        bail!("phase5_tool_pins.json must pin reference MSAs for CNR2, CNR1, GPR55");
+    }
+    for (sym, exp_sha) in &pins.boltz2_msa_reference_sha256 {
+        let msa_path = repo_root
+            .join("data")
+            .join("curated")
+            .join("phase5_msa")
+            .join(format!("{sym}.csv"));
+        if !msa_path.is_file() {
+            bail!("missing pinned Boltz-2 MSA file: {}", msa_path.display());
+        }
+        let actual_sha = sha256_file(&msa_path)?;
+        if &actual_sha != exp_sha {
+            bail!(
+                "pinned Boltz-2 MSA {} SHA-256 mismatch: {actual_sha} != {exp_sha}",
+                msa_path.display()
+            );
         }
     }
     for rel in ["kernels/phase5_env/pixi.toml", "kernels/phase5_env/pixi.lock"] {
@@ -159,6 +218,12 @@ fn verify_licenses_env_and_subprocess_isolation(
             bail!("missing pinned pixi environment file: {rel}");
         }
     }
+    let is_forbidden_mod = |m: &str| -> bool {
+        m == "openbabel"
+            || m.starts_with("openbabel.")
+            || m == "meeko"
+            || m.starts_with("meeko.")
+    };
     let kernels_dir = repo_root.join("kernels");
     if kernels_dir.is_dir() {
         for entry in fs::read_dir(&kernels_dir)? {
@@ -166,18 +231,51 @@ fn verify_licenses_env_and_subprocess_isolation(
             let fname = p.file_name().and_then(|s| s.to_str()).unwrap_or("");
             if fname.starts_with("phase5") && fname.ends_with(".py") {
                 let txt = fs::read_to_string(&p)?;
+                if txt.contains(".scratch/phase5/pixi-env") {
+                    bail!("unpinned .scratch/phase5/pixi-env default path in {fname}");
+                }
                 for (ln, line) in txt.lines().enumerate() {
-                    let t = line.trim();
-                    if t.starts_with("import openbabel")
-                        || t.starts_with("from openbabel")
-                        || t.starts_with("import meeko")
-                        || t.starts_with("from meeko")
-                    {
-                        bail!(
-                            "GPL/LGPL subprocess isolation violation in {}:{}: '{t}'",
-                            fname,
-                            ln + 1
-                        );
+                    let code = line.split('#').next().unwrap_or("");
+                    for stmt in code.split(';') {
+                        let t = stmt.trim();
+                        if let Some(rest) = t.strip_prefix("import ") {
+                            for part in rest.split(',') {
+                                let mod_name = part
+                                    .trim()
+                                    .split(" as ")
+                                    .next()
+                                    .unwrap_or("")
+                                    .trim();
+                                if is_forbidden_mod(mod_name) {
+                                    bail!(
+                                        "GPL/LGPL subprocess isolation violation in {}:{}: '{t}'",
+                                        fname,
+                                        ln + 1
+                                    );
+                                }
+                            }
+                        } else if let Some(rest) = t.strip_prefix("from ") {
+                            let mod_name = rest.split_whitespace().next().unwrap_or("");
+                            if is_forbidden_mod(mod_name) {
+                                bail!(
+                                    "GPL/LGPL subprocess isolation violation in {}:{}: '{t}'",
+                                    fname,
+                                    ln + 1
+                                );
+                            }
+                        }
+                        if (t.contains("import_module(") || t.contains("__import__("))
+                            && (t.contains("\"openbabel\"")
+                                || t.contains("'openbabel'")
+                                || t.contains("\"meeko\"")
+                                || t.contains("'meeko'"))
+                        {
+                            bail!(
+                                "GPL/LGPL dynamic import violation in {}:{}: '{t}'",
+                                fname,
+                                ln + 1
+                            );
+                        }
                     }
                 }
             }
@@ -378,6 +476,11 @@ fn verify_stage5a_independent_geometry(repo_root: &Path, s5a: &Value) -> Result<
         uni_seqs.get("Q9Y2T6").context("missing Q9Y2T6 seq")?,
     );
 
+    let get_rec = |pdb_id: &str| -> Result<&(Structure3D, Structure3D, HashMap<i32, usize>)> {
+        pdb_recs
+            .get(pdb_id)
+            .with_context(|| format!("5a missing experimental template PDB {pdb_id}"))
+    };
     let sup_arr = s5a["kabsch_ca_superpositions"]
         .as_array()
         .context("5a missing kabsch_ca_superpositions array")?;
@@ -388,27 +491,27 @@ fn verify_stage5a_independent_geometry(repo_root: &Path, s5a: &Value) -> Result<
         let rec_rmsd = sup_row["ca_rmsd_angstrom"].as_f64().context("ca_rmsd_angstrom")?;
         let (calc_pairs, calc_rmsd) = match pair_name {
             "CB2_active_6PT0_vs_CB2_inactive_5ZTY" => {
-                let a = &pdb_recs["6PT0"];
-                let b = &pdb_recs["5ZTY"];
+                let a = get_rec("6PT0")?;
+                let b = get_rec("5ZTY")?;
                 recompute_ca_rmsd_over_msa_pair(msa_cb2, msa_cb2, &a.0, &b.0, &a.2, &b.2)?
             }
             "CB2_active_6PT0_vs_CB1_active_5XRA" => {
-                let a = &pdb_recs["6PT0"];
-                let b = &pdb_recs["5XRA"];
+                let a = get_rec("6PT0")?;
+                let b = get_rec("5XRA")?;
                 recompute_ca_rmsd_over_msa_pair(msa_cb2, msa_cb1, &a.0, &b.0, &a.2, &b.2)?
             }
             "CB2_inactive_5ZTY_vs_CB1_inactive_5TGZ" => {
-                let a = &pdb_recs["5ZTY"];
-                let b = &pdb_recs["5TGZ"];
+                let a = get_rec("5ZTY")?;
+                let b = get_rec("5TGZ")?;
                 recompute_ca_rmsd_over_msa_pair(msa_cb2, msa_cb1, &a.0, &b.0, &a.2, &b.2)?
             }
             "CB2_active_6PT0_vs_GPR55_active_9GE2" => {
-                let a = &pdb_recs["6PT0"];
-                let b = &pdb_recs["9GE2"];
+                let a = get_rec("6PT0")?;
+                let b = get_rec("9GE2")?;
                 recompute_ca_rmsd_over_msa_pair(msa_cb2, msa_gpr55, &a.0, &b.0, &a.2, &b.2)?
             }
             "GPR55_active_9GE2_vs_GPR55_AlphaFold" => {
-                let a = &pdb_recs["9GE2"];
+                let a = get_rec("9GE2")?;
                 recompute_ca_rmsd_over_msa_pair(msa_gpr55, msa_gpr55, &a.0, af_gpr55_rec, &a.2, &af_gpr55_map)?
             }
             other => bail!("unexpected 5a kabsch pair: {other}"),
@@ -420,9 +523,12 @@ fn verify_stage5a_independent_geometry(repo_root: &Path, s5a: &Value) -> Result<
         }
         kabsch_checked += 1;
     }
+    if kabsch_checked != 5 || kabsch_checked != sup_arr.len() {
+        bail!("5a expected 5 Kabsch superpositions verified, got {kabsch_checked}");
+    }
 
-    let pocket_map = |pdb_id: &str| -> BTreeMap<i32, PocketContactResidue> {
-        let (rec, lig, map) = &pdb_recs[pdb_id];
+    let pocket_map = |pdb_id: &str| -> Result<BTreeMap<i32, PocketContactResidue>> {
+        let (rec, lig, map) = get_rec(pdb_id)?;
         let mut best: BTreeMap<i32, PocketContactResidue> = BTreeMap::new();
         for r in detect_pocket_residues(&rec.atoms, &lig.atoms, 4.5) {
             let u = map.get(&r.res_seq).map(|&v| v as i32).unwrap_or(r.res_seq);
@@ -437,10 +543,10 @@ fn verify_stage5a_independent_geometry(repo_root: &Path, s5a: &Value) -> Result<
                 entry.min_distance_angstrom = r.min_distance_angstrom;
             }
         }
-        best
+        Ok(best)
     };
-    let pocket_6pt0 = pocket_map("6PT0");
-    let pocket_5zty = pocket_map("5ZTY");
+    let pocket_6pt0 = pocket_map("6PT0")?;
+    let pocket_5zty = pocket_map("5ZTY")?;
 
     for drv in s5a["cb2_selectivity_driver_residues"]
         .as_array()
@@ -486,7 +592,7 @@ fn verify_stage5b_parquet_and_geometry(
     curated: &Path,
     s5b: &DockingRankingsReport,
     cb2_driver_labels: &BTreeSet<String>,
-) -> Result<(usize, usize)> {
+) -> Result<(usize, usize, usize)> {
     let pq_path = curated.join("5b_docking_poses.parquet");
     let batches = tabular::read_parquet_batches(&pq_path)?;
     let rec_col = tabular::extract_string_column(&batches, "receptor_key")?;
@@ -538,6 +644,7 @@ fn verify_stage5b_parquet_and_geometry(
         }
     };
     let mut redock_geom_count = 0usize;
+    let mut native_aff_by_rec: HashMap<String, f64> = HashMap::new();
     for pc in &s5b.positive_controls {
         let rows = pose_index
             .get(&(pc.receptor_key.clone(), pc.ligand_id.clone()))
@@ -554,6 +661,7 @@ fn verify_stage5b_parquet_and_geometry(
                 best_pq.affinity
             );
         }
+        native_aff_by_rec.insert(pc.receptor_key.clone(), best_pq.affinity);
         if !is_close(best_pq.strain, pc.delta_e_strain_kcal_mol, 1e-12, 0.01) {
             bail!(
                 "5b positive control {} strain mismatch vs parquet: {} vs {}",
@@ -600,6 +708,9 @@ fn verify_stage5b_parquet_and_geometry(
         }
         redock_geom_count += 1;
     }
+    if redock_geom_count != 5 || redock_geom_count != s5b.positive_controls.len() {
+        bail!("5b expected 5 redocked positive control geometries verified, got {redock_geom_count}");
+    }
 
     for nc in &s5b.negative_controls {
         let rows = pose_index
@@ -612,9 +723,38 @@ fn verify_stage5b_parquet_and_geometry(
         if !is_close(min_aff, nc.decoy_best_affinity_kcal_mol, 1e-12, 0.01) {
             bail!("5b decoy {} affinity mismatch vs parquet", nc.decoy_id);
         }
+        let native_aff = native_aff_by_rec
+            .get(&nc.receptor_key)
+            .with_context(|| format!("5b missing positive control native affinity for {}", nc.receptor_key))?;
+        if !is_close(*native_aff, nc.native_best_affinity_kcal_mol, 1e-12, 0.01) {
+            bail!(
+                "5b negative control {} native_best_affinity mismatch vs parquet ({} vs {})",
+                nc.decoy_id,
+                nc.native_best_affinity_kcal_mol,
+                native_aff
+            );
+        }
     }
 
+    let cb2_rec_path = repo_root.join("data/curated/phase5_structures/6PT0_CNR2_active_agonist_receptor.pdb");
+    let cb2_rec = Structure3D::parse_pdb(
+        &fs::read_to_string(&cb2_rec_path)
+            .with_context(|| format!("reading CB2 receptor PDB {}", cb2_rec_path.display()))?,
+    )?;
+    let required_receptors = [
+        "CNR2_active_agonist",
+        "CNR2_inactive_antagonist",
+        "CNR1_active_agonist",
+        "CNR1_inactive_antagonist",
+        "GPR55_active_agonist",
+    ];
+    let mut cb2_driver_plif_verified = 0usize;
     for cand in &s5b.candidates {
+        for req_rk in required_receptors {
+            if !cand.receptor_poses.contains_key(req_rk) {
+                bail!("5b candidate {} missing receptor_poses[{req_rk}]", cand.candidate_id);
+            }
+        }
         for (rec_key, summary) in &cand.receptor_poses {
             let rows = pose_index
                 .get(&(rec_key.clone(), cand.candidate_id.clone()))
@@ -637,29 +777,98 @@ fn verify_stage5b_parquet_and_geometry(
                 );
             }
         }
+        let cb2_act = cand
+            .receptor_poses
+            .get("CNR2_active_agonist")
+            .with_context(|| format!("5b candidate {} missing CNR2_active_agonist", cand.candidate_id))?;
+        let cb2_inact = cand
+            .receptor_poses
+            .get("CNR2_inactive_antagonist")
+            .with_context(|| format!("5b candidate {} missing CNR2_inactive_antagonist", cand.candidate_id))?;
+        let cb1_act = cand
+            .receptor_poses
+            .get("CNR1_active_agonist")
+            .with_context(|| format!("5b candidate {} missing CNR1_active_agonist", cand.candidate_id))?;
+        let cb1_inact = cand
+            .receptor_poses
+            .get("CNR1_inactive_antagonist")
+            .with_context(|| format!("5b candidate {} missing CNR1_inactive_antagonist", cand.candidate_id))?;
+        let gpr55_act = cand
+            .receptor_poses
+            .get("GPR55_active_agonist")
+            .with_context(|| format!("5b candidate {} missing GPR55_active_agonist", cand.candidate_id))?;
+
+        if !is_close(cand.cb2_active_dg, cb2_act.affinity_kcal_mol, 1e-12, 1e-6)
+            || !is_close(cand.cb2_inactive_dg, cb2_inact.affinity_kcal_mol, 1e-12, 1e-6)
+            || !is_close(cand.cb1_active_dg, cb1_act.affinity_kcal_mol, 1e-12, 1e-6)
+            || !is_close(cand.cb1_inactive_dg, cb1_inact.affinity_kcal_mol, 1e-12, 1e-6)
+            || !is_close(cand.gpr55_active_dg, gpr55_act.affinity_kcal_mol, 1e-12, 1e-6)
+            || !is_close(cand.cb2_active_strain_kcal, cb2_act.delta_e_strain_kcal_mol, 1e-12, 1e-6)
+            || cand.cb2_driver_contact_count != cand.cb2_driver_contacts.len()
+            || cand.cb2_driver_contacts != cb2_act.selectivity_driver_contacts
+        {
+            bail!(
+                "5b candidate {} top-level score inputs disagree with nested Parquet-verified receptor_poses",
+                cand.candidate_id
+            );
+        }
+
+        let lig_path = repo_root
+            .join("data/curated/phase5_structures")
+            .join(format!("docked_lig_CNR2_active_agonist__{}.pdb", cand.candidate_id));
+        if !lig_path.is_file() {
+            bail!(
+                "5b missing committed CB2 docked ligand PDB for {}: {}",
+                cand.candidate_id,
+                lig_path.display()
+            );
+        }
+        let lig_st = Structure3D::parse_pdb(
+            &fs::read_to_string(&lig_path)
+                .with_context(|| format!("reading {}", lig_path.display()))?,
+        )?;
+        let recomputed_plif = compute_plif_contacts(&cb2_rec.atoms, &lig_st.atoms);
+        if recomputed_plif != cb2_act.plif {
+            bail!(
+                "5b candidate {} CB2 PLIF mismatch vs ligand PDB {}",
+                cand.candidate_id,
+                lig_path.display()
+            );
+        }
+        let exp_drivers: Vec<String> = recomputed_plif
+            .interacting_residues
+            .iter()
+            .filter(|r| cb2_driver_labels.contains(*r))
+            .cloned()
+            .collect();
+        if exp_drivers != cand.cb2_driver_contacts || exp_drivers.len() != cand.cb2_driver_contact_count {
+            bail!(
+                "5b candidate {} CB2 driver contacts mismatch vs ligand PDB: {:?} vs {:?}",
+                cand.candidate_id,
+                exp_drivers,
+                cand.cb2_driver_contacts
+            );
+        }
         let docked_cb2 = repo_root
             .join("data/curated/phase5_structures")
             .join(format!("docked_CNR2_active_agonist__{}.pdb", cand.candidate_id));
         if docked_cb2.is_file() {
-            let plif = compute_pdb_complex_plif(&docked_cb2)?;
-            let exp_drivers: Vec<String> = plif
-                .interacting_residues
-                .iter()
-                .filter(|r| cb2_driver_labels.contains(*r))
-                .cloned()
-                .collect();
-            if exp_drivers != cand.cb2_driver_contacts {
+            let full_plif = compute_pdb_complex_plif(&docked_cb2)?;
+            if full_plif != cb2_act.plif {
                 bail!(
-                    "5b candidate {} CB2 driver contacts mismatch vs docked PDB: {:?} vs {:?}",
+                    "5b candidate {} complex PDB {} PLIF mismatch",
                     cand.candidate_id,
-                    exp_drivers,
-                    cand.cb2_driver_contacts
+                    docked_cb2.display()
                 );
             }
         }
+        cb2_driver_plif_verified += 1;
+    }
+    if cb2_driver_plif_verified != s5b.candidates.len() || cb2_driver_plif_verified != 46 {
+        bail!("5b expected all 46 candidate CB2 PLIFs verified, got {cb2_driver_plif_verified}");
     }
 
-    Ok((pq_rows, redock_geom_count))
+    Ok((pq_rows, redock_geom_count, cb2_driver_plif_verified))
 }
 
 fn verify_stage5c_independent_geometry(repo_root: &Path, s5c: &CofoldingReport) -> Result<usize> {
@@ -704,9 +913,10 @@ fn verify_stage5c_independent_geometry(repo_root: &Path, s5c: &CofoldingReport) 
             }
         }
         let sup = kabsch_superpose(&pts_cf, &pts_ref)?;
-        if let Some(rec_ca_rmsd) = entry.receptor_ca_rmsd_vs_crystal_angstrom
-            && !is_close(sup.rmsd_angstrom, rec_ca_rmsd, 1e-12, 0.05)
-        {
+        let rec_ca_rmsd = entry
+            .receptor_ca_rmsd_vs_crystal_angstrom
+            .with_context(|| format!("5c {} missing receptor_ca_rmsd_vs_crystal_angstrom", entry.complex_id))?;
+        if !is_close(sup.rmsd_angstrom, rec_ca_rmsd, 1e-12, 0.05) {
             bail!(
                 "5c {} receptor Cα RMSD mismatch vs cofold PDB ({:.3} vs {rec_ca_rmsd:.3})",
                 entry.complex_id,
@@ -732,21 +942,29 @@ fn verify_stage5c_independent_geometry(repo_root: &Path, s5c: &CofoldingReport) 
             let docked_path = repo_root
                 .join("data/curated/phase5_structures")
                 .join(format!("docked_{}__{}.pdb", dock_key_for(&entry.receptor_symbol)?, entry.ligand_id));
-            if docked_path.is_file() {
-                let vina_lig = load_lig_heavy_coords(&docked_path)?;
-                let calc_vina_rmsd = nearest_heavy_atom_rmsd(&cf_lig, &vina_lig)?;
-                let rec_vina_rmsd = entry
-                    .ligand_rmsd_vs_vina_angstrom
-                    .with_context(|| format!("5c {} missing ligand_rmsd_vs_vina_angstrom", entry.complex_id))?;
-                if !is_close(calc_vina_rmsd, rec_vina_rmsd, 1e-12, 0.05) {
-                    bail!(
-                        "5c {} ligand RMSD vs Vina mismatch ({calc_vina_rmsd:.3} vs {rec_vina_rmsd:.3})",
-                        entry.complex_id
-                    );
-                }
-                geom_verified += 1;
+            if !docked_path.is_file() {
+                bail!(
+                    "5c missing required Vina reference PDB for {}: {}",
+                    entry.complex_id,
+                    docked_path.display()
+                );
             }
+            let vina_lig = load_lig_heavy_coords(&docked_path)?;
+            let calc_vina_rmsd = nearest_heavy_atom_rmsd(&cf_lig, &vina_lig)?;
+            let rec_vina_rmsd = entry
+                .ligand_rmsd_vs_vina_angstrom
+                .with_context(|| format!("5c {} missing ligand_rmsd_vs_vina_angstrom", entry.complex_id))?;
+            if !is_close(calc_vina_rmsd, rec_vina_rmsd, 1e-12, 0.05) {
+                bail!(
+                    "5c {} ligand RMSD vs Vina mismatch ({calc_vina_rmsd:.3} vs {rec_vina_rmsd:.3})",
+                    entry.complex_id
+                );
+            }
+            geom_verified += 1;
         }
+    }
+    if geom_verified != s5c.complexes.len() {
+        bail!("5c cofold geometry coverage mismatch: {geom_verified} != {}", s5c.complexes.len());
     }
     Ok(geom_verified)
 }
@@ -763,69 +981,82 @@ fn verify_stage5d_independent_geometry(repo_root: &Path, s5d: &MdStabilityReport
             );
         }
         let medoid_path = repo_root.join(&tr.medoid_pdb_relpath);
-        let init_pair: Option<(PathBuf, PathBuf)> = if tr.role == "positive_control" {
-            Some((
+        let (init_rec_path, init_lig_path): (PathBuf, PathBuf) = if tr.role == "positive_control" {
+            (
                 repo_root.join("data/curated/phase5_structures/6PT0_CNR2_active_agonist_receptor.pdb"),
                 repo_root.join("data/curated/phase5_structures/6PT0_CNR2_active_agonist_ligand.pdb"),
-            ))
+            )
         } else if tr.receptor_source == "6PT0_docked" {
             let p = repo_root
                 .join("data/curated/phase5_structures")
                 .join(format!("docked_CNR2_active_agonist__{}.pdb", tr.ligand_id));
-            if p.is_file() { Some((p.clone(), p)) } else { None }
+            (p.clone(), p)
         } else if tr.receptor_source == "5XRA_docked" {
             let p = repo_root
                 .join("data/curated/phase5_structures")
                 .join(format!("docked_CNR1_active_agonist__{}.pdb", tr.ligand_id));
-            if p.is_file() { Some((p.clone(), p)) } else { None }
+            (p.clone(), p)
         } else if tr.receptor_source == "Boltz2_cofold" {
             let p = repo_root
                 .join("data/curated/phase5_structures")
                 .join(format!("cofold_{}__{}.pdb", tr.receptor_symbol, tr.ligand_id));
-            if p.is_file() { Some((p.clone(), p)) } else { None }
+            (p.clone(), p)
         } else {
-            None
+            bail!(
+                "5d trajectory {} has unsupported receptor_source '{}' for independent geometry check",
+                tr.complex_id,
+                tr.receptor_source
+            );
         };
-        if let Some((init_rec_path, init_lig_path)) = init_pair {
-            let init_lig = load_lig_heavy_coords(&init_lig_path)?;
-            let init_lig_cen = coords_centroid(&init_lig);
-            let med_ca = load_ca_coords_map(&medoid_path)?;
-            let init_ca = load_ca_coords_map(&init_rec_path)?;
-            let mut m_pts = Vec::new();
-            let mut i_pts = Vec::new();
+        if !init_rec_path.is_file() || !init_lig_path.is_file() {
+            bail!(
+                "5d trajectory {} missing initial complex PDB ({} / {})",
+                tr.complex_id,
+                init_rec_path.display(),
+                init_lig_path.display()
+            );
+        }
+        let init_lig = load_lig_heavy_coords(&init_lig_path)?;
+        let init_lig_cen = coords_centroid(&init_lig);
+        let med_ca = load_ca_coords_map(&medoid_path)?;
+        let init_ca = load_ca_coords_map(&init_rec_path)?;
+        let mut m_pts = Vec::new();
+        let mut i_pts = Vec::new();
+        for (rseq, mc) in &med_ca {
+            if let Some(ic) = init_ca.get(rseq)
+                && dist3(*ic, init_lig_cen) <= 15.0
+            {
+                m_pts.push(*mc);
+                i_pts.push(*ic);
+            }
+        }
+        if m_pts.len() < 10 {
+            m_pts.clear();
+            i_pts.clear();
             for (rseq, mc) in &med_ca {
-                if let Some(ic) = init_ca.get(rseq)
-                    && dist3(*ic, init_lig_cen) <= 15.0
-                {
+                if let Some(ic) = init_ca.get(rseq) {
                     m_pts.push(*mc);
                     i_pts.push(*ic);
                 }
             }
-            if m_pts.len() < 10 {
-                m_pts.clear();
-                i_pts.clear();
-                for (rseq, mc) in &med_ca {
-                    if let Some(ic) = init_ca.get(rseq) {
-                        m_pts.push(*mc);
-                        i_pts.push(*ic);
-                    }
-                }
-            }
-            let sup = kabsch_superpose(&m_pts, &i_pts)?;
-            let med_lig: Vec<[f64; 3]> = load_lig_heavy_coords(&medoid_path)?
-                .into_iter()
-                .map(|c| crate::structure3d::apply_superposition(c, &sup))
-                .collect();
-            let disp = nearest_heavy_atom_rmsd(&med_lig, &init_lig)?;
-            let cen = dist3(coords_centroid(&med_lig), init_lig_cen);
-            if !disp.is_finite() || !cen.is_finite() || disp > 4.5 || cen > 5.5 {
-                bail!(
-                    "5d medoid {} pocket-aligned ligand displacement out of pocket (disp={disp:.3} Å, centroid={cen:.3} Å)",
-                    tr.complex_id
-                );
-            }
+        }
+        let sup = kabsch_superpose(&m_pts, &i_pts)?;
+        let med_lig: Vec<[f64; 3]> = load_lig_heavy_coords(&medoid_path)?
+            .into_iter()
+            .map(|c| crate::structure3d::apply_superposition(c, &sup))
+            .collect();
+        let disp = nearest_heavy_atom_rmsd(&med_lig, &init_lig)?;
+        let cen = dist3(coords_centroid(&med_lig), init_lig_cen);
+        if !disp.is_finite() || !cen.is_finite() || disp > 4.5 || cen > 5.5 {
+            bail!(
+                "5d medoid {} pocket-aligned ligand displacement out of pocket (disp={disp:.3} Å, centroid={cen:.3} Å)",
+                tr.complex_id
+            );
         }
         verified += 1;
+    }
+    if verified != s5d.trajectories.len() {
+        bail!("5d medoid geometry coverage mismatch: {verified} != {}", s5d.trajectories.len());
     }
     Ok(verified)
 }
@@ -979,7 +1210,7 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
     if s5b.total_shortlist_candidates != 46 || s5b.candidates.len() != 46 {
         bail!("5b must cover all 46 Phase 4 shortlist candidates");
     }
-    let (pq_rows, redocked_controls_geometry_verified) =
+    let (pq_rows, redocked_controls_geometry_verified, cb2_driver_plif_geometry_verified) =
         verify_stage5b_parquet_and_geometry(repo_root, &curated, &s5b, &cb2_driver_labels)?;
     for pc in &s5b.positive_controls {
         let exp_pass = pc.heavy_atom_rmsd_angstrom <= REDOCK_MAX_RMSD_ANGSTROM;
@@ -1264,6 +1495,21 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
         &pins.forbidden_clinical_or_hype_phrases,
     )?;
 
+    if kabsch_pairs_recomputed != 5
+        || redocked_controls_geometry_verified != s5b.positive_controls.len()
+        || cb2_driver_plif_geometry_verified != s5b.candidates.len()
+        || cofold_rmsd_geometry_verified != s5c.complexes.len()
+        || md_medoids_geometry_verified != s5d.trajectories.len()
+    {
+        bail!(
+            "Phase 5 offline coverage gates failed: kabsch={kabsch_pairs_recomputed}/5, redocked={redocked_controls_geometry_verified}/{}, cb2_plif={cb2_driver_plif_geometry_verified}/{}, cofold={cofold_rmsd_geometry_verified}/{}, md={md_medoids_geometry_verified}/{}",
+            s5b.positive_controls.len(),
+            s5b.candidates.len(),
+            s5c.complexes.len(),
+            s5d.trajectories.len()
+        );
+    }
+
     Ok(json!({
         "status": "PHASE5_OFFLINE_VALIDATED",
         "verification_scope": "offline_geometry_parquet_plif_and_digest_verification",
@@ -1273,9 +1519,11 @@ pub fn validate_phase5_offline(repo_root: &Path) -> Result<Value> {
         "docking_poses_parquet_rows": pq_rows,
         "parquet_rows_value_verified": pq_rows,
         "redocked_controls_geometry_verified": redocked_controls_geometry_verified,
+        "cb2_driver_plif_geometry_verified": cb2_driver_plif_geometry_verified,
         "boltz2_complexes": s5c.total_complexes,
         "boltz2_gpr55_complexes": s5c.gpr55_complex_count,
         "cofold_rmsd_geometry_verified": cofold_rmsd_geometry_verified,
+        "pinned_msas_verified": pins.boltz2_msa_reference_sha256.len(),
         "openmm_md_trajectories": s5d.total_complexes,
         "openmm_md_stable": s5d.stable_complex_count,
         "md_medoids_geometry_verified": md_medoids_geometry_verified,

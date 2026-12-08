@@ -205,10 +205,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--shortlist", default="data/curated/4e_rust_screened_shortlist.json")
     parser.add_argument("--work-dir", default=".scratch/phase5/docking")
-    parser.add_argument("--obabel-bin", default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/obabel")
+    parser.add_argument("--obabel-bin", default="kernels/phase5_env/.pixi/envs/default/bin/obabel")
     parser.add_argument(
         "--mk-prepare-ligand-bin",
-        default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/mk_prepare_ligand.py",
+        default="kernels/phase5_env/.pixi/envs/default/bin/mk_prepare_ligand.py",
     )
     parser.add_argument("--ph", type=float, default=7.4)
     parser.add_argument("--num-confs", type=int, default=25)

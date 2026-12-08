@@ -31,6 +31,11 @@ fn collect_files_recursive(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) -> Res
     entries.sort();
     for path in entries {
         if path.is_dir() {
+            if let Some(name) = path.file_name().and_then(|s| s.to_str())
+                && matches!(name, ".pixi" | ".venv" | "__pycache__" | "target")
+            {
+                continue;
+            }
             collect_files_recursive(&path, ext, out)?;
         } else if path.extension().and_then(|s| s.to_str()) == Some(ext) {
             out.push(path);

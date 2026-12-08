@@ -163,23 +163,57 @@ def select_cofold_panel(docking_json: Path) -> list:
     return panel
 
 
-def verify_boltz_cache_weights(boltz_cache: Path, tool_pins_path: Path) -> None:
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(65536):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_boltz_cache_weights(
+    boltz_cache: Path, tool_pins_path: Path, require_present: bool = True
+) -> None:
     if not tool_pins_path.is_file():
-        return
+        raise FileNotFoundError(f"Tool pins config missing: {tool_pins_path}")
     pins = json.loads(tool_pins_path.read_text(encoding="utf-8"))
     expected = pins.get("boltz2_weight_sha256", {})
+    if not expected:
+        raise RuntimeError(f"Missing boltz2_weight_sha256 in {tool_pins_path}")
     for fname, exp_sha in expected.items():
         fpath = boltz_cache / fname
-        if fpath.is_file():
-            h = hashlib.sha256()
-            with open(fpath, "rb") as f:
-                while chunk := f.read(65536):
-                    h.update(chunk)
-            actual = h.hexdigest()
-            if actual != exp_sha:
-                raise RuntimeError(
-                    f"Boltz-2 cached artifact {fname} SHA-256 mismatch: {actual} != {exp_sha}"
-                )
+        if not fpath.is_file():
+            if require_present:
+                raise FileNotFoundError(f"Boltz-2 required cached artifact missing: {fpath}")
+            continue
+        actual = sha256_file(fpath)
+        if actual != exp_sha:
+            raise RuntimeError(
+                f"Boltz-2 cached artifact {fname} SHA-256 mismatch: {actual} != {exp_sha}"
+            )
+
+
+def verify_msa_dir_pins(
+    msa_dir: Path, tool_pins_path: Path, receptor_symbols: set[str]
+) -> None:
+    if not tool_pins_path.is_file():
+        raise FileNotFoundError(f"Tool pins config missing: {tool_pins_path}")
+    pins = json.loads(tool_pins_path.read_text(encoding="utf-8"))
+    expected = pins.get("boltz2_msa_reference_sha256", {})
+    if not expected:
+        raise RuntimeError(f"Missing boltz2_msa_reference_sha256 in {tool_pins_path}")
+    for rec_sym in sorted(receptor_symbols):
+        if rec_sym not in expected:
+            raise RuntimeError(f"Missing MSA reference hash for {rec_sym} in {tool_pins_path}")
+        local_msa = msa_dir / f"{rec_sym}.csv"
+        if not local_msa.is_file():
+            raise FileNotFoundError(f"Offline MSA file missing: {local_msa}")
+        actual = sha256_file(local_msa)
+        exp_sha = expected[rec_sym]
+        if actual != exp_sha:
+            raise RuntimeError(
+                f"Offline MSA {local_msa} SHA-256 mismatch: {actual} != {exp_sha}"
+            )
 
 
 def run_boltz2_batch(
@@ -320,7 +354,7 @@ def main() -> None:
     parser.add_argument("--shard-manifest-out", default="data/manifests/shards/phase5_boltz2_all46.json")
     parser.add_argument("--accelerator", default="gpu", choices=["cpu", "gpu"])
     parser.add_argument("--use-msa-server", action="store_true")
-    parser.add_argument("--msa-dir", default=None)
+    parser.add_argument("--msa-dir", default="data/curated/phase5_msa")
     parser.add_argument("--tool-pins", default="data/config/phase5_tool_pins.json")
     parser.add_argument("--recycling-steps", type=int, default=1)
     parser.add_argument("--sampling-steps", type=int, default=20)
@@ -380,14 +414,16 @@ def main() -> None:
     else:
         jobs = jobs[:1]
 
-    msa_dir = Path(args.msa_dir) if args.msa_dir else None
-    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins))
-    if msa_dir is not None:
-        msa_mode = "pinned_offline_msa_csv"
-    elif args.use_msa_server:
+    if args.use_msa_server:
+        msa_dir = None
         msa_mode = "mmseqs2_server"
     else:
-        msa_mode = "single_sequence_msa_empty"
+        msa_dir = Path(args.msa_dir)
+        verify_msa_dir_pins(
+            msa_dir, Path(args.tool_pins), {r for _, r, _, _, _, _, _ in jobs}
+        )
+        msa_mode = "pinned_offline_msa_csv"
+    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins), require_present=False)
     batch_results = {}
     for b_idx in range(0, len(jobs), args.batch_size):
         chunk = jobs[b_idx : b_idx + args.batch_size]
@@ -406,7 +442,7 @@ def main() -> None:
             args.seed + b_idx,
         )
         batch_results.update(batch_out)
-    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins))
+    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins), require_present=True)
 
     raw_records = []
     for cid, rec_sym, lig_id, lig_name, smi, role, ref_lig_pdb in jobs:

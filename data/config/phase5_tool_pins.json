@@ -29,6 +29,7 @@
     ".licenses/boltz2_LICENSE.txt",
     ".licenses/openmm_LICENSE.txt",
     ".licenses/openmm_LGPL_LICENSE.txt",
+    ".licenses/openff_toolkit_LICENSE.txt",
     ".licenses/openff_sage_LICENSE.txt",
     ".licenses/openbabel_LICENSE.txt",
     ".licenses/meeko_LICENSE.txt",
@@ -119,6 +120,7 @@
       "license": "MIT",
       "license_scope": "Permissive MIT + CC-BY 4.0 Sage force-field parameters (isolated kernel)",
       "license_files": [
+        ".licenses/openff_toolkit_LICENSE.txt",
         ".licenses/openff_sage_LICENSE.txt"
       ]
     },

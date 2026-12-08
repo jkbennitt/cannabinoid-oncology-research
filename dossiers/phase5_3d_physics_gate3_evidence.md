@@ -53,14 +53,14 @@
 | `vcan_00845` | BRCA #2, PAAD #2 | -11.48 | -7.34 | -4.14 | 4.33 (low_strain_pass) | LEU182, TYR25, VAL261 | 0.7944 |
 | `vcan_05934` | GBM #1 | -11.69 | -9.00 | -2.69 | 0.08 (low_strain_pass) | ILE110, VAL261 | 0.7454 |
 | `vcan_01315` | BRCA #3, PAAD #3 | -11.96 | -10.98 | -0.98 | 3.59 (low_strain_pass) | GLU181, ILE110, LEU182, TYR25, VAL261 | 0.7341 |
-| `vcan_02677` | BRCA #4, PAAD #4 | -11.36 | -9.27 | -2.09 | 2.16 (low_strain_pass) | ILE110, LEU182, TYR25 | 0.7272 |
+| `vcan_02677` | BRCA #4, PAAD #4 | -11.36 | -9.27 | -2.09 | 2.25 (low_strain_pass) | ILE110, LEU182, TYR25 | 0.7272 |
 | `vcan_02940` | BRCA #5, PAAD #5 | -10.68 | -9.83 | -0.85 | 0.00 (low_strain_pass) | ILE110, LEU182, TYR25, VAL261 | 0.6534 |
-| `vcan_04045` | BRCA #6, PAAD #6 | -9.87 | -7.26 | -2.61 | 4.85 (low_strain_pass) | - | 0.6187 |
-| `vcan_05897` | BRCA #7, PAAD #7 | -10.27 | -9.39 | -0.88 | 4.08 (low_strain_pass) | ILE110, TYR25, VAL261 | 0.6095 |
+| `vcan_04045` | BRCA #6, PAAD #6 | -9.87 | -7.26 | -2.61 | 4.83 (low_strain_pass) | - | 0.6187 |
+| `vcan_05897` | BRCA #7, PAAD #7 | -10.27 | -9.39 | -0.88 | 4.07 (low_strain_pass) | ILE110, TYR25, VAL261 | 0.6095 |
 | `vcan_02660` | GBM #2 | -10.20 | -10.12 | -0.08 | 2.06 (low_strain_pass) | GLU181, ILE110, LEU182, TYR25 | 0.5849 |
 | `vcan_00624` | GBM #3 | -10.26 | -9.61 | -0.66 | 1.43 (low_strain_pass) | ILE110, VAL261 | 0.5603 |
 | `vcan_01409` | GBM #4 | -9.69 | -8.80 | -0.88 | 0.00 (low_strain_pass) | ILE110, VAL261 | 0.5588 |
-| `vcan_05933` | GBM #5 | -11.50 | -10.98 | -0.52 | 0.87 (low_strain_pass) | ILE110 | 0.5547 |
+| `vcan_05933` | GBM #5 | -11.50 | -10.98 | -0.52 | 0.88 (low_strain_pass) | ILE110 | 0.5547 |
 
 ![Top TCGA-GBM Lead in CB2 Active Pocket](figures/phase5_top_gbm_cb2_complex.png)
 

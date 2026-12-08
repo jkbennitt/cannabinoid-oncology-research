@@ -147,7 +147,7 @@ def main() -> None:
     parser.add_argument("--output-json", default=".scratch/phase5/docking/strain_results.json")
     parser.add_argument(
         "--mk-export-bin",
-        default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/mk_export.py",
+        default="kernels/phase5_env/.pixi/envs/default/bin/mk_export.py",
     )
     args = parser.parse_args()
 

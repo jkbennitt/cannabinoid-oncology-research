@@ -1,5 +1,5 @@
 {
-  "deterministic_digest_sha256": "4f11b78b7c6f922dadf244462fe273f2496eb09200c13157691ec36dad7fa999",
+  "deterministic_digest_sha256": "b4a6b47fbfe56f7d331c4891251d1be8033503ab50e429e8ce7e3eadc8a4f00f",
   "evidence_tier": "in_silico",
   "figures": [
     {
@@ -24,7 +24,7 @@
     }
   ],
   "gate3_decision_status": "pending_maintainer_review",
-  "generated_utc": "2026-12-08T03:08:28Z",
+  "generated_utc": "2026-12-08T05:02:48Z",
   "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD target only; remains QSAR-disqualified (weight 0.0) from Phase 4.",
   "gpr55_scoring_weight": 0.0,
   "lead_gate3_evidence_candidates": [
@@ -131,7 +131,7 @@
       "candidate_id": "vcan_00845",
       "cb1_active_dg": -7.343,
       "cb2_active_dg": -11.48,
-      "cb2_active_strain_kcal": 4.327,
+      "cb2_active_strain_kcal": 4.331,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "LEU182",
@@ -199,7 +199,7 @@
       "candidate_id": "vcan_05934",
       "cb1_active_dg": -9.004,
       "cb2_active_dg": -11.69,
-      "cb2_active_strain_kcal": 0.079,
+      "cb2_active_strain_kcal": 0.083,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "ILE110",
@@ -260,7 +260,7 @@
       "candidate_id": "vcan_01315",
       "cb1_active_dg": -10.98,
       "cb2_active_dg": -11.96,
-      "cb2_active_strain_kcal": 3.587,
+      "cb2_active_strain_kcal": 3.593,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "GLU181",
@@ -311,7 +311,7 @@
       "candidate_id": "vcan_02677",
       "cb1_active_dg": -9.268,
       "cb2_active_dg": -11.36,
-      "cb2_active_strain_kcal": 2.158,
+      "cb2_active_strain_kcal": 2.249,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "ILE110",
@@ -410,7 +410,7 @@
       "candidate_id": "vcan_04045",
       "cb1_active_dg": -7.265,
       "cb2_active_dg": -9.872,
-      "cb2_active_strain_kcal": 4.853,
+      "cb2_active_strain_kcal": 4.834,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [],
       "clogp": 2.51,
@@ -455,7 +455,7 @@
       "candidate_id": "vcan_05897",
       "cb1_active_dg": -9.393,
       "cb2_active_dg": -10.27,
-      "cb2_active_strain_kcal": 4.08,
+      "cb2_active_strain_kcal": 4.071,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "ILE110",
@@ -586,7 +586,7 @@
       "candidate_id": "vcan_00624",
       "cb1_active_dg": -9.605,
       "cb2_active_dg": -10.26,
-      "cb2_active_strain_kcal": 1.433,
+      "cb2_active_strain_kcal": 1.431,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "ILE110",
@@ -682,7 +682,7 @@
       "candidate_id": "vcan_05933",
       "cb1_active_dg": -10.98,
       "cb2_active_dg": -11.5,
-      "cb2_active_strain_kcal": 0.874,
+      "cb2_active_strain_kcal": 0.881,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "ILE110"
@@ -824,7 +824,7 @@
       "candidate_id": "vcan_01391",
       "cb1_active_dg": -10.65,
       "cb2_active_dg": -10.2,
-      "cb2_active_strain_kcal": 2.83,
+      "cb2_active_strain_kcal": 2.844,
       "cb2_active_strain_tier": "low_strain_pass",
       "cb2_driver_contacts": [
         "GLU181",
@@ -1056,6 +1056,7 @@
       "force_field": "openff-2.2.0.offxml",
       "license": "MIT",
       "license_files": [
+        ".licenses/openff_toolkit_LICENSE.txt",
         ".licenses/openff_sage_LICENSE.txt"
       ],
       "license_scope": "Permissive MIT + CC-BY 4.0 Sage force-field parameters (isolated kernel)",
