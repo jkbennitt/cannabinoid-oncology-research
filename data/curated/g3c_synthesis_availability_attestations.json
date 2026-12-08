@@ -1,0 +1,1517 @@
+{
+  "deterministic_digest_sha256": "bf763933330c20e8f7be33c3f83d472f5272d00e5e98a35750852e49deee5507",
+  "generated_utc": "2026-12-08T06:36:18Z",
+  "lead_attestations": [
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "WJTZZPVVTSDNJJ-UHFFFAOYSA-N",
+          "name": "2-Fluorobenzenethiol",
+          "pubchem_cid": 520216,
+          "smiles": "Fc1ccccc1S",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 15,
+          "inchikey": "WJKHJLXJJJATHN-UHFFFAOYSA-N",
+          "name": "Trifluoromethanesulfonic anhydride",
+          "pubchem_cid": 67749,
+          "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "URFPRAHGGBYNPW-UHFFFAOYSA-N",
+          "name": "1-Bromo-4-ethylbenzene",
+          "pubchem_cid": 15313,
+          "smiles": "CCc1ccc(Br)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_01482",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 1,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": true,
+      "inchikey": "GDLBDFVVIAFNFA-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmcl.2009.11.084",
+      "literature_synthesis_journal": "Bioorg Med Chem Lett",
+      "literature_synthesis_pmid": "20005710",
+      "literature_synthesis_title": "Non-aromatic A-ring replacement in the triaryl bis-sulfone CB2 receptor inhibitors.",
+      "literature_synthesis_year": 2010,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596579",
+      "parent_inchikey": "YGHYLQCCZKDSKS-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 4,
+      "parent_patent_sample": [
+        "US-7750158-B2",
+        "US20060100228",
+        "US20060100228A1",
+        "US7750158"
+      ],
+      "parent_pubchem_cid": 11541635,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_01482|CHEMBL596579|PMID:20005710",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "5c7c0d11eb2d5fb5aef3501894e5d82c0dc354fef48140a8801adb044c89f6a4",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 3.95,
+      "route_steps": [
+        "1. SNAr coupling of 1-bromo-4-ethyl-2-fluorobenzene/sulfonyl precursor with 2-fluorobenzenethiol + Oxone oxidation",
+        "2. Chlorosulfonylation / sulfonyl chloride activation",
+        "3. Amide/sulfonamide coupling with Boc-protected spiro[2.5]octan-1-amine",
+        "4. Boc deprotection + Tf2O trifluoromethanesulfonylation",
+        "5. Chiral SFC resolution of racemic cyclopropyl stereocenter"
+      ],
+      "scaffold_family_id": "diarylsulfone_spiro_sulfonamide",
+      "scaffold_family_name": "Diarylsulfone-spirocycle trifluoromethanesulfonamide",
+      "source_id": "vcan_01482|CHEMBL596579|PMID:20005710",
+      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic in enumerated SMILES; chiral SFC separation or asymmetric cyclopropanation required prior to stereospecific profiling.",
+      "unassigned_chiral_centers": [
+        16
+      ]
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 10,
+          "inchikey": "SOZMSEPDYJGBEK-LURJTMIESA-N",
+          "name": "(S)-1-(4-Bromophenyl)ethan-1-amine",
+          "pubchem_cid": 852999,
+          "smiles": "C[C@H](N)c1ccc(Br)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 5,
+          "inchikey": "QARBMVPHQWIHKH-UHFFFAOYSA-N",
+          "name": "Methanesulfonyl chloride",
+          "pubchem_cid": 31297,
+          "smiles": "CS(=O)(=O)Cl",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "WLHCBQAPPJAULW-UHFFFAOYSA-N",
+          "name": "4-Methylbenzenethiol",
+          "pubchem_cid": 7811,
+          "smiles": "Cc1ccc(S)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NIFAOMSJMGEFTQ-UHFFFAOYSA-N",
+          "name": "4-Methoxybenzenethiol",
+          "pubchem_cid": 12765,
+          "smiles": "COc1ccc(S)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_00845",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 1,
+      "commercial_building_blocks_verified": 4,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "CWUQQILEUBHVIS-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmcl.2005.07.023",
+      "literature_synthesis_journal": "Bioorg Med Chem Lett",
+      "literature_synthesis_pmid": "16115769",
+      "literature_synthesis_title": "Triaryl bis-sulfones as cannabinoid-2 receptor ligands: SAR studies.",
+      "literature_synthesis_year": 2005,
+      "parent_has_pubchem_vendors": true,
+      "parent_id": "CHEMBL180465",
+      "parent_inchikey": "NXODIUKWAVUFGF-INIZCTEOSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 19,
+      "parent_patent_sample": [
+        "EP-4370206-A1",
+        "US-2003096844-A1",
+        "US-2003232859-A1",
+        "US-2006009528-A1",
+        "US-20240327331-A1",
+        "US-2024327331-A1",
+        "US-7067539-B2",
+        "US-7507767-B2"
+      ],
+      "parent_pubchem_cid": 10324989,
+      "parent_vendor_sample": [
+        "PubChem"
+      ],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_00845|CHEMBL180465|PMID:16115769",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "6466a0ce9c9209da0f30155b50faa5df15cbd102d1363f807171de01523c4fbe",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.83,
+      "route_steps": [
+        "1. Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine with MsCl / Et3N",
+        "2. Sulfonylation/borylation or Cu-catalyzed sulfonyl coupling with 4-methylbenzenethiol",
+        "3. SNAr coupling of 4-methoxythiophenol / 2,4-dihalo-1-methoxybenzene core",
+        "4. Oxone/mCPBA oxidation to diarylsulfone"
+      ],
+      "scaffold_family_id": "diarylsulfone_chiral_sulfonamide",
+      "scaffold_family_name": "Chiral (S)-arylsulfonyl-phenethyl methanesulfonamide",
+      "source_id": "vcan_00845|CHEMBL180465|PMID:16115769",
+      "stereochemical_resolution_note": "Single (S) stereocenter preserved from commercial chiral pool starting material (S)-1-(4-bromophenyl)ethan-1-amine.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NXMFJCRMSDRXLD-UHFFFAOYSA-N",
+          "name": "2-Aminonicotinaldehyde",
+          "pubchem_cid": 737633,
+          "smiles": "Nc1ncccc1C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "IYXGSMUGOJNHAZ-UHFFFAOYSA-N",
+          "name": "Diethyl malonate",
+          "pubchem_cid": 7761,
+          "smiles": "CCOC(=O)CC(=O)OCC",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NVNPLEPBDPJYRZ-UHFFFAOYSA-N",
+          "name": "4-Fluorobenzyl bromide",
+          "pubchem_cid": 68021,
+          "smiles": "Fc1ccc(CBr)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": false,
+          "heavy_atoms": 8,
+          "inchikey": "KSMVBYPXNKCPAJ-KNVOCYPGSA-N",
+          "name": "trans-4-Methylcyclohexylamine",
+          "pubchem_cid": null,
+          "smiles": "C[C@H]1CC[C@@H](N)CC1",
+          "vendor_sample": []
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_05934",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "WGULDUJSGPVSPE-UJKQEGAGSA-N",
+      "isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1021/jm500807e",
+      "literature_synthesis_journal": "J Med Chem",
+      "literature_synthesis_pmid": "25272206",
+      "literature_synthesis_title": "CB2-selective cannabinoid receptor ligands: synthesis, pharmacological evaluation, and molecular modeling investigation of 1,8-Naphthyridin-2(1H)-one-3-carboxamides.",
+      "literature_synthesis_year": 2014,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353441",
+      "parent_inchikey": "OQDZSZKZKROAOU-DHFPXDALSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": null,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_05934|CHEMBL3353441|PMID:25272206",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "76e2bb0b590f68d95f7efdb17d6e5868fcf184942b98d5222f47cbaf968b9572",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.44,
+      "route_steps": [
+        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate (piperidine/EtOH)",
+        "2. N1-benzylation with 4-fluorobenzyl bromide (K2CO3/DMF)",
+        "3. Pd-catalyzed C6-hydroxylation (B2pin2 / H2O2 or tBuXPhos Pd)",
+        "4. Ester saponification (LiOH, THF/H2O)",
+        "5. HATU amide coupling with stereopure trans-4-methylcyclohexylamine"
+      ],
+      "scaffold_family_id": "naphthyridinone_3_carboxamide",
+      "scaffold_family_name": "1,8-Naphthyridin-2(1H)-one-3-carboxamide",
+      "source_id": "vcan_05934|CHEMBL3353441|PMID:25272206",
+      "stereochemical_resolution_note": "Achiral trans-1,4-disubstituted cyclohexyl isomer (WGULDUJSGPVSPE-UJKQEGAGSA-N); synthesized stereospecifically from commercial trans-4-methylcyclohexylamine.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NIFAOMSJMGEFTQ-UHFFFAOYSA-N",
+          "name": "4-Methoxybenzenethiol",
+          "pubchem_cid": 12765,
+          "smiles": "COc1ccc(S)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 15,
+          "inchikey": "WJKHJLXJJJATHN-UHFFFAOYSA-N",
+          "name": "Trifluoromethanesulfonic anhydride",
+          "pubchem_cid": 67749,
+          "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "RJCGZNCCVKIBHO-UHFFFAOYSA-N",
+          "name": "1-Chloro-4-fluorobenzene",
+          "pubchem_cid": 9604,
+          "smiles": "Fc1ccc(Cl)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_01315",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": 11614148,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 1,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": true,
+      "inchikey": "FNIKCNOVAWOQIC-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmcl.2009.11.084",
+      "literature_synthesis_journal": "Bioorg Med Chem Lett",
+      "literature_synthesis_pmid": "20005710",
+      "literature_synthesis_title": "Non-aromatic A-ring replacement in the triaryl bis-sulfone CB2 receptor inhibitors.",
+      "literature_synthesis_year": 2010,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596579",
+      "parent_inchikey": "YGHYLQCCZKDSKS-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 4,
+      "parent_patent_sample": [
+        "US-7750158-B2",
+        "US20060100228",
+        "US20060100228A1",
+        "US7750158"
+      ],
+      "parent_pubchem_cid": 11541635,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_01315|CHEMBL596579|PMID:20005710",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "7d43f506403677dfebbcdfe2e135a7fa2b2238da85e045f8d6851e96286aab12",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 3.84,
+      "route_steps": [
+        "1. SNAr coupling of 4-chloro-2-fluorobenzenesulfonyl precursor with 4-methoxybenzenethiol",
+        "2. Oxone oxidation to diarylsulfone",
+        "3. Sulfonyl chloride coupling with Boc-spiro[2.5]octan-1-amine",
+        "4. Deprotection + Tf2O sulfonylation",
+        "5. Chiral SFC resolution"
+      ],
+      "scaffold_family_id": "diarylsulfone_spiro_sulfonamide",
+      "scaffold_family_name": "Diarylsulfone-spirocycle trifluoromethanesulfonamide",
+      "source_id": "vcan_01315|CHEMBL596579|PMID:20005710",
+      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic; chiral SFC resolution required prior to stereospecific assays.",
+      "unassigned_chiral_centers": [
+        26
+      ]
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "WJTZZPVVTSDNJJ-UHFFFAOYSA-N",
+          "name": "2-Fluorobenzenethiol",
+          "pubchem_cid": 520216,
+          "smiles": "Fc1ccccc1S",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 15,
+          "inchikey": "WJKHJLXJJJATHN-UHFFFAOYSA-N",
+          "name": "Trifluoromethanesulfonic anhydride",
+          "pubchem_cid": 67749,
+          "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "VIXYONLJAGTTOD-UHFFFAOYSA-N",
+          "name": "4-Methylpiperidine-4-carbonitrile",
+          "pubchem_cid": 20711133,
+          "smiles": "CC1(C#N)CCNCC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_02677",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "KMYXJIHKEITGNY-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmcl.2009.11.084",
+      "literature_synthesis_journal": "Bioorg Med Chem Lett",
+      "literature_synthesis_pmid": "20005710",
+      "literature_synthesis_title": "Non-aromatic A-ring replacement in the triaryl bis-sulfone CB2 receptor inhibitors.",
+      "literature_synthesis_year": 2010,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596387",
+      "parent_inchikey": "XVGBNAVZMALDKB-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 1,
+      "parent_patent_sample": [
+        "US-7645774-B2"
+      ],
+      "parent_pubchem_cid": 10153212,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_02677|CHEMBL596387|PMID:20005710",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "997210adcf9cb0efb6f1609b0a278ff973f61e3ccf20ad396eb7d476959f812c",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 3.02,
+      "route_steps": [
+        "1. SNAr coupling of 4-(benzyloxy)-2-fluorobenzenesulfonyl precursor with 2-fluorobenzenethiol",
+        "2. Oxone oxidation to diarylsulfone",
+        "3. Sulfonylation of tert-butyl ((4-methylpiperidin-4-yl)methyl)carbamate",
+        "4. Boc deprotection + Tf2O trifluoromethanesulfonylation",
+        "5. Phenol debenzylation (H2/Pd-C or BBr3)"
+      ],
+      "scaffold_family_id": "diarylsulfone_spiro_sulfonamide",
+      "scaffold_family_name": "Diarylsulfone-spirocycle trifluoromethanesulfonamide",
+      "source_id": "vcan_02677|CHEMBL596387|PMID:20005710",
+      "stereochemical_resolution_note": "Achiral gem-dimethyl/methyl-piperidinyl scaffold; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NXMFJCRMSDRXLD-UHFFFAOYSA-N",
+          "name": "2-Aminonicotinaldehyde",
+          "pubchem_cid": 737633,
+          "smiles": "Nc1ncccc1C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "ZAPMTSHEXFEPSD-UHFFFAOYSA-N",
+          "name": "4-(2-Chloroethyl)morpholine",
+          "pubchem_cid": 76727,
+          "smiles": "ClCCN1CCOCC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 6,
+          "inchikey": "OQURWGJAWSLGQG-UHFFFAOYSA-N",
+          "name": "Propyl isocyanate",
+          "pubchem_cid": 61033,
+          "smiles": "CCCN=C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "KSMVBYPXNKCPAJ-UHFFFAOYSA-N",
+          "name": "4-Methylcyclohexylamine",
+          "pubchem_cid": 80604,
+          "smiles": "CC1CCC(N)CC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_02940",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 4,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": true,
+      "inchikey": "LKEVUTUXGNBPIN-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1021/jm500807e",
+      "literature_synthesis_journal": "J Med Chem",
+      "literature_synthesis_pmid": "25272206",
+      "literature_synthesis_title": "CB2-selective cannabinoid receptor ligands: synthesis, pharmacological evaluation, and molecular modeling investigation of 1,8-Naphthyridin-2(1H)-one-3-carboxamides.",
+      "literature_synthesis_year": 2014,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353442",
+      "parent_inchikey": "FWNMCSJUCLCGGG-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 13,
+      "parent_patent_sample": [
+        "AU-2021266732-A1",
+        "CA-3181538-A1",
+        "CN-115835909-A",
+        "CN-115835909-B",
+        "EP-4146345-A2",
+        "IL-297908-A",
+        "KR-20230041654-A",
+        "US-11564928-B1"
+      ],
+      "parent_pubchem_cid": 101882736,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_02940|CHEMBL3353442|PMID:25272206",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "ae288a076fd297c3f9662da7110a80e09823586237dce91a046282c83174b59b",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.69,
+      "route_steps": [
+        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
+        "2. N1-alkylation with 4-(2-chloroethyl)morpholine (K2CO3/DMF)",
+        "3. Buchwald-Hartwig amination / ammonia surrogate at C6 + propyl isocyanate urea formation",
+        "4. Ester saponification (LiOH)",
+        "5. HATU amide coupling with 4-methylcyclohexylamine"
+      ],
+      "scaffold_family_id": "naphthyridinone_3_carboxamide",
+      "scaffold_family_name": "1,8-Naphthyridin-2(1H)-one-3-carboxamide",
+      "source_id": "vcan_02940|CHEMBL3353442|PMID:25272206",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer in enumerated SMILES; specify trans- or cis-4-methylcyclohexylamine at amide coupling.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 10,
+          "inchikey": "SOZMSEPDYJGBEK-LURJTMIESA-N",
+          "name": "(S)-1-(4-Bromophenyl)ethan-1-amine",
+          "pubchem_cid": 852999,
+          "smiles": "C[C@H](N)c1ccc(Br)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 5,
+          "inchikey": "QARBMVPHQWIHKH-UHFFFAOYSA-N",
+          "name": "Methanesulfonyl chloride",
+          "pubchem_cid": 31297,
+          "smiles": "CS(=O)(=O)Cl",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NIFAOMSJMGEFTQ-UHFFFAOYSA-N",
+          "name": "4-Methoxybenzenethiol",
+          "pubchem_cid": 12765,
+          "smiles": "COc1ccc(S)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_04045",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 1,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "PBPBLSZDVYKMKU-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmcl.2005.07.023",
+      "literature_synthesis_journal": "Bioorg Med Chem Lett",
+      "literature_synthesis_pmid": "16115769",
+      "literature_synthesis_title": "Triaryl bis-sulfones as cannabinoid-2 receptor ligands: SAR studies.",
+      "literature_synthesis_year": 2005,
+      "parent_has_pubchem_vendors": true,
+      "parent_id": "CHEMBL180465",
+      "parent_inchikey": "NXODIUKWAVUFGF-INIZCTEOSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 19,
+      "parent_patent_sample": [
+        "EP-4370206-A1",
+        "US-2003096844-A1",
+        "US-2003232859-A1",
+        "US-2006009528-A1",
+        "US-20240327331-A1",
+        "US-2024327331-A1",
+        "US-7067539-B2",
+        "US-7507767-B2"
+      ],
+      "parent_pubchem_cid": 10324989,
+      "parent_vendor_sample": [
+        "PubChem"
+      ],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_04045|CHEMBL180465|PMID:16115769",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "79a687770e721f505cef827116041c003eabed03704baa8ab4ebcef89425340c",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.96,
+      "route_steps": [
+        "1. Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine with MsCl",
+        "2. Thioether cross-coupling with 2-(4-mercaptophenyl)ethan-1-ol",
+        "3. SNAr coupling with 4-methoxybenzenethiol",
+        "4. Oxone oxidation to diarylsulfone"
+      ],
+      "scaffold_family_id": "diarylsulfone_chiral_sulfonamide",
+      "scaffold_family_name": "Chiral (S)-arylsulfonyl-phenethyl methanesulfonamide",
+      "source_id": "vcan_04045|CHEMBL180465|PMID:16115769",
+      "stereochemical_resolution_note": "Single (S) stereocenter preserved from commercial chiral pool (S)-1-(4-bromophenyl)ethan-1-amine.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "IYXGSMUGOJNHAZ-UHFFFAOYSA-N",
+          "name": "Diethyl malonate",
+          "pubchem_cid": 7761,
+          "smiles": "CCOC(=O)CC(=O)OCC",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 10,
+          "inchikey": "CKLFJWXRWIQYOC-UHFFFAOYSA-N",
+          "name": "2-(4-Fluorophenyl)ethan-1-amine",
+          "pubchem_cid": 4653,
+          "smiles": "NCCc1ccc(F)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "MYMSJFSOOQERIO-UHFFFAOYSA-N",
+          "name": "1-Bromodecane",
+          "pubchem_cid": 8173,
+          "smiles": "CCCCCCCCCCBr",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_05897",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "WDUPBLMTPGUTNI-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmc.2011.07.062",
+      "literature_synthesis_journal": "Bioorg Med Chem",
+      "literature_synthesis_pmid": "21872477",
+      "literature_synthesis_title": "Fluorinated cannabinoid CB2 receptor ligands: synthesis and in vitro binding characteristics of 2-oxoquinoline derivatives.",
+      "literature_synthesis_year": 2011,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822941",
+      "parent_inchikey": "LJHKGTZIZBZIPG-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": 56679805,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_05897|CHEMBL1822941|PMID:21872477",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "0fcfd17182a2188a1575d0effbfc6a09b5bcbc440b20b44e460478fdc94f6aa1",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.57,
+      "route_steps": [
+        "1. Friedel-Crafts/C-acylation + Wolff-Kishner or Suzuki decyl installation on 3-methoxy-2-nitrophenol",
+        "2. Nitro reduction + formylation/cyclization with diethyl malonate to 8-hydroxy-7-methoxy-2-quinolone-3-carboxylate",
+        "3. Ester saponification (LiOH)",
+        "4. EDCI/HOBt amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
+      ],
+      "scaffold_family_id": "quinolone_3_carboxamide",
+      "scaffold_family_name": "8-Hydroxy-7-methoxy-2-oxo-1,2-dihydroquinoline-3-carboxamide",
+      "source_id": "vcan_05897|CHEMBL1822941|PMID:21872477",
+      "stereochemical_resolution_note": "Achiral 2-quinolone-3-carboxamide; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "IYXGSMUGOJNHAZ-UHFFFAOYSA-N",
+          "name": "Diethyl malonate",
+          "pubchem_cid": 7761,
+          "smiles": "CCOC(=O)CC(=O)OCC",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 10,
+          "inchikey": "CKLFJWXRWIQYOC-UHFFFAOYSA-N",
+          "name": "2-(4-Fluorophenyl)ethan-1-amine",
+          "pubchem_cid": 4653,
+          "smiles": "NCCc1ccc(F)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 2,
+          "inchikey": "INQOMBQAUSQDDS-UHFFFAOYSA-N",
+          "name": "Iodomethane",
+          "pubchem_cid": 6328,
+          "smiles": "CI",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_02660",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "KLTJIYDEKSJQMO-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmc.2011.07.062",
+      "literature_synthesis_journal": "Bioorg Med Chem",
+      "literature_synthesis_pmid": "21872477",
+      "literature_synthesis_title": "Fluorinated cannabinoid CB2 receptor ligands: synthesis and in vitro binding characteristics of 2-oxoquinoline derivatives.",
+      "literature_synthesis_year": 2011,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822942",
+      "parent_inchikey": "CRPILUDAQQEGIJ-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": 56669651,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_02660|CHEMBL1822942|PMID:21872477",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "e048375c1b5c0e440c6952f20d376d2b4558e7655347e4d09af0cdc5ed9267e2",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.53,
+      "route_steps": [
+        "1. Allylation / Claisen rearrangement + hydrogenation of 2-hydroxy-3-methoxy-4-nitrobenzaldehyde to 6-propyl intermediate",
+        "2. Cyclization with diethyl malonate to ethyl 8-hydroxy-7-methoxy-6-propyl-2-oxo-1,2-dihydroquinoline-3-carboxylate",
+        "3. Selective N1-methylation (MeI / K2CO3 with O8-benzyl protection and hydrogenolysis)",
+        "4. Ester hydrolysis (LiOH)",
+        "5. HATU/EDCI amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
+      ],
+      "scaffold_family_id": "quinolone_3_carboxamide",
+      "scaffold_family_name": "8-Hydroxy-7-methoxy-2-oxo-1,2-dihydroquinoline-3-carboxamide",
+      "source_id": "vcan_02660|CHEMBL1822942|PMID:21872477",
+      "stereochemical_resolution_note": "Achiral N-methyl-8-hydroxy-7-methoxy-2-quinolone-3-carboxamide; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "CGZZMOTZOONQIA-UHFFFAOYSA-N",
+          "name": "Cycloheptanone",
+          "pubchem_cid": 10400,
+          "smiles": "O=C1CCCCCC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 5,
+          "inchikey": "MPPPKRYCTPRNTB-UHFFFAOYSA-N",
+          "name": "1-Bromobutane",
+          "pubchem_cid": 8002,
+          "smiles": "CCCCBr",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "IDLHTECVNDEOIY-UHFFFAOYSA-N",
+          "name": "2-(Pyridin-4-yl)ethan-1-amine",
+          "pubchem_cid": 83275,
+          "smiles": "NCCc1ccncc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_00624",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 4,
+      "candidate_patent_count": 16,
+      "candidate_patent_sample": [
+        "US-2004082619-A1",
+        "US-2006052411-A1",
+        "US-20100081686-A1",
+        "US-2010081686-A1",
+        "US-6977266-B2",
+        "US-7652141-B2",
+        "US-8088924-B2",
+        "US20040082619"
+      ],
+      "candidate_pubchem_cid": 23587711,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "CDGRANIUWWHWRH-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmc.2013.03.030",
+      "literature_synthesis_journal": "Bioorg Med Chem",
+      "literature_synthesis_pmid": "23623258",
+      "literature_synthesis_title": "Selective CB2 agonists with anti-pruritic activity: discovery of potent and orally available bicyclic 2-pyridones.",
+      "literature_synthesis_year": 2013,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL2387186",
+      "parent_inchikey": "FAQHPPMVEUVAKI-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 1,
+      "parent_patent_sample": [
+        "EP-1357111-B1"
+      ],
+      "parent_pubchem_cid": 9800032,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_00624|CHEMBL2387186|PMID:23623258",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "d13603f51a978325181df0c0e4019c6b4f5c7decb8592c8441c1a894b3920a79",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.37,
+      "route_steps": [
+        "1. Annulation of cycloheptanone with ethyl 2-cyanoacetate / DMF-DMA (per PMID:23623258)",
+        "2. N1-alkylation with 1-bromobutane (K2CO3/DMF)",
+        "3. Ester saponification (NaOH/EtOH)",
+        "4. HATU amide coupling with 2-(pyridin-4-yl)ethan-1-amine"
+      ],
+      "scaffold_family_id": "cycloheptapyridinone_3_carboxamide",
+      "scaffold_family_name": "2-Oxo-hexahydro-1H-cyclohepta[b]pyridine-3-carboxamide",
+      "source_id": "vcan_00624|CHEMBL2387186|PMID:23623258",
+      "stereochemical_resolution_note": "Achiral hexahydrocyclohepta[b]pyridinone-3-carboxamide; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NXMFJCRMSDRXLD-UHFFFAOYSA-N",
+          "name": "2-Aminonicotinaldehyde",
+          "pubchem_cid": 737633,
+          "smiles": "Nc1ncccc1C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "ZAPMTSHEXFEPSD-UHFFFAOYSA-N",
+          "name": "4-(2-Chloroethyl)morpholine",
+          "pubchem_cid": 76727,
+          "smiles": "ClCCN1CCOCC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": false,
+          "heavy_atoms": 8,
+          "inchikey": "KSMVBYPXNKCPAJ-LJGSYFOKSA-N",
+          "name": "cis-4-Methylcyclohexylamine",
+          "pubchem_cid": null,
+          "smiles": "C[C@@H]1CC[C@@H](N)CC1",
+          "vendor_sample": []
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_01409",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 2,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "FWNMCSJUCLCGGG-RZDIXWSQSA-N",
+      "isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1021/jm500807e",
+      "literature_synthesis_journal": "J Med Chem",
+      "literature_synthesis_pmid": "25272206",
+      "literature_synthesis_title": "CB2-selective cannabinoid receptor ligands: synthesis, pharmacological evaluation, and molecular modeling investigation of 1,8-Naphthyridin-2(1H)-one-3-carboxamides.",
+      "literature_synthesis_year": 2014,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353442",
+      "parent_inchikey": "FWNMCSJUCLCGGG-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 13,
+      "parent_patent_sample": [
+        "AU-2021266732-A1",
+        "CA-3181538-A1",
+        "CN-115835909-A",
+        "CN-115835909-B",
+        "EP-4146345-A2",
+        "IL-297908-A",
+        "KR-20230041654-A",
+        "US-11564928-B1"
+      ],
+      "parent_pubchem_cid": 101882736,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_01409|CHEMBL3353442|PMID:25272206",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "1c5c45430d95b3cb0cd0544e8940005d15e4788e693fb2cf0b09742c5b7f5cd3",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.58,
+      "route_steps": [
+        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
+        "2. N1-alkylation with 4-(2-chloroethyl)morpholine (K2CO3/DMF)",
+        "3. Ester saponification (LiOH)",
+        "4. HATU amide coupling with cis-4-methylcyclohexylamine"
+      ],
+      "scaffold_family_id": "naphthyridinone_3_carboxamide",
+      "scaffold_family_name": "1,8-Naphthyridin-2(1H)-one-3-carboxamide",
+      "source_id": "vcan_01409|CHEMBL3353442|PMID:25272206",
+      "stereochemical_resolution_note": "Stereospecific cis-1,4-disubstituted cyclohexyl isomer (FWNMCSJUCLCGGG-RZDIXWSQSA-N); synthesized from cis-4-methylcyclohexylamine.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NXMFJCRMSDRXLD-UHFFFAOYSA-N",
+          "name": "2-Aminonicotinaldehyde",
+          "pubchem_cid": 737633,
+          "smiles": "Nc1ncccc1C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NVNPLEPBDPJYRZ-UHFFFAOYSA-N",
+          "name": "4-Fluorobenzyl bromide",
+          "pubchem_cid": 68021,
+          "smiles": "Fc1ccc(CBr)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "KSMVBYPXNKCPAJ-UHFFFAOYSA-N",
+          "name": "4-Methylcyclohexylamine",
+          "pubchem_cid": 80604,
+          "smiles": "CC1CCC(N)CC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_05933",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": true,
+      "inchikey": "WGULDUJSGPVSPE-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1021/jm500807e",
+      "literature_synthesis_journal": "J Med Chem",
+      "literature_synthesis_pmid": "25272206",
+      "literature_synthesis_title": "CB2-selective cannabinoid receptor ligands: synthesis, pharmacological evaluation, and molecular modeling investigation of 1,8-Naphthyridin-2(1H)-one-3-carboxamides.",
+      "literature_synthesis_year": 2014,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353448",
+      "parent_inchikey": "GMRANXCAUYRGNO-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": 118719605,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_05933|CHEMBL3353448|PMID:25272206",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "7cfedc2a47ec28f20c6c5bf2e5e2c8de47b57ab8c6d3f192882805ec7740b9ce",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.44,
+      "route_steps": [
+        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
+        "2. N1-alkylation with 4-fluorobenzyl bromide (K2CO3/DMF)",
+        "3. C6-hydroxylation + ester saponification",
+        "4. HATU amide coupling with 4-methylcyclohexylamine"
+      ],
+      "scaffold_family_id": "naphthyridinone_3_carboxamide",
+      "scaffold_family_name": "1,8-Naphthyridin-2(1H)-one-3-carboxamide",
+      "source_id": "vcan_05933|CHEMBL3353448|PMID:25272206",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl diastereomer of vcan_05934 (UHFFFAOYSA-N); use stereopure trans-4-methylcyclohexylamine to match vcan_05934.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_2_attested_patent_ord_or_commercial_parent",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "CGZZMOTZOONQIA-UHFFFAOYSA-N",
+          "name": "Cycloheptanone",
+          "pubchem_cid": 10400,
+          "smiles": "O=C1CCCCCC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 5,
+          "inchikey": "YZUPZGFPHUVJKC-UHFFFAOYSA-N",
+          "name": "1-Bromo-2-methoxyethane",
+          "pubchem_cid": 80972,
+          "smiles": "COCCBr",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "BHHGXPLMPWCGHP-UHFFFAOYSA-N",
+          "name": "2-Phenylethan-1-amine",
+          "pubchem_cid": 1001,
+          "smiles": "NCCc1ccccc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_05456",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 4,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "UPLNPYJRXQYRIZ-UHFFFAOYSA-N",
+      "isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmc.2013.03.030",
+      "literature_synthesis_journal": "Bioorg Med Chem",
+      "literature_synthesis_pmid": "23623258",
+      "literature_synthesis_title": "Selective CB2 agonists with anti-pruritic activity: discovery of potent and orally available bicyclic 2-pyridones.",
+      "literature_synthesis_year": 2013,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL2387186",
+      "parent_inchikey": "FAQHPPMVEUVAKI-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 1,
+      "parent_patent_sample": [
+        "EP-1357111-B1"
+      ],
+      "parent_pubchem_cid": 9800032,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_05456|CHEMBL2387186|PMID:23623258",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "fc0ad3de6bc268019b489e0c0447ba677baaa3fd45253666fc6fe53c4cbe0941",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.24,
+      "route_steps": [
+        "1. Annulation of cycloheptanone with ethyl 2-cyanoacetate / DMF-DMA (per PMID:23623258)",
+        "2. N1-alkylation with 1-bromo-2-methoxyethane (K2CO3/DMF)",
+        "3. Ester saponification (NaOH/EtOH)",
+        "4. HATU amide coupling with 2-phenylethan-1-amine"
+      ],
+      "scaffold_family_id": "cycloheptapyridinone_3_carboxamide",
+      "scaffold_family_name": "2-Oxo-hexahydro-1H-cyclohepta[b]pyridine-3-carboxamide",
+      "source_id": "vcan_05456|CHEMBL2387186|PMID:23623258",
+      "stereochemical_resolution_note": "Achiral hexahydrocyclohepta[b]pyridinone-3-carboxamide; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 9,
+          "inchikey": "NXMFJCRMSDRXLD-UHFFFAOYSA-N",
+          "name": "2-Aminonicotinaldehyde",
+          "pubchem_cid": 737633,
+          "smiles": "Nc1ncccc1C=O",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "IYXGSMUGOJNHAZ-UHFFFAOYSA-N",
+          "name": "Diethyl malonate",
+          "pubchem_cid": 7761,
+          "smiles": "CCOC(=O)CC(=O)OCC",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "KRLKXOLFFQWKPZ-UHFFFAOYSA-N",
+          "name": "4-(Bromomethyl)pyridine",
+          "pubchem_cid": 642799,
+          "smiles": "BrCc1ccncc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 8,
+          "inchikey": "KSMVBYPXNKCPAJ-UHFFFAOYSA-N",
+          "name": "4-Methylcyclohexylamine",
+          "pubchem_cid": 80604,
+          "smiles": "CC1CCC(N)CC1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_01564",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 4,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 4,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": true,
+      "inchikey": "GLOSUSZAEZZNQW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1021/jm500807e",
+      "literature_synthesis_journal": "J Med Chem",
+      "literature_synthesis_pmid": "25272206",
+      "literature_synthesis_title": "CB2-selective cannabinoid receptor ligands: synthesis, pharmacological evaluation, and molecular modeling investigation of 1,8-Naphthyridin-2(1H)-one-3-carboxamides.",
+      "literature_synthesis_year": 2014,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353423",
+      "parent_inchikey": "JNRWWIZRCYYVFH-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": 118719586,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_01564|CHEMBL3353423|PMID:25272206",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "0a4c2e2153e264e2c48dac5118c02fa7527e7615e436361aa490ca4889fe01db",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.35,
+      "route_steps": [
+        "1. Annulation of 2-aminonicotinaldehyde with diethyl malonate",
+        "2. N1-alkylation with 4-(bromomethyl)pyridine (K2CO3/DMF)",
+        "3. Ester saponification (LiOH)",
+        "4. HATU amide coupling with 4-methylcyclohexylamine"
+      ],
+      "scaffold_family_id": "naphthyridinone_3_carboxamide",
+      "scaffold_family_name": "1,8-Naphthyridin-2(1H)-one-3-carboxamide",
+      "source_id": "vcan_01564|CHEMBL3353423|PMID:25272206",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer (UHFFFAOYSA-N); resolve or couple stereopure cis/trans-4-methylcyclohexylamine.",
+      "unassigned_chiral_centers": []
+    },
+    {
+      "attestation_tier": "tier_3_literature_scaffold_wetlab_plan",
+      "building_blocks": [
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 11,
+          "inchikey": "IYXGSMUGOJNHAZ-UHFFFAOYSA-N",
+          "name": "Diethyl malonate",
+          "pubchem_cid": 7761,
+          "smiles": "CCOC(=O)CC(=O)OCC",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 10,
+          "inchikey": "CKLFJWXRWIQYOC-UHFFFAOYSA-N",
+          "name": "2-(4-Fluorophenyl)ethan-1-amine",
+          "pubchem_cid": 4653,
+          "smiles": "NCCc1ccc(F)cc1",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        },
+        {
+          "has_pubchem_vendors": true,
+          "heavy_atoms": 2,
+          "inchikey": "INQOMBQAUSQDDS-UHFFFAOYSA-N",
+          "name": "Iodomethane",
+          "pubchem_cid": 6328,
+          "smiles": "CI",
+          "vendor_sample": [
+            "PubChem"
+          ]
+        }
+      ],
+      "candidate_has_pubchem_vendors": false,
+      "candidate_id": "vcan_01391",
+      "candidate_ord_exact_hits": 0,
+      "candidate_ord_exact_ids": [],
+      "candidate_ord_similarity_hits_060": 0,
+      "candidate_patent_count": 0,
+      "candidate_patent_sample": [],
+      "candidate_pubchem_cid": null,
+      "candidate_vendor_sample": [],
+      "chiral_center_count": 0,
+      "commercial_building_blocks_verified": 3,
+      "endpoint_class": "synthesis_availability",
+      "estimated_step_count": 5,
+      "evidence_tier": "in_silico",
+      "gate3_synthesis_pass": true,
+      "has_unassigned_stereochemistry_flag": false,
+      "inchikey": "FURRLVIYUPABRK-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "literature_synthesis_doi": "10.1016/j.bmc.2011.07.062",
+      "literature_synthesis_journal": "Bioorg Med Chem",
+      "literature_synthesis_pmid": "21872477",
+      "literature_synthesis_title": "Fluorinated cannabinoid CB2 receptor ligands: synthesis and in vitro binding characteristics of 2-oxoquinoline derivatives.",
+      "literature_synthesis_year": 2011,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822942",
+      "parent_inchikey": "CRPILUDAQQEGIJ-UHFFFAOYSA-N",
+      "parent_ord_exact_hits": 0,
+      "parent_ord_exact_ids": [],
+      "parent_patent_count": 0,
+      "parent_patent_sample": [],
+      "parent_pubchem_cid": 56669651,
+      "parent_vendor_sample": [],
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-08T06:36:18Z",
+        "source_db": "PubChem+ChEMBL+PubMed+ORD_v2+RDKit",
+        "source_id": "vcan_01391|CHEMBL1822942|PMID:21872477",
+        "upstream_license": "PubChem_CC0+ChEMBL_CC-BY-SA-3.0+ORD_CC-BY-SA-4.0"
+      },
+      "provenance_sha256": "b67476257f1d106bbf1c2251b0a4fbd8f30d0a1d52e998fd2c8fa69e2a7c2727",
+      "rdkit_route_valid": true,
+      "rdkit_sa_score": 2.5,
+      "route_steps": [
+        "1. Suzuki vinylation + hydrogenation to install 6-ethyl substituent on quinolone core",
+        "2. Cyclization with diethyl malonate to 8-hydroxy-7-methoxy-6-ethyl-2-quinolone-3-carboxylate",
+        "3. Selective N1-methylation (MeI / K2CO3 with O8-benzyl protection and hydrogenolysis)",
+        "4. Ester hydrolysis (LiOH)",
+        "5. HATU/EDCI amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
+      ],
+      "scaffold_family_id": "quinolone_3_carboxamide",
+      "scaffold_family_name": "8-Hydroxy-7-methoxy-2-oxo-1,2-dihydroquinoline-3-carboxamide",
+      "source_id": "vcan_01391|CHEMBL1822942|PMID:21872477",
+      "stereochemical_resolution_note": "Achiral N-methyl-8-hydroxy-7-methoxy-2-quinolone-3-carboxamide; zero stereocenters.",
+      "unassigned_chiral_centers": []
+    }
+  ],
+  "license_lane": "permissive_core",
+  "schema_version": "1.0",
+  "scope_guardrail": "Preclinical synthetic feasibility and reagent/patent availability attestation only. Zero routes or vendor hits are fabricated; candidate-level ORD/vendor misses are preserved alongside verified parent series, patents, and commercial building blocks.",
+  "summary": {
+    "all_routes_rdkit_valid": true,
+    "literature_verified_count": 15,
+    "parent_commercial_vendor_count": 2,
+    "parent_patented_count": 9,
+    "passing_synthesis_attestation": 15,
+    "tier_counts": {
+      "tier_2_attested_patent_ord_or_commercial_parent": 9,
+      "tier_3_literature_scaffold_wetlab_plan": 6
+    },
+    "total_leads": 15
+  }
+}

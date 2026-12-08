@@ -20,6 +20,7 @@ use cannabis_onc_core::{
 use cannabis_onc_ingest::{
     gate3_cyp_efflux::{ingest_gate3_cyp_efflux_training_datasets, run_gate3_cyp_efflux_kernel},
     gate3_ici_literature::ingest_gate3_ici_literature,
+    gate3_synthesis::ingest_gate3_synthesis,
     phase1_clinical_trials::run_phase1_clinical_trials,
     phase1_literature::run_phase1_literature,
     phase1_ontologies::run_phase1_ontologies,
@@ -492,6 +493,15 @@ enum Commands {
     #[command(about = "Gate 3b: Ingest and citation-verify cannabinoid x ICI literature and per-lead mechanistic risk.")]
     IngestGate3IciLiterature {
         #[arg(long, default_value = ".scratch/gate3_cache/ici_lit")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3c: Attest synthetic routes, ORD/patent hits, and PubChem commercial vendors for Gate 3 leads.")]
+    IngestGate3Synthesis {
+        #[arg(long, default_value = ".scratch/gate3_cache/synthesis")]
         cache_dir: PathBuf,
         #[arg(long, default_value = "data/curated")]
         output_dir: PathBuf,
@@ -2170,6 +2180,18 @@ async fn main() -> Result<()> {
             let (recs, leads) =
                 ingest_gate3_ici_literature(&repo_root, &cache_dir, &output_dir).await?;
             println!("G3B_ICI_INGEST_OK citations={recs} leads={leads}");
+        }
+        Commands::IngestGate3Synthesis {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (leads, tiers) =
+                ingest_gate3_synthesis(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "G3C_SYNTHESIS_OK leads={leads} tiers={}",
+                serde_json::to_string(&tiers)?
+            );
         }
     }
     Ok(())
