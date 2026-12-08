@@ -1,7 +1,7 @@
 # Phase 5 3D Structural Selectivity, Docking, Co-Folding & Molecular Dynamics Evidence Dossier
 
 > [!IMPORTANT]
-> **Preclinical Research Scope Only (`evidence_tier: in_silico` | `license_lane: permissive_core`):** All Phase 5 energies, poses, Boltz-2 co-folds, and OpenMM trajectories are **in silico computational hypotheses** for experimental wet-lab prioritization. They do not establish biological activity, clinical efficacy, safety, or treatment protocols. Antitumor hypotheses remain strictly separated from supportive care, preclinical models remain separated from clinical studies, and **Gate 3 remains pending maintainer review (`recommended_pick: null`)**.
+> **Preclinical Research Scope Only (`evidence_tier: in_silico` | `license_lane: permissive_core`):** All Phase 5 energies, poses, Boltz-2 co-folds, and OpenMM trajectories are **in silico computational hypotheses** for experimental wet-lab prioritization. They do not establish biological activity, clinical efficacy, safety, or treatment protocols. Antitumor hypotheses remain strictly separated from supportive care, preclinical models remain separated from clinical studies, and **Gate 3 remains pending maintainer review (`recommended_pick: null`)**. Offline CI verification validates 3D geometry, Parquet pose values, 3D PLIF contacts, license isolation, and SHA-256 digests from committed artifacts rather than rerunning remote servers or GPU engines.
 
 ## 1. Stage 5a — Pocket Conservation & Selectivity Mapping (CB2 vs CB1 vs GPR55)
 
@@ -69,6 +69,8 @@
 ## 3. Stage 5c — Boltz-2 (MIT) Joint Co-Folding & Native Rust 3D PLIF
 
 - **Engine & License:** `Boltz-2 2.2.1` (`MIT` license, `accelerator=gpu`); **14** complexes co-folded including **5** complexes on the orphan receptor **GPR55** (`gpr55_scoring_weight = 0.0` preserved).
+- **GPR55 Docking vs. Co-Folding Caveat:** For the 4 lead candidates on orphan `GPR55`, Boltz-2 ligand poses diverge substantially from rigid AutoDock Vina poses (`3.29–7.05 Å` nearest-heavy-atom RMSD, with `19` steric atom-pair clashes on `GPR55__vcan_01482`); these predictions do **not** provide independent GPR55 pose confirmation (`gpr55_scoring_weight = 0.0`).
+- **PLIF Counting Semantics:** Favorable counts (`HB`, `Hyd`, `π`, halogen, salt-bridge) are reported per residue and summed into `total_contacts`; `clash_count` counts individual heavy-atom pairs `< 2.2 Å` (excluded from `total_contacts`, included in detailed `contacts`).
 
 | Complex ID | Target | Ligand | Role | ipTM | Complex pLDDT | Cα RMSD vs Ref (Å) | Vina RMSD (Å) | Rust PLIF (HB / Hyd / π) |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -91,7 +93,7 @@
 
 ## 4. Stage 5d — OpenMM + OpenFF Sage Molecular Dynamics Stability
 
-- **Protocol:** `amber14-all.xml` protein + `openff-2.2.0.offxml` (OpenFF Sage) ligand in `OBC2_Cutoff1.2nm` implicit solvent (`300 K`, `4 fs` HMR, `RDKit-MMFF94` charges, OpenMM `platform=OpenCL`, non-pocket transmembrane Cα backbone restraint, pocket sidechains & ligand 100% unrestrained). Stable pass rule: `mean_ligand_rmsd <= 2.5 Å` and `contact_persistence >= 0.50`.
+- **Protocol & Timescale Caveat:** `amber14-all.xml` protein + `openff-2.2.0.offxml` (OpenFF Sage) ligand in `OBC2_Cutoff1.2nm` implicit solvent (`300 K`, `4 fs` HMR, `RDKit-MMFF94` charges, OpenMM `platform=OpenCL`, non-pocket transmembrane Cα backbone restraint, pocket sidechains & ligand 100% unrestrained). Heuristic pass rule: `mean_ligand_rmsd <= 2.5 Å` and `contact_persistence >= 0.50` over `500 ps`. Because `500 ps` restrained implicit-solvent MD samples local pocket retention rather than microsecond conformational transitions or lipid permeation, passing trajectories represent a **short-timescale pose-retention heuristic**, not long-timescale (`>= 100 ns` explicit POPC bilayer) binding stability.
 
 | Complex ID | Target | Ligand | Role | Prod (ps) | Mean Lig RMSD (Å) | Pocket Cα RMSD (Å) | Contact Persistence | Stable |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -111,20 +113,21 @@
   - *Indication-Specific Caveats:* `TCGA-GBM` requires CNS penetration (`CNS MPO >= 4`); `TCGA-BRCA` excludes `HER2+` due to conflicting pro-oncogenic CB2 literature (PMID `25855725`); `TCGA-PAAD` contrasts non-CYP gemcitabine vs CYP3A4/ABCG2-sensitive FOLFIRINOX.
 - **Tool, Data & Model License Inventory:**
 
-| Component | Version | License | Scope |
+| Component | Version | License | Isolation / Scope |
 | --- | --- | --- | --- |
-| `autodock_vina` | `1.2.7` | `Apache-2.0` | Permissive/Open-Science Phase 5 |
-| `boltz2` | `2.2.1` | `MIT` | Permissive/Open-Science Phase 5 |
-| `clustal_omega` | `1.2.4` | `GPL-2.0` | Permissive/Open-Science Phase 5 |
-| `foldseek` | `11.b853a93` | `GPL-3.0` | Permissive/Open-Science Phase 5 |
-| `meeko` | `0.8.0` | `LGPL-2.1` | Permissive/Open-Science Phase 5 |
-| `openbabel` | `3.2.1` | `GPL-2.0` | Permissive/Open-Science Phase 5 |
-| `openff_toolkit` | `0.18.0` | `MIT` | Permissive/Open-Science Phase 5 |
-| `openmm` | `8.6.1` | `MIT/LGPL` | Permissive/Open-Science Phase 5 |
-| `openmmforcefields` | `0.16.0` | `MIT` | Permissive/Open-Science Phase 5 |
-| `pdbfixer` | `1.12.0` | `MIT` | Permissive/Open-Science Phase 5 |
-| `pymol_open_source` | `3.2.0.3` | `PyMOL-Open-Source-BSD-Like` | Permissive/Open-Science Phase 5 |
-| `rdkit` | `2026.3.5` | `BSD-3-Clause` | Permissive/Open-Science Phase 5 |
+| `autodock_vina` | `1.2.7` | `Apache-2.0` | Permissive native CLI binary (Rust Command::new) |
+| `boltz2` | `2.2.1` | `MIT` | Permissive weights & inference subprocess (uvx) |
+| `clustal_omega` | `1.2.4` | `GPL-2.0` | Copyleft GPL-2.0 subprocess-only CLI (Rust Command::new; zero library linking) |
+| `foldseek` | `11.b853a93` | `GPL-3.0` | Copyleft GPL-3.0 subprocess-only CLI (Rust Command::new; zero library linking) |
+| `gemmi` | `0.7.5` | `MPL-2.0` | Weak-copyleft MPL-2.0 isolated kernel dependency |
+| `meeko` | `0.8.0` | `LGPL-2.1` | Weak-copyleft LGPL-2.1 subprocess-only CLI (mk_prepare_ligand.py / mk_export.py; zero Python import) |
+| `openbabel` | `3.2.1` | `GPL-2.0` | Copyleft GPL-2.0 subprocess-only CLI (obabel; zero Python import) |
+| `openff_toolkit` | `0.18.0` | `MIT` | Permissive MIT + CC-BY 4.0 Sage force-field parameters (isolated kernel) |
+| `openmm` | `8.6.1` | `MIT/LGPL-3.0` | MIT core + LGPL-3.0 OpenCL/CUDA runtime plugins (isolated MD kernel) |
+| `openmmforcefields` | `0.16.0` | `MIT` | Permissive MIT template generator (isolated MD kernel) |
+| `pdbfixer` | `1.12` | `MIT` | Permissive MIT structure preparation (isolated kernels) |
+| `pymol_open_source` | `3.2.0.3` | `PyMOL-Open-Source-BSD-Like` | Permissive historical-BSD visualization kernel (isolated uv run) |
+| `rdkit` | `2026.03.5` | `BSD-3-Clause` | Permissive BSD-3-Clause cheminformatics kernel |
 
 ## 6. Primary Citations & Structural Provenance
 

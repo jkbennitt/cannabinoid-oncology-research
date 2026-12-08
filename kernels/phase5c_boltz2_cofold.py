@@ -2,13 +2,14 @@
 # /// script
 # requires-python = ">=3.10, <3.13"
 # dependencies = [
-#     "gemmi",
-#     "numpy",
-#     "rdkit",
+#     "gemmi==0.7.5",
+#     "numpy==2.4.6",
+#     "rdkit==2026.3.5",
 # ]
 # ///
 
 import argparse
+import hashlib
 import importlib.metadata as md
 import json
 import os
@@ -162,12 +163,32 @@ def select_cofold_panel(docking_json: Path) -> list:
     return panel
 
 
+def verify_boltz_cache_weights(boltz_cache: Path, tool_pins_path: Path) -> None:
+    if not tool_pins_path.is_file():
+        return
+    pins = json.loads(tool_pins_path.read_text(encoding="utf-8"))
+    expected = pins.get("boltz2_weight_sha256", {})
+    for fname, exp_sha in expected.items():
+        fpath = boltz_cache / fname
+        if fpath.is_file():
+            h = hashlib.sha256()
+            with open(fpath, "rb") as f:
+                while chunk := f.read(65536):
+                    h.update(chunk)
+            actual = h.hexdigest()
+            if actual != exp_sha:
+                raise RuntimeError(
+                    f"Boltz-2 cached artifact {fname} SHA-256 mismatch: {actual} != {exp_sha}"
+                )
+
+
 def run_boltz2_batch(
     batch_jobs: list,
     batch_dir: Path,
     boltz_cache: Path,
     accelerator: str,
     use_msa_server: bool,
+    msa_dir: Path | None,
     recycling_steps: int,
     sampling_steps: int,
     max_msa_seqs: int,
@@ -181,9 +202,17 @@ def run_boltz2_batch(
 
     missing = False
     pred_paths = {}
-    for cid, protein_seq, ligand_smiles in batch_jobs:
+    for cid, rec_sym, protein_seq, ligand_smiles in batch_jobs:
         yaml_path = inputs_dir / f"{cid}.yaml"
-        msa_line = "" if use_msa_server else "\n      msa: empty"
+        if msa_dir is not None:
+            local_msa = (msa_dir / f"{rec_sym}.csv").resolve()
+            if not local_msa.is_file():
+                raise FileNotFoundError(f"Offline MSA file missing: {local_msa}")
+            msa_line = f"\n      msa: {local_msa}"
+        elif use_msa_server:
+            msa_line = ""
+        else:
+            msa_line = "\n      msa: empty"
         yaml_text = (
             "version: 1\n"
             "sequences:\n"
@@ -238,7 +267,7 @@ def run_boltz2_batch(
             str(seed),
             "--no_kernels",
         ]
-        if use_msa_server:
+        if use_msa_server and msa_dir is None:
             cmd.append("--use_msa_server")
 
         env = os.environ.copy()
@@ -291,6 +320,8 @@ def main() -> None:
     parser.add_argument("--shard-manifest-out", default="data/manifests/shards/phase5_boltz2_all46.json")
     parser.add_argument("--accelerator", default="gpu", choices=["cpu", "gpu"])
     parser.add_argument("--use-msa-server", action="store_true")
+    parser.add_argument("--msa-dir", default=None)
+    parser.add_argument("--tool-pins", default="data/config/phase5_tool_pins.json")
     parser.add_argument("--recycling-steps", type=int, default=1)
     parser.add_argument("--sampling-steps", type=int, default=20)
     parser.add_argument("--max-msa-seqs", type=int, default=64)
@@ -349,17 +380,25 @@ def main() -> None:
     else:
         jobs = jobs[:1]
 
-    msa_mode = "mmseqs2_server" if args.use_msa_server else "single_sequence_msa_empty"
+    msa_dir = Path(args.msa_dir) if args.msa_dir else None
+    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins))
+    if msa_dir is not None:
+        msa_mode = "pinned_offline_msa_csv"
+    elif args.use_msa_server:
+        msa_mode = "mmseqs2_server"
+    else:
+        msa_mode = "single_sequence_msa_empty"
     batch_results = {}
     for b_idx in range(0, len(jobs), args.batch_size):
         chunk = jobs[b_idx : b_idx + args.batch_size]
-        batch_inputs = [(cid, seq_by_sym[rec_sym][1], smi) for cid, rec_sym, _, _, smi, _, _ in chunk]
+        batch_inputs = [(cid, rec_sym, seq_by_sym[rec_sym][1], smi) for cid, rec_sym, _, _, smi, _, _ in chunk]
         batch_out = run_boltz2_batch(
             batch_inputs,
             work_dir / f"batch_{b_idx // args.batch_size}",
             boltz_cache,
             args.accelerator,
             args.use_msa_server,
+            msa_dir,
             args.recycling_steps,
             args.sampling_steps,
             args.max_msa_seqs,
@@ -367,6 +406,7 @@ def main() -> None:
             args.seed + b_idx,
         )
         batch_results.update(batch_out)
+    verify_boltz_cache_weights(boltz_cache, Path(args.tool_pins))
 
     raw_records = []
     for cid, rec_sym, lig_id, lig_name, smi, role, ref_lig_pdb in jobs:

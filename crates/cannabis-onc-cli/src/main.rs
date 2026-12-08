@@ -2867,6 +2867,15 @@ fn run_score_phase5_docking(
             top_keep.insert((rk.clone(), c.candidate_id.clone(), rp.selected_mode));
         }
     }
+    for entry in fs::read_dir(structures_dir)? {
+        let p = entry?.path();
+        if let Some(name) = p.file_name().and_then(|s| s.to_str())
+            && name.starts_with("docked_")
+            && name.ends_with(".pdb")
+        {
+            fs::remove_file(&p)?;
+        }
+    }
     for (rk, cid, mode) in top_keep {
         if let Some(lig_struct) = pose_structures.get(&(rk.clone(), cid.clone(), mode)) {
             let rec_struct = &receptor_structures[&rk];

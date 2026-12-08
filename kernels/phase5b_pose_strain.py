@@ -2,17 +2,16 @@
 # /// script
 # requires-python = ">=3.10, <3.13"
 # dependencies = [
-#     "meeko",
-#     "numpy",
-#     "rdkit",
+#     "numpy==2.4.6",
+#     "rdkit==2026.3.5",
 # ]
 # ///
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
-from meeko import PDBQTMolecule, RDKitMolCreate
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdFMCS, rdMolAlign
 
@@ -125,18 +124,39 @@ def symmetry_aware_heavy_rmsd(probe_mol: Chem.Mol, crystal_pdb_path: Path) -> fl
     return float((sum(dists) / len(dists)) ** 0.5)
 
 
+def load_pdbqt_poses_via_subprocess(
+    pose_pdbqt: Path, tmp_sdf: Path, mk_export_bin: str
+) -> list:
+    subprocess.run(
+        [mk_export_bin, str(pose_pdbqt), "-s", str(tmp_sdf)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    mols = [m for m in Chem.SDMolSupplier(str(tmp_sdf), removeHs=False) if m is not None]
+    if not mols:
+        raise RuntimeError(f"Meeko mk_export.py reconstruction produced no poses for {pose_pdbqt}")
+    return mols
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", default=".scratch/phase5/docking")
     parser.add_argument("--bundles-dir", default=".scratch/phase5/docking/bundles")
     parser.add_argument("--poses-pdb-dir", default=".scratch/phase5/docking/poses_pdb")
     parser.add_argument("--output-json", default=".scratch/phase5/docking/strain_results.json")
+    parser.add_argument(
+        "--mk-export-bin",
+        default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/mk_export.py",
+    )
     args = parser.parse_args()
 
     work_dir = Path(args.work_dir)
     prep = json.loads((work_dir / "prep_summary.json").read_text(encoding="utf-8"))
     poses_pdb_dir = Path(args.poses_pdb_dir)
     poses_pdb_dir.mkdir(parents=True, exist_ok=True)
+    export_sdf_dir = work_dir / "exported_sdf"
+    export_sdf_dir.mkdir(parents=True, exist_ok=True)
 
     strain_rows = []
     matched_free_cache = {}
@@ -150,20 +170,14 @@ def main() -> None:
             lig_info = prep["ligands"][lig_id]
             ff_name = lig_info["force_field"]
 
-            pmol = PDBQTMolecule.from_file(str(pose_pdbqt), skip_typing=True)
-            rdmols = RDKitMolCreate.from_pdbqt_mol(pmol)
-            if not rdmols or rdmols[0] is None:
-                raise RuntimeError(f"Meeko reconstruction failed for {pose_pdbqt}")
-            rdmol_all = rdmols[0]
+            tmp_sdf = export_sdf_dir / f"{rec_key}__{lig_id}.sdf"
+            pose_mols = load_pdbqt_poses_via_subprocess(pose_pdbqt, tmp_sdf, args.mk_export_bin)
 
             modes = task["modes"]
             for idx, m in enumerate(modes):
-                if idx >= rdmol_all.GetNumConformers():
+                if idx >= len(pose_mols):
                     break
-                pose_mol = Chem.Mol(rdmol_all)
-                pose_mol.RemoveAllConformers()
-                pose_mol.AddConformer(rdmol_all.GetConformer(idx), assignId=True)
-                pose_mol_h = Chem.AddHs(pose_mol, addCoords=True)
+                pose_mol_h = Chem.AddHs(pose_mols[idx], addCoords=True)
                 if lig_id not in matched_free_cache:
                     matched_free_cache[lig_id] = matched_free_min_energy(pose_mol_h, ff_name)
                 e_free_min = matched_free_cache[lig_id]

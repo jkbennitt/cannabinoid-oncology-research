@@ -1,9 +1,11 @@
 use cannabis_onc_compute::phase5_cofolding::{CofoldRawRecord, assemble_cofolding_report};
 use cannabis_onc_compute::phase5_md::{MdRawRecord, assemble_md_stability_report};
 use cannabis_onc_compute::phase5_verify::{
-    load_phase5_tool_pins, validate_phase5_offline, verify_immutable_record_vs_baseline,
+    load_phase5_tool_pins, render_phase5_dossier, validate_phase5_offline,
+    verify_immutable_record_vs_baseline,
 };
 use cannabis_onc_core::provenance::{canonical_row_sha256, sha256_file};
+use cannabis_onc_core::tabular;
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::fs;
@@ -154,6 +156,15 @@ fn clone_phase5_validation_fixture(real_root: &std::path::Path) -> tempfile::Tem
     copy_dir_recursive(&real_root.join("data/config"), &dst.join("data/config"));
     copy_dir_recursive(&real_root.join("data/curated"), &dst.join("data/curated"));
     copy_dir_recursive(&real_root.join("dossiers"), &dst.join("dossiers"));
+    copy_dir_recursive(&real_root.join("kernels/phase5_env"), &dst.join("kernels/phase5_env"));
+    for entry in fs::read_dir(real_root.join("kernels")).unwrap() {
+        let entry = entry.unwrap();
+        let name = entry.file_name();
+        let name_str = name.to_string_lossy();
+        if name_str.starts_with("phase5") && name_str.ends_with(".py") {
+            fs::copy(entry.path(), dst.join("kernels").join(name)).unwrap();
+        }
+    }
     tmp
 }
 
@@ -243,5 +254,105 @@ fn phase5_negative_tamper_checks_reject_faked_flags_plifs_weights_and_clinical_c
         v["recommended_pick"] = json!("vcan_05934");
         fs::write(&p5e, serde_json::to_string_pretty(&v).unwrap()).unwrap();
         assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let fake_rows: Vec<Value> = (0..2517)
+            .map(|i| {
+                json!({
+                    "receptor_key": "CNR2_active_agonist",
+                    "ligand_id": format!("FAKE_{i}"),
+                    "mode": 1i64,
+                    "vina_affinity_kcal_mol": -1.0,
+                    "e_free_min_kcal_mol": 10.0,
+                    "e_bound_relaxed_kcal_mol": 10.0,
+                    "delta_e_strain_kcal_mol": 0.0,
+                    "heavy_atom_rmsd_vs_crystal": 0.5
+                })
+            })
+            .collect();
+        let pq_out = root.join("data/curated/5b_docking_poses.parquet");
+        tabular::write_json_records_to_parquet(&fake_rows, &pq_out, false).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let redocked = root.join(
+            "data/curated/phase5_structures/redocked_CNR2_active_agonist__CTRL_6PT0_WI5.pdb",
+        );
+        let shifted: String = fs::read_to_string(&redocked)
+            .unwrap()
+            .lines()
+            .map(|l| {
+                if l.starts_with("HETATM") && l.len() >= 54 {
+                    let x: f64 = l[30..38].trim().parse().unwrap_or(0.0);
+                    format!("{}{:8.3}{}", &l[..30], x + 15.0, &l[38..])
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        fs::write(&redocked, shifted).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let cf_pdb = root.join("data/curated/phase5_structures/cofold_CTRL_GPR55_ML184.pdb");
+        let shifted: String = fs::read_to_string(&cf_pdb)
+            .unwrap()
+            .lines()
+            .map(|l| {
+                if l.starts_with("HETATM") && l.len() >= 54 {
+                    let x: f64 = l[30..38].trim().parse().unwrap_or(0.0);
+                    format!("{}{:8.3}{}", &l[..30], x + 12.0, &l[38..])
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let new_sha = {
+            fs::write(&cf_pdb, &shifted).unwrap();
+            sha256_file(&cf_pdb).unwrap()
+        };
+        let p5c = root.join("data/curated/5c_cofolding_plif.json");
+        let mut s5c: Value = serde_json::from_str(&fs::read_to_string(&p5c).unwrap()).unwrap();
+        s5c["complexes"][0]["cofolded_pdb_sha256"] = json!(new_sha);
+        fs::write(&p5c, serde_json::to_string_pretty(&s5c).unwrap()).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        fs::remove_file(root.join(".licenses/meeko_LICENSE.txt")).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let kpath = root.join("kernels/phase5b_pose_strain.py");
+        let mut txt = fs::read_to_string(&kpath).unwrap();
+        txt = format!("import meeko\n{txt}");
+        fs::write(&kpath, txt).unwrap();
+        assert!(validate_phase5_offline(root).is_err());
+    }
+
+    {
+        let tmp = clone_phase5_validation_fixture(&real_root);
+        let root = tmp.path();
+        let p5c = root.join("data/curated/5c_cofolding_plif.json");
+        let mut s5c: Value = serde_json::from_str(&fs::read_to_string(&p5c).unwrap()).unwrap();
+        s5c["complexes"] = json!([]);
+        fs::write(&p5c, serde_json::to_string_pretty(&s5c).unwrap()).unwrap();
+        assert!(render_phase5_dossier(root).is_err());
     }
 }

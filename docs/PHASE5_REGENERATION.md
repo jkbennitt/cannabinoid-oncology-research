@@ -2,11 +2,11 @@
 
 Phase 5 executes structural selectivity mapping, multi-core AutoDock Vina docking with conformational strain filtering, Boltz-2 (MIT) co-folding, OpenMM + OpenFF Sage molecular dynamics, ray-traced PyMOL rendering, and offline Rust Gate 3 evidence verification.
 
-All pinned tool versions, binary SHA-256 digests, and license files are recorded in `data/config/phase5_tool_pins.json` and `.licenses/`.
+All pinned tool versions, binary/model/MSA SHA-256 digests, and full upstream license texts are recorded in `data/config/phase5_tool_pins.json`, `kernels/phase5_env/pixi.toml`, `kernels/phase5_env/pixi.lock`, and `.licenses/`.
 
-## 1. Offline Verification (Zero Network, Zero GPU, Zero Python)
+## 1. Offline Verification vs. Live Physics Reruns
 
-From any clean checkout, CI and contributors verify every Phase 5 digest, row hash, strain tier, structural score, per-context rank, native Rust 3D PLIF contact fingerprint, figure PNG integrity, and Gate 3 immutability guardrails in under 1 second:
+From any clean checkout, CI runs **offline deterministic verification** (zero network, zero GPU, zero Python):
 
 ```bash
 cargo run --locked -p cannabis-onc-cli -- validate-phase5
@@ -14,16 +14,32 @@ cargo run --locked -p cannabis-onc-cli -- verify-phase5
 cargo run --locked -p cannabis-onc-cli -- verify-all
 ```
 
-## 2. Local Physics Toolchain Bootstrap (Untracked under `.scratch/phase5/`)
+What the offline verifier checks directly from committed inputs without invoking external engines:
+- **5a:** Recomputes MSA pairwise overlap identity from the committed `aligned_fasta`, recomputes all `5` Kabsch Cα RMSDs against the committed receptor PDBs, and recomputes `6PT0`/`5ZTY` pocket contact flags and minimum heavy-atom distances.
+- **5b:** Reads every row and value of `5b_docking_poses.parquet` (`2,517` rows), verifies `delta_e_strain` arithmetic and JSON-to-Parquet consistency across all `46` shortlist candidates, `5` positive controls, and `10` negative decoy comparisons, recomputes `5` redocked crystal heavy-atom RMSDs from `redocked_*.pdb`, and recomputes CB2 driver PLIF contacts from `docked_*.pdb`.
+- **5c:** Recomputes all `14` receptor Cα RMSDs, `2` crystal control ligand RMSDs, `12` Vina-vs-Boltz ligand RMSDs, and `14` Rust 3D PLIF contact summaries directly from committed `cofold_*.pdb` files.
+- **5d:** Recomputes `6` medoid PLIFs and initial-vs-medoid ligand displacements directly from committed `md_medoid_*.pdb` files.
+- **Licenses & isolation:** Enforces every tool's upstream license file in `.licenses/`, committed `kernels/phase5_env/pixi.lock`, and zero direct `openbabel` (`GPL-2.0`) or `meeko` (`LGPL-2.1`) Python imports in `kernels/phase5*.py`.
 
-1. **AutoDock Vina `1.2.7` (`Apache-2.0`):** Download the native binary (`vina_1.2.7_mac_aarch64`, SHA-256 `823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1`, or `vina_1.2.7_linux_x86_64`) into `.scratch/phase5/tools/`.
-2. **Isolated Physics Environment (`pixi`):** Create `.scratch/phase5/pixi-env` (`conda-forge` + `bioconda`) with:
-   - `python=3.11`, `clustalo=1.2.4`, `foldseek=11.b853a93`, `openmm=8.6.1`, `pdbfixer=1.12.0`, `openff-toolkit=0.18.0`, `openmmforcefields=0.16.0`, `openbabel=3.2.1`, `rdkit=2026.3.5`, `ambertools`, `meeko=0.8.0`, `gemmi=0.7.5`, `numpy`, `pandas`, `pyarrow`, `scipy`.
+Offline verification validates geometric, numerical, and digest consistency of committed artifacts; reproducing stochastic trajectories/poses from scratch requires running the external engines below.
+
+## 2. Locked Physics Toolchain Bootstrap
+
+1. **AutoDock Vina `1.2.7` (`Apache-2.0`):** Download `vina_1.2.7_mac_aarch64` (SHA-256 `823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1`) or `vina_1.2.7_linux_x86_64` into `.scratch/phase5/tools/`.
+2. **Locked Pixi Environment (`kernels/phase5_env/pixi.toml` + `kernels/phase5_env/pixi.lock`):**
+   ```bash
+   pixi install --manifest-path kernels/phase5_env/pixi.toml --locked
+   PHASE5_PY=kernels/phase5_env/.pixi/envs/default/bin/python
+   ```
+   Locked packages (`osx-arm64` & `linux-64`): `python=3.11.18`, `clustalo=1.2.4` (`GPL-2.0` subprocess), `foldseek=11.b853a93` (`GPL-3.0` subprocess), `gemmi=0.7.5` (`MPL-2.0`), `openmm=8.6.1` (`MIT/LGPL-3.0`), `pdbfixer=1.12` (`MIT`), `openff-toolkit=0.18.0` (`MIT`), `openmmforcefields=0.16.0` (`MIT`), `openbabel=3.2.1` (`GPL-2.0` CLI subprocess `obabel`), `rdkit=2026.03.5` (`BSD-3-Clause`), `meeko=0.8.0` (`LGPL-2.1` CLI subprocess `mk_prepare_ligand.py` / `mk_export.py`), `ambertools=26.0`, `numpy=2.4.6`, `pandas=3.1.2`, `pyarrow=26.0.1`, `scipy=1.17.1`.
 3. **Boltz-2 (`2.2.1`, `MIT`) & PyMOL Open-Source (`3.2.0.3`):** Executed hermetically via `uvx --python 3.11 --from boltz==2.2.1 boltz` and `uv run kernels/phase5e_pymol_renders.py`.
+   Pinned Boltz-2 cache artifacts (`data/config/phase5_tool_pins.json`):
+   - `boltz2_conf.ckpt` SHA-256: `090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1`
+   - `boltz2_aff.ckpt` SHA-256: `dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e`
+   - `mols.tar` SHA-256: `39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7`
+   - Reference MSA `.csv` SHA-256 pins (`CNR2`: `36848b...5e5c`, `CNR1`: `03ff0a...b196`, `GPR55`: `890284...cc71`).
 
 ## 3. Full End-to-End Regeneration Commands (5a–5f)
-
-Run from the repository root (`PHASE5_PY=.scratch/phase5/pixi-env/.pixi/envs/default/bin/python`):
 
 ### Stage 5a — Receptor Ingest, Clustal Omega MSA & Foldseek Superposition
 ```bash
@@ -31,6 +47,7 @@ cargo run --locked -p cannabis-onc-cli -- ingest-phase5-structures
 ```
 
 ### Stage 5b — pH 7.4 Protonation, ETKDGv3 Conformers, Multi-Core Rust Vina Shards & Strain
+`kernels/phase5b_protonate_and_prep.py` and `kernels/phase5b_pose_strain.py` invoke `obabel` (`GPL-2.0`), `mk_prepare_ligand.py` (`LGPL-2.1`), and `mk_export.py` (`LGPL-2.1`) strictly as isolated subprocess binaries (zero Python library imports):
 ```bash
 "$PHASE5_PY" kernels/phase5b_protonate_and_prep.py
 cargo run --locked -p cannabis-onc-cli -- plan-phase5-vina-shards
@@ -41,21 +58,22 @@ cargo run --locked -p cannabis-onc-cli -- score-phase5-docking
 ```
 
 ### Stage 5c — Boltz-2 (MIT) Co-Folding & Native Rust 3D PLIF Cross-Check
+To avoid remote MMseqs2 MSA server drift during offline reruns, export cached `.csv` MSAs (`CNR2.csv`, `CNR1.csv`, `GPR55.csv` matching `boltz2_msa_reference_sha256`) and pass `--msa-dir`:
 ```bash
 "$PHASE5_PY" kernels/phase5c_boltz2_cofold.py \
-  --accelerator gpu --use-msa-server \
+  --accelerator gpu --msa-dir .scratch/phase5/cofold/pinned_msa \
   --recycling-steps 1 --sampling-steps 20 \
   --max-msa-seqs 64 --num-subsampled-msa 64
 cargo run --locked -p cannabis-onc-cli -- score-phase5-cofolding
 ```
-Use `--accelerator cpu` if no GPU/MPS device is available. To scale Boltz-2 across all 46 shortlist candidates × 3 receptors (138 complexes) on a cloud GPU, use the shard manifest `data/manifests/shards/phase5_boltz2_all46.json` via `notebooks/colab/run_gpu_shard.ipynb`.
+For initial MSA generation without cached `.csv` files, replace `--msa-dir ...` with `--use-msa-server`. Use `--accelerator cpu` if no GPU/MPS device is available. To scale Boltz-2 across all `46` shortlist candidates × `3` receptors (`138` complexes) on a cloud GPU, use `data/manifests/shards/phase5_boltz2_all46.json` via `notebooks/colab/run_gpu_shard.ipynb`.
 
 ### Stage 5d — OpenMM + OpenFF Sage Complex MD Stability
 ```bash
 "$PHASE5_PY" kernels/phase5d_openmm_md.py --eq-ps 50 --prod-ps 500 --platform OpenCL
 cargo run --locked -p cannabis-onc-cli -- score-phase5-md
 ```
-Runs 50 ps equilibration + 500 ps production (`amber14-all.xml` + `openff-2.2.0.offxml` + `OBC2_Cutoff1.2nm`, `4 fs` HMR, `RDKit-MMFF94` fallback charges when AmberTools `am1bcc` is unavailable). To run 100 ns explicit POPC membrane MD follow-up on GPU shards, use `data/manifests/shards/phase5_openmm_popc.json` via `notebooks/colab/run_gpu_shard.ipynb`.
+Executes `50 ps` equilibration + `500 ps` production (`amber14-all.xml` + `openff-2.2.0.offxml` + `OBC2_Cutoff1.2nm`, `4 fs` HMR, `RDKit-MMFF94` partial charges). To run `100 ns` explicit POPC bilayer MD follow-up on GPU shards, use `data/manifests/shards/phase5_openmm_popc.json` via `notebooks/colab/run_gpu_shard.ipynb`.
 
 ### Stage 5e — Ray-Traced PyMOL Figures
 ```bash

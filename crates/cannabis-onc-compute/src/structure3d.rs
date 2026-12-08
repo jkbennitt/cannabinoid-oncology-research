@@ -847,7 +847,11 @@ pub fn kabsch_superpose(mobile: &[[f64; 3]], target: &[[f64; 3]]) -> Result<Supe
     let qy = evecs[2][best_col];
     let qz = evecs[3][best_col];
     let norm = (qw * qw + qx * qx + qy * qy + qz * qz).sqrt();
-    let (w, x, y, z) = (qw / norm, qx / norm, qy / norm, qz / norm);
+    let (w, x, y, z) = if !norm.is_finite() || norm <= 1e-12 {
+        (1.0, 0.0, 0.0, 0.0)
+    } else {
+        (qw / norm, qx / norm, qy / norm, qz / norm)
+    };
 
     let rot = [
         [
@@ -1573,5 +1577,19 @@ KY-W
         assert_eq!(cols.len(), 2);
         assert_eq!(cols[0].conservation_class, "cb2_cb1_selectivity_driver");
         assert_eq!(cols[1].conservation_class, "conserved_cb2_cb1");
+    }
+
+    #[test]
+    fn kabsch_handles_coincident_and_collinear_points_without_nans() {
+        let coincident = vec![[1.0, 2.0, 3.0], [1.0, 2.0, 3.0], [1.0, 2.0, 3.0]];
+        let target_c = vec![[4.0, 5.0, 6.0], [4.0, 5.0, 6.0], [4.0, 5.0, 6.0]];
+        let res_c = kabsch_superpose(&coincident, &target_c).unwrap();
+        assert!(res_c.rmsd_angstrom.is_finite());
+        assert!(res_c.rmsd_angstrom < 1e-9);
+
+        let collinear = vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 0.0, 0.0]];
+        let res_l = kabsch_superpose(&collinear, &collinear).unwrap();
+        assert!(res_l.rmsd_angstrom.is_finite());
+        assert!(res_l.rmsd_angstrom < 1e-9);
     }
 }

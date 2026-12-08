@@ -2,12 +2,10 @@
 # /// script
 # requires-python = ">=3.10, <3.13"
 # dependencies = [
-#     "meeko",
-#     "numpy",
-#     "openbabel-wheel",
-#     "openmm",
-#     "pdbfixer",
-#     "rdkit",
+#     "numpy==2.4.6",
+#     "openmm==8.6.1",
+#     "pdbfixer==1.12",
+#     "rdkit==2026.3.5",
 # ]
 # ///
 
@@ -18,8 +16,6 @@ import os
 import subprocess
 from pathlib import Path
 
-from meeko import MoleculePreparation, PDBQTWriterLegacy
-from openbabel import openbabel as ob
 from openmm import app
 import pdbfixer
 from rdkit import Chem
@@ -100,14 +96,17 @@ def protonate_receptor(pdb_in: Path, pdb_out: Path, pdbqt_out: Path, obabel_bin:
     }
 
 
-def protonate_smiles_obabel(smiles: str, ph: float) -> str:
-    conv = ob.OBConversion()
-    conv.SetInAndOutFormats("smi", "can")
-    mol = ob.OBMol()
-    if not conv.ReadString(mol, smiles):
-        raise ValueError(f"Open Babel failed to parse SMILES: {smiles}")
-    mol.CorrectForPH(ph)
-    return conv.WriteString(mol).strip().split()[0]
+def protonate_smiles_obabel(smiles: str, ph: float, obabel_bin: str) -> str:
+    proc = subprocess.run(
+        [obabel_bin, f"-:{smiles}", "-ocan", "-p", str(ph)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    tokens = proc.stdout.strip().split()
+    if not tokens:
+        raise ValueError(f"Open Babel failed to protonate SMILES: {smiles}")
+    return tokens[0]
 
 
 def prepare_ligand_etkdg(
@@ -119,8 +118,10 @@ def prepare_ligand_etkdg(
     ph: float,
     num_confs: int,
     seed: int,
+    obabel_bin: str,
+    mk_prepare_ligand_bin: str,
 ) -> dict:
-    prot_smiles = protonate_smiles_obabel(smiles, ph)
+    prot_smiles = protonate_smiles_obabel(smiles, ph, obabel_bin)
     mol = Chem.MolFromSmiles(prot_smiles)
     if mol is None:
         mol = Chem.MolFromSmiles(smiles)
@@ -165,14 +166,22 @@ def prepare_ligand_etkdg(
     writer.write(best_mol)
     writer.close()
 
-    prep = MoleculePreparation(rigid_macrocycles=True)
-    mol_setups = prep.prepare(best_mol)
-    pdbqt_str, is_ok, err_msg = PDBQTWriterLegacy.write_string(mol_setups[0])
-    if not is_ok:
-        raise RuntimeError(f"Meeko PDBQT generation failed for {lig_id}: {err_msg}")
-
     pdbqt_path = out_dir / f"{lig_id}.pdbqt"
-    pdbqt_path.write_text(pdbqt_str, encoding="utf-8")
+    subprocess.run(
+        [
+            mk_prepare_ligand_bin,
+            "-i",
+            str(sdf_path),
+            "-o",
+            str(pdbqt_path),
+            "--rigid_macrocycles",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    if not pdbqt_path.is_file() or pdbqt_path.stat().st_size == 0:
+        raise RuntimeError(f"Meeko CLI PDBQT generation failed for {lig_id}")
 
     return {
         "ligand_id": lig_id,
@@ -197,6 +206,10 @@ def main() -> None:
     parser.add_argument("--shortlist", default="data/curated/4e_rust_screened_shortlist.json")
     parser.add_argument("--work-dir", default=".scratch/phase5/docking")
     parser.add_argument("--obabel-bin", default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/obabel")
+    parser.add_argument(
+        "--mk-prepare-ligand-bin",
+        default=".scratch/phase5/pixi-env/.pixi/envs/default/bin/mk_prepare_ligand.py",
+    )
     parser.add_argument("--ph", type=float, default=7.4)
     parser.add_argument("--num-confs", type=int, default=25)
     parser.add_argument("--seed", type=int, default=20261207)
@@ -246,6 +259,8 @@ def main() -> None:
             args.ph,
             args.num_confs,
             args.seed + idx,
+            args.obabel_bin,
+            args.mk_prepare_ligand_bin,
         )
         ligands_summary[lid] = info
 

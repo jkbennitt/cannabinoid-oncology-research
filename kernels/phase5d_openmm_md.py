@@ -2,12 +2,12 @@
 # /// script
 # requires-python = ">=3.10, <3.13"
 # dependencies = [
-#     "numpy",
-#     "openff-toolkit",
-#     "openmm",
-#     "openmmforcefields",
-#     "pdbfixer",
-#     "rdkit",
+#     "numpy==2.4.6",
+#     "openff-toolkit==0.18.0",
+#     "openmm==8.6.1",
+#     "openmmforcefields==0.16.0",
+#     "pdbfixer==1.12",
+#     "rdkit==2026.3.5",
 # ]
 # ///
 

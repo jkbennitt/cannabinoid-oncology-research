@@ -654,7 +654,7 @@
       "status": "done"
     },
     "5b_docking_and_strain": {
-      "completed_utc": "2026-12-07T14:35:58Z",
+      "completed_utc": "2026-12-08T03:08:21Z",
       "outputs": [
         {
           "path": "data/curated/5b_docking_rankings.json",
@@ -663,6 +663,26 @@
         {
           "path": "data/curated/5b_docking_poses.parquet",
           "sha256": "f9f0c725a17c9676319736c9597d447770411bf8d2cf88f289b7dce78476f79d"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR2_active_agonist__CTRL_6PT0_WI5.pdb",
+          "sha256": "74b1fa5926a696bc58ca57774ece95c6e46657ea21ca6e5f5c1c1177d51f4791"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR2_inactive_antagonist__CTRL_5ZTY_9JU.pdb",
+          "sha256": "d6d6dd3af84199adf78535654748e71ad074f937ccf4b24410155f3a5b44d7c0"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR1_active_agonist__CTRL_5XRA_8D3.pdb",
+          "sha256": "e183f1cfbd42838655df871e4f27cd32c2dbce2c03126f7a94551ce0bcf2b1f0"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR1_inactive_antagonist__CTRL_5TGZ_ZDG.pdb",
+          "sha256": "e23f7f904ea96e44add6b85bf0775af31d535943b9250999a7ddb165ceee25cc"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_GPR55_active_agonist__CTRL_9GE2_A1IKH.pdb",
+          "sha256": "2ed54afa011819b1b4b65c661ae7de9203172983ec7c25d92ec63df936f299cc"
         }
       ],
       "status": "done"
@@ -710,19 +730,19 @@
       "status": "done"
     },
     "5f_phase5_gate3_evidence_dossier": {
-      "completed_utc": "2026-12-07T16:12:17Z",
+      "completed_utc": "2026-12-08T03:08:29Z",
       "outputs": [
         {
           "path": "data/curated/5e_gate3_evidence_package.json",
-          "sha256": "6e2cf66b708c8922bc6ae017e49438d7a375c479bb5a288b2c47456ba826dee1"
+          "sha256": "c2835861d784ae7d96ad781fe8a3bb8e18b8cbf5d4cb8577d3eaaa14666a15f7"
         },
         {
           "path": "dossiers/phase5_3d_physics_gate3_evidence.md",
-          "sha256": "e995fcdab8caa86e702cd868a334dca60afbc22108dd63abc05a12a78ff46b3a"
+          "sha256": "5203a6073b1b06f197cdc808ba7920566ec7b4256437c916e35a739b603283f8"
         }
       ],
       "status": "done"
     }
   },
-  "updated_utc": "2026-12-07T16:12:17Z"
+  "updated_utc": "2026-12-08T03:08:29Z"
 }
