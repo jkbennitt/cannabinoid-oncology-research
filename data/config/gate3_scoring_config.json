@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "gpr55_scoring_weight": 0.0,
+  "within_band_points": 3.0,
+  "thresholds": {
+    "max_cb2_active_strain_kcal": 5.0,
+    "max_cb2_active_dg_kcal": -9.5,
+    "min_required_endpoints": 5,
+    "blocked_synthesis_tier": "tier_4_unattested_blocked"
+  },
+  "primary_weights": {
+    "criterion_1_3d_binding": 0.40,
+    "criterion_2a_cyp_efflux": 0.20,
+    "criterion_2b_ici_safety": 0.15,
+    "criterion_3_synthesizability": 0.25
+  },
+  "sensitivity_weights": {
+    "equal_weights": {
+      "criterion_1_3d_binding": 0.3333333333333333,
+      "criterion_2a_cyp_efflux": 0.16666666666666666,
+      "criterion_2b_ici_safety": 0.16666666666666666,
+      "criterion_3_synthesizability": 0.3333333333333333
+    },
+    "safety_heavy": {
+      "criterion_1_3d_binding": 0.30,
+      "criterion_2a_cyp_efflux": 0.25,
+      "criterion_2b_ici_safety": 0.20,
+      "criterion_3_synthesizability": 0.25
+    }
+  },
+  "physics_depth_bonus": {
+    "boltz2_cnr2_pass_bonus": 0.10,
+    "boltz2_min_iptm": 0.80,
+    "boltz2_min_plddt": 0.70,
+    "openmm_md_cnr2_pass_bonus": 0.10
+  }
+}

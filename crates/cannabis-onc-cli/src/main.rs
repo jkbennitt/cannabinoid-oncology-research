@@ -4,9 +4,10 @@ use cannabis_onc_compute::{
     GPR55_MODEL_STATUS, MdRawRecord, MmapFpStore2048, MorganFp2048, PopcountBaldiIndex,
     PoseStrainRecord, ShardManifest, ShardTask, Structure3D, VirtualScreenInput,
     VirtualScreenReport, assemble_cofolding_report, assemble_docking_rankings,
-    assemble_md_stability_report, build_gate3_evidence_package, compute_shortlist_digest,
-    load_and_verify_manifest, max_tanimoto_pruned, plan_docking_shards_from_shortlist,
-    popcount_words, recompute_candidate_context_scores, render_phase5_dossier, round1,
+    assemble_gate3_decision_package, assemble_md_stability_report, build_gate3_evidence_package,
+    compute_shortlist_digest, load_and_verify_manifest, max_tanimoto_pruned,
+    plan_docking_shards_from_shortlist, popcount_words, recompute_candidate_context_scores,
+    render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier, round1,
     round_sigfigs_2, run_cpu_docking_shard, save_shard_bundle, save_shard_manifest,
     screen_virtual_library, selectivity_tier, sha256_file_hex, tanimoto_popcount_simd,
     tanimoto_scalar, tanimoto_simd_chunks, validate_phase5_offline, verify_phase5_integrity,
@@ -505,6 +506,16 @@ enum Commands {
         cache_dir: PathBuf,
         #[arg(long, default_value = "data/curated")]
         output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3d: Assemble unified Gate 3 decision package from 5b-5e and g3a-g3c outputs.")]
+    AssembleGate3 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3d: Deterministically render Gate 3 dossier and pending maintainer decision scaffold.")]
+    RenderGate3Dossier {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
@@ -2191,6 +2202,39 @@ async fn main() -> Result<()> {
             println!(
                 "G3C_SYNTHESIS_OK leads={leads} tiers={}",
                 serde_json::to_string(&tiers)?
+            );
+        }
+        Commands::AssembleGate3 { repo_root } => {
+            let pkg = assemble_gate3_decision_package(&repo_root)?;
+            println!(
+                "G3D_GATE3_PACKAGE_OK candidates={} proposed_cns={} proposed_periph={} digest={}",
+                pkg["summary"]["total_candidates_evaluated"].as_u64().unwrap_or(0),
+                pkg["proposal_awaiting_maintainer"]["proposed_cns_pick"].as_str().unwrap_or(""),
+                pkg["proposal_awaiting_maintainer"]["proposed_peripheral_pick"].as_str().unwrap_or(""),
+                pkg["deterministic_digest_sha256"].as_str().unwrap_or("")
+            );
+        }
+        Commands::RenderGate3Dossier { repo_root } => {
+            let dossier = render_gate3_dossier(&repo_root)?;
+            let mirror = render_gate3_decision_mirror(&repo_root)?;
+            fs::write(
+                repo_root
+                    .join("dossiers")
+                    .join("gate3_oncology_safety_synthesizability.md"),
+                &dossier,
+            )?;
+            fs::create_dir_all(repo_root.join("docs").join("gate_decisions"))?;
+            fs::write(
+                repo_root
+                    .join("docs")
+                    .join("gate_decisions")
+                    .join("gate3.md"),
+                &mirror,
+            )?;
+            println!(
+                "G3D_RENDER_OK dossier_bytes={} mirror_bytes={}",
+                dossier.len(),
+                mirror.len()
             );
         }
     }

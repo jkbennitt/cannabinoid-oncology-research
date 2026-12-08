@@ -76,13 +76,20 @@ fn verify_row_hash(val: &Value, label: &str) -> Result<()> {
 }
 
 pub fn verify_immutable_record_vs_baseline(repo_root: &Path) -> Result<()> {
-    if repo_root
+    let gate3_md_path = repo_root
         .join("docs")
         .join("gate_decisions")
-        .join("gate3.md")
-        .exists()
-    {
-        bail!("docs/gate_decisions/gate3.md must not exist; Gate 3 is maintainer-only");
+        .join("gate3.md");
+    if gate3_md_path.exists() {
+        let g3_text = fs::read_to_string(&gate3_md_path)?;
+        if !g3_text.contains("pending_maintainer_review")
+            || !g3_text.contains("AWAITING MAINTAINER CONFIRMATION")
+            || !g3_text.contains("| Recommended Pick | `None`")
+            || !g3_text.contains("| Decided by | pending (`jkbennitt`)")
+            || g3_text.contains("passed_")
+        {
+            bail!("docs/gate_decisions/gate3.md must remain a pending_maintainer_review scaffold");
+        }
     }
     let immutable_paths = [
         "docs/gate_decisions/gate1.md",

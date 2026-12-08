@@ -349,6 +349,27 @@
         "max_target_binding_nm": 1000.0,
         "min_normal_cell_selectivity_index": 3.0
       }
+    },
+    "gate3": {
+      "cns_within_band_candidates": [
+        "vcan_05934"
+      ],
+      "decided_by": null,
+      "decision_mirror": "docs/gate_decisions/gate3.md",
+      "decision_package": "data/curated/g3d_gate3_decision_package.json",
+      "decision_utc": null,
+      "dossier": "dossiers/gate3_oncology_safety_synthesizability.md",
+      "gate_id": "gate3",
+      "gpr55_scoring_weight": 0.0,
+      "peripheral_within_band_candidates": [
+        "vcan_00845",
+        "vcan_01482"
+      ],
+      "proposed_cns_pick": "vcan_05934",
+      "proposed_peripheral_pick": "vcan_00845",
+      "recommended_pick": null,
+      "scope": "Preclinical safety, ICI-interaction risk, and synthesizability readiness ranking. Awaiting maintainer review; not a clinical efficacy, treatment, or patient guidance decision.",
+      "status": "pending_maintainer_review"
     }
   },
   "license_lane": "permissive_core",
@@ -1178,9 +1199,23 @@
       "status": "done"
     },
     "g3d_gate3_decision_package": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-08T06:39:47Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3d_gate3_decision_package.json",
+          "sha256": "5d88a21c61498d7fbd1228c2ebee9b0d6839e7bff9d2a6c6dde1b907322656f2"
+        },
+        {
+          "path": "dossiers/gate3_oncology_safety_synthesizability.md",
+          "sha256": "d42281affeada2076546b15dce974f75f5f9d3c944873498f190e3d3ac5a4694"
+        },
+        {
+          "path": "docs/gate_decisions/gate3.md",
+          "sha256": "a13ae3de34f5f154fee257fbc810382a999df24fdfab24a89599b4020fda0483"
+        }
+      ],
+      "status": "done"
     }
   },
-  "updated_utc": "2026-12-08T06:36:22Z"
+  "updated_utc": "2026-12-08T06:39:47Z"
 }
