@@ -1,6 +1,9 @@
 use anyhow::{Context, Result, bail};
 use arrow_array::builder::{BooleanBuilder, Float64Builder, Int64Builder, LargeStringBuilder};
-use arrow_array::{Array, ArrayRef, LargeStringArray, NullArray, RecordBatch, StringArray};
+use arrow_array::{
+    Array, ArrayRef, Float64Array, Int64Array, LargeStringArray, NullArray, RecordBatch,
+    StringArray,
+};
 use arrow_ipc::reader::FileReader as IpcFileReader;
 use arrow_ipc::writer::FileWriter as IpcFileWriter;
 use arrow_schema::{DataType, Field, Schema};
@@ -285,6 +288,46 @@ pub fn extract_string_column(batches: &[RecordBatch], col_name: &str) -> Result<
                 "column '{col_name}' has type {:?}, expected Utf8 or LargeUtf8",
                 col.data_type()
             );
+        }
+    }
+    Ok(out)
+}
+
+pub fn extract_f64_column(batches: &[RecordBatch], col_name: &str) -> Result<Vec<Option<f64>>> {
+    let total: usize = batches.iter().map(RecordBatch::num_rows).sum();
+    let mut out = Vec::with_capacity(total);
+    for batch in batches {
+        let idx = batch
+            .schema()
+            .index_of(col_name)
+            .with_context(|| format!("missing float column '{col_name}' in RecordBatch"))?;
+        let col = batch.column(idx);
+        let arr = col
+            .as_any()
+            .downcast_ref::<Float64Array>()
+            .with_context(|| format!("column '{col_name}' expected Float64, got {:?}", col.data_type()))?;
+        for i in 0..arr.len() {
+            out.push(if arr.is_null(i) { None } else { Some(arr.value(i)) });
+        }
+    }
+    Ok(out)
+}
+
+pub fn extract_i64_column(batches: &[RecordBatch], col_name: &str) -> Result<Vec<Option<i64>>> {
+    let total: usize = batches.iter().map(RecordBatch::num_rows).sum();
+    let mut out = Vec::with_capacity(total);
+    for batch in batches {
+        let idx = batch
+            .schema()
+            .index_of(col_name)
+            .with_context(|| format!("missing int column '{col_name}' in RecordBatch"))?;
+        let col = batch.column(idx);
+        let arr = col
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .with_context(|| format!("column '{col_name}' expected Int64, got {:?}", col.data_type()))?;
+        for i in 0..arr.len() {
+            out.push(if arr.is_null(i) { None } else { Some(arr.value(i)) });
         }
     }
     Ok(out)

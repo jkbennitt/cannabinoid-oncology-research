@@ -18,7 +18,7 @@ Never declare a code change, data pipeline, QSAR model, or 3D docking run "done"
 3. Run `cargo clippy --workspace --all-targets -- -D warnings` — must pass with 0 warnings.
 4. Run `cargo test --workspace --locked` — all unit and behavioral tests must pass.
 5. For any shard manifest change, run `cargo run -p cannabis-onc-cli -- verify-manifest --manifest <path>` and record the deterministic SHA-256 digest.
-6. For pushes/PRs touching CI or verifiers, ensure `actions/checkout` keeps `fetch-depth: 0` when checks inspect historical commits, and confirm remote GitHub Actions CI passes on the pushed `HEAD` SHA before finishing.
+6. For pushes/PRs touching CI or verifiers, ensure `actions/checkout` keeps `fetch-depth: 0` when checks inspect historical commits, confirm remote GitHub Actions CI passes on the pushed `HEAD` SHA, and record the completed CI job URL on the PR once green.
 
 ## 2. Scientific Positive & Negative Controls (Mandatory per Research Phase)
 
@@ -30,8 +30,10 @@ Never declare a code change, data pipeline, QSAR model, or 3D docking run "done"
   - Enforce a joint pass gate: a model passes only if it beats **both** baselines AND passes the tightened `y`-scrambling control on both mean and worst permutation (`mean_cv <= 0.05`, `mean_test <= 0.05`, `max_test <= 0.10`); formally mark any failing target `failed_disqualified_do_not_use_for_ranking` and enforce `0.0` scoring weight.
   - Include negative regression tests for falsified baseline/gate flags, single-permutation scramble spikes, and disallowed point fold-ratios or high-sig-fig predictions.
 - **Phase 5 (3D Docking, Co-Folding & MD):**
-  - **Mandatory redocking control:** Before trusting candidate cannabinoid docking scores on an experimental PDB structure (e.g., CB2 `6PT0`), redock the native co-crystal ligand and confirm heavy-atom RMSD `< 2.0 Å`.
-  - Report bound conformational strain (`ΔE_strain`), engine name, license, and random seed in `inference_metadata.json`.
+  - **Mandatory redocking & coordinate controls:** Commit native co-crystal redocked ligand PDBs (`redocked_*.pdb`) and verify heavy-atom RMSD `< 2.0 Å` directly from 3D coordinates (not stored floats). Recompute Kabsch Cα superpositions, co-fold Cα/ligand RMSDs, and pocket-Cα-aligned MD medoid displacements + PLIFs from committed PDBs.
+  - **Parquet value & stale-artifact checks:** Read and cross-check every pose row/column in `5b_docking_poses.parquet` against JSON summaries (controls, decoys, shortlist), and clear stale `docked_*.pdb` outputs before writing refreshed top-K structures.
+  - **Negative tamper suite:** Include automated tests proving the verifier rejects a same-row-count tampered Parquet, shifted `redocked_*.pdb` / `cofold_*.pdb` coordinates, missing `.licenses/*.txt` files for any pinned tool, direct `import openbabel` / `import meeko` in `kernels/phase5*.py`, and empty-array dossier inputs without panicking.
+  - **Pinning & provenance:** Report bound conformational strain (`ΔE_strain`), engine name, per-tool license + isolation scope, weight/MSA SHA-256 pins, cross-platform `pixi.lock`, and random seed.
 - **Phase 6 (Dossiers):** Confirm zero unverified citations, zero personal/secret files, and clean `PermissiveCore` license isolation.
 
 ## 3. Gate & Verifier Integrity Checklist

@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.1",
+  "phase5_steps": [
+    "5a_pocket_selectivity_map",
+    "5b_docking_and_strain",
+    "5c_boltz2_cofolding_plif",
+    "5d_openmm_md_stability",
+    "5e_3d_visualization",
+    "5f_phase5_gate3_evidence_dossier"
+  ],
+  "phase4_baseline_commit": "f1b832105c1761ea13ed52d2982abd81456d6401",
+  "forbidden_clinical_or_hype_phrases": [
+    "breakthrough",
+    "miracle",
+    "revolutionary",
+    "clinical cure",
+    "cure cancer",
+    "cures cancer",
+    "clinical dosing",
+    "dosing regimen",
+    "prescribe",
+    "prescribed",
+    "therapeutic efficacy in patients",
+    "treats cancer",
+    "/Users/"
+  ],
+  "required_license_files": [
+    ".licenses/autodock_vina_LICENSE.txt",
+    ".licenses/boltz2_LICENSE.txt",
+    ".licenses/openmm_LICENSE.txt",
+    ".licenses/openmm_LGPL_LICENSE.txt",
+    ".licenses/openff_toolkit_LICENSE.txt",
+    ".licenses/openff_sage_LICENSE.txt",
+    ".licenses/openbabel_LICENSE.txt",
+    ".licenses/meeko_LICENSE.txt",
+    ".licenses/pymol_LICENSE.txt",
+    ".licenses/foldseek_LICENSE.txt",
+    ".licenses/clustalo_LICENSE.txt",
+    ".licenses/rdkit_LICENSE.txt",
+    ".licenses/pdbfixer_LICENSE.txt",
+    ".licenses/openmmforcefields_LICENSE.txt",
+    ".licenses/gemmi_LICENSE.txt",
+    ".licenses/alphafold_db_LICENSE.txt",
+    ".licenses/uniprot_database_LICENSE.txt",
+    ".licenses/pdb_database_LICENSE.txt",
+    ".licenses/interpro_database_LICENSE.txt"
+  ],
+  "boltz2_weight_sha256": {
+    "boltz2_conf.ckpt": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+    "boltz2_aff.ckpt": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e",
+    "mols.tar": "39e076d96dbec6b4e86982bbda16f3a53a2a60c9bdc17828d88f6f9a0c7d1fd7"
+  },
+  "boltz2_msa_reference_sha256": {
+    "CNR2": "36848b3c3dab471fd0dc2b66cd89e72ba5709cebaea74c74568e05b784ee5e5c",
+    "CNR1": "03ff0a608c4a5027e9776959af5c4937fa251568f01bc19f6649e883aa46b196",
+    "GPR55": "890284d9d713775ed8558d6a66dddcd8ab496f6b508301b5b6463cef02a6cc71"
+  },
+  "pinned_tools": {
+    "autodock_vina": {
+      "version": "1.2.7",
+      "binary_artifact": "vina_1.2.7_mac_aarch64",
+      "binary_sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+      "license": "Apache-2.0",
+      "license_scope": "Permissive native CLI binary (Rust Command::new)",
+      "license_files": [
+        ".licenses/autodock_vina_LICENSE.txt"
+      ]
+    },
+    "boltz2": {
+      "version": "2.2.1",
+      "license": "MIT",
+      "license_scope": "Permissive weights & inference subprocess (uvx)",
+      "license_files": [
+        ".licenses/boltz2_LICENSE.txt"
+      ]
+    },
+    "clustal_omega": {
+      "version": "1.2.4",
+      "license": "GPL-2.0",
+      "license_scope": "Copyleft GPL-2.0 subprocess-only CLI (Rust Command::new; zero library linking)",
+      "license_files": [
+        ".licenses/clustalo_LICENSE.txt"
+      ]
+    },
+    "foldseek": {
+      "version": "11.b853a93",
+      "license": "GPL-3.0",
+      "license_scope": "Copyleft GPL-3.0 subprocess-only CLI (Rust Command::new; zero library linking)",
+      "license_files": [
+        ".licenses/foldseek_LICENSE.txt"
+      ]
+    },
+    "gemmi": {
+      "version": "0.7.5",
+      "license": "MPL-2.0",
+      "license_scope": "Weak-copyleft MPL-2.0 isolated kernel dependency",
+      "license_files": [
+        ".licenses/gemmi_LICENSE.txt"
+      ]
+    },
+    "meeko": {
+      "version": "0.8.0",
+      "license": "LGPL-2.1",
+      "license_scope": "Weak-copyleft LGPL-2.1 subprocess-only CLI (mk_prepare_ligand.py / mk_export.py; zero Python import)",
+      "license_files": [
+        ".licenses/meeko_LICENSE.txt"
+      ]
+    },
+    "openbabel": {
+      "version": "3.2.1",
+      "license": "GPL-2.0",
+      "license_scope": "Copyleft GPL-2.0 subprocess-only CLI (obabel; zero Python import)",
+      "license_files": [
+        ".licenses/openbabel_LICENSE.txt"
+      ]
+    },
+    "openff_toolkit": {
+      "version": "0.18.0",
+      "force_field": "openff-2.2.0.offxml",
+      "license": "MIT",
+      "license_scope": "Permissive MIT + CC-BY 4.0 Sage force-field parameters (isolated kernel)",
+      "license_files": [
+        ".licenses/openff_toolkit_LICENSE.txt",
+        ".licenses/openff_sage_LICENSE.txt"
+      ]
+    },
+    "openmm": {
+      "version": "8.6.1",
+      "license": "MIT/LGPL-3.0",
+      "license_scope": "MIT core + LGPL-3.0 OpenCL/CUDA runtime plugins (isolated MD kernel)",
+      "license_files": [
+        ".licenses/openmm_LICENSE.txt",
+        ".licenses/openmm_LGPL_LICENSE.txt"
+      ]
+    },
+    "openmmforcefields": {
+      "version": "0.16.0",
+      "license": "MIT",
+      "license_scope": "Permissive MIT template generator (isolated MD kernel)",
+      "license_files": [
+        ".licenses/openmmforcefields_LICENSE.txt"
+      ]
+    },
+    "pdbfixer": {
+      "version": "1.12",
+      "license": "MIT",
+      "license_scope": "Permissive MIT structure preparation (isolated kernels)",
+      "license_files": [
+        ".licenses/pdbfixer_LICENSE.txt"
+      ]
+    },
+    "pymol_open_source": {
+      "version": "3.2.0.3",
+      "license": "PyMOL-Open-Source-BSD-Like",
+      "license_scope": "Permissive historical-BSD visualization kernel (isolated uv run)",
+      "license_files": [
+        ".licenses/pymol_LICENSE.txt"
+      ]
+    },
+    "rdkit": {
+      "version": "2026.03.5",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause cheminformatics kernel",
+      "license_files": [
+        ".licenses/rdkit_LICENSE.txt"
+      ]
+    }
+  }
+}

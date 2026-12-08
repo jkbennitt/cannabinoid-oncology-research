@@ -1,0 +1,27 @@
+[workspace]
+authors = ["jkbennitt <65491917+jkbennitt@users.noreply.github.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "phase5-physics-env"
+platforms = ["osx-arm64", "linux-64"]
+version = "0.1.0"
+
+[dependencies]
+python = "==3.11.18"
+clustalo = "==1.2.4"
+foldseek = "==11.b853a93"
+gemmi = "==0.7.5"
+openmm = "==8.6.1"
+pdbfixer = "==1.12"
+openff-toolkit = "==0.18.0"
+openmmforcefields = "==0.16.0"
+openbabel = "==3.2.1"
+rdkit = "==2026.03.5"
+ambertools = "==26.0"
+numpy = "==2.4.6"
+pandas = "==3.1.2"
+pyarrow = "==26.0.1"
+scipy = "==1.17.1"
+pip = "==26.3"
+
+[pypi-dependencies]
+meeko = "==0.8.0"

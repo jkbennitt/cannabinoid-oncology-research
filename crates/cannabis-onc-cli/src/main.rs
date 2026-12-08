@@ -1,12 +1,16 @@
 use anyhow::{Context, Result, bail};
 use cannabis_onc_compute::{
-    ComputeEngine, DockingBox, DockingRunConfig, GPR55_MODEL_STATUS, MmapFpStore2048, MorganFp2048,
-    PopcountBaldiIndex, VirtualScreenInput, VirtualScreenReport, compute_shortlist_digest,
+    CofoldRawRecord, ComputeEngine, DockingAssemblyInput, DockingBox, DockingRunConfig,
+    GPR55_MODEL_STATUS, MdRawRecord, MmapFpStore2048, MorganFp2048, PopcountBaldiIndex,
+    PoseStrainRecord, ShardManifest, ShardTask, Structure3D, VirtualScreenInput,
+    VirtualScreenReport, assemble_cofolding_report, assemble_docking_rankings,
+    assemble_md_stability_report, build_gate3_evidence_package, compute_shortlist_digest,
     load_and_verify_manifest, max_tanimoto_pruned, plan_docking_shards_from_shortlist,
-    popcount_words, recompute_candidate_context_scores, round1, round_sigfigs_2,
-    run_cpu_docking_shard, save_shard_bundle, save_shard_manifest, screen_virtual_library,
-    selectivity_tier, sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar,
-    tanimoto_simd_chunks, verify_shard_bundle,
+    popcount_words, recompute_candidate_context_scores, render_phase5_dossier, round1,
+    round_sigfigs_2, run_cpu_docking_shard, save_shard_bundle, save_shard_manifest,
+    screen_virtual_library, selectivity_tier, sha256_file_hex, tanimoto_popcount_simd,
+    tanimoto_scalar, tanimoto_simd_chunks, validate_phase5_offline, verify_phase5_integrity,
+    verify_shard_bundle,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -26,6 +30,7 @@ use cannabis_onc_ingest::{
     phase3_library::run_phase3_library,
     phase3_msms::run_phase3_msms,
     phase3_synthesis::run_phase3_synthesis,
+    phase5_structures::{StructureFetchConfig, run_phase5_structure_ingest},
     run_somatic_bridge,
 };
 use clap::{Parser, Subcommand};
@@ -354,6 +359,103 @@ enum Commands {
         input_dir: PathBuf,
         #[arg(long, default_value = "data/curated")]
         output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Phase 5a: Fetch CB2/CB1/GPR55 structures, run Clustal Omega + Foldseek, and build pocket selectivity map.")]
+    IngestPhase5Structures {
+        #[arg(long, default_value = ".scratch/phase5/structures_raw")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/phase5_structures")]
+        structures_out_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        output_json: PathBuf,
+        #[arg(long, default_value = "kernels/phase5_env/.pixi/envs/default/bin/clustalo")]
+        clustalo_bin: PathBuf,
+        #[arg(long, default_value = "kernels/phase5_env/.pixi/envs/default/bin/foldseek")]
+        foldseek_bin: PathBuf,
+    },
+    #[command(about = "Phase 5b: Plan deterministic multi-receptor Vina docking shards across shortlist and controls.")]
+    PlanPhase5VinaShards {
+        #[arg(long, default_value = ".scratch/phase5/docking/prep_summary.json")]
+        prep_summary: PathBuf,
+        #[arg(long, default_value = "data/manifests/shards")]
+        output_dir: PathBuf,
+        #[arg(long, default_value_t = 20261207)]
+        seed: u64,
+    },
+    #[command(about = "Phase 5b: Run all 5 Phase 5 receptor docking shards via native Rust Vina driver and verify bundles.")]
+    RunPhase5VinaAll {
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        pocket_map: PathBuf,
+        #[arg(long, default_value = "data/manifests/shards")]
+        manifests_dir: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/docking/receptors")]
+        receptors_dir: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/docking/ligands")]
+        ligands_dir: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/docking/bundles")]
+        bundles_dir: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/tools/vina_1.2.7_mac_aarch64")]
+        binary: PathBuf,
+        #[arg(long, default_value_t = 12)]
+        exhaustiveness: u32,
+        #[arg(long, default_value_t = 9)]
+        num_modes: u32,
+        #[arg(long, default_value_t = 2)]
+        cpu_per_task: u32,
+        #[arg(long, default_value_t = 5)]
+        max_parallel: usize,
+    },
+    #[command(about = "Phase 5b: Score Vina docking poses, strain, PLIF, and selectivity rankings into curated artifacts.")]
+    ScorePhase5Docking {
+        #[arg(long, default_value = "data/curated/4e_rust_screened_shortlist.json")]
+        shortlist: PathBuf,
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        pocket_map: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/docking/strain_results.json")]
+        strain_json: PathBuf,
+        #[arg(long, default_value = "data/curated/phase5_structures")]
+        structures_dir: PathBuf,
+        #[arg(long, default_value = "data/curated/5b_docking_rankings.json")]
+        output_json: PathBuf,
+        #[arg(long, default_value = "data/curated/5b_docking_poses.parquet")]
+        output_parquet: PathBuf,
+    },
+    #[command(about = "Phase 5c: Assemble Boltz-2 MIT co-folding report with native Rust 3D PLIF cross-check.")]
+    ScorePhase5Cofolding {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        pocket_map: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/cofold/cofold_raw.json")]
+        cofold_raw: PathBuf,
+        #[arg(long, default_value = "data/curated/5c_cofolding_plif.json")]
+        output_json: PathBuf,
+    },
+    #[command(about = "Phase 5d: Assemble OpenMM + OpenFF Sage MD stability report with medoid PLIF verification.")]
+    ScorePhase5Md {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated/5a_pocket_selectivity_map.json")]
+        pocket_map: PathBuf,
+        #[arg(long, default_value = ".scratch/phase5/md/md_raw.json")]
+        md_raw: PathBuf,
+        #[arg(long, default_value = "data/curated/5d_md_stability.json")]
+        output_json: PathBuf,
+    },
+    #[command(about = "Phase 5f: Build Gate 3 evidence package JSON from Phase 1-5 curated artifacts (no decision flip).")]
+    BuildPhase5Gate3Package {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Offline validator for Phase 5 curated artifacts, PLIF recomputation, and Gate 3 guardrails.")]
+    ValidatePhase5 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Full Phase 5 offline integrity, manifest, checkpoint, and dossier verifier.")]
+    VerifyPhase5 {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
@@ -1485,7 +1587,17 @@ async fn main() -> Result<()> {
                     phase4::build_phase4_dossier(&curated_dir)?,
                     PathBuf::from("dossiers/phase4_qsar_screening.md"),
                 ),
-                _ => bail!("unsupported dossier phase {phase}; expected 3 or 4"),
+                5 => {
+                    let root = curated_dir
+                        .parent()
+                        .and_then(|p| p.parent())
+                        .unwrap_or_else(|| Path::new("."));
+                    (
+                        render_phase5_dossier(root)?,
+                        PathBuf::from("dossiers/phase5_3d_physics_gate3_evidence.md"),
+                    )
+                }
+                _ => bail!("unsupported dossier phase {phase}; expected 3, 4, or 5"),
             };
             let out_path = output.unwrap_or(default_path);
             if let Some(parent) = out_path.parent() {
@@ -1891,9 +2003,110 @@ async fn main() -> Result<()> {
                 res.status, res.spectra_count, res.ref_rows
             );
         }
+        Commands::IngestPhase5Structures {
+            cache_dir,
+            structures_out_dir,
+            output_json,
+            clustalo_bin,
+            foldseek_bin,
+        } => {
+            let cfg = StructureFetchConfig {
+                cache_dir,
+                structures_out_dir,
+                output_json,
+                clustalo_bin,
+                foldseek_bin,
+            };
+            let out_path = run_phase5_structure_ingest(&cfg).await?;
+            println!("STEP_5A_OK output={}", out_path.display());
+        }
+        Commands::PlanPhase5VinaShards {
+            prep_summary,
+            output_dir,
+            seed,
+        } => {
+            run_plan_phase5_vina_shards(&prep_summary, &output_dir, seed)?;
+        }
+        Commands::RunPhase5VinaAll {
+            pocket_map,
+            manifests_dir,
+            receptors_dir,
+            ligands_dir,
+            bundles_dir,
+            binary,
+            exhaustiveness,
+            num_modes,
+            cpu_per_task,
+            max_parallel,
+        } => {
+            run_phase5_vina_all(&Phase5VinaAllArgs {
+                pocket_map: &pocket_map,
+                manifests_dir: &manifests_dir,
+                receptors_dir: &receptors_dir,
+                ligands_dir: &ligands_dir,
+                bundles_dir: &bundles_dir,
+                binary: &binary,
+                exhaustiveness,
+                num_modes,
+                cpu_per_task,
+                max_parallel,
+            })?;
+        }
+        Commands::ScorePhase5Docking {
+            shortlist,
+            pocket_map,
+            strain_json,
+            structures_dir,
+            output_json,
+            output_parquet,
+        } => {
+            run_score_phase5_docking(
+                &shortlist,
+                &pocket_map,
+                &strain_json,
+                &structures_dir,
+                &output_json,
+                &output_parquet,
+            )?;
+        }
+        Commands::ScorePhase5Cofolding {
+            repo_root,
+            pocket_map,
+            cofold_raw,
+            output_json,
+        } => {
+            run_score_phase5_cofolding(&repo_root, &pocket_map, &cofold_raw, &output_json)?;
+        }
+        Commands::ScorePhase5Md {
+            repo_root,
+            pocket_map,
+            md_raw,
+            output_json,
+        } => {
+            run_score_phase5_md(&repo_root, &pocket_map, &md_raw, &output_json)?;
+        }
+        Commands::BuildPhase5Gate3Package { repo_root } => {
+            let pkg = build_gate3_evidence_package(&repo_root)?;
+            println!(
+                "PHASE5F_GATE3_PACKAGE_OK candidates={} digest={}",
+                pkg["lead_gate3_evidence_candidates"]
+                    .as_array()
+                    .map(|a| a.len())
+                    .unwrap_or(0),
+                pkg["deterministic_digest_sha256"].as_str().unwrap_or("")
+            );
+        }
+        Commands::ValidatePhase5 { repo_root } => {
+            let summary = validate_phase5_offline(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+        }
+        Commands::VerifyPhase5 { repo_root } => {
+            let summary = verify_phase5_integrity(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+        }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=8 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=9 elapsed_ms={ms:.2}");
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
@@ -1923,6 +2136,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         let h_g1 = scope.spawn(|| gate1::verify_gate1_integrity(repo_root));
         let h_g2 = scope.spawn(|| gate2::verify_gate2_integrity(repo_root));
         let h_p4 = scope.spawn(|| phase4::verify_phase4_integrity(repo_root));
+        let h_p5 = scope.spawn(|| verify_phase5_integrity(repo_root).map(|_| ()));
         let h_v3 = scope.spawn(|| -> Result<()> {
             let c = repo_root.join("data").join("curated");
             run_validate_phase3(
@@ -1956,6 +2170,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_g1.join().expect("gate1 thread")?;
         h_g2.join().expect("gate2 thread")?;
         h_p4.join().expect("phase4 thread")?;
+        h_p5.join().expect("phase5 thread")?;
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;
@@ -2393,4 +2608,430 @@ fn parse_compute_engine(raw: &str) -> Result<ComputeEngine> {
             "unsupported compute engine '{other}'; expected auto_dock_vina|smina|boltz2_mit|open_mm_sage"
         ),
     }
+}
+
+struct Phase5VinaAllArgs<'a> {
+    pocket_map: &'a Path,
+    manifests_dir: &'a Path,
+    receptors_dir: &'a Path,
+    ligands_dir: &'a Path,
+    bundles_dir: &'a Path,
+    binary: &'a Path,
+    exhaustiveness: u32,
+    num_modes: u32,
+    cpu_per_task: u32,
+    max_parallel: usize,
+}
+
+const PHASE5_PRIMARY_RECEPTORS: &[(&str, &str, &str)] = &[
+    ("CNR2_active_agonist", "CNR2", "6PT0"),
+    ("CNR2_inactive_antagonist", "CNR2", "5ZTY"),
+    ("CNR1_active_agonist", "CNR1", "5XRA"),
+    ("CNR1_inactive_antagonist", "CNR1", "5TGZ"),
+    ("GPR55_active_agonist", "GPR55", "9GE2"),
+];
+
+fn aa1_to_aa3(aa: char) -> Option<&'static str> {
+    match aa.to_ascii_uppercase() {
+        'A' => Some("ALA"),
+        'R' => Some("ARG"),
+        'N' => Some("ASN"),
+        'D' => Some("ASP"),
+        'C' => Some("CYS"),
+        'Q' => Some("GLN"),
+        'E' => Some("GLU"),
+        'G' => Some("GLY"),
+        'H' => Some("HIS"),
+        'I' => Some("ILE"),
+        'L' => Some("LEU"),
+        'K' => Some("LYS"),
+        'M' => Some("MET"),
+        'F' => Some("PHE"),
+        'P' => Some("PRO"),
+        'S' => Some("SER"),
+        'T' => Some("THR"),
+        'W' => Some("TRP"),
+        'Y' => Some("TYR"),
+        'V' => Some("VAL"),
+        _ => None,
+    }
+}
+
+fn label1_to_label3(label1: &str) -> Option<String> {
+    let mut chars = label1.chars();
+    let aa1 = chars.next()?;
+    let rest: String = chars.collect();
+    let aa3 = aa1_to_aa3(aa1)?;
+    Some(format!("{aa3}{rest}"))
+}
+
+fn run_plan_phase5_vina_shards(prep_summary: &Path, output_dir: &Path, seed: u64) -> Result<()> {
+    let raw = fs::read_to_string(prep_summary)
+        .with_context(|| format!("reading {}", prep_summary.display()))?;
+    let doc: Value = serde_json::from_str(&raw)?;
+    let ligands = doc["ligands"]
+        .as_object()
+        .context("prep_summary ligands must be object")?;
+    let mut lig_ids: Vec<String> = ligands.keys().cloned().collect();
+    lig_ids.sort();
+    fs::create_dir_all(output_dir)?;
+
+    for (rec_idx, &(rec_key, rec_sym, pdb_id)) in PHASE5_PRIMARY_RECEPTORS.iter().enumerate() {
+        let mut tasks = Vec::with_capacity(lig_ids.len());
+        for (lig_idx, lid) in lig_ids.iter().enumerate() {
+            let smi = ligands[lid]["protonated_smiles_ph74"]
+                .as_str()
+                .unwrap_or("")
+                .to_string();
+            tasks.push(ShardTask {
+                task_id: format!("{rec_key}__{lid}"),
+                receptor_symbol: rec_sym.to_string(),
+                receptor_pdb_or_af: pdb_id.to_string(),
+                ligand_id: lid.clone(),
+                ligand_isomeric_smiles: smi,
+                random_seed: seed + (rec_idx as u64) * 10_000 + lig_idx as u64,
+            });
+        }
+        let manifest = ShardManifest {
+            shard_id: rec_key.to_string(),
+            engine: ComputeEngine::AutoDockVina,
+            license_lane: LicenseLane::PermissiveCore,
+            tasks,
+        };
+        let out_path = output_dir.join(format!("phase5_vina_{rec_key}.json"));
+        save_shard_manifest(&manifest, &out_path)?;
+        println!(
+            "PLANNED_VINA_SHARD receptor={} tasks={} path={}",
+            rec_key,
+            manifest.tasks.len(),
+            out_path.display()
+        );
+    }
+    Ok(())
+}
+
+fn run_phase5_vina_all(args: &Phase5VinaAllArgs<'_>) -> Result<()> {
+    let raw = fs::read_to_string(args.pocket_map)
+        .with_context(|| format!("reading {}", args.pocket_map.display()))?;
+    let map_doc: Value = serde_json::from_str(&raw)?;
+    let boxes = map_doc["docking_boxes"]
+        .as_object()
+        .context("5a_pocket_selectivity_map.json missing docking_boxes")?;
+    fs::create_dir_all(args.bundles_dir)?;
+
+    for &(rec_key, _sym, _pdb_id) in PHASE5_PRIMARY_RECEPTORS {
+        let b = boxes
+            .get(rec_key)
+            .with_context(|| format!("missing docking box for {rec_key}"))?;
+        let box_spec: DockingBox = serde_json::from_value(b.clone())?;
+        box_spec.validate()?;
+        let manifest_path = args.manifests_dir.join(format!("phase5_vina_{rec_key}.json"));
+        let pose_out_dir = args.bundles_dir.join(format!("poses_{rec_key}"));
+        let cfg = DockingRunConfig {
+            binary_path: Some(args.binary.to_path_buf()),
+            box_spec,
+            exhaustiveness: args.exhaustiveness,
+            num_modes: args.num_modes,
+            energy_range: 3.0,
+            cpu_per_task: args.cpu_per_task,
+            max_parallel_tasks: args.max_parallel,
+            dry_run: false,
+        };
+        let bundle = run_cpu_docking_shard(
+            &manifest_path,
+            args.receptors_dir,
+            args.ligands_dir,
+            &pose_out_dir,
+            &cfg,
+        )?;
+        let bundle_path = args.bundles_dir.join(format!("{rec_key}_bundle.json"));
+        save_shard_bundle(&bundle, &bundle_path)?;
+        verify_shard_bundle(&manifest_path, &bundle_path)?;
+        println!(
+            "VINA_SHARD_DONE receptor={} tasks={} blake3={}",
+            rec_key,
+            bundle.results.len(),
+            bundle.bundle_blake3
+        );
+    }
+    Ok(())
+}
+
+fn run_score_phase5_docking(
+    shortlist_path: &Path,
+    pocket_map_path: &Path,
+    strain_json_path: &Path,
+    structures_dir: &Path,
+    output_json: &Path,
+    output_parquet: &Path,
+) -> Result<()> {
+    let s_raw = fs::read_to_string(shortlist_path)?;
+    let shortlist: VirtualScreenReport = serde_json::from_str(&s_raw)?;
+    let p_raw = fs::read_to_string(pocket_map_path)?;
+    let p_doc: Value = serde_json::from_str(&p_raw)?;
+    let st_raw = fs::read_to_string(strain_json_path)?;
+    let mut poses: Vec<PoseStrainRecord> = serde_json::from_str(&st_raw)?;
+
+    let mut cb2_drivers = std::collections::BTreeSet::new();
+    if let Some(cols) = p_doc["pocket_selectivity_columns"].as_array() {
+        for c in cols {
+            if c["conservation_class"].as_str() == Some("cb2_cb1_selectivity_driver")
+                && let Some(lbl1) = c["cb2_label"].as_str()
+                && let Some(lbl3) = label1_to_label3(lbl1)
+            {
+                cb2_drivers.insert(lbl3);
+            }
+        }
+    }
+
+    let mut receptor_structures = BTreeMap::new();
+    for &(rec_key, sym, pdb_id) in PHASE5_PRIMARY_RECEPTORS {
+        let state = rec_key.strip_prefix(&format!("{sym}_")).unwrap_or(rec_key);
+        let rec_pdb = structures_dir.join(format!("{pdb_id}_{sym}_{state}_receptor.pdb"));
+        let txt = fs::read_to_string(&rec_pdb)
+            .with_context(|| format!("reading receptor {}", rec_pdb.display()))?;
+        receptor_structures.insert(rec_key.to_string(), Structure3D::parse_pdb(&txt)?);
+    }
+
+    let mut pose_structures = BTreeMap::new();
+    for p in &poses {
+        if let Some(rel) = &p.pose_pdb_relpath
+            && let Ok(txt) = fs::read_to_string(rel)
+            && let Ok(parsed) = Structure3D::parse_pdb(&txt)
+        {
+            pose_structures.insert((p.receptor_key.clone(), p.ligand_id.clone(), p.mode), parsed);
+        }
+    }
+
+    let controls_meta = vec![
+        ("CNR2_active_agonist".to_string(), "6PT0".to_string(), "CTRL_6PT0_WI5".to_string(), "WIN 55,212-2".to_string()),
+        ("CNR2_inactive_antagonist".to_string(), "5ZTY".to_string(), "CTRL_5ZTY_9JU".to_string(), "AM10257".to_string()),
+        ("CNR1_active_agonist".to_string(), "5XRA".to_string(), "CTRL_5XRA_8D3".to_string(), "AM11542".to_string()),
+        ("CNR1_inactive_antagonist".to_string(), "5TGZ".to_string(), "CTRL_5TGZ_ZDG".to_string(), "AM6538".to_string()),
+        ("GPR55_active_agonist".to_string(), "9GE2".to_string(), "CTRL_9GE2_A1IKH".to_string(), "ML184".to_string()),
+    ];
+    let decoy_ids = vec![
+        ("DECOY_D_GLUCOSE".to_string(), "D-glucose".to_string()),
+        ("DECOY_UREA".to_string(), "Urea".to_string()),
+    ];
+    let benchmark_ids = vec![
+        ("BENCH_JWH133".to_string(), "JWH-133".to_string()),
+        ("BENCH_HU308".to_string(), "HU-308".to_string()),
+        ("BENCH_D9THC".to_string(), "(-)-trans-delta9-THC".to_string()),
+        ("BENCH_CBD".to_string(), "(-)-CBD".to_string()),
+        ("BENCH_BCP".to_string(), "(E)-beta-caryophyllene".to_string()),
+        ("BENCH_SR144528".to_string(), "SR144528".to_string()),
+        ("BENCH_SR141716A".to_string(), "SR141716A".to_string()),
+    ];
+
+    let now_utc = provenance::utc_now_iso();
+    let report = assemble_docking_rankings(&DockingAssemblyInput {
+        shortlist: &shortlist,
+        poses: &poses,
+        receptor_structures: &receptor_structures,
+        pose_structures: &pose_structures,
+        cb2_driver_labels: &cb2_drivers,
+        controls_meta: &controls_meta,
+        decoy_ids: &decoy_ids,
+        benchmark_ids: &benchmark_ids,
+        generated_utc: &now_utc,
+    })?;
+
+    let mut top_keep: std::collections::BTreeSet<(String, String, u32)> =
+        std::collections::BTreeSet::new();
+    let mut gbm_cands: Vec<_> = report
+        .candidates
+        .iter()
+        .filter(|c| c.gbm_structural_rank.is_some())
+        .collect();
+    gbm_cands.sort_by_key(|c| c.gbm_structural_rank);
+    let mut brca_cands: Vec<_> = report
+        .candidates
+        .iter()
+        .filter(|c| c.brca_structural_rank.is_some())
+        .collect();
+    brca_cands.sort_by_key(|c| c.brca_structural_rank);
+    let mut paad_cands: Vec<_> = report
+        .candidates
+        .iter()
+        .filter(|c| c.paad_structural_rank.is_some())
+        .collect();
+    paad_cands.sort_by_key(|c| c.paad_structural_rank);
+    for c in gbm_cands
+        .into_iter()
+        .take(5)
+        .chain(brca_cands.into_iter().take(5))
+        .chain(paad_cands.into_iter().take(5))
+    {
+        for (rk, rp) in &c.receptor_poses {
+            top_keep.insert((rk.clone(), c.candidate_id.clone(), rp.selected_mode));
+        }
+    }
+    for entry in fs::read_dir(structures_dir)? {
+        let p = entry?.path();
+        if let Some(name) = p.file_name().and_then(|s| s.to_str())
+            && (name.starts_with("docked_")
+                || name.starts_with("docked_lig_")
+                || name.starts_with("redocked_"))
+            && name.ends_with(".pdb")
+        {
+            fs::remove_file(&p)?;
+        }
+    }
+    for c in &report.candidates {
+        if let Some(rp) = c.receptor_poses.get("CNR2_active_agonist")
+            && let Some(lig_struct) = pose_structures.get(&(
+                "CNR2_active_agonist".to_string(),
+                c.candidate_id.clone(),
+                rp.selected_mode,
+            ))
+        {
+            let mut lig_only = lig_struct.clone();
+            for a in &mut lig_only.atoms {
+                a.record_kind = "HETATM".to_string();
+                a.chain_id = "L".to_string();
+                a.res_name = "LIG".to_string();
+                a.res_seq = 1;
+            }
+            let out_pdb = structures_dir.join(format!("docked_lig_CNR2_active_agonist__{}.pdb", c.candidate_id));
+            fs::write(&out_pdb, lig_only.to_pdb_string())?;
+        }
+    }
+    for pc in &report.positive_controls {
+        if let Some(best_mode) = poses
+            .iter()
+            .filter(|p| {
+                p.receptor_key == pc.receptor_key
+                    && p.ligand_id == pc.ligand_id
+                    && p.heavy_atom_rmsd_vs_crystal.is_some()
+            })
+            .min_by(|a, b| {
+                a.heavy_atom_rmsd_vs_crystal
+                    .unwrap_or(f64::INFINITY)
+                    .total_cmp(&b.heavy_atom_rmsd_vs_crystal.unwrap_or(f64::INFINITY))
+            })
+            .map(|p| p.mode)
+            && let Some(lig_struct) = pose_structures.get(&(
+                pc.receptor_key.clone(),
+                pc.ligand_id.clone(),
+                best_mode,
+            ))
+        {
+            let mut lig_only = lig_struct.clone();
+            for a in &mut lig_only.atoms {
+                a.record_kind = "HETATM".to_string();
+                a.chain_id = "L".to_string();
+                a.res_name = "LIG".to_string();
+                a.res_seq = 1;
+            }
+            let out_pdb = structures_dir.join(format!("redocked_{}__{}.pdb", pc.receptor_key, pc.ligand_id));
+            fs::write(&out_pdb, lig_only.to_pdb_string())?;
+        }
+    }
+    for (rk, cid, mode) in top_keep {
+        if let Some(lig_struct) = pose_structures.get(&(rk.clone(), cid.clone(), mode)) {
+            let rec_struct = &receptor_structures[&rk];
+            let mut combined = rec_struct.clone();
+            for mut a in lig_struct.atoms.clone() {
+                a.record_kind = "HETATM".to_string();
+                a.chain_id = "L".to_string();
+                a.res_name = "LIG".to_string();
+                a.res_seq = 1;
+                combined.atoms.push(a);
+            }
+            let out_pdb = structures_dir.join(format!("docked_{rk}__{cid}.pdb"));
+            fs::write(&out_pdb, combined.to_pdb_string())?;
+        }
+    }
+
+    for p in &mut poses {
+        p.pose_pdb_relpath = None;
+    }
+    let pq_vals: Vec<Value> = poses
+        .iter()
+        .map(serde_json::to_value)
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    tabular::write_json_records_to_parquet(&pq_vals, output_parquet, false)?;
+
+    fs::write(output_json, format!("{}\n", serde_json::to_string_pretty(&report)?))?;
+    println!(
+        "PHASE5B_DOCKING_SCORED candidates={} strain_qualified={} pos_ctrl_pass={}/{} neg_ctrl_pass={}/{} digest={}",
+        report.total_shortlist_candidates,
+        report.strain_qualified_cb2_active_count,
+        report.positive_controls.iter().filter(|c| c.passed).count(),
+        report.positive_controls.len(),
+        report.negative_controls.iter().filter(|c| c.passed).count(),
+        report.negative_controls.len(),
+        report.deterministic_digest_sha256
+    );
+    Ok(())
+}
+
+fn load_cb2_driver_set(pocket_map_path: &Path) -> Result<std::collections::BTreeSet<String>> {
+    let p_raw = fs::read_to_string(pocket_map_path)?;
+    let p_doc: Value = serde_json::from_str(&p_raw)?;
+    let mut cb2_drivers = std::collections::BTreeSet::new();
+    if let Some(cols) = p_doc["pocket_selectivity_columns"].as_array() {
+        for c in cols {
+            if c["conservation_class"].as_str() == Some("cb2_cb1_selectivity_driver")
+                && let Some(lbl1) = c["cb2_label"].as_str()
+                && let Some(lbl3) = label1_to_label3(lbl1)
+            {
+                cb2_drivers.insert(lbl3);
+            }
+        }
+    }
+    Ok(cb2_drivers)
+}
+
+fn run_score_phase5_cofolding(
+    repo_root: &Path,
+    pocket_map_path: &Path,
+    cofold_raw_path: &Path,
+    output_json: &Path,
+) -> Result<()> {
+    let drivers = load_cb2_driver_set(pocket_map_path)?;
+    let raw_txt = fs::read_to_string(cofold_raw_path)?;
+    let raw_recs: Vec<CofoldRawRecord> = serde_json::from_str(&raw_txt)?;
+    let report = assemble_cofolding_report(
+        repo_root,
+        &raw_recs,
+        &drivers,
+        &provenance::utc_now_iso(),
+    )?;
+    fs::write(output_json, format!("{}\n", serde_json::to_string_pretty(&report)?))?;
+    println!(
+        "PHASE5C_COFOLDING_SCORED complexes={} gpr55={} pos_ok={} digest={}",
+        report.total_complexes,
+        report.gpr55_complex_count,
+        report.positive_controls_passed,
+        report.deterministic_digest_sha256
+    );
+    Ok(())
+}
+
+fn run_score_phase5_md(
+    repo_root: &Path,
+    pocket_map_path: &Path,
+    md_raw_path: &Path,
+    output_json: &Path,
+) -> Result<()> {
+    let drivers = load_cb2_driver_set(pocket_map_path)?;
+    let raw_txt = fs::read_to_string(md_raw_path)?;
+    let raw_recs: Vec<MdRawRecord> = serde_json::from_str(&raw_txt)?;
+    let report = assemble_md_stability_report(
+        repo_root,
+        &raw_recs,
+        &drivers,
+        &provenance::utc_now_iso(),
+    )?;
+    fs::write(output_json, format!("{}\n", serde_json::to_string_pretty(&report)?))?;
+    println!(
+        "PHASE5D_MD_SCORED trajectories={} stable={} pos_ok={} digest={}",
+        report.total_complexes,
+        report.stable_complex_count,
+        report.positive_control_stable,
+        report.deterministic_digest_sha256
+    );
+    Ok(())
 }

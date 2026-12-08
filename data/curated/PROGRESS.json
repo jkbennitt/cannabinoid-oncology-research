@@ -1,311 +1,64 @@
 {
-  "schema_version": "1.1",
-  "repository": "cannabinoid-oncology-research",
-  "license_lane": "permissive_core",
-  "updated_utc": "2026-12-07T05:50:00Z",
   "gates": {
     "gate1": {
-      "gate_id": "gate1",
-      "status": "passed_provisional",
-      "decision_utc": "2026-12-06T00:00:00Z",
-      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
-      "scope": "Preclinical hypothesis prioritization. Not a clinical efficacy, treatment, or dosing decision.",
       "cns_lock": {
         "gdc_project": "TCGA-GBM",
         "lock": "hard",
         "status": "locked"
       },
-      "peripheral": {
-        "disposition": "provisional_no_hard_lock",
-        "candidates": [
-          "TCGA-BRCA",
-          "TCGA-PAAD"
-        ],
-        "deferred_to": "phase3_gate2"
-      },
-      "source_commit": "ba29be693c4b0de8a129a44a31ced1a732fbd01b",
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "decision_mirror": "docs/gate_decisions/gate1.md",
+      "decision_utc": "2026-12-06T00:00:00Z",
+      "dossier": "dossiers/gate1_pancancer_ranking.md",
       "frozen_scores": {
-        "source": "data/curated/2e_gate1_ranking_table.json",
         "cohorts": {
-          "TCGA-GBM": {
-            "gate1_score_4comp_no_safety": 85.98534510184255,
-            "gate1_score_5comp_with_safety": 86.78394806249304
-          },
           "TCGA-BRCA": {
             "gate1_score_4comp_no_safety": 66.26970700739236,
             "gate1_score_5comp_with_safety": 64.78631247064706
+          },
+          "TCGA-GBM": {
+            "gate1_score_4comp_no_safety": 85.98534510184255,
+            "gate1_score_5comp_with_safety": 86.78394806249304
           },
           "TCGA-PAAD": {
             "gate1_score_4comp_no_safety": 64.52581551094663,
             "gate1_score_5comp_with_safety": 64.97838825432504
           }
-        }
+        },
+        "source": "data/curated/2e_gate1_ranking_table.json"
       },
-      "scoring_spec": "docs/GATE1_SCORING.md",
-      "dossier": "dossiers/gate1_pancancer_ranking.md",
-      "decision_mirror": "docs/gate_decisions/gate1.md",
-      "provenance": {
-        "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1",
-        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755",
-        "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258"
-      }
-    },
-    "gate2": {
-      "gate_id": "gate2",
-      "status": "passed_within_band",
-      "generated_utc": "2026-12-06T11:05:22Z",
-      "decision_utc": "2026-12-06T12:16:17Z",
-      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
-      "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
-      "cns_lock": {
-        "gdc_project": "TCGA-GBM",
-        "lock": "hard",
-        "status": "locked",
-        "carried_from": "gate1"
-      },
+      "gate_id": "gate1",
       "peripheral": {
-        "disposition": "within_band_no_lock_carried_jointly",
         "candidates": [
           "TCGA-BRCA",
           "TCGA-PAAD"
         ],
-        "recommended_pick": null,
-        "alternate": null,
-        "ddi_ici_differentiator_leader": "TCGA-PAAD",
-        "gate1_4comp_and_invivo_rescue_leader": "TCGA-BRCA",
-        "gate1_4comp_leader": "TCGA-BRCA",
-        "gate1_5comp_leader": "TCGA-PAAD",
-        "bulk_rna_leader": "TCGA-PAAD",
-        "in_vivo_rescue_leader": "TCGA-BRCA",
-        "sensitivity_band_5comp_points": 2.0,
-        "lock": "unlocked_by_maintainer_decision",
-        "carried_to": "phase5",
-        "carried_candidates": [
-          "TCGA-BRCA",
-          "TCGA-PAAD"
-        ]
+        "deferred_to": "phase3_gate2",
+        "disposition": "provisional_no_hard_lock"
       },
-      "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
-      "thresholds": {
-        "max_target_binding_nm": 1000.0,
-        "max_cellular_ic50_nm": 5000.0,
-        "min_normal_cell_selectivity_index": 3.0,
-        "max_pains_alerts": 0,
-        "lipophilic_artifact_band_nm": 10000.0
+      "provenance": {
+        "final_review_comment": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#issuecomment-7453948258",
+        "independent_review": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1#pullrequestreview-6209116755",
+        "pull_request": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/1"
       },
+      "scope": "Preclinical hypothesis prioritization. Not a clinical efficacy, treatment, or dosing decision.",
+      "scoring_spec": "docs/GATE1_SCORING.md",
+      "source_commit": "ba29be693c4b0de8a129a44a31ced1a732fbd01b",
+      "status": "passed_provisional"
+    },
+    "gate2": {
+      "citation_audit": "data/curated/3g_citation_audit_summary.json",
+      "cns_lock": {
+        "carried_from": "gate1",
+        "gdc_project": "TCGA-GBM",
+        "lock": "hard",
+        "status": "locked"
+      },
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "decision_mirror": "docs/gate_decisions/gate2.md",
+      "decision_utc": "2026-12-06T12:16:17Z",
+      "dossier": "dossiers/gate2_specificity_filter.md",
       "frozen_scores": {
-        "source": "data/curated/3f_gate2_filter_results.json",
-        "summary": {
-          "named_total": 31,
-          "named_advance_leads": 14,
-          "named_advance_reference_probes": 3,
-          "named_discard": 14,
-          "cellular_records_total": 6,
-          "cellular_records_pass": 0,
-          "cellular_records_reject": 6,
-          "top50_cb2_series_advance": 48,
-          "top50_cb2_series_discard_pains": 2,
-          "top50_cb2_series_advance_cns_mpo_ge_4": 18,
-          "congeneric_series_total_paired_cb2_cb1": 2113,
-          "congeneric_series_cb2_selective_scaffolds": 14
-        },
-        "cellular_rescue_si_evidence": {
-          "curated_cell_line_ic50_records": 6,
-          "records_with_antagonist_or_ko_rescue": 0,
-          "records_with_rescue_and_si_gt_3": 0,
-          "records_passing_cellular_branch": 0,
-          "branch_b_exercised": false,
-          "advanceable_shortlist_basis": "receptor_potency_only"
-        },
-        "peripheral_comparison": {
-          "TCGA-PAAD": {
-            "gate1_4comp_no_safety": 64.52581551094663,
-            "gate1_5comp_with_safety": 64.97838825432504,
-            "regimen_ddi_compatibility": 0.65,
-            "bulk_tcga_rna_subscore": 0.7855131944444445,
-            "tcga_cnr2_p90_rsem": 39.1083,
-            "tcga_gpr55_med_rsem": 13.5837,
-            "tcga_trpv2_med_rsem": 493.228,
-            "tcga_pparg_med_rsem": 607.055,
-            "gate2_advancing_cb2_ligands": 14,
-            "gate2_advancing_gpr55_ligands": 3,
-            "count_interpretation": "curated_rows_only_not_systematic_review",
-            "curated_pathway_rows_count": 3,
-            "antitumor_pathway_studies_count": 3,
-            "excluded_from_antitumor_pathway_counts": [],
-            "in_vivo_antagonist_rescue_library_count": 0,
-            "in_vivo_antagonist_rescue_library_refs": [],
-            "in_vivo_pathway_studies_count": 1,
-            "in_vitro_rescue_studies_count": 2,
-            "target_axes_evidenced": [
-              "CNR2",
-              "GPR55"
-            ],
-            "pathway_evidence_entries": [
-              {
-                "record_id": "paad_carracedo_2006_invitro_rescue",
-                "source_id": "PMID:16818650",
-                "year": 2006,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue."
-              },
-              {
-                "record_id": "paad_ferro_2018_gpr55_lof",
-                "source_id": "PMID:30061636",
-                "year": 2018,
-                "target_axis": "GPR55",
-                "mechanism_direction": "loss_of_function_inhibition",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine"
-              },
-              {
-                "record_id": "paad_karelia_2024_invitro_screen",
-                "source_id": "PMID:36880938",
-                "year": 2024,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940"
-              }
-            ],
-            "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan."
-          },
-          "TCGA-BRCA": {
-            "gate1_4comp_no_safety": 66.26970700739236,
-            "gate1_5comp_with_safety": 64.78631247064706,
-            "regimen_ddi_compatibility": 0.6,
-            "bulk_tcga_rna_subscore": 0.7134944444444444,
-            "tcga_cnr2_p90_rsem": 12.9729,
-            "tcga_gpr55_med_rsem": 8.1275,
-            "tcga_trpv2_med_rsem": 200.1785,
-            "tcga_pparg_med_rsem": 118.7645,
-            "gate2_advancing_cb2_ligands": 14,
-            "gate2_advancing_gpr55_ligands": 3,
-            "count_interpretation": "curated_rows_only_not_systematic_review",
-            "curated_pathway_rows_count": 6,
-            "antitumor_pathway_studies_count": 5,
-            "excluded_from_antitumor_pathway_counts": [
-              "PMID:25855725"
-            ],
-            "in_vivo_antagonist_rescue_library_count": 1,
-            "in_vivo_antagonist_rescue_library_refs": [
-              "PMID:19887554"
-            ],
-            "in_vivo_pathway_studies_count": 4,
-            "in_vitro_rescue_studies_count": 1,
-            "target_axes_evidenced": [
-              "CNR2",
-              "GPR55",
-              "GPR55+GPR18",
-              "TRPV2"
-            ],
-            "pathway_evidence_entries": [
-              {
-                "record_id": "brca_qamri_2009_invivo_cb2_rescue",
-                "source_id": "PMID:19887554",
-                "year": 2009,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": true,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm."
-              },
-              {
-                "record_id": "brca_caffarel_2010_mmtv_neu",
-                "source_id": "PMID:20649976",
-                "year": 2010,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition"
-              },
-              {
-                "record_id": "brca_perez_gomez_2015_her2_caveat",
-                "source_id": "PMID:25855725",
-                "year": 2015,
-                "target_axis": "CNR2",
-                "mechanism_direction": "receptor_crosstalk_caveat",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "pro_oncogenic_caveat",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": false,
-                "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment."
-              },
-              {
-                "record_id": "brca_andradas_2016_gpr55_tnbc",
-                "source_id": "PMID:27340777",
-                "year": 2016,
-                "target_axis": "GPR55",
-                "mechanism_direction": "loss_of_function_inhibition",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": false,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3"
-              },
-              {
-                "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
-                "source_id": "PMID:30323891",
-                "year": 2018,
-                "target_axis": "TRPV2",
-                "mechanism_direction": "ion_channel_sensitizer",
-                "evidence_tier": "in_vivo",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": true,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo"
-              },
-              {
-                "record_id": "brca_tomko_2019_gpr55_gpr18",
-                "source_id": "PMID:31611800",
-                "year": 2019,
-                "target_axis": "GPR55+GPR18",
-                "mechanism_direction": "receptor_agonist",
-                "evidence_tier": "in_vitro",
-                "endpoint_class": "antitumor",
-                "library_compound_matched": false,
-                "in_vitro_rescue_verified": true,
-                "in_vivo_rescue_verified": false,
-                "include_in_antitumor_pathway_counts": true,
-                "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD"
-              }
-            ],
-            "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI."
-          }
-        },
-        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (PAAD-minus-BRCA 5-component gap +0.19 pts; no hard pick forced). TCGA-PAAD leads Gate 1 5-component safety-adjusted score (64.98 vs 64.79); TCGA-BRCA leads Gate 1 4-component score (66.27 vs 64.53); TCGA-PAAD leads regimen DDI/ICI compatibility (0.65 vs 0.60); TCGA-PAAD leads bulk TCGA target RNA subscore (0.7855 vs 0.7135); TCGA-BRCA leads in-vivo antagonist-rescued library studies (1 vs 0; TCGA-PAAD refs: none; TCGA-BRCA refs: PMID:19887554). Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and PD-L1+ TNBC pembrolizumab exposure. Bulk-RNA detail: CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18 (PAAD vs BRCA). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
         "advancing_lead_ids": [
           "d9_thc",
           "d8_thc",
@@ -327,6 +80,14 @@
           "sr144528",
           "am630"
         ],
+        "cellular_rescue_si_evidence": {
+          "advanceable_shortlist_basis": "receptor_potency_only",
+          "branch_b_exercised": false,
+          "curated_cell_line_ic50_records": 6,
+          "records_passing_cellular_branch": 0,
+          "records_with_antagonist_or_ko_rescue": 0,
+          "records_with_rescue_and_si_gt_3": 0
+        },
         "discarded_compound_ids": [
           "thca_a",
           "cbda",
@@ -342,22 +103,259 @@
           "cannflavin_a",
           "cannflavin_b",
           "cannflavin_c"
-        ]
+        ],
+        "peripheral_comparison": {
+          "TCGA-BRCA": {
+            "antitumor_pathway_studies_count": 5,
+            "bulk_tcga_rna_subscore": 0.7134944444444444,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
+            "curated_pathway_rows_count": 6,
+            "excluded_from_antitumor_pathway_counts": [
+              "PMID:25855725"
+            ],
+            "gate1_4comp_no_safety": 66.26970700739236,
+            "gate1_5comp_with_safety": 64.78631247064706,
+            "gate2_advancing_cb2_ligands": 14,
+            "gate2_advancing_gpr55_ligands": 3,
+            "in_vitro_rescue_studies_count": 1,
+            "in_vivo_antagonist_rescue_library_count": 1,
+            "in_vivo_antagonist_rescue_library_refs": [
+              "PMID:19887554"
+            ],
+            "in_vivo_pathway_studies_count": 4,
+            "oncology_regimen_and_target_caveats": "HER2+ subtype caveat only: PMID:25855725 reports endogenous HER2-CB2 pro-oncogenic crosstalk and heteromers in HER2+ BRCA (contrast with Caffarel 2010 PMID:20649976 showing THC/JWH-133 agonist inhibition in the same MMTV-neu model; does not apply cohort-wide to TNBC/ER+). Regimen caveat: higher 1L PD-L1+ TNBC pembrolizumab ICI blunting overlap (PMID:35383142, PMID:30670598, PMID:32872248) and paclitaxel/tamoxifen/everolimus CYP/P-gp DDI.",
+            "pathway_evidence_entries": [
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": true,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "MDA-MB-231 s.c. flank xenograft: JWH-133 (46%) and WIN-55,212-2 (42%) reduced tumor growth; SR144528 reversed the JWH-133 effect. MDA-MB-231-luc-D3H2LN i.v. lung-metastasis model: JWH-133 and WIN-55,212-2 reduced metastasis and lung nodules, with reversal by CB1/CB2 antagonists including SR144528. MDA-MB-468 was in vitro only. PyMT transgenic mice received JWH-133 without an antagonist arm.",
+                "record_id": "brca_qamri_2009_invivo_cb2_rescue",
+                "source_id": "PMID:19887554",
+                "target_axis": "CNR2",
+                "year": 2009
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "ErbB2/HER2-driven MMTV-neu transgenic mice; Δ9-THC and JWH-133 reduce tumor growth, tumor number, and lung metastases via Akt inhibition",
+                "record_id": "brca_caffarel_2010_mmtv_neu",
+                "source_id": "PMID:20649976",
+                "target_axis": "CNR2",
+                "year": 2010
+              },
+              {
+                "endpoint_class": "pro_oncogenic_caveat",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": false,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_crosstalk_caveat",
+                "model_summary": "HER2+ breast cancer only: CB2 genetic inactivation impairs tumor generation and progression in MMTV-neu mice; HER2/CB2 heteromers and c-SRC signaling in human breast cancer cells; human tumor series associate elevated CB2 with poor prognosis. Pro-oncogenic caveat, not an antitumor-efficacy experiment.",
+                "record_id": "brca_perez_gomez_2015_her2_caveat",
+                "source_id": "PMID:25855725",
+                "target_axis": "CNR2",
+                "year": 2015
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "loss_of_function_inhibition",
+                "model_summary": "Basal/TNBC metastasis models; LPI activation of GPR55 promotes invasion in vitro and metastasis in vivo via Gq/11-ERK-ETV4/PEA3",
+                "record_id": "brca_andradas_2016_gpr55_tnbc",
+                "source_id": "PMID:27340777",
+                "target_axis": "GPR55",
+                "year": 2016
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "ion_channel_sensitizer",
+                "model_summary": "TNBC models; CBD/TRPV2 increases doxorubicin uptake & apoptosis (abrogated in vitro by TRPV2 block/knockdown); CBD+DOX shrinks tumors in vivo",
+                "record_id": "brca_elbaz_2018_trpv2_cbd_dox",
+                "source_id": "PMID:30323891",
+                "target_axis": "TRPV2",
+                "year": 2018
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "Paclitaxel-resistant MDA-MB-231/MCF-7 (blocked in vitro by GPR55+GPR18 siRNA) + 2 uM zebrafish xenograft with O-1602/abnormal-CBD",
+                "record_id": "brca_tomko_2019_gpr55_gpr18",
+                "source_id": "PMID:31611800",
+                "target_axis": "GPR55+GPR18",
+                "year": 2019
+              }
+            ],
+            "regimen_ddi_compatibility": 0.6,
+            "target_axes_evidenced": [
+              "CNR2",
+              "GPR55",
+              "GPR55+GPR18",
+              "TRPV2"
+            ],
+            "tcga_cnr2_p90_rsem": 12.9729,
+            "tcga_gpr55_med_rsem": 8.1275,
+            "tcga_pparg_med_rsem": 118.7645,
+            "tcga_trpv2_med_rsem": 200.1785
+          },
+          "TCGA-PAAD": {
+            "antitumor_pathway_studies_count": 3,
+            "bulk_tcga_rna_subscore": 0.7855131944444445,
+            "count_interpretation": "curated_rows_only_not_systematic_review",
+            "curated_pathway_rows_count": 3,
+            "excluded_from_antitumor_pathway_counts": [],
+            "gate1_4comp_no_safety": 64.52581551094663,
+            "gate1_5comp_with_safety": 64.97838825432504,
+            "gate2_advancing_cb2_ligands": 14,
+            "gate2_advancing_gpr55_ligands": 3,
+            "in_vitro_rescue_studies_count": 2,
+            "in_vivo_antagonist_rescue_library_count": 0,
+            "in_vivo_antagonist_rescue_library_refs": [],
+            "in_vivo_pathway_studies_count": 1,
+            "oncology_regimen_notes": "Gemcitabine monotherapy undergoes non-CYP CDA clearance; PD-1 ICI restricted to MSI-H/dMMR subset (primary DDI/ICI differentiator over TNBC); CYP3A4/ABCG2 caveat applies if combined with FOLFIRINOX irinotecan.",
+            "pathway_evidence_entries": [
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "MiaPaCa2/Panc1 in vitro apoptosis (SR144528 and ceramide/p8/ATF4/TRB3 siRNA rescue). Full text checked: s.c. MiaPaCa2 xenografts received THC, JWH-133, or vehicle; intrapancreatic MiaPaCa2 tumors received WIN55,212-2 or vehicle. Neither animal arm included antagonist or CB2-KO rescue.",
+                "record_id": "paad_carracedo_2006_invitro_rescue",
+                "source_id": "PMID:16818650",
+                "target_axis": "CNR2",
+                "year": 2006
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vivo",
+                "in_vitro_rescue_verified": false,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": true,
+                "mechanism_direction": "loss_of_function_inhibition",
+                "model_summary": "KPC PDAC: Gpr55 genetic ablation prolongs survival; separately CBD + gemcitabine prolongs survival ~3x vs vehicle/gemcitabine",
+                "record_id": "paad_ferro_2018_gpr55_lof",
+                "source_id": "PMID:30061636",
+                "target_axis": "GPR55",
+                "year": 2018
+              },
+              {
+                "endpoint_class": "antitumor",
+                "evidence_tier": "in_vitro",
+                "in_vitro_rescue_verified": true,
+                "in_vivo_rescue_verified": false,
+                "include_in_antitumor_pathway_counts": true,
+                "library_compound_matched": false,
+                "mechanism_direction": "receptor_agonist",
+                "model_summary": "Panc-1 in vitro 48h MTT screen (10 uM); SR144528 abolishes apoptosis induced by non-library (±)5-epi-CP55,940",
+                "record_id": "paad_karelia_2024_invitro_screen",
+                "source_id": "PMID:36880938",
+                "target_axis": "CNR2",
+                "year": 2024
+              }
+            ],
+            "regimen_ddi_compatibility": 0.65,
+            "target_axes_evidenced": [
+              "CNR2",
+              "GPR55"
+            ],
+            "tcga_cnr2_p90_rsem": 39.1083,
+            "tcga_gpr55_med_rsem": 13.5837,
+            "tcga_pparg_med_rsem": 607.055,
+            "tcga_trpv2_med_rsem": 493.228
+          }
+        },
+        "recommendation_rationale": "TCGA-PAAD and TCGA-BRCA remain within the Gate 1/Gate 2 sensitivity band (PAAD-minus-BRCA 5-component gap +0.19 pts; no hard pick forced). TCGA-PAAD leads Gate 1 5-component safety-adjusted score (64.98 vs 64.79); TCGA-BRCA leads Gate 1 4-component score (66.27 vs 64.53); TCGA-PAAD leads regimen DDI/ICI compatibility (0.65 vs 0.60); TCGA-PAAD leads bulk TCGA target RNA subscore (0.7855 vs 0.7135); TCGA-BRCA leads in-vivo antagonist-rescued library studies (1 vs 0; TCGA-PAAD refs: none; TCGA-BRCA refs: PMID:19887554). Regimen context: PDAC gemcitabine monotherapy uses non-CYP CDA clearance and 1L ICI is restricted to the MSI-H/dMMR subset; BRCA includes paclitaxel/tamoxifen/everolimus CYP/P-gp overlap and PD-L1+ TNBC pembrolizumab exposure. Bulk-RNA detail: CNR2 p90 39.11 vs 12.97, GPR55 13.58 vs 8.13, TRPV2 493.23 vs 200.18 (PAAD vs BRCA). Ferro 2018 PMID:30061636 GPR55 loss-of-function runs opposite to CB2 agonism, and Carracedo 2006 / Karelia 2024 rescues are in vitro. Pathway/axis and total in-vivo study counts are curation-coverage metadata, not a balanced systematic review, and are not used as comparative evidence. Within BRCA, PMID:25855725 HER2-CB2 crosstalk is scoped strictly to the HER2+ subtype, where Caffarel 2010 (PMID:20649976) also reports THC/JWH-133 agonist inhibition in MMTV-neu.",
+        "source": "data/curated/3f_gate2_filter_results.json",
+        "summary": {
+          "cellular_records_pass": 0,
+          "cellular_records_reject": 6,
+          "cellular_records_total": 6,
+          "congeneric_series_cb2_selective_scaffolds": 14,
+          "congeneric_series_total_paired_cb2_cb1": 2113,
+          "named_advance_leads": 14,
+          "named_advance_reference_probes": 3,
+          "named_discard": 14,
+          "named_total": 31,
+          "top50_cb2_series_advance": 48,
+          "top50_cb2_series_advance_cns_mpo_ge_4": 18,
+          "top50_cb2_series_discard_pains": 2
+        }
       },
-      "dossier": "dossiers/gate2_specificity_filter.md",
-      "decision_mirror": "docs/gate_decisions/gate2.md",
-      "citation_audit": "data/curated/3g_citation_audit_summary.json",
+      "gate_id": "gate2",
+      "generated_utc": "2026-12-06T11:05:22Z",
+      "peripheral": {
+        "alternate": null,
+        "bulk_rna_leader": "TCGA-PAAD",
+        "candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ],
+        "carried_candidates": [
+          "TCGA-BRCA",
+          "TCGA-PAAD"
+        ],
+        "carried_to": "phase5",
+        "ddi_ici_differentiator_leader": "TCGA-PAAD",
+        "disposition": "within_band_no_lock_carried_jointly",
+        "gate1_4comp_and_invivo_rescue_leader": "TCGA-BRCA",
+        "gate1_4comp_leader": "TCGA-BRCA",
+        "gate1_5comp_leader": "TCGA-PAAD",
+        "in_vivo_rescue_leader": "TCGA-BRCA",
+        "lock": "unlocked_by_maintainer_decision",
+        "recommended_pick": null,
+        "sensitivity_band_5comp_points": 2.0
+      },
       "provenance": {
-        "branch": "feat/phase3-gate2",
         "base_commit": "7b0ab651c7400a9a2ec949a433bc34d2d7205e33",
+        "branch": "feat/phase3-gate2",
         "gate1_tag": "gate1-2026-12-06",
         "license_lane": "permissive_core"
+      },
+      "scope": "Preclinical compound specificity and artifact filtering + peripheral indication comparison. Not a clinical efficacy, treatment, or dosing decision.",
+      "source_commit": "1e34ab1ec01640740e61f3663896f71d927a9970",
+      "status": "passed_within_band",
+      "thresholds": {
+        "lipophilic_artifact_band_nm": 10000.0,
+        "max_cellular_ic50_nm": 5000.0,
+        "max_pains_alerts": 0,
+        "max_target_binding_nm": 1000.0,
+        "min_normal_cell_selectivity_index": 3.0
       }
     }
   },
+  "license_lane": "permissive_core",
+  "repository": "cannabinoid-oncology-research",
+  "schema_version": "1.1",
   "steps": {
     "1a_ontologies": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1a_target_panel_standardized.json",
@@ -367,10 +365,10 @@
           "path": "data/curated/1a_tumor_tissue_ontologies.json",
           "sha256": "c3222b324d8c4057c5053fc12be827cee4b2e2b45928ce082655a0958f5b1ea1"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1b_clinical_trials": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1b_clinical_trials.json",
@@ -380,10 +378,10 @@
           "path": "data/curated/1b_clinical_trials_summary.json",
           "sha256": "5830e058d607b4a97561e1354b1c0b65b777a52ea0f07fa23803d1874dce6b66"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1c_literature": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1c_literature_mechanisms_ici.json",
@@ -393,10 +391,10 @@
           "path": "data/curated/1c_literature_summary.json",
           "sha256": "e203c0784d0523caeaaca29e044605e3b53624ab6cc7df35c1a8358ff739a5b0"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1d_openfda": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1d_openfda_labels_ddi.json",
@@ -406,28 +404,28 @@
           "path": "data/curated/1d_openfda_faers_signals.json",
           "sha256": "82cf644d018900f717fe7d546ad49dba19ec0194301c5a79d2fa415a0738f548"
         }
-      ]
+      ],
+      "status": "done"
     },
     "1e_citation_audit": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/1e_citation_audit_summary.json",
           "sha256": "c45a788d08c75c82484872d9cd46deb3bc9599c1b99795b6388f5fa9c651e40d"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2a_opentargets": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2a_opentargets_pancancer.json",
           "sha256": "b93fd65846d77422ea8cfc8ac25dc6052a180a844fe4f66b9a30eefb5be54afa"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2b_gtex_hpa": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2b_gtex_expression.json",
@@ -437,19 +435,19 @@
           "path": "data/curated/2b_hpa_cc_by_sa.json",
           "sha256": "f9f2bceb4b9efaaa9d38a983744e96bd1692a972e492bc8fe1fb1e5bf6817717"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2c_pathways_ppi": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2c_pathways_ppi_go.json",
           "sha256": "7af51fad81ab8a4a12b2d043d18e130d4acdc373e691a669ec4852b585a3a985"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2d_rust_somatic_bridge": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2d_somatic_tcga_cbioportal.json",
@@ -459,10 +457,10 @@
           "path": "data/curated/2d_somatic_tcga_cbioportal.sha256",
           "sha256": "bdca90bc8a7b0b5b9ef2208cb86b0084b8acdf4e5577e291ade74836a0419ad0"
         }
-      ]
+      ],
+      "status": "done"
     },
     "2e_gate1_dossier": {
-      "status": "done",
       "outputs": [
         {
           "path": "data/curated/2e_gate1_ranking_table.json",
@@ -472,10 +470,10 @@
           "path": "dossiers/gate1_pancancer_ranking.md",
           "sha256": "b884a4941cf4e7391280d894e91b20f4f7d4528a1e0021685c27fd34e322bbca"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3a_library_build": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:11:30Z",
       "outputs": [
         {
@@ -486,10 +484,10 @@
           "path": "data/curated/3a_target_pocket_context.json",
           "sha256": "d437a994ca7b9980524950d9fceea98f6721fbee2eb05f800b2bae6c02156973"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3b_bioactivity_curation": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
@@ -504,50 +502,50 @@
           "path": "data/curated/3b_chembl_congeneric_series.parquet",
           "sha256": "2473b7ff4ee55863cc42855adb37e0c9e2e8bae3efa2b7a62862079f69c03c40"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3c_admet_physchem": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:18:29Z",
       "outputs": [
         {
           "path": "data/curated/3c_admet_physchem.json",
           "sha256": "6cc9ee6c9525a74bfcfc77aa831c9779ab0f20fd6090335beaee986569eaca63"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3d_synthesis_precedents": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:23:55Z",
       "outputs": [
         {
           "path": "data/curated/3d_synthesis_precedents.json",
           "sha256": "7263009e31f2096269e135ae03715714ec91b752a679d765461df1430f18ce22"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3e_msms_chemotyping": {
-      "status": "done",
       "completed_utc": "2026-12-06T09:24:01Z",
       "outputs": [
         {
           "path": "data/curated/3e_msms_chemotyping.json",
           "sha256": "a9040a61816bff8d503338e124756597bd0ac20b21b766de164daeb5303d77e6"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3f_gate2_filter": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
           "path": "data/curated/3f_gate2_filter_results.json",
           "sha256": "c87a02d56f66cebce91b7ab32fe711c2f2038a78d2d25928b33796ebd0ae7528"
         }
-      ]
+      ],
+      "status": "done"
     },
     "3g_gate2_dossier": {
-      "status": "done",
       "completed_utc": "2026-12-06T11:05:22Z",
       "outputs": [
         {
@@ -562,10 +560,10 @@
           "path": "docs/gate_decisions/gate2.md",
           "sha256": "d1ef889585a2b289e64649fd6ac3eba9df1478fa20f5f0077cb2b8fd9a9475d1"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4a_qsar_dataset_assembly": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:48Z",
       "outputs": [
         {
@@ -576,10 +574,10 @@
           "path": "data/curated/4a_qsar_dataset_summary.json",
           "sha256": "d1b8863f3ac5a062f51f05ea2f9344754251fa9b0810cc3eea413365b89077e5"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4b_qsar_training": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -590,10 +588,10 @@
           "path": "data/curated/4b_qsar_holdout_predictions.parquet",
           "sha256": "3571da618820fd867c3ed76a4708c6e67c62616f86c5ebb5128259ecc74896fb"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4c_selectivity_mmpa": {
-      "status": "done",
       "completed_utc": "2026-12-06T23:30:46Z",
       "outputs": [
         {
@@ -604,10 +602,10 @@
           "path": "data/curated/4c_selectivity_mmpa_pairs.parquet",
           "sha256": "73930eaabe6fd0b51676410bc868123786ea40152acb35a197744be083141321"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4d_analogue_enumeration": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -618,10 +616,10 @@
           "path": "data/curated/4d_enumeration_summary.json",
           "sha256": "3ec723458a5c3e367be8ea917728cfd5d061b8ac34993cd9912e8d43cddce21c"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4e_rust_simd_screening": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:49:59Z",
       "outputs": [
         {
@@ -632,17 +630,515 @@
           "path": "data/curated/4e_rust_screened_shortlist.parquet",
           "sha256": "32859db72c13636835e6a71612186c9cf124062d62d99fddf9ab795ef430124e"
         }
-      ]
+      ],
+      "status": "done"
     },
     "4f_phase4_shortlist": {
-      "status": "done",
       "completed_utc": "2026-12-07T05:50:00Z",
       "outputs": [
         {
           "path": "dossiers/phase4_qsar_screening.md",
           "sha256": "b5e943a31f03b5a1ff9a9481481a70b8f2759e46089250fdc78ef83ee7835203"
         }
-      ]
+      ],
+      "status": "done"
+    },
+    "5a_pocket_selectivity_map": {
+      "completed_utc": "2026-12-07T13:58:00Z",
+      "outputs": [
+        {
+          "path": "data/curated/5a_pocket_selectivity_map.json",
+          "sha256": "1bb93d343aba92b7dd2e39da429a6a1466bec337b97ffa604784350f55e5b9c6"
+        }
+      ],
+      "status": "done"
+    },
+    "5b_docking_and_strain": {
+      "completed_utc": "2026-12-08T05:02:47Z",
+      "outputs": [
+        {
+          "path": "data/curated/5b_docking_rankings.json",
+          "sha256": "f440effeaeae71067969702b5c72dcb81a89167d4e545d874642b08f5c7cc602"
+        },
+        {
+          "path": "data/curated/5b_docking_poses.parquet",
+          "sha256": "6b3dd658413a1c0c263cffe737c5710552d5baceb9b5dbd2dce7fd4bd832264f"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR1_active_agonist__CTRL_5XRA_8D3.pdb",
+          "sha256": "2e306dc104b026a1496fa02326ec0ff84e7ad832069a35c8e1693cf18b4877da"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR1_inactive_antagonist__CTRL_5TGZ_ZDG.pdb",
+          "sha256": "833a540a3b37dd94d1a02ec7ebd4b474156c7b9339e10286012630b235ebecce"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR2_active_agonist__CTRL_6PT0_WI5.pdb",
+          "sha256": "f6f5688a58496ee798e6c44187b7cb666745ac67707404af512a04466c284325"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_CNR2_inactive_antagonist__CTRL_5ZTY_9JU.pdb",
+          "sha256": "b2af71413575647ef6ffe0a07ec68c2aa53a58adc3f527506169358dfac14d78"
+        },
+        {
+          "path": "data/curated/phase5_structures/redocked_GPR55_active_agonist__CTRL_9GE2_A1IKH.pdb",
+          "sha256": "84e3cac855d860b932a99dcc9c9fdadcf9356a6c7bda111eb306cd15063c8fc5"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00139.pdb",
+          "sha256": "36024d46b20a7dd1588617485b975e19798204e9dea0abc3a5dcf22a61e2e869"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00450.pdb",
+          "sha256": "e781b412dd2a2a084b3963a2628725b38238cecd278f37028bddb0bc0b68b0d0"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00619.pdb",
+          "sha256": "5e16f4425e35e5e2e202aa0a11f930052a11bbc1c796f77826e5604bde34639a"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00624.pdb",
+          "sha256": "2a4729402ea8b03213941c83cf963c952dfbdff07a051f518fee83cf93c8a763"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00845.pdb",
+          "sha256": "01138ab1bddd15bf251dcf57bcd0e81c36ed9caca2222418cebcc02efd3386e2"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_00897.pdb",
+          "sha256": "25af5b020d7e38d42ac37b0dd8ec08ed96f2b322c89dce315ee2f170e64b8048"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01115.pdb",
+          "sha256": "fefe2b7270bb260977c2c53ba498d64853201057c07cd00f643f63e18615e624"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01315.pdb",
+          "sha256": "14bded021c7cc91a952a7a292a911fafb8fc95f41f434076ace1580db56f212f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01321.pdb",
+          "sha256": "4977f1ba399b96a7fda59ffc2e676f041cb9a931af8d06c399bf4747a963d67a"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01324.pdb",
+          "sha256": "757d2d8caaa902d97038f9df76ad4c5f495b89c3a9bcb315cd9a7a5159964b1f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01344.pdb",
+          "sha256": "d6c03b61bc3295083b851aff0ed585115da494066be952e16a57676e2d82a997"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01391.pdb",
+          "sha256": "e3dc0da54f4453c0ace6b6171060e17822810632cb65fcf3151444ce9de637e1"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01408.pdb",
+          "sha256": "adf85587c889113dadb3028f64117874731c2a90683f4c70c38feed0d6039c63"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01409.pdb",
+          "sha256": "b7611be8d35526ead77b4f98df6e8c32e867f5eef99e9a4a1de0875a5a557880"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01482.pdb",
+          "sha256": "0ec3ebfcf02667690a5a82fccffb08799d5a37debf5e148e6c3773a4b5a307bd"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01564.pdb",
+          "sha256": "cd03a2fcc9bb8797fde39fc7036a00bdf2748559188153c4a7c663537f0c308b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01576.pdb",
+          "sha256": "cb0d51affb2f16980a5bd503e478a905bfd231cead126aa8d59cbca173468285"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_01801.pdb",
+          "sha256": "0630ae915835ea805d9a2bba524c4033a46f06683a95cc969df8e60cc5110d97"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02198.pdb",
+          "sha256": "cec2036627aa931ffd23436f2c4e208c1ac8d0ad3814060e0a395b9196b0fe4b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02285.pdb",
+          "sha256": "e4c59bafc97e06f4017df99762deecb6aefcc8430999d1e33643bcdbfcfe6d6f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02377.pdb",
+          "sha256": "9415679478eb8bd52aef01d602c473a62f29857b271b57fa6c56f61e68b44fd5"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02459.pdb",
+          "sha256": "f0036ce20b680919dc28151f9ab8559b38a68d2269d5b59bc8e975d3f26fc027"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02580.pdb",
+          "sha256": "765fde9128da8e1a54203c56cb53a5854786be0c2440918da405830a873bc122"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02660.pdb",
+          "sha256": "dcc7d86916bd45115cb8a808aacf99606cde969c07f7e6b642c36f0008285b9e"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02677.pdb",
+          "sha256": "65c2350551431abc301e15fd8ff275b4520b0b7d970e14620788524094d58106"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02769.pdb",
+          "sha256": "e00e8c634e7cad086c78d170754f999f1ae160e6742bce5776dbafb24b98c244"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02854.pdb",
+          "sha256": "2cf16dfce78a20ec7a9ab616f9bee3c87620a044ec222e34081a89bd656f2611"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_02940.pdb",
+          "sha256": "819cb1acc4430ccd38ad1923c7422860dc5c468e7156d8762864fa2117a9ebcc"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_03444.pdb",
+          "sha256": "7990cad23fdd82c657e1fc5c4084921f64c67358c163e18d62d01d9ec45f790a"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_03482.pdb",
+          "sha256": "e19caba6258872a8b0ad1ada95076ea6b828efb0364d75b04c2e1acb617681a4"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_03892.pdb",
+          "sha256": "c70d18a9b33cfbcf2d4118de42b10a590d7ddea4dee2bfbd2689afd38fef5065"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_04045.pdb",
+          "sha256": "449843e3b48032ddd546c03d109b3eda54bc6a2c55e7694332bbc5b39e8b64b3"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_04352.pdb",
+          "sha256": "8da6c173f9c1f9d5354eb349f26a8b4af5f2f543a953a5a8156571f40915ba46"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_04791.pdb",
+          "sha256": "30b3cd6c34b29e6b018288c6fbf7291088785ec68bd8f09de2d94601f0b4f600"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_04971.pdb",
+          "sha256": "71b3934aae73634ea9d579bc8a4e7b9a3f5669a708d1fbd83c09da621755e978"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05243.pdb",
+          "sha256": "98bd25acf4a5a451282976d298a7a8d9c69200eb7c1c784d8b09d26c7e9519b6"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05350.pdb",
+          "sha256": "4cea086cb2c3e8cd30a42b89ebd37d44a051d53a7c6f19e68506a03be9a17832"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05456.pdb",
+          "sha256": "4fdee79f05aee48902c31e03d0d57328b2788ea3608f6634b312f561dfa2b7f2"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05586.pdb",
+          "sha256": "af6656278fbf47f07372a4971ab798d01935ea27dcdba8739314facd3535036d"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05679.pdb",
+          "sha256": "fb55154195f91fff14d14d26cf3ed8eb44ea2065f53290c0aaecb73dff6ed114"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05791.pdb",
+          "sha256": "1172fcdabc3afe1eb19e26599e67c14d58802c7e969bfad5209c9e37e0766c88"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05897.pdb",
+          "sha256": "518424620547e2c6e98cc9e03177cd4d6a3b5325ff5b3afec43c52ebc407a63f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05933.pdb",
+          "sha256": "9f01d6eed7ee554aef293c9614c19ddec62284b086515a351a3667c85aa84729"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_05934.pdb",
+          "sha256": "6f12cbaf35c643adbe34c89b732f6be2894e3ea9ae1871a71a230b75c039dd2f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_06269.pdb",
+          "sha256": "97ed3704ad8b1b356fd885c45c7b2374fc4f5b932d50224b50e0df8708c14762"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_lig_CNR2_active_agonist__vcan_06642.pdb",
+          "sha256": "d785794b3728aac790c7f7a91a9ac736e9400a0f62889ec5299398740436151d"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_00624.pdb",
+          "sha256": "a709b9cc53d14d780e9064ee9b9f3f6b0e5e852f0ecf4508f5beeb530171ba6b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_00845.pdb",
+          "sha256": "88685804d524a3090e5887fea7ddd1b18809f76b920c7481082d15345d09c261"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_01315.pdb",
+          "sha256": "b8234243cab9a9caf4a4d155011ccd97df8598c2b5f802b06efe3f021b5a5161"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_01409.pdb",
+          "sha256": "7b4a8f2aefb7c4146e04e6f201ef691c65c5aab10453323f6e5346e7f044fe92"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_01482.pdb",
+          "sha256": "8f08d5f66afe9d46fc0d011833e8e298e04b5355da4db2d584f57b4070b30a7a"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_02660.pdb",
+          "sha256": "6c517806b778c2c43314ad6db4fe86cece4a1b0ee6d97260877ceaab584165d1"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_02677.pdb",
+          "sha256": "0ba0bb48ec6faf021e6cdf6c0b023d9221e0f972b2e53d5049930d754c20f680"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_02940.pdb",
+          "sha256": "f5d2cd60af8dca14089a68f9d1348d511c7bf0ce95e12a49ecc1207cc42ead99"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_05933.pdb",
+          "sha256": "d5fe91531158021d1e54b991d9b94c86d1457d08310992b6042b68d14c7e13df"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_active_agonist__vcan_05934.pdb",
+          "sha256": "8f36842c151695c99e5acb66fa1a96beb1e25cbef44b0a391fd69309b8f60717"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_00624.pdb",
+          "sha256": "8faeef35841ede516d1aaf8da5696bba2ca124bc0788d7678d1f18a16276b3a0"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_00845.pdb",
+          "sha256": "9ade16c33eb9f0df336039f977bab6e5cfa8e6c653d9221996cfe9c39a0092bf"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_01315.pdb",
+          "sha256": "9a35d00d53aea44dc4a7be6d65495937cdba7cb5e6e3be5cd913b30c0247bcb6"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_01409.pdb",
+          "sha256": "c3e8f0f2f4bb33eb16a197ab0fa6b87f3b9e4fe6a9c8b753e0df109f9112bab5"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_01482.pdb",
+          "sha256": "ba1376c59e730b7372f3f31a9e4ea2d687fcfa6abad41092f17828908d86a88b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_02660.pdb",
+          "sha256": "4a01159db0349715f8fd74ac55bcf9573fd65f82a79319c93140323020f2fa9f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_02677.pdb",
+          "sha256": "9af1d7d2aabcb37aa5c1af00062e8c129f5bdddb408e4d4e7eb23fa9615464f2"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_02940.pdb",
+          "sha256": "eab83373a627a1009a1c3eb18b29fddc7949c4cd75ba4dd11b821447d0874b6c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_05933.pdb",
+          "sha256": "af70de3dbf6695771c8fa97be6cf8c41f90a997c29440312e94e794f50b01b2c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR1_inactive_antagonist__vcan_05934.pdb",
+          "sha256": "e7ea2839f1960e8d956ae7c0d911e3f936350c5140b426a1697c5c9b19439702"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_00624.pdb",
+          "sha256": "46be9ba26c704a5bab90efa08db82dae090171c73f374e1fbf2ed2139a090a3d"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_00845.pdb",
+          "sha256": "66dd327febc086de85f527540653067539b7a69a7626fc48bf6ef51f03679e1c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_01315.pdb",
+          "sha256": "6b61d3f939c9872bc90a82f83f462290f51a2944dcbde3ce991c3b673303e468"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_01409.pdb",
+          "sha256": "463c777d83b085ec02868de8628569ed69215c54eb2033bc40455b32d4a857e5"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_01482.pdb",
+          "sha256": "71fe7412d7f82d83a7035a4c7d9f64e697c839813067909d21ad41bdf31c9838"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_02660.pdb",
+          "sha256": "9b493b90bf2b84aaf857bbe7ac4e7d69798afdc582559b93bd21dadaa22c011f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_02677.pdb",
+          "sha256": "6e5980d87ce8298bad4853121ff9a26a22e3d140c671adca6cb994e5dcd35e5c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_02940.pdb",
+          "sha256": "d6436a2ef2f9b21716d1cfa031ca24a712c54e3fef13c9542d0d62065232673a"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_05933.pdb",
+          "sha256": "a82a4cae173c447cb7ee928c16105e7ab81db2a5dfb719dfe0499a76d42f71bc"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_active_agonist__vcan_05934.pdb",
+          "sha256": "9346085b562703aaf3b6ea74bd3ab5f0e8d19322961e116d800a7ab925874541"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_00624.pdb",
+          "sha256": "27e421809215bb3cf06052578ed35fdf8172cea3c6087242393dc0b92894e6ba"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_00845.pdb",
+          "sha256": "798432b820db85eaafe986a8fc74077c283ce5cf7fd6f388c313ddfcd69114ec"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_01315.pdb",
+          "sha256": "748f235296781da67908bc49fec940bf6d9484ec366382ffca0649edb19ae973"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_01409.pdb",
+          "sha256": "fc689d2f87f3266121fc1102814f828b8994ceeeb29c6d81e2dadea371d30efe"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_01482.pdb",
+          "sha256": "2150b29b9825f1840b870fc9cca4cdad52d00269cef1c8a68466eab7d3ffe032"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_02660.pdb",
+          "sha256": "7ae93abebbbd7f57b0f6403adbc99e11dac89912c0c0b70910dafdacb8606987"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_02677.pdb",
+          "sha256": "6eb9483f6b1f972fcb1d61725695e6c654b77fef0fb7ac663fabb2565c526690"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_02940.pdb",
+          "sha256": "4a6bebab65b888cd0308bffbdc8742f58dbe001207e8902a2915e01dfbc4cc9c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_05933.pdb",
+          "sha256": "a5e556b138f3ee1511785b34cba861bf13feeebe386206c83d4e64b0e6229032"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_CNR2_inactive_antagonist__vcan_05934.pdb",
+          "sha256": "c40c1dc8f15e3ad3fa88d16c6cb5580cecb4bc182e1e9e93def678b9896636a0"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_00624.pdb",
+          "sha256": "7f1c2b37aea517057b1df25653f29369256ac244ad8ccf1d3a8d24567db38a7c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_00845.pdb",
+          "sha256": "5ae0c9dff2cde71b75f641c96d7a402f59ee8bfd50e258ddd55d6248e4c313f9"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_01315.pdb",
+          "sha256": "eff209cf91c53ae87acd86509a48d131edcc5c994040c64b6965928b65a70cbe"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_01409.pdb",
+          "sha256": "e47f6b1a0b0bf3767807bc25b64073ad51d862b60832ee982d15536429514e8c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_01482.pdb",
+          "sha256": "6a1fa551eb5c0f9679e6554669a53ab4c5ff90ede0f978d16ebc8cba62b2661b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_02660.pdb",
+          "sha256": "c673a30fd4cbe7908b404f584f903b298e5c721620caa1864c5e8131ef718c9c"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_02677.pdb",
+          "sha256": "7f1246d502a91b50514f151a29dec10d15e206890855f82f7294b6ee7cdf328f"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_02940.pdb",
+          "sha256": "8bbc9aa30aeaad12fcadae779a714bc16c18a2f7332337fc1092101d301f4d4b"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_05933.pdb",
+          "sha256": "af14dd442781a2712409ec7935d93eb20378bb5b2cb86899af606b2b66b88647"
+        },
+        {
+          "path": "data/curated/phase5_structures/docked_GPR55_active_agonist__vcan_05934.pdb",
+          "sha256": "bb5728b46460bfda84fed8a5d344a7df7cc5fa855dc6357af15f9e02106d50a1"
+        }
+      ],
+      "status": "done"
+    },
+    "5c_boltz2_cofolding_plif": {
+      "completed_utc": "2026-12-08T05:02:48Z",
+      "outputs": [
+        {
+          "path": "data/curated/5c_cofolding_plif.json",
+          "sha256": "ece12d482c5a6220adfe9d24d5302db875b9fca099d3f756b4a42091c8249987"
+        },
+        {
+          "path": "data/curated/phase5_msa/CNR2.csv",
+          "sha256": "36848b3c3dab471fd0dc2b66cd89e72ba5709cebaea74c74568e05b784ee5e5c"
+        },
+        {
+          "path": "data/curated/phase5_msa/CNR1.csv",
+          "sha256": "03ff0a608c4a5027e9776959af5c4937fa251568f01bc19f6649e883aa46b196"
+        },
+        {
+          "path": "data/curated/phase5_msa/GPR55.csv",
+          "sha256": "890284d9d713775ed8558d6a66dddcd8ab496f6b508301b5b6463cef02a6cc71"
+        }
+      ],
+      "status": "done"
+    },
+    "5d_openmm_md_stability": {
+      "completed_utc": "2026-12-07T16:07:57Z",
+      "outputs": [
+        {
+          "path": "data/curated/5d_md_stability.json",
+          "sha256": "d2819033a1bf8ed1bf7969f46b412da35aaac164ef3d0a33a9a9a5fcecf06063"
+        }
+      ],
+      "status": "done"
+    },
+    "5e_3d_visualization": {
+      "completed_utc": "2026-12-07T16:09:54Z",
+      "outputs": [
+        {
+          "path": "dossiers/figures/phase5_pocket_selectivity_cb2_cb1_gpr55.png",
+          "sha256": "a4a5d75d1444aca302b28526bc99a47cc73170645784242d37f1d8887b3d18f5"
+        },
+        {
+          "path": "dossiers/figures/phase5_top_gbm_cb2_complex.png",
+          "sha256": "4bdbae282c9bb2383345818a3a338bab2fbb4d301412702da79a962b4d6aac7b"
+        },
+        {
+          "path": "dossiers/figures/phase5_top_peripheral_cb2_complex.png",
+          "sha256": "e44a1551f67ff3b45e5d15157a23b50f2bc05d8aaa61216bc2af08ad08d4c71e"
+        },
+        {
+          "path": "dossiers/figures/phase5_gpr55_boltz2_cofold.png",
+          "sha256": "08e4db7cef951c52e7005de8d35d7d05065b7ed6925e6d569f44d43efdcf5391"
+        }
+      ],
+      "status": "done"
+    },
+    "5f_phase5_gate3_evidence_dossier": {
+      "completed_utc": "2026-12-08T05:02:49Z",
+      "outputs": [
+        {
+          "path": "data/curated/5e_gate3_evidence_package.json",
+          "sha256": "16b2d692e1eb33c782cc946bcdd7bf0d1728f1ff634d4692e16673a6b3c4fa6c"
+        },
+        {
+          "path": "dossiers/phase5_3d_physics_gate3_evidence.md",
+          "sha256": "8a7a7d73a04344d25107cfceb9ad3c1d5bfceac2ee1a3e9cd57c9d51ae2e9aa7"
+        }
+      ],
+      "status": "done"
     }
-  }
+  },
+  "updated_utc": "2026-12-08T05:02:49Z"
 }

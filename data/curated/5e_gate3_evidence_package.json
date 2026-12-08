@@ -1,0 +1,1107 @@
+{
+  "deterministic_digest_sha256": "b4a6b47fbfe56f7d331c4891251d1be8033503ab50e429e8ce7e3eadc8a4f00f",
+  "evidence_tier": "in_silico",
+  "figures": [
+    {
+      "figure_id": "pocket_selectivity",
+      "relpath": "dossiers/figures/phase5_pocket_selectivity_cb2_cb1_gpr55.png",
+      "sha256": "a4a5d75d1444aca302b28526bc99a47cc73170645784242d37f1d8887b3d18f5"
+    },
+    {
+      "figure_id": "top_gbm_cb2_complex",
+      "relpath": "dossiers/figures/phase5_top_gbm_cb2_complex.png",
+      "sha256": "4bdbae282c9bb2383345818a3a338bab2fbb4d301412702da79a962b4d6aac7b"
+    },
+    {
+      "figure_id": "top_peripheral_cb2_complex",
+      "relpath": "dossiers/figures/phase5_top_peripheral_cb2_complex.png",
+      "sha256": "e44a1551f67ff3b45e5d15157a23b50f2bc05d8aaa61216bc2af08ad08d4c71e"
+    },
+    {
+      "figure_id": "gpr55_boltz2_cofold",
+      "relpath": "dossiers/figures/phase5_gpr55_boltz2_cofold.png",
+      "sha256": "08e4db7cef951c52e7005de8d35d7d05065b7ed6925e6d569f44d43efdcf5391"
+    }
+  ],
+  "gate3_decision_status": "pending_maintainer_review",
+  "generated_utc": "2026-12-08T05:02:48Z",
+  "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD target only; remains QSAR-disqualified (weight 0.0) from Phase 4.",
+  "gpr55_scoring_weight": 0.0,
+  "lead_gate3_evidence_candidates": [
+    {
+      "boltz2_cofold_count": 3,
+      "boltz2_complexes": [
+        {
+          "complex_plddt": 0.8116,
+          "iptm": 0.9426,
+          "receptor": "CNR2",
+          "vina_rmsd": 1.654
+        },
+        {
+          "complex_plddt": 0.662,
+          "iptm": 0.9508,
+          "receptor": "CNR1",
+          "vina_rmsd": 2.622
+        },
+        {
+          "complex_plddt": 0.8341,
+          "iptm": 0.8271,
+          "receptor": "GPR55",
+          "vina_rmsd": 7.047
+        }
+      ],
+      "brca_eligible": true,
+      "brca_structural_rank": 1,
+      "candidate_id": "vcan_01482",
+      "cb1_active_dg": -8.737,
+      "cb2_active_dg": -11.52,
+      "cb2_active_strain_kcal": 4.914,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "LEU182",
+        "TYR25",
+        "VAL261"
+      ],
+      "clogp": 3.2,
+      "cns_mpo": 3.21,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -2.783,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CC[*:1]",
+      "openmm_md_count": 1,
+      "openmm_md_runs": [
+        {
+          "ligand_rmsd_mean_angstrom": 1.376,
+          "md_stable_pass": true,
+          "pocket_contact_persistence": 0.923,
+          "receptor": "CNR2"
+        }
+      ],
+      "paad_eligible": true,
+      "paad_structural_rank": 1,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596579",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 3.95 via Clc1ccc([*:1])cc1Cl >> CC[*:1] from ChEMBL parent CHEMBL596579; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 3.95,
+      "structural_score": 0.8137,
+      "tpsa": 117.7
+    },
+    {
+      "boltz2_cofold_count": 3,
+      "boltz2_complexes": [
+        {
+          "complex_plddt": 0.7635,
+          "iptm": 0.8378,
+          "receptor": "CNR2",
+          "vina_rmsd": 2.96
+        },
+        {
+          "complex_plddt": 0.636,
+          "iptm": 0.8461,
+          "receptor": "CNR1",
+          "vina_rmsd": 1.806
+        },
+        {
+          "complex_plddt": 0.8702,
+          "iptm": 0.867,
+          "receptor": "GPR55",
+          "vina_rmsd": 5.67
+        }
+      ],
+      "brca_eligible": true,
+      "brca_structural_rank": 2,
+      "candidate_id": "vcan_00845",
+      "cb1_active_dg": -7.343,
+      "cb2_active_dg": -11.48,
+      "cb2_active_strain_kcal": 4.331,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "LEU182",
+        "TYR25",
+        "VAL261"
+      ],
+      "clogp": 3.28,
+      "cns_mpo": 3.05,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -4.137,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 2,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL180465",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.83 via C1CC1[*:1] >> C[*:1] from ChEMBL parent CHEMBL180465; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.83,
+      "structural_score": 0.7944,
+      "tpsa": 123.7
+    },
+    {
+      "boltz2_cofold_count": 3,
+      "boltz2_complexes": [
+        {
+          "complex_plddt": 0.8539,
+          "iptm": 0.9512,
+          "receptor": "CNR2",
+          "vina_rmsd": 1.564
+        },
+        {
+          "complex_plddt": 0.6468,
+          "iptm": 0.9165,
+          "receptor": "CNR1",
+          "vina_rmsd": 2.525
+        },
+        {
+          "complex_plddt": 0.8519,
+          "iptm": 0.8268,
+          "receptor": "GPR55",
+          "vina_rmsd": 3.288
+        }
+      ],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_05934",
+      "cb1_active_dg": -9.004,
+      "cb2_active_dg": -11.69,
+      "cb2_active_strain_kcal": 0.083,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "clogp": 3.6,
+      "cns_mpo": 4.05,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -2.686,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 1,
+      "isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Br[*:1] >> O[*:1]",
+      "openmm_md_count": 2,
+      "openmm_md_runs": [
+        {
+          "ligand_rmsd_mean_angstrom": 0.939,
+          "md_stable_pass": true,
+          "pocket_contact_persistence": 0.878,
+          "receptor": "CNR2"
+        },
+        {
+          "ligand_rmsd_mean_angstrom": 1.223,
+          "md_stable_pass": true,
+          "pocket_contact_persistence": 0.9369,
+          "receptor": "CNR1"
+        }
+      ],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353441",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.44 via Br[*:1] >> O[*:1] from ChEMBL parent CHEMBL3353441; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.44,
+      "structural_score": 0.7454,
+      "tpsa": 84.2
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": true,
+      "brca_structural_rank": 3,
+      "candidate_id": "vcan_01315",
+      "cb1_active_dg": -10.98,
+      "cb2_active_dg": -11.96,
+      "cb2_active_strain_kcal": 3.593,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "GLU181",
+        "ILE110",
+        "LEU182",
+        "TYR25",
+        "VAL261"
+      ],
+      "clogp": 3.16,
+      "cns_mpo": 3.17,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.98,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Br[*:1] >> COc1ccc([*:1])cc1",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 3,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596579",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 3.84 via Br[*:1] >> COc1ccc([*:1])cc1 from ChEMBL parent CHEMBL596579; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 3.84,
+      "structural_score": 0.7341,
+      "tpsa": 126.9
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": true,
+      "brca_structural_rank": 4,
+      "candidate_id": "vcan_02677",
+      "cb1_active_dg": -9.268,
+      "cb2_active_dg": -11.36,
+      "cb2_active_strain_kcal": 2.249,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "LEU182",
+        "TYR25"
+      ],
+      "clogp": 2.59,
+      "cns_mpo": 3.2,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -2.092,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 4,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL596387",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 3.02 via Cl[*:1] >> O[*:1] from ChEMBL parent CHEMBL596387; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 3.02,
+      "structural_score": 0.7272,
+      "tpsa": 137.9
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": true,
+      "brca_structural_rank": 5,
+      "candidate_id": "vcan_02940",
+      "cb1_active_dg": -9.828,
+      "cb2_active_dg": -10.68,
+      "cb2_active_strain_kcal": 0.0,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "LEU182",
+        "TYR25",
+        "VAL261"
+      ],
+      "clogp": 2.57,
+      "cns_mpo": 2.51,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.852,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 5,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353442",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.69 via CC(C)(C)OC(=O)N[*:1] >> CCCNC(=O)N[*:1] from ChEMBL parent CHEMBL3353442; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.69,
+      "structural_score": 0.6534,
+      "tpsa": 117.6
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": true,
+      "brca_structural_rank": 6,
+      "candidate_id": "vcan_04045",
+      "cb1_active_dg": -7.265,
+      "cb2_active_dg": -9.872,
+      "cb2_active_strain_kcal": 4.834,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [],
+      "clogp": 2.51,
+      "cns_mpo": 3.25,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -2.607,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> OCC[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 6,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL180465",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.96 via c1ccc([*:1])cc1 >> OCC[*:1] from ChEMBL parent CHEMBL180465; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.96,
+      "structural_score": 0.6187,
+      "tpsa": 143.9
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": true,
+      "brca_structural_rank": 7,
+      "candidate_id": "vcan_05897",
+      "cb1_active_dg": -9.393,
+      "cb2_active_dg": -10.27,
+      "cb2_active_strain_kcal": 4.071,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "TYR25",
+        "VAL261"
+      ],
+      "clogp": 6.04,
+      "cns_mpo": 2.14,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.877,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": false,
+      "gbm_structural_rank": null,
+      "isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": true,
+      "paad_structural_rank": 7,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822941",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.57 via Clc1ccc([*:1])cc1Cl >> CCCCCC[*:1] from ChEMBL parent CHEMBL1822941; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.57,
+      "structural_score": 0.6095,
+      "tpsa": 91.4
+    },
+    {
+      "boltz2_cofold_count": 3,
+      "boltz2_complexes": [
+        {
+          "complex_plddt": 0.8595,
+          "iptm": 0.9213,
+          "receptor": "CNR2",
+          "vina_rmsd": 1.922
+        },
+        {
+          "complex_plddt": 0.659,
+          "iptm": 0.8587,
+          "receptor": "CNR1",
+          "vina_rmsd": 1.421
+        },
+        {
+          "complex_plddt": 0.8481,
+          "iptm": 0.9176,
+          "receptor": "GPR55",
+          "vina_rmsd": 4.273
+        }
+      ],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_02660",
+      "cb1_active_dg": -10.12,
+      "cb2_active_dg": -10.2,
+      "cb2_active_strain_kcal": 2.064,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "GLU181",
+        "ILE110",
+        "LEU182",
+        "TYR25"
+      ],
+      "clogp": 3.32,
+      "cns_mpo": 4.31,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.08,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 2,
+      "isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "openmm_md_count": 2,
+      "openmm_md_runs": [
+        {
+          "ligand_rmsd_mean_angstrom": 1.695,
+          "md_stable_pass": true,
+          "pocket_contact_persistence": 0.9095,
+          "receptor": "CNR2"
+        },
+        {
+          "ligand_rmsd_mean_angstrom": 1.642,
+          "md_stable_pass": true,
+          "pocket_contact_persistence": 0.9156,
+          "receptor": "GPR55"
+        }
+      ],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822942",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.53 via C1CC1[*:1] >> C[*:1] from ChEMBL parent CHEMBL1822942; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.53,
+      "structural_score": 0.5849,
+      "tpsa": 80.6
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_00624",
+      "cb1_active_dg": -9.605,
+      "cb2_active_dg": -10.26,
+      "cb2_active_strain_kcal": 1.431,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "clogp": 3.67,
+      "cns_mpo": 4.5,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.655,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 3,
+      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL2387186",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.37 via c1ccc([*:1])cc1 >> c1cc([*:1])ccn1 from ChEMBL parent CHEMBL2387186; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.37,
+      "structural_score": 0.5603,
+      "tpsa": 64.0
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_01409",
+      "cb1_active_dg": -8.805,
+      "cb2_active_dg": -9.685,
+      "cb2_active_strain_kcal": 0.0,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "clogp": 2.8,
+      "cns_mpo": 4.24,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.88,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 4,
+      "isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "C1CCC([*:1])CC1 >> C[C@H]1CC[C@H]([*:1])CC1",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353442",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.58 via C1CCC([*:1])CC1 >> C[C@H]1CC[C@H]([*:1])CC1 from ChEMBL parent CHEMBL3353442; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.58,
+      "structural_score": 0.5588,
+      "tpsa": 76.5
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_05933",
+      "cb1_active_dg": -10.98,
+      "cb2_active_dg": -11.5,
+      "cb2_active_strain_kcal": 0.881,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110"
+      ],
+      "clogp": 3.6,
+      "cns_mpo": 4.05,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": true
+      },
+      "ddg_cb2_over_cb1_active": -0.52,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 5,
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Cl[*:1] >> O[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353448",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.44 via Cl[*:1] >> O[*:1] from ChEMBL parent CHEMBL3353448; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.44,
+      "structural_score": 0.5547,
+      "tpsa": 84.2
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_05456",
+      "cb1_active_dg": -9.595,
+      "cb2_active_dg": -10.16,
+      "cb2_active_strain_kcal": 0.0,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110",
+        "VAL261"
+      ],
+      "clogp": 3.13,
+      "cns_mpo": 5.05,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": false
+      },
+      "ddg_cb2_over_cb1_active": -0.565,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 6,
+      "isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "Cl[*:1] >> CO[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL2387186",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.24 via Cl[*:1] >> CO[*:1] from ChEMBL parent CHEMBL2387186; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.24,
+      "structural_score": 0.551,
+      "tpsa": 60.3
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_01564",
+      "cb1_active_dg": -10.41,
+      "cb2_active_dg": -11.04,
+      "cb2_active_strain_kcal": 0.077,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "ILE110"
+      ],
+      "clogp": 3.15,
+      "cns_mpo": 5.07,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": false
+      },
+      "ddg_cb2_over_cb1_active": -0.63,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 7,
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "c1ccc([*:1])cc1 >> c1cc([*:1])ccn1",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL3353423",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.35 via c1ccc([*:1])cc1 >> c1cc([*:1])ccn1 from ChEMBL parent CHEMBL3353423; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.35,
+      "structural_score": 0.5486,
+      "tpsa": 76.9
+    },
+    {
+      "boltz2_cofold_count": 0,
+      "boltz2_complexes": [],
+      "brca_eligible": false,
+      "brca_structural_rank": null,
+      "candidate_id": "vcan_01391",
+      "cb1_active_dg": -10.65,
+      "cb2_active_dg": -10.2,
+      "cb2_active_strain_kcal": 2.844,
+      "cb2_active_strain_tier": "low_strain_pass",
+      "cb2_driver_contacts": [
+        "GLU181",
+        "ILE110",
+        "LEU182",
+        "TYR25"
+      ],
+      "clogp": 2.93,
+      "cns_mpo": 4.76,
+      "cyp_efflux_safety_flags": {
+        "cns_efflux_tpsa_hbd_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ],
+        "ici_checkpoint_blunting_caution": "Observe clinical cannabis-ICI observational association (PMID 30670598, 32872248) and preclinical CB2 macrophage/T-cell immunomodulation; verify non-immunosuppressive window in syngeneic models prior to ICI combination.",
+        "lipophilic_cyp3a4_2c9_screening_flag": false
+      },
+      "ddg_cb2_over_cb1_active": 0.45,
+      "evidence_tier": "in_silico",
+      "gbm_eligible": true,
+      "gbm_structural_rank": 8,
+      "isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "license_lane": "permissive_core",
+      "mmpa_transform": "C1CC1[*:1] >> C[*:1]",
+      "openmm_md_count": 0,
+      "openmm_md_runs": [],
+      "paad_eligible": false,
+      "paad_structural_rank": null,
+      "parent_has_pubchem_vendors": false,
+      "parent_id": "CHEMBL1822942",
+      "parent_ord_hits": 0,
+      "parent_patent_hits": 0,
+      "route_accessibility_note": "SA score 2.50 via C1CC1[*:1] >> C[*:1] from ChEMBL parent CHEMBL1822942; parent PubChem vendors=false, ORD hits=0, patent hits=0 (analog synthesis validation deferred to Gate 3 wet-lab chemistry plan)",
+      "sa_score": 2.5,
+      "structural_score": 0.5478,
+      "tpsa": 80.6
+    }
+  ],
+  "license_lane": "permissive_core",
+  "oncology_safety_context": {
+    "fda_cannabinoid_labels": [
+      {
+        "brand_name": "EPIDIOLEX",
+        "cyp_and_transporter_flags": [
+          "BCRP",
+          "BSEP",
+          "CYP1A2",
+          "CYP2B6",
+          "CYP2C19",
+          "CYP2C8",
+          "CYP2C9",
+          "CYP3A4",
+          "P-gp",
+          "UGT1A9",
+          "UGT2B7"
+        ],
+        "generic_name": "CANNABIDIOL",
+        "source_id": "SPL:8bf27097-4870-43fb-94f0-f3d0871d1eec"
+      },
+      {
+        "brand_name": "MARINOL",
+        "cyp_and_transporter_flags": [
+          "CYP2C9",
+          "CYP3A4"
+        ],
+        "generic_name": "DRONABINOL",
+        "source_id": "SPL:d0efeeec-640d-43c3-8f0a-d31324a11c68"
+      },
+      {
+        "brand_name": "SYNDROS",
+        "cyp_and_transporter_flags": [
+          "CYP2C9",
+          "CYP3A4"
+        ],
+        "generic_name": "DRONABINOL",
+        "source_id": "SPL:3cdcb4f5-5af9-4ff7-b535-2a5cf4c6da89"
+      },
+      {
+        "brand_name": "CESAMET",
+        "cyp_and_transporter_flags": [
+          "CYP1A2",
+          "CYP2C8"
+        ],
+        "generic_name": "NABILONE",
+        "source_id": "SPL:83c7ac15-ece9-47de-b83c-d575544fa449"
+      }
+    ],
+    "ici_checkpoint_counts": {
+      "mixed_or_descriptive": 17,
+      "no_clinical_benefit_and_cb2_immunosuppression_concern": 1,
+      "not_applicable": 118,
+      "potential_blunting_or_worse_outcome": 13,
+      "potential_synergy_or_enhancement": 5
+    },
+    "ici_interaction_records": [
+      {
+        "endpoint_class": "ici_interaction",
+        "evidence_tier": "clinical",
+        "ici_signal": null,
+        "pmid": "30670598",
+        "title": "Cannabis Impacts Tumor Response Rate to Nivolumab in Patients with Advanced Malignancies"
+      },
+      {
+        "endpoint_class": "ici_interaction",
+        "evidence_tier": "clinical",
+        "ici_signal": null,
+        "pmid": "32872248",
+        "title": "Cannabis Consumption Used by Cancer Patients during Immunotherapy Correlates with Poor Clinical Outcome"
+      }
+    ],
+    "indication_regimen_notes": {
+      "TCGA-BRCA": "Peripheral restriction desired (CNS MPO < 3.5); HER2+ CB2 pro-oncogenic subtype caveat (PMID 25855725) restricts hypothesis to HER2-negative / TNBC; check CYP3A4/2C8/ABCB1 vs taxanes, CDK4/6i, PARPi.",
+      "TCGA-GBM": "CNS penetrant target (CNS MPO >= 4); assess temozolomide + CYP3A4/2C9/ABCG2 compatibility.",
+      "TCGA-PAAD": "Peripheral restriction desired (CNS MPO < 3.5); gemcitabine uses non-CYP CDA clearance, whereas FOLFIRINOX irinotecan requires UGT1A1/CYP3A4/ABCG2 check; ICI restricted to MSI-H/dMMR subset."
+    }
+  },
+  "phase5_summary_metrics": {
+    "boltz2_complexes": 14,
+    "boltz2_gpr55_complexes": 5,
+    "boltz2_positive_controls_passed": true,
+    "cb2_selectivity_drivers": [
+      {
+        "cb1": "L193",
+        "cb2": "I110",
+        "cb2_in_active_pocket": true,
+        "cb2_in_inactive_pocket": true,
+        "cb2_min_dist_angstrom": 3.725,
+        "gpr55": "L96"
+      },
+      {
+        "cb1": "I267",
+        "cb2": "L182",
+        "cb2_in_active_pocket": true,
+        "cb2_in_inactive_pocket": false,
+        "cb2_min_dist_angstrom": 4.379,
+        "gpr55": "N171"
+      },
+      {
+        "cb1": "L359",
+        "cb2": "V261",
+        "cb2_in_active_pocket": true,
+        "cb2_in_inactive_pocket": true,
+        "cb2_min_dist_angstrom": 4.029,
+        "gpr55": "V242"
+      }
+    ],
+    "docking_negative_controls_passed": true,
+    "docking_positive_controls_passed": true,
+    "docking_shortlist_total": 46,
+    "docking_strain_qualified_cb2": 42,
+    "openmm_md_stable_count": 6,
+    "openmm_md_trajectories": 6,
+    "openmm_positive_control_stable": true,
+    "pocket_selectivity_columns": 40
+  },
+  "recommended_pick": null,
+  "schema_version": "1.0",
+  "scope_guardrail": "Research and preclinical hypothesis generation only. Every Phase 5 output is in_silico / predicted; Gate 3 decision remains open for maintainer review.",
+  "synthesis_precedents_summary": {
+    "decarboxylation_routes_conserved": 3,
+    "targets_evaluated": 14,
+    "targets_with_ord_hits": 5,
+    "targets_with_patent_xrefs_or_hits": 13
+  },
+  "tool_and_license_inventory": {
+    "autodock_vina": {
+      "binary_artifact": "vina_1.2.7_mac_aarch64",
+      "binary_sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+      "license": "Apache-2.0",
+      "license_files": [
+        ".licenses/autodock_vina_LICENSE.txt"
+      ],
+      "license_scope": "Permissive native CLI binary (Rust Command::new)",
+      "version": "1.2.7"
+    },
+    "boltz2": {
+      "license": "MIT",
+      "license_files": [
+        ".licenses/boltz2_LICENSE.txt"
+      ],
+      "license_scope": "Permissive weights & inference subprocess (uvx)",
+      "version": "2.2.1"
+    },
+    "clustal_omega": {
+      "license": "GPL-2.0",
+      "license_files": [
+        ".licenses/clustalo_LICENSE.txt"
+      ],
+      "license_scope": "Copyleft GPL-2.0 subprocess-only CLI (Rust Command::new; zero library linking)",
+      "version": "1.2.4"
+    },
+    "foldseek": {
+      "license": "GPL-3.0",
+      "license_files": [
+        ".licenses/foldseek_LICENSE.txt"
+      ],
+      "license_scope": "Copyleft GPL-3.0 subprocess-only CLI (Rust Command::new; zero library linking)",
+      "version": "11.b853a93"
+    },
+    "gemmi": {
+      "license": "MPL-2.0",
+      "license_files": [
+        ".licenses/gemmi_LICENSE.txt"
+      ],
+      "license_scope": "Weak-copyleft MPL-2.0 isolated kernel dependency",
+      "version": "0.7.5"
+    },
+    "meeko": {
+      "license": "LGPL-2.1",
+      "license_files": [
+        ".licenses/meeko_LICENSE.txt"
+      ],
+      "license_scope": "Weak-copyleft LGPL-2.1 subprocess-only CLI (mk_prepare_ligand.py / mk_export.py; zero Python import)",
+      "version": "0.8.0"
+    },
+    "openbabel": {
+      "license": "GPL-2.0",
+      "license_files": [
+        ".licenses/openbabel_LICENSE.txt"
+      ],
+      "license_scope": "Copyleft GPL-2.0 subprocess-only CLI (obabel; zero Python import)",
+      "version": "3.2.1"
+    },
+    "openff_toolkit": {
+      "force_field": "openff-2.2.0.offxml",
+      "license": "MIT",
+      "license_files": [
+        ".licenses/openff_toolkit_LICENSE.txt",
+        ".licenses/openff_sage_LICENSE.txt"
+      ],
+      "license_scope": "Permissive MIT + CC-BY 4.0 Sage force-field parameters (isolated kernel)",
+      "version": "0.18.0"
+    },
+    "openmm": {
+      "license": "MIT/LGPL-3.0",
+      "license_files": [
+        ".licenses/openmm_LICENSE.txt",
+        ".licenses/openmm_LGPL_LICENSE.txt"
+      ],
+      "license_scope": "MIT core + LGPL-3.0 OpenCL/CUDA runtime plugins (isolated MD kernel)",
+      "version": "8.6.1"
+    },
+    "openmmforcefields": {
+      "license": "MIT",
+      "license_files": [
+        ".licenses/openmmforcefields_LICENSE.txt"
+      ],
+      "license_scope": "Permissive MIT template generator (isolated MD kernel)",
+      "version": "0.16.0"
+    },
+    "pdbfixer": {
+      "license": "MIT",
+      "license_files": [
+        ".licenses/pdbfixer_LICENSE.txt"
+      ],
+      "license_scope": "Permissive MIT structure preparation (isolated kernels)",
+      "version": "1.12"
+    },
+    "pymol_open_source": {
+      "license": "PyMOL-Open-Source-BSD-Like",
+      "license_files": [
+        ".licenses/pymol_LICENSE.txt"
+      ],
+      "license_scope": "Permissive historical-BSD visualization kernel (isolated uv run)",
+      "version": "3.2.0.3"
+    },
+    "rdkit": {
+      "license": "BSD-3-Clause",
+      "license_files": [
+        ".licenses/rdkit_LICENSE.txt"
+      ],
+      "license_scope": "Permissive BSD-3-Clause cheminformatics kernel",
+      "version": "2026.03.5"
+    }
+  }
+}

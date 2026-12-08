@@ -26,9 +26,19 @@ pub const PHASE4_STEPS: &[&str] = &[
     "4f_phase4_shortlist",
 ];
 
+pub const PHASE5_STEPS: &[&str] = &[
+    "5a_pocket_selectivity_map",
+    "5b_docking_and_strain",
+    "5c_boltz2_cofolding_plif",
+    "5d_openmm_md_stability",
+    "5e_3d_visualization",
+    "5f_phase5_gate3_evidence_dossier",
+];
+
 pub const GATE1_BASELINE_COMMIT: &str = "7b0ab651c7400a9a2ec949a433bc34d2d7205e33";
 pub const GATE2_BASELINE_COMMIT: &str = "c35fbc4bf9a56caa35f450bab2b25c3022a43510";
 pub const GATE2_SOURCE_COMMIT: &str = "1e34ab1ec01640740e61f3663896f71d927a9970";
+pub const PHASE4_BASELINE_COMMIT: &str = "f1b832105c1761ea13ed52d2982abd81456d6401";
 
 pub fn current_git_head(repo_root: &Path) -> String {
     match Command::new("git")
@@ -210,11 +220,36 @@ pub fn verify_phase4_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
     Ok(())
 }
 
+pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<()> {
+    let progress = load_progress(curated_dir)?;
+    let baseline = load_baseline_progress(repo_root, PHASE4_BASELINE_COMMIT)?;
+    if progress["gates"]["gate1"] != baseline["gates"]["gate1"] {
+        bail!("gates.gate1 mutated relative to Phase 4 baseline commit");
+    }
+    if progress["gates"]["gate2"] != baseline["gates"]["gate2"] {
+        bail!("gates.gate2 mutated relative to Phase 4 baseline commit");
+    }
+    if progress["gates"].get("gate3").is_some() {
+        bail!("gates.gate3 must not be written or flipped before maintainer review");
+    }
+    for (step_key, step_val) in baseline["steps"]
+        .as_object()
+        .context("baseline steps must be object")?
+    {
+        if progress["steps"].get(step_key) != Some(step_val) {
+            bail!("Phase 1-4 step {step_key} mutated relative to Phase 4 baseline");
+        }
+    }
+    verify_manifest_and_step_outputs(repo_root, curated_dir, &progress)?;
+    Ok(())
+}
+
 pub fn valid_steps_for_phase(phase: u8) -> Result<&'static [&'static str]> {
     match phase {
         3 => Ok(PHASE3_STEPS),
         4 => Ok(PHASE4_STEPS),
-        _ => bail!("unsupported checkpoint phase {phase}; expected 3 or 4"),
+        5 => Ok(PHASE5_STEPS),
+        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, or 5"),
     }
 }
 
@@ -304,6 +339,7 @@ pub fn verify_phase_checkpoint(repo_root: &Path, curated_dir: &Path, phase: u8) 
     match phase {
         3 => verify_phase3_checkpoint(repo_root, curated_dir),
         4 => verify_phase4_checkpoint(repo_root, curated_dir),
-        _ => bail!("unsupported checkpoint phase {phase}; expected 3 or 4"),
+        5 => verify_phase5_checkpoint(repo_root, curated_dir),
+        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, or 5"),
     }
 }

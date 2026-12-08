@@ -1,3 +1,7 @@
+# Local untracked tools, caches, and scratch artifacts
+.scratch/
+.boltz/
+
 # Secrets & environment variables — NEVER commit
 .env
 .env.*
@@ -34,8 +38,9 @@ data/downloads/
 /target/
 **/*.rs.bk
 
-# Python / uv
+# Python / uv / pixi
 .venv/
+.pixi/
 __pycache__/
 *.py[cod]
 .pytest_cache/

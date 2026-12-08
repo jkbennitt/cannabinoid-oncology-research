@@ -59,23 +59,50 @@ impl IngestHttp {
     }
 
     pub async fn get_text(&self, url: &str) -> Result<String> {
-        let resp = self
-            .client
-            .get(url)
-            .send()
-            .await
-            .with_context(|| format!("HTTP GET failed for {url}"))?;
-        if !resp.status().is_success() {
-            bail!("HTTP GET {} returned {} for {url}", resp.status(), resp.status().as_u16());
+        let backoffs_ms = [500u64, 1500, 3000];
+        let mut last_err = anyhow::anyhow!("HTTP GET failed for {url}");
+        for attempt in 0..=backoffs_ms.len() {
+            match self
+                .client
+                .get(url)
+                .header("Accept-Encoding", "identity")
+                .send()
+                .await
+            {
+                Ok(resp) => {
+                    let status = resp.status();
+                    if status.is_success() {
+                        let body = resp
+                            .text()
+                            .await
+                            .with_context(|| format!("failed to read HTTP body from {url}"))?;
+                        if body.trim().is_empty() {
+                            last_err = anyhow::anyhow!("empty HTTP body returned from {url}");
+                        } else {
+                            if self.pacing_ms > 0 {
+                                sleep(Duration::from_millis(self.pacing_ms)).await;
+                            }
+                            return Ok(body);
+                        }
+                    } else if status.as_u16() == 429 || status.is_server_error() {
+                        last_err = anyhow::anyhow!(
+                            "HTTP GET {} returned {} for {url}",
+                            status,
+                            status.as_u16()
+                        );
+                    } else {
+                        bail!("HTTP GET {} returned {} for {url}", status, status.as_u16());
+                    }
+                }
+                Err(err) => {
+                    last_err = anyhow::Error::new(err).context(format!("HTTP GET failed for {url}"));
+                }
+            }
+            if let Some(&delay_ms) = backoffs_ms.get(attempt) {
+                sleep(Duration::from_millis(delay_ms)).await;
+            }
         }
-        let body = resp
-            .text()
-            .await
-            .with_context(|| format!("failed to read HTTP body from {url}"))?;
-        if self.pacing_ms > 0 {
-            sleep(Duration::from_millis(self.pacing_ms)).await;
-        }
-        Ok(body)
+        Err(last_err)
     }
 
     pub async fn get_json_cached(&self, cache_path: &Path, url: &str) -> Result<Value> {
@@ -108,23 +135,54 @@ impl IngestHttp {
                 .with_context(|| format!("failed to parse cache {}", cache_path.display()))?;
             return Ok(Some(val));
         }
-        let resp = self
-            .client
-            .get(url)
-            .send()
-            .await
-            .with_context(|| format!("HTTP GET failed for {url}"))?;
-        let status = resp.status();
-        if status.as_u16() == 404 {
-            return Ok(None);
+        let backoffs_ms = [500u64, 1500, 3000];
+        let mut last_err = anyhow::anyhow!("HTTP GET failed for {url}");
+        let mut fetched_text: Option<String> = None;
+        for attempt in 0..=backoffs_ms.len() {
+            match self
+                .client
+                .get(url)
+                .header("Accept-Encoding", "identity")
+                .send()
+                .await
+            {
+                Ok(resp) => {
+                    let status = resp.status();
+                    if status.as_u16() == 404 {
+                        return Ok(None);
+                    }
+                    if status.is_success() {
+                        let body = resp.text().await?;
+                        if body.trim().is_empty() {
+                            last_err = anyhow::anyhow!("empty HTTP body returned from {url}");
+                        } else {
+                            if self.pacing_ms > 0 {
+                                sleep(Duration::from_millis(self.pacing_ms)).await;
+                            }
+                            fetched_text = Some(body);
+                            break;
+                        }
+                    } else if status.as_u16() == 429 || status.is_server_error() {
+                        last_err = anyhow::anyhow!(
+                            "HTTP GET {} returned {} for {url}",
+                            status,
+                            status.as_u16()
+                        );
+                    } else {
+                        bail!("HTTP GET {} returned {} for {url}", status, status.as_u16());
+                    }
+                }
+                Err(err) => {
+                    last_err = anyhow::Error::new(err).context(format!("HTTP GET failed for {url}"));
+                }
+            }
+            if let Some(&delay_ms) = backoffs_ms.get(attempt) {
+                sleep(Duration::from_millis(delay_ms)).await;
+            }
         }
-        if !status.is_success() {
-            bail!("HTTP GET {} returned {} for {url}", status, status.as_u16());
-        }
-        let text = resp.text().await?;
-        if self.pacing_ms > 0 {
-            sleep(Duration::from_millis(self.pacing_ms)).await;
-        }
+        let Some(text) = fetched_text else {
+            return Err(last_err);
+        };
         let parsed: Value = serde_json::from_str(&text)
             .with_context(|| format!("failed to decode JSON from {url}"))?;
         if let Some(parent) = cache_path.parent() {
