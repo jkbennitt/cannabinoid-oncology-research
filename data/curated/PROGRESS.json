@@ -1138,7 +1138,37 @@
         }
       ],
       "status": "done"
+    },
+    "g3a_cyp_efflux_predictions": {
+      "completed_utc": "2026-12-08T06:26:10Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3a_cyp_efflux_training_datasets.parquet",
+          "sha256": "6f23e7fbf9627f6ec51af62db34992807bb28a06ce154b60ca6da24be4ac64f8"
+        },
+        {
+          "path": "data/curated/g3a_cyp_efflux_predictions.json",
+          "sha256": "6b742203d8cf14b7cc2ccdccd2ef0d747af4a326a066dc91def2396f6bffd7aa"
+        },
+        {
+          "path": "data/curated/g3a_cyp_efflux_predictions.parquet",
+          "sha256": "a218a21b323f1646e62cbe26fc3823cb837357aab64296beae372c58250ad335"
+        }
+      ],
+      "status": "done"
+    },
+    "g3b_ici_interaction_evidence": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "g3c_synthesis_attestations": {
+      "outputs": [],
+      "status": "pending"
+    },
+    "g3d_gate3_decision_package": {
+      "outputs": [],
+      "status": "pending"
     }
   },
-  "updated_utc": "2026-12-08T05:02:49Z"
+  "updated_utc": "2026-12-08T06:26:10Z"
 }

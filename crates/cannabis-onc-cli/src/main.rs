@@ -18,6 +18,7 @@ use cannabis_onc_core::{
     gate2, merkle_cache, no_comments, phase4, provenance, tabular,
 };
 use cannabis_onc_ingest::{
+    gate3_cyp_efflux::{ingest_gate3_cyp_efflux_training_datasets, run_gate3_cyp_efflux_kernel},
     phase1_clinical_trials::run_phase1_clinical_trials,
     phase1_literature::run_phase1_literature,
     phase1_ontologies::run_phase1_ontologies,
@@ -468,6 +469,24 @@ enum Commands {
     Bench {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3a: Ingest ChEMBL human CYP3A4/2C9/2C19 and ABCB1/ABCG2 IC50 training datasets into Parquet.")]
+    IngestGate3CypEfflux {
+        #[arg(long, default_value = ".scratch/gate3_cache/cyp_efflux")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3a: Run calibrated Murcko-scaffold CV CYP450/efflux ML predictors and score Gate 3 leads.")]
+    RunGate3CypEfflux {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value_t = 20261208)]
+        seed: u64,
     },
 }
 
@@ -2111,6 +2130,27 @@ async fn main() -> Result<()> {
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
             println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Commands::IngestGate3CypEfflux {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (total, counts) =
+                ingest_gate3_cyp_efflux_training_datasets(&repo_root, &cache_dir, &output_dir)
+                    .await?;
+            println!(
+                "G3A_TRAINING_INGEST_OK total_rows={total} counts={}",
+                serde_json::to_string(&counts)?
+            );
+        }
+        Commands::RunGate3CypEfflux {
+            repo_root,
+            curated_dir,
+            seed,
+        } => {
+            let out = run_gate3_cyp_efflux_kernel(&repo_root, &curated_dir, seed)?;
+            print!("{out}");
         }
     }
     Ok(())

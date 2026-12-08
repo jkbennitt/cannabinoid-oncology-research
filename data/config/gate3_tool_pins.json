@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "gate3_steps": [
+    "g3a_cyp_efflux_predictions",
+    "g3b_ici_interaction_evidence",
+    "g3c_synthesis_attestations",
+    "g3d_gate3_decision_package"
+  ],
+  "phase5_baseline_commit": "35ee9f311f5d45bad8724cbec035642d93d98bf0",
+  "deterministic_seed": 20261208,
+  "y_scramble_seeds": [201, 202, 203, 204, 205],
+  "pep723_python_pins": {
+    "rdkit": "2025.9.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "forbidden_clinical_or_hype_phrases": [
+    "breakthrough",
+    "miracle",
+    "revolutionary",
+    "clinical cure",
+    "cure cancer",
+    "cures cancer",
+    "clinical dosing",
+    "dosing regimen",
+    "prescribe",
+    "prescribed",
+    "therapeutic efficacy in patients",
+    "treats cancer",
+    "peripheral lock selected",
+    "/Users/"
+  ],
+  "required_license_files": [
+    ".licenses/rdkit_LICENSE.txt",
+    ".licenses/scikit_learn_LICENSE.txt",
+    ".licenses/scipy_LICENSE.txt",
+    ".licenses/numpy_LICENSE.txt",
+    ".licenses/pandas_LICENSE.txt",
+    ".licenses/pyarrow_LICENSE.txt",
+    ".licenses/joblib_LICENSE.txt",
+    ".licenses/ord_LICENSE.txt",
+    ".licenses/chembl_database_LICENSE.txt",
+    ".licenses/pubchem_database_LICENSE.txt",
+    ".licenses/pubmed_database_LICENSE.txt"
+  ],
+  "pinned_tools": {
+    "rdkit": {
+      "version": "2025.9.5",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause cheminformatics kernel (isolated uv script)",
+      "license_files": [
+        ".licenses/rdkit_LICENSE.txt"
+      ]
+    },
+    "scikit_learn": {
+      "version": "1.9.1",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause calibrated ML classifiers & regressors (isolated uv script)",
+      "license_files": [
+        ".licenses/scikit_learn_LICENSE.txt"
+      ]
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause statistical kernel dependency (isolated uv script)",
+      "license_files": [
+        ".licenses/scipy_LICENSE.txt"
+      ]
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause numerical array dependency (isolated uv script)",
+      "license_files": [
+        ".licenses/numpy_LICENSE.txt"
+      ]
+    },
+    "pandas": {
+      "version": "3.1.2",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause tabular kernel dependency (isolated uv script)",
+      "license_files": [
+        ".licenses/pandas_LICENSE.txt"
+      ]
+    },
+    "pyarrow": {
+      "version": "26.0.1",
+      "license": "Apache-2.0",
+      "license_scope": "Permissive Apache-2.0 Parquet IPC & serialization dependency (isolated uv script)",
+      "license_files": [
+        ".licenses/pyarrow_LICENSE.txt"
+      ]
+    },
+    "joblib": {
+      "version": "1.6.0",
+      "license": "BSD-3-Clause",
+      "license_scope": "Permissive BSD-3-Clause deterministic artifact serialization (isolated uv script)",
+      "license_files": [
+        ".licenses/joblib_LICENSE.txt"
+      ]
+    },
+    "open_reaction_database": {
+      "version": "ord-v2-api",
+      "license": "CC-BY-SA-4.0+Apache-2.0",
+      "license_scope": "External ORD v2 REST reaction precedent query + Apache-2.0 ord-schema attribution",
+      "license_files": [
+        ".licenses/ord_LICENSE.txt"
+      ]
+    }
+  }
+}

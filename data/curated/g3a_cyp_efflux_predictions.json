@@ -1,0 +1,3764 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-08T06:22:43Z",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "scope_guardrail": "Preclinical in silico ADME/CYP/transporter predictions only. Not a clinical drug-interaction clearance or patient dosing recommendation.",
+  "deterministic_seed": 20261208,
+  "model_version": "sklearn-1.9.1_seed-20261208",
+  "feature_set": "Morgan_ECFP4_2048bit + 16_RDKit_2D_PhysChem_Descriptors",
+  "training_parquet": "data/curated/g3a_cyp_efflux_training_datasets.parquet",
+  "predictions_parquet": "data/curated/g3a_cyp_efflux_predictions.parquet",
+  "endpoint_models": {
+    "CYP3A4_inhibition": {
+      "endpoint_id": "CYP3A4_inhibition",
+      "target_symbol": "CYP3A4",
+      "target_chembl_id": "CHEMBL340",
+      "pubchem_reference_aid": "AID:884",
+      "n_unique_compounds": 3862,
+      "n_active_le_10um": 1802,
+      "n_inactive_gt_10um": 2060,
+      "n_exact_ic50_regression": 2522,
+      "selected_classifier_family": "rf_balanced",
+      "selected_regressor_family": "ridge_reg",
+      "scaffold_cv_roc_auc": 0.8574,
+      "scaffold_cv_pr_auc": 0.8506,
+      "scaffold_cv_brier": 0.1624,
+      "scaffold_cv_balanced_accuracy": 0.774,
+      "scaffold_cv_rmse_pic50": 0.7329,
+      "scaffold_cv_r2_pic50": 0.4062,
+      "y_scramble_mean_roc_auc": 0.5004,
+      "y_scramble_max_roc_auc": 0.5155,
+      "y_scramble_auc_margin": 0.357,
+      "classifier_benchmarks": {
+        "rf_balanced": {
+          "scaffold_cv_roc_auc": 0.8574,
+          "scaffold_cv_pr_auc": 0.8506,
+          "scaffold_cv_brier": 0.1624,
+          "scaffold_cv_balanced_accuracy": 0.774
+        },
+        "et_balanced": {
+          "scaffold_cv_roc_auc": 0.8556,
+          "scaffold_cv_pr_auc": 0.8474,
+          "scaffold_cv_brier": 0.1649,
+          "scaffold_cv_balanced_accuracy": 0.7725
+        },
+        "logreg_l2": {
+          "scaffold_cv_roc_auc": 0.8508,
+          "scaffold_cv_pr_auc": 0.8356,
+          "scaffold_cv_brier": 0.1584,
+          "scaffold_cv_balanced_accuracy": 0.772
+        }
+      },
+      "regressor_benchmarks": {
+        "rf_reg": {
+          "scaffold_cv_rmse_pic50": 0.7335,
+          "scaffold_cv_mae_pic50": 0.551,
+          "scaffold_cv_r2": 0.4052,
+          "oof_abs_error_q90_pic50": 1.1532,
+          "n_exact_ic50": 2522
+        },
+        "ridge_reg": {
+          "scaffold_cv_rmse_pic50": 0.7329,
+          "scaffold_cv_mae_pic50": 0.5464,
+          "scaffold_cv_r2": 0.4062,
+          "oof_abs_error_q90_pic50": 1.1673,
+          "n_exact_ic50": 2522
+        }
+      },
+      "model_version": "sklearn-1.9.1_seed-20261208",
+      "seed": 20261208,
+      "evidence_tier": "in_silico"
+    },
+    "CYP2C9_inhibition": {
+      "endpoint_id": "CYP2C9_inhibition",
+      "target_symbol": "CYP2C9",
+      "target_chembl_id": "CHEMBL3397",
+      "pubchem_reference_aid": "AID:883",
+      "n_unique_compounds": 4251,
+      "n_active_le_10um": 1447,
+      "n_inactive_gt_10um": 2804,
+      "n_exact_ic50_regression": 2231,
+      "selected_classifier_family": "rf_balanced",
+      "selected_regressor_family": "ridge_reg",
+      "scaffold_cv_roc_auc": 0.7978,
+      "scaffold_cv_pr_auc": 0.6906,
+      "scaffold_cv_brier": 0.1766,
+      "scaffold_cv_balanced_accuracy": 0.7063,
+      "scaffold_cv_rmse_pic50": 0.6486,
+      "scaffold_cv_r2_pic50": 0.2903,
+      "y_scramble_mean_roc_auc": 0.5152,
+      "y_scramble_max_roc_auc": 0.5357,
+      "y_scramble_auc_margin": 0.2826,
+      "classifier_benchmarks": {
+        "rf_balanced": {
+          "scaffold_cv_roc_auc": 0.7978,
+          "scaffold_cv_pr_auc": 0.6906,
+          "scaffold_cv_brier": 0.1766,
+          "scaffold_cv_balanced_accuracy": 0.7063
+        },
+        "et_balanced": {
+          "scaffold_cv_roc_auc": 0.7929,
+          "scaffold_cv_pr_auc": 0.6895,
+          "scaffold_cv_brier": 0.1814,
+          "scaffold_cv_balanced_accuracy": 0.7038
+        },
+        "logreg_l2": {
+          "scaffold_cv_roc_auc": 0.7883,
+          "scaffold_cv_pr_auc": 0.6663,
+          "scaffold_cv_brier": 0.1842,
+          "scaffold_cv_balanced_accuracy": 0.7148
+        }
+      },
+      "regressor_benchmarks": {
+        "rf_reg": {
+          "scaffold_cv_rmse_pic50": 0.6572,
+          "scaffold_cv_mae_pic50": 0.4927,
+          "scaffold_cv_r2": 0.2714,
+          "oof_abs_error_q90_pic50": 0.9942,
+          "n_exact_ic50": 2231
+        },
+        "ridge_reg": {
+          "scaffold_cv_rmse_pic50": 0.6486,
+          "scaffold_cv_mae_pic50": 0.4839,
+          "scaffold_cv_r2": 0.2903,
+          "oof_abs_error_q90_pic50": 0.9698,
+          "n_exact_ic50": 2231
+        }
+      },
+      "model_version": "sklearn-1.9.1_seed-20261208",
+      "seed": 20261208,
+      "evidence_tier": "in_silico"
+    },
+    "CYP2C19_inhibition": {
+      "endpoint_id": "CYP2C19_inhibition",
+      "target_symbol": "CYP2C19",
+      "target_chembl_id": "CHEMBL3622",
+      "pubchem_reference_aid": "AID:899",
+      "n_unique_compounds": 3474,
+      "n_active_le_10um": 896,
+      "n_inactive_gt_10um": 2578,
+      "n_exact_ic50_regression": 1592,
+      "selected_classifier_family": "rf_balanced",
+      "selected_regressor_family": "ridge_reg",
+      "scaffold_cv_roc_auc": 0.7804,
+      "scaffold_cv_pr_auc": 0.5907,
+      "scaffold_cv_brier": 0.1667,
+      "scaffold_cv_balanced_accuracy": 0.6782,
+      "scaffold_cv_rmse_pic50": 0.6524,
+      "scaffold_cv_r2_pic50": 0.2183,
+      "y_scramble_mean_roc_auc": 0.5067,
+      "y_scramble_max_roc_auc": 0.5469,
+      "y_scramble_auc_margin": 0.2737,
+      "classifier_benchmarks": {
+        "rf_balanced": {
+          "scaffold_cv_roc_auc": 0.7804,
+          "scaffold_cv_pr_auc": 0.5907,
+          "scaffold_cv_brier": 0.1667,
+          "scaffold_cv_balanced_accuracy": 0.6782
+        },
+        "et_balanced": {
+          "scaffold_cv_roc_auc": 0.7637,
+          "scaffold_cv_pr_auc": 0.574,
+          "scaffold_cv_brier": 0.1773,
+          "scaffold_cv_balanced_accuracy": 0.6805
+        },
+        "logreg_l2": {
+          "scaffold_cv_roc_auc": 0.7612,
+          "scaffold_cv_pr_auc": 0.5463,
+          "scaffold_cv_brier": 0.1869,
+          "scaffold_cv_balanced_accuracy": 0.6857
+        }
+      },
+      "regressor_benchmarks": {
+        "rf_reg": {
+          "scaffold_cv_rmse_pic50": 0.6619,
+          "scaffold_cv_mae_pic50": 0.496,
+          "scaffold_cv_r2": 0.1954,
+          "oof_abs_error_q90_pic50": 1.0178,
+          "n_exact_ic50": 1592
+        },
+        "ridge_reg": {
+          "scaffold_cv_rmse_pic50": 0.6524,
+          "scaffold_cv_mae_pic50": 0.4947,
+          "scaffold_cv_r2": 0.2183,
+          "oof_abs_error_q90_pic50": 1.0472,
+          "n_exact_ic50": 1592
+        }
+      },
+      "model_version": "sklearn-1.9.1_seed-20261208",
+      "seed": 20261208,
+      "evidence_tier": "in_silico"
+    },
+    "ABCB1_efflux_transporter": {
+      "endpoint_id": "ABCB1_efflux_transporter",
+      "target_symbol": "ABCB1",
+      "target_chembl_id": "CHEMBL4302",
+      "pubchem_reference_aid": null,
+      "n_unique_compounds": 1353,
+      "n_active_le_10um": 924,
+      "n_inactive_gt_10um": 429,
+      "n_exact_ic50_regression": 1262,
+      "selected_classifier_family": "rf_balanced",
+      "selected_regressor_family": "rf_reg",
+      "scaffold_cv_roc_auc": 0.807,
+      "scaffold_cv_pr_auc": 0.8995,
+      "scaffold_cv_brier": 0.1638,
+      "scaffold_cv_balanced_accuracy": 0.723,
+      "scaffold_cv_rmse_pic50": 0.7307,
+      "scaffold_cv_r2_pic50": 0.474,
+      "y_scramble_mean_roc_auc": 0.504,
+      "y_scramble_max_roc_auc": 0.5204,
+      "y_scramble_auc_margin": 0.303,
+      "classifier_benchmarks": {
+        "rf_balanced": {
+          "scaffold_cv_roc_auc": 0.807,
+          "scaffold_cv_pr_auc": 0.8995,
+          "scaffold_cv_brier": 0.1638,
+          "scaffold_cv_balanced_accuracy": 0.723
+        },
+        "et_balanced": {
+          "scaffold_cv_roc_auc": 0.8042,
+          "scaffold_cv_pr_auc": 0.8977,
+          "scaffold_cv_brier": 0.1682,
+          "scaffold_cv_balanced_accuracy": 0.7276
+        },
+        "logreg_l2": {
+          "scaffold_cv_roc_auc": 0.7989,
+          "scaffold_cv_pr_auc": 0.8868,
+          "scaffold_cv_brier": 0.1728,
+          "scaffold_cv_balanced_accuracy": 0.7199
+        }
+      },
+      "regressor_benchmarks": {
+        "rf_reg": {
+          "scaffold_cv_rmse_pic50": 0.7307,
+          "scaffold_cv_mae_pic50": 0.5509,
+          "scaffold_cv_r2": 0.474,
+          "oof_abs_error_q90_pic50": 1.1725,
+          "n_exact_ic50": 1262
+        },
+        "ridge_reg": {
+          "scaffold_cv_rmse_pic50": 0.738,
+          "scaffold_cv_mae_pic50": 0.5516,
+          "scaffold_cv_r2": 0.4633,
+          "oof_abs_error_q90_pic50": 1.2096,
+          "n_exact_ic50": 1262
+        }
+      },
+      "model_version": "sklearn-1.9.1_seed-20261208",
+      "seed": 20261208,
+      "evidence_tier": "in_silico"
+    },
+    "ABCG2_efflux_transporter": {
+      "endpoint_id": "ABCG2_efflux_transporter",
+      "target_symbol": "ABCG2",
+      "target_chembl_id": "CHEMBL5393",
+      "pubchem_reference_aid": null,
+      "n_unique_compounds": 1054,
+      "n_active_le_10um": 835,
+      "n_inactive_gt_10um": 219,
+      "n_exact_ic50_regression": 999,
+      "selected_classifier_family": "rf_balanced",
+      "selected_regressor_family": "rf_reg",
+      "scaffold_cv_roc_auc": 0.8286,
+      "scaffold_cv_pr_auc": 0.9466,
+      "scaffold_cv_brier": 0.1348,
+      "scaffold_cv_balanced_accuracy": 0.7093,
+      "scaffold_cv_rmse_pic50": 0.5986,
+      "scaffold_cv_r2_pic50": 0.4853,
+      "y_scramble_mean_roc_auc": 0.5174,
+      "y_scramble_max_roc_auc": 0.5272,
+      "y_scramble_auc_margin": 0.3112,
+      "classifier_benchmarks": {
+        "rf_balanced": {
+          "scaffold_cv_roc_auc": 0.8286,
+          "scaffold_cv_pr_auc": 0.9466,
+          "scaffold_cv_brier": 0.1348,
+          "scaffold_cv_balanced_accuracy": 0.7093
+        },
+        "et_balanced": {
+          "scaffold_cv_roc_auc": 0.8241,
+          "scaffold_cv_pr_auc": 0.9451,
+          "scaffold_cv_brier": 0.1437,
+          "scaffold_cv_balanced_accuracy": 0.7249
+        },
+        "logreg_l2": {
+          "scaffold_cv_roc_auc": 0.8101,
+          "scaffold_cv_pr_auc": 0.9391,
+          "scaffold_cv_brier": 0.1507,
+          "scaffold_cv_balanced_accuracy": 0.7218
+        }
+      },
+      "regressor_benchmarks": {
+        "rf_reg": {
+          "scaffold_cv_rmse_pic50": 0.5986,
+          "scaffold_cv_mae_pic50": 0.4592,
+          "scaffold_cv_r2": 0.4853,
+          "oof_abs_error_q90_pic50": 0.9268,
+          "n_exact_ic50": 999
+        },
+        "ridge_reg": {
+          "scaffold_cv_rmse_pic50": 0.6074,
+          "scaffold_cv_mae_pic50": 0.4601,
+          "scaffold_cv_r2": 0.47,
+          "oof_abs_error_q90_pic50": 0.9346,
+          "n_exact_ic50": 999
+        }
+      },
+      "model_version": "sklearn-1.9.1_seed-20261208",
+      "seed": 20261208,
+      "evidence_tier": "in_silico"
+    }
+  },
+  "drug_control_results": [
+    {
+      "control_id": "ketoconazole",
+      "name": "Ketoconazole",
+      "pubchem_cid": 47576,
+      "inchikey": "XMAYWYJOQHXEEK-ZEQKJWHPSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.6974,
+          "predicted_ic50_um": 0.12,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 1,
+          "predicted_probability": 0.605,
+          "predicted_ic50_um": 4.7,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:47576|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "b5a3eb98a7aa541569ad559c2c5e3e6146bc3ecb877a2c8281b2b243609b7c78"
+    },
+    {
+      "control_id": "ritonavir",
+      "name": "Ritonavir",
+      "pubchem_cid": 392622,
+      "inchikey": "NCDNCNXCDXHOMX-XGKFQTDJSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.9558,
+          "predicted_ic50_um": 0.13,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:392622|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9bd1c39060a2be673264751d6e3bd0e36a893f848cbf49a58062d123b6cf92de"
+    },
+    {
+      "control_id": "sulfaphenazole",
+      "name": "Sulfaphenazole",
+      "pubchem_cid": 5335,
+      "inchikey": "QWCJHSGMANYXCW-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP2C9_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.4467,
+          "predicted_ic50_um": 9.0,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": false
+        }
+      },
+      "all_expected_checks_passed": false,
+      "source_id": "CID:5335|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "22b8e566e413dd406a1aa544dd547d798993eef129f821866cf1bfd0cff924c3"
+    },
+    {
+      "control_id": "miconazole",
+      "name": "Miconazole",
+      "pubchem_cid": 4189,
+      "inchikey": "BYBLEWFAAKGYCD-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.8309,
+          "predicted_ic50_um": 0.11,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.7389,
+          "predicted_ic50_um": 1.0,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.838,
+          "predicted_ic50_um": 0.23,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:4189|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9d8f8140abe91e11d0cc15268624c4c0c2da14933efc63385a33f9e340b37ecd"
+    },
+    {
+      "control_id": "ticlopidine",
+      "name": "Ticlopidine",
+      "pubchem_cid": 5472,
+      "inchikey": "PHWBOXQYWZNQIN-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP2C19_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.6003,
+          "predicted_ic50_um": 2.6,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:5472|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "bf875fcfc16faf7c7e2d4bb8aa36eaa2cc7eeba1aef24ae9e5f1ad4f7047573b"
+    },
+    {
+      "control_id": "fluconazole",
+      "name": "Fluconazole",
+      "pubchem_cid": 3365,
+      "inchikey": "RFHAOTPXVQNOHP-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP2C19_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.4818,
+          "predicted_ic50_um": 4.3,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": false
+        }
+      },
+      "all_expected_checks_passed": false,
+      "source_id": "CID:3365|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "5d5a6d0b6ed353428eefbc2c756a018ef8e9be97af2856e81990372db4e19d32"
+    },
+    {
+      "control_id": "fluvoxamine",
+      "name": "Fluvoxamine",
+      "pubchem_cid": 5324346,
+      "inchikey": "CJOFXWAVKWHTFT-XSFVSMFZSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "CYP2C19_inhibition": {
+          "expected_class": 1,
+          "predicted_probability": 0.448,
+          "predicted_ic50_um": 2.9,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": false
+        }
+      },
+      "all_expected_checks_passed": false,
+      "source_id": "CID:5324346|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "0998e54df25e2c8017c9616d66afa4e07dc97612ff447f1c90d7043b60b5c44e"
+    },
+    {
+      "control_id": "verapamil",
+      "name": "Verapamil",
+      "pubchem_cid": 2520,
+      "inchikey": "SGTNSNPWRIOYBX-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "ABCB1_efflux_transporter": {
+          "expected_class": 1,
+          "predicted_probability": 0.7572,
+          "predicted_ic50_um": 2.6,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:2520|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "971193b8073ce2f6914ddfae94dc64a6c043ee5f6763c1ac5e1f5758d452c392"
+    },
+    {
+      "control_id": "elacridar",
+      "name": "Elacridar",
+      "pubchem_cid": 119373,
+      "inchikey": "OSFCMRGOZNQUSW-UHFFFAOYSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "ABCB1_efflux_transporter": {
+          "expected_class": 1,
+          "predicted_probability": 0.836,
+          "predicted_ic50_um": 0.72,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:119373|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "3889cc66c81f3b979ba5dcd7254e8c9fcaf541ffc85c843ab771dd1ddead5cc6"
+    },
+    {
+      "control_id": "ko143",
+      "name": "Ko143",
+      "pubchem_cid": 10322450,
+      "inchikey": "NXNRAECHCJZNRF-JBACZVJFSA-N",
+      "control_role": "positive_inhibitor",
+      "endpoint_checks": {
+        "ABCG2_efflux_transporter": {
+          "expected_class": 1,
+          "predicted_probability": 0.9372,
+          "predicted_ic50_um": 0.39,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:10322450|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "c1090e29835251a26c56ad5e1977b37fdc92f8da98bb0ed29f78ab0200510926"
+    },
+    {
+      "control_id": "metformin",
+      "name": "Metformin",
+      "pubchem_cid": 4091,
+      "inchikey": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+      "control_role": "negative_non_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.223,
+          "predicted_ic50_um": 240.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2063,
+          "predicted_ic50_um": 130.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.4398,
+          "predicted_ic50_um": 6.5,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.2175,
+          "predicted_ic50_um": 10.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCG2_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.3067,
+          "predicted_ic50_um": 8.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:4091|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fede2834836c4a672788e84eccefd24fe2105dcb7db79320d0d68fe7913bc904"
+    },
+    {
+      "control_id": "acetaminophen",
+      "name": "Acetaminophen",
+      "pubchem_cid": 1983,
+      "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "control_role": "negative_non_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2057,
+          "predicted_ic50_um": 21.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2568,
+          "predicted_ic50_um": 10.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.3297,
+          "predicted_ic50_um": 9.3,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.1907,
+          "predicted_ic50_um": 21.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCG2_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.3702,
+          "predicted_ic50_um": 5.6,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:1983|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "14dfb6ea55c4a5ed9be85826a20b0710bd72cb7918705b152a6567755d7d641c"
+    },
+    {
+      "control_id": "caffeine",
+      "name": "Caffeine",
+      "pubchem_cid": 2519,
+      "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "control_role": "negative_non_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2007,
+          "predicted_ic50_um": 45.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.1996,
+          "predicted_ic50_um": 49.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2708,
+          "predicted_ic50_um": 19.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.2133,
+          "predicted_ic50_um": 13.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCG2_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.4108,
+          "predicted_ic50_um": 4.4,
+          "excluded_matching_inchikey14_rows": 1,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:2519|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "9523282c10b6f1b52fb4b78d56b25f722c98768cc62310093d62f1a51478e5b0"
+    },
+    {
+      "control_id": "temozolomide",
+      "name": "Temozolomide",
+      "pubchem_cid": 5394,
+      "inchikey": "BPEGJWRSRHCHSN-UHFFFAOYSA-N",
+      "control_role": "negative_non_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2194,
+          "predicted_ic50_um": 50.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.1762,
+          "predicted_ic50_um": 48.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2203,
+          "predicted_ic50_um": 13.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.2127,
+          "predicted_ic50_um": 10.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCG2_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.4784,
+          "predicted_ic50_um": 3.4,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:5394|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "d473589be3d6d06a634079b779ef4d0a126310244b488c6e5b03b9d4ae5d6802"
+    },
+    {
+      "control_id": "gemcitabine",
+      "name": "Gemcitabine",
+      "pubchem_cid": 60750,
+      "inchikey": "SDUQYLNIPVEERB-QPPQHZFASA-N",
+      "control_role": "negative_non_inhibitor",
+      "endpoint_checks": {
+        "CYP3A4_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2505,
+          "predicted_ic50_um": 48.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C9_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.1675,
+          "predicted_ic50_um": 98.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "CYP2C19_inhibition": {
+          "expected_class": 0,
+          "predicted_probability": 0.2085,
+          "predicted_ic50_um": 22.0,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCB1_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.2425,
+          "predicted_ic50_um": 7.5,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        },
+        "ABCG2_efflux_transporter": {
+          "expected_class": 0,
+          "predicted_probability": 0.3777,
+          "predicted_ic50_um": 5.3,
+          "excluded_matching_inchikey14_rows": 0,
+          "passed": true
+        }
+      },
+      "all_expected_checks_passed": true,
+      "source_id": "CID:60750|ChEMBL_OOS",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "control_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ce9f853eb2505ffb14634d0913af14e5808900dbb5901ee61482c78a9e78c625"
+    }
+  ],
+  "cannabinoid_benchmark_results": [
+    {
+      "benchmark_id": "cbd",
+      "name": "Cannabidiol (Epidiolex reference)",
+      "pubchem_cid": 644019,
+      "inchikey": "QHMBSVQNZZTUGM-ZWKOTPCHSA-N",
+      "fda_label_cyp_efflux_flags": [
+        "CYP2C19",
+        "CYP2C9",
+        "CYP3A4",
+        "ABCB1",
+        "ABCG2"
+      ],
+      "endpoint_predictions": {
+        "CYP3A4_inhibition": {
+          "predicted_inhibition_probability": 0.3373,
+          "predicted_pic50": 5.09,
+          "predicted_ic50_um": 8.1,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C9_inhibition": {
+          "predicted_inhibition_probability": 0.4068,
+          "predicted_pic50": 5.174,
+          "predicted_ic50_um": 6.7,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C19_inhibition": {
+          "predicted_inhibition_probability": 0.6186,
+          "predicted_pic50": 5.812,
+          "predicted_ic50_um": 1.5,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCB1_efflux_transporter": {
+          "predicted_inhibition_probability": 0.3571,
+          "predicted_pic50": 5.047,
+          "predicted_ic50_um": 9.0,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCG2_efflux_transporter": {
+          "predicted_inhibition_probability": 0.4342,
+          "predicted_pic50": 5.326,
+          "predicted_ic50_um": 4.7,
+          "excluded_matching_inchikey14_rows": 0
+        }
+      },
+      "source_id": "CID:644019",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "cannabinoid_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ddf65b1fbacc2e1d4d69c289a2f48b8ad8cae89eaf9ddea6892bae84a5992e85"
+    },
+    {
+      "benchmark_id": "d9_thc",
+      "name": "(-)-trans-Delta9-THC (Marinol/Syndros reference)",
+      "pubchem_cid": 16078,
+      "inchikey": "CYQFCXCEBYINGO-IAGOWNOFSA-N",
+      "fda_label_cyp_efflux_flags": [
+        "CYP2C9",
+        "CYP3A4"
+      ],
+      "endpoint_predictions": {
+        "CYP3A4_inhibition": {
+          "predicted_inhibition_probability": 0.3631,
+          "predicted_pic50": 5.335,
+          "predicted_ic50_um": 4.6,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C9_inhibition": {
+          "predicted_inhibition_probability": 0.4401,
+          "predicted_pic50": 5.359,
+          "predicted_ic50_um": 4.4,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C19_inhibition": {
+          "predicted_inhibition_probability": 0.6047,
+          "predicted_pic50": 5.888,
+          "predicted_ic50_um": 1.3,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCB1_efflux_transporter": {
+          "predicted_inhibition_probability": 0.3422,
+          "predicted_pic50": 5.16,
+          "predicted_ic50_um": 6.9,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCG2_efflux_transporter": {
+          "predicted_inhibition_probability": 0.4566,
+          "predicted_pic50": 5.318,
+          "predicted_ic50_um": 4.8,
+          "excluded_matching_inchikey14_rows": 0
+        }
+      },
+      "source_id": "CID:16078",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "cannabinoid_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "dd38bc60895af5e9b3aada51f093ee96436f84b5130240160a984eb280e86845"
+    },
+    {
+      "benchmark_id": "jwh_133",
+      "name": "JWH-133",
+      "pubchem_cid": 6918505,
+      "inchikey": "YSBFLLZNALVODA-RBUKOAKNSA-N",
+      "fda_label_cyp_efflux_flags": [],
+      "endpoint_predictions": {
+        "CYP3A4_inhibition": {
+          "predicted_inhibition_probability": 0.3872,
+          "predicted_pic50": 5.512,
+          "predicted_ic50_um": 3.1,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C9_inhibition": {
+          "predicted_inhibition_probability": 0.3811,
+          "predicted_pic50": 5.015,
+          "predicted_ic50_um": 9.7,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C19_inhibition": {
+          "predicted_inhibition_probability": 0.6227,
+          "predicted_pic50": 5.726,
+          "predicted_ic50_um": 1.9,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCB1_efflux_transporter": {
+          "predicted_inhibition_probability": 0.277,
+          "predicted_pic50": 5.121,
+          "predicted_ic50_um": 7.6,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCG2_efflux_transporter": {
+          "predicted_inhibition_probability": 0.4411,
+          "predicted_pic50": 5.372,
+          "predicted_ic50_um": 4.2,
+          "excluded_matching_inchikey14_rows": 0
+        }
+      },
+      "source_id": "CID:6918505",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "cannabinoid_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ff08519b66464a9e9cb9859595e75dbf62a4187d89f7e7d83555e41625e5e914"
+    },
+    {
+      "benchmark_id": "hu_308",
+      "name": "HU-308",
+      "pubchem_cid": 11553430,
+      "inchikey": "CFMRIVODIXTERW-BDTNDASRSA-N",
+      "fda_label_cyp_efflux_flags": [],
+      "endpoint_predictions": {
+        "CYP3A4_inhibition": {
+          "predicted_inhibition_probability": 0.4876,
+          "predicted_pic50": 5.331,
+          "predicted_ic50_um": 4.7,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C9_inhibition": {
+          "predicted_inhibition_probability": 0.3533,
+          "predicted_pic50": 5.366,
+          "predicted_ic50_um": 4.3,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "CYP2C19_inhibition": {
+          "predicted_inhibition_probability": 0.5243,
+          "predicted_pic50": 6.222,
+          "predicted_ic50_um": 0.6,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCB1_efflux_transporter": {
+          "predicted_inhibition_probability": 0.5957,
+          "predicted_pic50": 5.57,
+          "predicted_ic50_um": 2.7,
+          "excluded_matching_inchikey14_rows": 0
+        },
+        "ABCG2_efflux_transporter": {
+          "predicted_inhibition_probability": 0.4792,
+          "predicted_pic50": 5.503,
+          "predicted_ic50_um": 3.1,
+          "excluded_matching_inchikey14_rows": 0
+        }
+      },
+      "source_id": "CID:11553430",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "cannabinoid_benchmark",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8f8e6fb4c8716041b2bbfacd4a5e23dc2e8ea99afc38cc8a02a0a6db5493ea5a"
+    }
+  ],
+  "oncology_regimen_ddi_matrix": {
+    "TCGA-GBM": {
+      "backbone_regimen": "Temozolomide + radiation (+ dexamethasone supportive)",
+      "critical_cyp_enzymes": [
+        "CYP3A4",
+        "CYP2C9"
+      ],
+      "critical_efflux_transporters": [
+        "ABCB1",
+        "ABCG2"
+      ],
+      "rationale": "Temozolomide undergoes non-enzymatic chemical conversion to MTIC, whereas dexamethasone is a CYP3A4/ABCB1 substrate and BBB efflux via ABCB1/ABCG2 limits CNS drug penetration."
+    },
+    "TCGA-PAAD": {
+      "backbone_regimen": "Gemcitabine monotherapy vs FOLFIRINOX (irinotecan/SN-38)",
+      "critical_cyp_enzymes": [
+        "CYP3A4"
+      ],
+      "critical_efflux_transporters": [
+        "ABCG2",
+        "ABCB1"
+      ],
+      "rationale": "Gemcitabine is cleared via cytidine deaminase (non-CYP), whereas FOLFIRINOX irinotecan/SN-38 requires CYP3A4, UGT1A1, and ABCG2/ABCB1 clearance checks."
+    },
+    "TCGA-BRCA": {
+      "backbone_regimen": "Paclitaxel / docetaxel, olaparib, CDK4/6 inhibitors (HER2-negative / TNBC focus)",
+      "critical_cyp_enzymes": [
+        "CYP3A4",
+        "CYP2C9"
+      ],
+      "critical_efflux_transporters": [
+        "ABCB1",
+        "ABCG2"
+      ],
+      "rationale": "Taxanes, olaparib, and palbociclib/abemaciclib are CYP3A4 and ABCB1/ABCG2 substrates."
+    }
+  },
+  "lead_predictions": [
+    {
+      "candidate_id": "vcan_01482",
+      "parent_id": "CHEMBL596579",
+      "inchikey": "GDLBDFVVIAFNFA-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1ccc(S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)c(S(=O)(=O)c2ccccc2F)c1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 3.21,
+      "physicochemical_descriptors": {
+        "MW": 584.635,
+        "cLogP": 3.2033,
+        "TPSA": 117.69,
+        "HBD": 1.0,
+        "HBA": 6.0,
+        "RotB": 7.0,
+        "Fsp3": 0.4545,
+        "HeavyAtoms": 37.0,
+        "Rings": 4.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 2.0,
+        "QED": 0.4999,
+        "SA_Score": 3.954,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.4859,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.716,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.9,
+          "ic50_ci90_low_um": 0.13,
+          "ic50_ci90_high_um": 28.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2444,
+            "nearest_train_chembl_id": "CHEMBL1090209",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.5816,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.316,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.8,
+          "ic50_ci90_low_um": 0.52,
+          "ic50_ci90_high_um": 45.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.7656,
+            "nearest_train_chembl_id": "CHEMBL596579",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.2495,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.304,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.0,
+          "ic50_ci90_low_um": 0.45,
+          "ic50_ci90_high_um": 55.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.25,
+            "nearest_train_chembl_id": "CHEMBL6141805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.534,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.403,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.0,
+          "ic50_ci90_low_um": 0.22,
+          "ic50_ci90_high_um": 70.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2105,
+            "nearest_train_chembl_id": "CHEMBL3763805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3023,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.384,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.1,
+          "ic50_ci90_low_um": 0.43,
+          "ic50_ci90_high_um": 40.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2105,
+            "nearest_train_chembl_id": "CHEMBL3763805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.4711,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4413,
+        "physicochemical_bbb_component": 0.5158,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.5816,
+        "mean_cyp_inhibition_probability": 0.439,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_01482|CHEMBL596579",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "a4dd23fb59f21b22a8f3b46e8267410d50e9524d71a29643ac498f843ec5cfa8"
+    },
+    {
+      "candidate_id": "vcan_00845",
+      "parent_id": "CHEMBL180465",
+      "inchikey": "CWUQQILEUBHVIS-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(C)cc2)c1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 3.05,
+      "physicochemical_descriptors": {
+        "MW": 523.654,
+        "cLogP": 3.2794,
+        "TPSA": 123.68,
+        "HBD": 1.0,
+        "HBA": 7.0,
+        "RotB": 8.0,
+        "Fsp3": 0.2174,
+        "HeavyAtoms": 34.0,
+        "Rings": 3.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 0.0,
+        "QED": 0.4805,
+        "SA_Score": 2.8338,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.5098,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.77,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.7,
+          "ic50_ci90_low_um": 0.12,
+          "ic50_ci90_high_um": 25.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2769,
+            "nearest_train_chembl_id": "CHEMBL2376562",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.5397,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.411,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.9,
+          "ic50_ci90_low_um": 0.42,
+          "ic50_ci90_high_um": 36.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.4,
+            "nearest_train_chembl_id": "CHEMBL245742",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.4175,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.237,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.8,
+          "ic50_ci90_low_um": 0.52,
+          "ic50_ci90_high_um": 65.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2769,
+            "nearest_train_chembl_id": "CHEMBL2376562",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.4259,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.475,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.3,
+          "ic50_ci90_low_um": 0.22,
+          "ic50_ci90_high_um": 50.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2533,
+            "nearest_train_chembl_id": "CHEMBL3263821",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.525,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.461,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.5,
+          "ic50_ci90_low_um": 0.31,
+          "ic50_ci90_high_um": 38.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2295,
+            "nearest_train_chembl_id": "CHEMBL269538",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.4778,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4655,
+        "physicochemical_bbb_component": 0.4962,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.5397,
+        "mean_cyp_inhibition_probability": 0.489,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 3,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_00845|CHEMBL180465",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "688c20c7c313fd1ad9a02625f55fea02dec23788b1eedf085788220e77e4b462"
+    },
+    {
+      "candidate_id": "vcan_05934",
+      "parent_id": "CHEMBL3353441",
+      "inchikey": "WGULDUJSGPVSPE-UJKQEGAGSA-N",
+      "isomeric_smiles": "C[C@H]1CC[C@@H](NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.05,
+      "physicochemical_descriptors": {
+        "MW": 409.461,
+        "cLogP": 3.598,
+        "TPSA": 84.22,
+        "HBD": 2.0,
+        "HBA": 4.0,
+        "RotB": 4.0,
+        "Fsp3": 0.3478,
+        "HeavyAtoms": 30.0,
+        "Rings": 4.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.6897,
+        "SA_Score": 2.4364,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.3544,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.51,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.1,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 45.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3371,
+            "nearest_train_chembl_id": "CHEMBL1089866",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4838,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.578,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.6,
+          "ic50_ci90_low_um": 0.28,
+          "ic50_ci90_high_um": 25.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL561932",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.3236,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.859,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 14.0,
+          "ic50_ci90_low_um": 1.2,
+          "ic50_ci90_high_um": 150.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL561932",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.419,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.359,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.4,
+          "ic50_ci90_low_um": 0.29,
+          "ic50_ci90_high_um": 66.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2738,
+            "nearest_train_chembl_id": "CHEMBL155899",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3846,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.389,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.1,
+          "ic50_ci90_low_um": 0.27,
+          "ic50_ci90_high_um": 61.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2717,
+            "nearest_train_chembl_id": "CHEMBL1229211",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.347,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.4052,
+        "physicochemical_bbb_component": 0.2597,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4838,
+        "mean_cyp_inhibition_probability": 0.3873,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_05934|CHEMBL3353441",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "7b8abfe4b9f6225d49f1a133ed540c00efed16b8df9c4c61399b4e5b6a205291"
+    },
+    {
+      "candidate_id": "vcan_01315",
+      "parent_id": "CHEMBL596579",
+      "inchikey": "FNIKCNOVAWOQIC-UHFFFAOYSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2cc(Cl)ccc2S(=O)(=O)N2CCC3(CC2)CC3NS(=O)(=O)C(F)(F)F)cc1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 3.17,
+      "physicochemical_descriptors": {
+        "MW": 603.062,
+        "cLogP": 3.1638,
+        "TPSA": 126.92,
+        "HBD": 1.0,
+        "HBA": 7.0,
+        "RotB": 7.0,
+        "Fsp3": 0.4286,
+        "HeavyAtoms": 37.0,
+        "Rings": 4.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 2.0,
+        "QED": 0.5157,
+        "SA_Score": 3.8388,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.5673,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.698,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.0,
+          "ic50_ci90_low_um": 0.14,
+          "ic50_ci90_high_um": 29.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3023,
+            "nearest_train_chembl_id": "CHEMBL1090209",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.6028,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.538,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.9,
+          "ic50_ci90_low_um": 0.31,
+          "ic50_ci90_high_um": 27.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.9333,
+            "nearest_train_chembl_id": "CHEMBL595705",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.2779,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.859,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 14.0,
+          "ic50_ci90_low_um": 1.2,
+          "ic50_ci90_high_um": 150.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2527,
+            "nearest_train_chembl_id": "CHEMBL5189271",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.4804,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.306,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.9,
+          "ic50_ci90_low_um": 0.33,
+          "ic50_ci90_high_um": 73.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2637,
+            "nearest_train_chembl_id": "CHEMBL3763805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3279,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.405,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.9,
+          "ic50_ci90_low_um": 0.37,
+          "ic50_ci90_high_um": 41.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2637,
+            "nearest_train_chembl_id": "CHEMBL3763805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.4807,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4194,
+        "physicochemical_bbb_component": 0.5726,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.6028,
+        "mean_cyp_inhibition_probability": 0.4827,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_01315|CHEMBL596579",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "02dbf07051b8cb245eeea24f8ae1d6b0570f48707922791a17f43423285b2a01"
+    },
+    {
+      "candidate_id": "vcan_02677",
+      "parent_id": "CHEMBL596387",
+      "inchikey": "KMYXJIHKEITGNY-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1(CNS(=O)(=O)C(F)(F)F)CCN(S(=O)(=O)c2ccc(O)cc2S(=O)(=O)c2ccccc2F)CC1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 3.2,
+      "physicochemical_descriptors": {
+        "MW": 574.596,
+        "cLogP": 2.5941,
+        "TPSA": 137.92,
+        "HBD": 2.0,
+        "HBA": 7.0,
+        "RotB": 7.0,
+        "Fsp3": 0.4,
+        "HeavyAtoms": 36.0,
+        "Rings": 3.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.4851,
+        "SA_Score": 3.0208,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.4006,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.845,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.4,
+          "ic50_ci90_low_um": 0.097,
+          "ic50_ci90_high_um": 21.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2651,
+            "nearest_train_chembl_id": "CHEMBL2324491",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.6326,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.479,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.3,
+          "ic50_ci90_low_um": 0.36,
+          "ic50_ci90_high_um": 31.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.8,
+            "nearest_train_chembl_id": "CHEMBL596387",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.254,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.903,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 13.0,
+          "ic50_ci90_low_um": 1.1,
+          "ic50_ci90_high_um": 140.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2651,
+            "nearest_train_chembl_id": "CHEMBL2324491",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.4559,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.265,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.4,
+          "ic50_ci90_low_um": 0.37,
+          "ic50_ci90_high_um": 81.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.1935,
+            "nearest_train_chembl_id": "CHEMBL3763805",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3243,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.321,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.8,
+          "ic50_ci90_low_um": 0.44,
+          "ic50_ci90_high_um": 52.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.24,
+            "nearest_train_chembl_id": "CHEMBL1405",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.5203,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4033,
+        "physicochemical_bbb_component": 0.6958,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.6326,
+        "mean_cyp_inhibition_probability": 0.4291,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_02677|CHEMBL596387",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6ea7a7e664bec65a9840ac1c413e0ffa97bd85c458949b6199b908947ffbd0d8"
+    },
+    {
+      "candidate_id": "vcan_02940",
+      "parent_id": "CHEMBL3353442",
+      "inchikey": "LKEVUTUXGNBPIN-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCNC(=O)Nc1cnc2c(c1)cc(C(=O)NC1CCC(C)CC1)c(=O)n2CCN1CCOCC1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 2.51,
+      "physicochemical_descriptors": {
+        "MW": 498.628,
+        "cLogP": 2.5687,
+        "TPSA": 117.59,
+        "HBD": 3.0,
+        "HBA": 6.0,
+        "RotB": 8.0,
+        "Fsp3": 0.6154,
+        "HeavyAtoms": 36.0,
+        "Rings": 4.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 2.0,
+        "QED": 0.515,
+        "SA_Score": 2.6928,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 1.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.3573,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.251,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.6,
+          "ic50_ci90_low_um": 0.38,
+          "ic50_ci90_high_um": 83.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2887,
+            "nearest_train_chembl_id": "CHEMBL495727",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.2526,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.043,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 9.0,
+          "ic50_ci90_low_um": 0.97,
+          "ic50_ci90_high_um": 84.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2946,
+            "nearest_train_chembl_id": "CHEMBL3287739",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.1732,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.826,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 15.0,
+          "ic50_ci90_low_um": 1.3,
+          "ic50_ci90_high_um": 170.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2946,
+            "nearest_train_chembl_id": "CHEMBL3287739",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.5323,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.464,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.4,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 55.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3043,
+            "nearest_train_chembl_id": "CHEMBL1506885",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4117,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.398,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.0,
+          "ic50_ci90_low_um": 0.22,
+          "ic50_ci90_high_um": 72.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2692,
+            "nearest_train_chembl_id": "CHEMBL4793695",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.5621,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4841,
+        "physicochemical_bbb_component": 0.6792,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.3573,
+        "mean_cyp_inhibition_probability": 0.261,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 1,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_02940|CHEMBL3353442",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "23dd8dead3c6f965f5f84005db78117279efc1f4f9ff37a21969d1ca64fec167"
+    },
+    {
+      "candidate_id": "vcan_04045",
+      "parent_id": "CHEMBL180465",
+      "inchikey": "PBPBLSZDVYKMKU-KRWDZBQOSA-N",
+      "isomeric_smiles": "COc1ccc(S(=O)(=O)c2ccc([C@H](C)NS(C)(=O)=O)cc2)c(S(=O)(=O)c2ccc(CCO)cc2)c1",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 3.25,
+      "physicochemical_descriptors": {
+        "MW": 553.68,
+        "cLogP": 2.5058,
+        "TPSA": 143.91,
+        "HBD": 2.0,
+        "HBA": 8.0,
+        "RotB": 10.0,
+        "Fsp3": 0.25,
+        "HeavyAtoms": 36.0,
+        "Rings": 3.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 0.0,
+        "QED": 0.3898,
+        "SA_Score": 2.9577,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.5068,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.771,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.7,
+          "ic50_ci90_low_um": 0.12,
+          "ic50_ci90_high_um": 25.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2958,
+            "nearest_train_chembl_id": "CHEMBL569185",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4774,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.521,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.0,
+          "ic50_ci90_low_um": 0.32,
+          "ic50_ci90_high_um": 28.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3662,
+            "nearest_train_chembl_id": "CHEMBL245742",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.4085,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.35,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.5,
+          "ic50_ci90_low_um": 0.4,
+          "ic50_ci90_high_um": 50.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2778,
+            "nearest_train_chembl_id": "CHEMBL4797998",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.4733,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.553,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.8,
+          "ic50_ci90_low_um": 0.16,
+          "ic50_ci90_high_um": 48.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2537,
+            "nearest_train_chembl_id": "CHEMBL13",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4416,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.481,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.3,
+          "ic50_ci90_low_um": 0.28,
+          "ic50_ci90_high_um": 39.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2564,
+            "nearest_train_chembl_id": "CHEMBL243168",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.5495,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4606,
+        "physicochemical_bbb_component": 0.6829,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.5068,
+        "mean_cyp_inhibition_probability": 0.4642,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 3,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_04045|CHEMBL180465",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "76c460734216e6a711f924d81de6643038ae607692b54c0834dbd4395ccfa43e"
+    },
+    {
+      "candidate_id": "vcan_05897",
+      "parent_id": "CHEMBL1822941",
+      "inchikey": "WDUPBLMTPGUTNI-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCCCCCCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)[nH]c2c(O)c1OC",
+      "gbm_eligible": false,
+      "paad_eligible": true,
+      "brca_eligible": true,
+      "cns_mpo": 2.14,
+      "physicochemical_descriptors": {
+        "MW": 496.623,
+        "cLogP": 6.0371,
+        "TPSA": 91.42,
+        "HBD": 3.0,
+        "HBA": 4.0,
+        "RotB": 14.0,
+        "Fsp3": 0.4483,
+        "HeavyAtoms": 36.0,
+        "Rings": 3.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 0.0,
+        "QED": 0.2375,
+        "SA_Score": 2.5695,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.5336,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.282,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.2,
+          "ic50_ci90_low_um": 0.36,
+          "ic50_ci90_high_um": 77.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2872,
+            "nearest_train_chembl_id": "CHEMBL2048199",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4679,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.229,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.9,
+          "ic50_ci90_low_um": 0.63,
+          "ic50_ci90_high_um": 55.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3014,
+            "nearest_train_chembl_id": "CHEMBL2071440",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.4358,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.516,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.0,
+          "ic50_ci90_low_um": 0.27,
+          "ic50_ci90_high_um": 34.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3014,
+            "nearest_train_chembl_id": "CHEMBL2071440",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.636,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.714,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.9,
+          "ic50_ci90_low_um": 0.085,
+          "ic50_ci90_high_um": 44.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2727,
+            "nearest_train_chembl_id": "CHEMBL2011282",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.5697,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.459,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.5,
+          "ic50_ci90_low_um": 0.27,
+          "ic50_ci90_high_um": 45.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3671,
+            "nearest_train_chembl_id": "CHEMBL243168",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.5997,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.6095,
+        "physicochemical_bbb_component": 0.5851,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.5336,
+        "mean_cyp_inhibition_probability": 0.4791,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 3,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_05897|CHEMBL1822941",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "f255fa15433d290a56d80cc6141162aefb150d3ceb19f88410c79fc6f4a81c2d"
+    },
+    {
+      "candidate_id": "vcan_02660",
+      "parent_id": "CHEMBL1822942",
+      "inchikey": "KLTJIYDEKSJQMO-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.31,
+      "physicochemical_descriptors": {
+        "MW": 412.461,
+        "cLogP": 3.3168,
+        "TPSA": 80.56,
+        "HBD": 2.0,
+        "HBA": 4.0,
+        "RotB": 7.0,
+        "Fsp3": 0.3043,
+        "HeavyAtoms": 30.0,
+        "Rings": 3.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 0.0,
+        "QED": 0.6239,
+        "SA_Score": 2.5333,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.4092,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.732,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 19.0,
+          "ic50_ci90_low_um": 1.3,
+          "ic50_ci90_high_um": 270.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3253,
+            "nearest_train_chembl_id": "CHEMBL495331",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4774,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.845,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 14.0,
+          "ic50_ci90_low_um": 1.5,
+          "ic50_ci90_high_um": 130.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3253,
+            "nearest_train_chembl_id": "CHEMBL495331",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.3517,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.978,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 11.0,
+          "ic50_ci90_low_um": 0.94,
+          "ic50_ci90_high_um": 120.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2892,
+            "nearest_train_chembl_id": "CHEMBL4126289",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.408,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.297,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.0,
+          "ic50_ci90_low_um": 0.34,
+          "ic50_ci90_high_um": 75.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3059,
+            "nearest_train_chembl_id": "CHEMBL5174804",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4855,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.311,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.9,
+          "ic50_ci90_low_um": 0.22,
+          "ic50_ci90_high_um": 110.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.325,
+            "nearest_train_chembl_id": "CHEMBL243168",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.3557,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.439,
+        "physicochemical_bbb_component": 0.2309,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4774,
+        "mean_cyp_inhibition_probability": 0.4128,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 3,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_02660|CHEMBL1822942",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "6dcba803aab4633334e7445d8289b0fa34a5a4c8ac3514e16a9ac047cf0d3e9b"
+    },
+    {
+      "candidate_id": "vcan_00624",
+      "parent_id": "CHEMBL2387186",
+      "inchikey": "CDGRANIUWWHWRH-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCCCn1c2c(cc(C(=O)NCCc3ccncc3)c1=O)CCCCCC2",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.5,
+      "physicochemical_descriptors": {
+        "MW": 381.52,
+        "cLogP": 3.6749,
+        "TPSA": 63.99,
+        "HBD": 1.0,
+        "HBA": 3.0,
+        "RotB": 7.0,
+        "Fsp3": 0.5217,
+        "HeavyAtoms": 28.0,
+        "Rings": 3.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.7957,
+        "SA_Score": 2.3714,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.4146,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.118,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 7.6,
+          "ic50_ci90_low_um": 0.52,
+          "ic50_ci90_high_um": 110.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3514,
+            "nearest_train_chembl_id": "CHEMBL598336",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4387,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.578,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.6,
+          "ic50_ci90_low_um": 0.28,
+          "ic50_ci90_high_um": 25.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3514,
+            "nearest_train_chembl_id": "CHEMBL598336",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.4152,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.889,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 1.3,
+          "ic50_ci90_low_um": 0.12,
+          "ic50_ci90_high_um": 14.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3514,
+            "nearest_train_chembl_id": "CHEMBL598336",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.5109,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.351,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.5,
+          "ic50_ci90_low_um": 0.19,
+          "ic50_ci90_high_um": 110.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3012,
+            "nearest_train_chembl_id": "CHEMBL5174804",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4342,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.251,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.6,
+          "ic50_ci90_low_um": 0.35,
+          "ic50_ci90_high_um": 91.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3059,
+            "nearest_train_chembl_id": "CHEMBL472",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.2957,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.4802,
+        "physicochemical_bbb_component": 0.0188,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4387,
+        "mean_cyp_inhibition_probability": 0.4228,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 3,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_00624|CHEMBL2387186",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "70ebb5006cc31b5b64f8d250458dd00518357b0b9c8344eb6a03b5b2044037f4"
+    },
+    {
+      "candidate_id": "vcan_01409",
+      "parent_id": "CHEMBL3353442",
+      "inchikey": "FWNMCSJUCLCGGG-RZDIXWSQSA-N",
+      "isomeric_smiles": "C[C@@H]1CC[C@@H](NC(=O)c2cc3cc(Br)cnc3n(CCN3CCOCC3)c2=O)CC1",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.24,
+      "physicochemical_descriptors": {
+        "MW": 477.403,
+        "cLogP": 2.7997,
+        "TPSA": 76.46,
+        "HBD": 1.0,
+        "HBA": 5.0,
+        "RotB": 5.0,
+        "Fsp3": 0.5909,
+        "HeavyAtoms": 30.0,
+        "Rings": 4.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 2.0,
+        "QED": 0.7171,
+        "SA_Score": 2.5847,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 1.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.2416,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.099,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 8.0,
+          "ic50_ci90_low_um": 0.54,
+          "ic50_ci90_high_um": 120.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3059,
+            "nearest_train_chembl_id": "CHEMBL3084761",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.1767,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.182,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 6.6,
+          "ic50_ci90_low_um": 0.7,
+          "ic50_ci90_high_um": 61.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3173,
+            "nearest_train_chembl_id": "CHEMBL3287739",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.1911,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.141,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 7.2,
+          "ic50_ci90_low_um": 0.65,
+          "ic50_ci90_high_um": 81.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3173,
+            "nearest_train_chembl_id": "CHEMBL3287739",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.5095,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.339,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.6,
+          "ic50_ci90_low_um": 0.31,
+          "ic50_ci90_high_um": 68.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3176,
+            "nearest_train_chembl_id": "CHEMBL1506885",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4076,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.319,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.8,
+          "ic50_ci90_low_um": 0.27,
+          "ic50_ci90_high_um": 85.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2526,
+            "nearest_train_chembl_id": "CHEMBL4743740",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.3517,
+        "efflux_risk_tier": "moderate",
+        "transporter_ml_component": 0.4687,
+        "physicochemical_bbb_component": 0.1762,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.2416,
+        "mean_cyp_inhibition_probability": 0.2031,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 0,
+        "overall_cyp_ddi_tier": "low"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_01409|CHEMBL3353442",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "8fd7055d6736d469628efbdef4345e9f2c00a7ad2bd814c9c9405da2f54679be"
+    },
+    {
+      "candidate_id": "vcan_05933",
+      "parent_id": "CHEMBL3353448",
+      "inchikey": "WGULDUJSGPVSPE-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cc(O)cnc3n(Cc3ccc(F)cc3)c2=O)CC1",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.05,
+      "physicochemical_descriptors": {
+        "MW": 409.461,
+        "cLogP": 3.598,
+        "TPSA": 84.22,
+        "HBD": 2.0,
+        "HBA": 4.0,
+        "RotB": 4.0,
+        "Fsp3": 0.3478,
+        "HeavyAtoms": 30.0,
+        "Rings": 4.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.6897,
+        "SA_Score": 2.4364,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.3544,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.51,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.1,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 45.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3371,
+            "nearest_train_chembl_id": "CHEMBL1089866",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4838,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.578,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.6,
+          "ic50_ci90_low_um": 0.28,
+          "ic50_ci90_high_um": 25.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL561932",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.3236,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.859,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 14.0,
+          "ic50_ci90_low_um": 1.2,
+          "ic50_ci90_high_um": 150.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL561932",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.419,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.359,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.4,
+          "ic50_ci90_low_um": 0.29,
+          "ic50_ci90_high_um": 66.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2738,
+            "nearest_train_chembl_id": "CHEMBL155899",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3846,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.389,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.1,
+          "ic50_ci90_low_um": 0.27,
+          "ic50_ci90_high_um": 61.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2717,
+            "nearest_train_chembl_id": "CHEMBL1229211",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.347,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.4052,
+        "physicochemical_bbb_component": 0.2597,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4838,
+        "mean_cyp_inhibition_probability": 0.3873,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": true,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_05933|CHEMBL3353448",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "4a70be9495329124c2b45f19c3e04ca9195bce3bba20f915f8294b9b4a74c91b"
+    },
+    {
+      "candidate_id": "vcan_05456",
+      "parent_id": "CHEMBL2387186",
+      "inchikey": "UPLNPYJRXQYRIZ-UHFFFAOYSA-N",
+      "isomeric_smiles": "COCCn1c2c(cc(C(=O)NCCc3ccccc3)c1=O)CCCCCC2",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 5.05,
+      "physicochemical_descriptors": {
+        "MW": 382.504,
+        "cLogP": 3.1262,
+        "TPSA": 60.33,
+        "HBD": 1.0,
+        "HBA": 3.0,
+        "RotB": 7.0,
+        "Fsp3": 0.4783,
+        "HeavyAtoms": 28.0,
+        "Rings": 3.0,
+        "AromaticRings": 2.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.8003,
+        "SA_Score": 2.2355,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.2654,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.921,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 12.0,
+          "ic50_ci90_low_um": 0.82,
+          "ic50_ci90_high_um": 180.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3243,
+            "nearest_train_chembl_id": "CHEMBL598336",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.3228,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.028,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 9.4,
+          "ic50_ci90_low_um": 1.0,
+          "ic50_ci90_high_um": 87.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3521,
+            "nearest_train_chembl_id": "CHEMBL1078265",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.2949,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.43,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 3.7,
+          "ic50_ci90_low_um": 0.33,
+          "ic50_ci90_high_um": 41.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3243,
+            "nearest_train_chembl_id": "CHEMBL598336",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.4797,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.369,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.3,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 89.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.359,
+            "nearest_train_chembl_id": "CHEMBL5174804",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.411,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.335,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.6,
+          "ic50_ci90_low_um": 0.24,
+          "ic50_ci90_high_um": 90.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.36,
+            "nearest_train_chembl_id": "CHEMBL243167",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.2728,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.4522,
+        "physicochemical_bbb_component": 0.0037,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.3228,
+        "mean_cyp_inhibition_probability": 0.2944,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 0,
+        "overall_cyp_ddi_tier": "low"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_05456|CHEMBL2387186",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "749639003ac79e29d02948e0a8291d21d09df4bf72ceb3de24facc3a709e3e3b"
+    },
+    {
+      "candidate_id": "vcan_01564",
+      "parent_id": "CHEMBL3353423",
+      "inchikey": "GLOSUSZAEZZNQW-UHFFFAOYSA-N",
+      "isomeric_smiles": "CC1CCC(NC(=O)c2cc3cccnc3n(Cc3ccncc3)c2=O)CC1",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 5.07,
+      "physicochemical_descriptors": {
+        "MW": 376.46,
+        "cLogP": 3.1483,
+        "TPSA": 76.88,
+        "HBD": 1.0,
+        "HBA": 4.0,
+        "RotB": 4.0,
+        "Fsp3": 0.3636,
+        "HeavyAtoms": 28.0,
+        "Rings": 4.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 1.0,
+        "QED": 0.7588,
+        "SA_Score": 2.345,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.3905,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.687,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.1,
+          "ic50_ci90_low_um": 0.14,
+          "ic50_ci90_high_um": 30.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2963,
+            "nearest_train_chembl_id": "CHEMBL1222938",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4384,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.707,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 2.0,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 18.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3412,
+            "nearest_train_chembl_id": "CHEMBL485629",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.3442,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.22,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 6.0,
+          "ic50_ci90_low_um": 0.54,
+          "ic50_ci90_high_um": 67.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3061,
+            "nearest_train_chembl_id": "CHEMBL4469414",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.403,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.291,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.1,
+          "ic50_ci90_low_um": 0.34,
+          "ic50_ci90_high_um": 76.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2727,
+            "nearest_train_chembl_id": "CHEMBL5185776",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.3625,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.36,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.4,
+          "ic50_ci90_low_um": 0.39,
+          "ic50_ci90_high_um": 49.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2857,
+            "nearest_train_chembl_id": "CHEMBL5439993",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.2616,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.3868,
+        "physicochemical_bbb_component": 0.0738,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4384,
+        "mean_cyp_inhibition_probability": 0.391,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_01564|CHEMBL3353423",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "ad321d19384df0108a4f8480d646aaba9ad6ff466036777c426978086d30feb8"
+    },
+    {
+      "candidate_id": "vcan_01391",
+      "parent_id": "CHEMBL1822942",
+      "inchikey": "FURRLVIYUPABRK-UHFFFAOYSA-N",
+      "isomeric_smiles": "CCc1cc2cc(C(=O)NCCc3ccc(F)cc3)c(=O)n(C)c2c(O)c1OC",
+      "gbm_eligible": true,
+      "paad_eligible": false,
+      "brca_eligible": false,
+      "cns_mpo": 4.76,
+      "physicochemical_descriptors": {
+        "MW": 398.434,
+        "cLogP": 2.9267,
+        "TPSA": 80.56,
+        "HBD": 2.0,
+        "HBA": 4.0,
+        "RotB": 6.0,
+        "Fsp3": 0.2727,
+        "HeavyAtoms": 29.0,
+        "Rings": 3.0,
+        "AromaticRings": 3.0,
+        "AliphaticRings": 0.0,
+        "QED": 0.6691,
+        "SA_Score": 2.5041,
+        "FormalCharge": 0.0,
+        "BasicNitrogenCount": 0.0,
+        "AcidicGroupCount": 0.0
+      },
+      "quantified_endpoints": {
+        "CYP3A4_inhibition": {
+          "endpoint_id": "CYP3A4_inhibition",
+          "target_symbol": "CYP3A4",
+          "predicted_inhibition_probability": 0.4011,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.705,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 20.0,
+          "ic50_ci90_low_um": 1.3,
+          "ic50_ci90_high_um": 290.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL495331",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C9_inhibition": {
+          "endpoint_id": "CYP2C9_inhibition",
+          "target_symbol": "CYP2C9",
+          "predicted_inhibition_probability": 0.4275,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.914,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 12.0,
+          "ic50_ci90_low_um": 1.3,
+          "ic50_ci90_high_um": 110.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL495331",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "CYP2C19_inhibition": {
+          "endpoint_id": "CYP2C19_inhibition",
+          "target_symbol": "CYP2C19",
+          "predicted_inhibition_probability": 0.3194,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 4.997,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 10.0,
+          "ic50_ci90_low_um": 0.9,
+          "ic50_ci90_high_um": 110.0,
+          "potency_units": "uM",
+          "liability_tier": "low",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.2963,
+            "nearest_train_chembl_id": "CHEMBL4126289",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": false
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "ridge_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCB1_efflux_transporter": {
+          "endpoint_id": "ABCB1_efflux_transporter",
+          "target_symbol": "ABCB1",
+          "predicted_inhibition_probability": 0.3608,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.289,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 5.1,
+          "ic50_ci90_low_um": 0.35,
+          "ic50_ci90_high_um": 77.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3133,
+            "nearest_train_chembl_id": "CHEMBL5174804",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        },
+        "ABCG2_efflux_transporter": {
+          "endpoint_id": "ABCG2_efflux_transporter",
+          "target_symbol": "ABCG2",
+          "predicted_inhibition_probability": 0.4911,
+          "probability_units": "probability [0,1] (IC50 <= 10 uM)",
+          "predicted_pic50": 5.311,
+          "pic50_units": "-log10(M)",
+          "predicted_ic50_um": 4.9,
+          "ic50_ci90_low_um": 0.21,
+          "ic50_ci90_high_um": 120.0,
+          "potency_units": "uM",
+          "liability_tier": "moderate",
+          "applicability_domain": {
+            "max_tanimoto_train": 0.3333,
+            "nearest_train_chembl_id": "CHEMBL243168",
+            "min_tanimoto_threshold": 0.3,
+            "in_domain": true
+          },
+          "classifier_model": "rf_balanced",
+          "regressor_model": "rf_reg",
+          "model_version": "sklearn-1.9.1_seed-20261208",
+          "seed": 20261208,
+          "evidence_tier": "in_silico"
+        }
+      },
+      "bbb_efflux_risk_index": {
+        "composite_efflux_risk_score": 0.3304,
+        "efflux_risk_tier": "low",
+        "transporter_ml_component": 0.4129,
+        "physicochemical_bbb_component": 0.2067,
+        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
+        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting"
+      },
+      "cyp_ddi_summary": {
+        "max_cyp_inhibition_probability": 0.4275,
+        "mean_cyp_inhibition_probability": 0.3827,
+        "high_risk_cyp_count": 0,
+        "moderate_risk_cyp_count": 2,
+        "overall_cyp_ddi_tier": "moderate"
+      },
+      "secondary_qualitative_tier": {
+        "source": "data/curated/5e_gate3_evidence_package.json",
+        "cns_efflux_tpsa_hbd_flag": false,
+        "lipophilic_cyp3a4_2c9_screening_flag": false,
+        "fda_cannabinoid_class_cyp_baseline": [
+          "CYP2C9",
+          "CYP2C19",
+          "CYP3A4",
+          "ABCB1",
+          "ABCG2"
+        ]
+      },
+      "source_id": "vcan_01391|CHEMBL1822942",
+      "evidence_tier": "in_silico",
+      "endpoint_class": "adme_ddi_prediction",
+      "license_lane": "permissive_core",
+      "provenance_sha256": "fb0b60979ab890dd7a4b2400babe802825648e3f8a216b72ac36e75b78ac0410"
+    }
+  ],
+  "deterministic_digest_sha256": "32c18408665f9bbc547e0f68cc7d13fc03e2a3a81923e911f9f80b5ff25e8d9d"
+}
