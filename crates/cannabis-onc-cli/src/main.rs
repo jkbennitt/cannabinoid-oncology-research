@@ -19,6 +19,7 @@ use cannabis_onc_core::{
 };
 use cannabis_onc_ingest::{
     gate3_cyp_efflux::{ingest_gate3_cyp_efflux_training_datasets, run_gate3_cyp_efflux_kernel},
+    gate3_ici_literature::ingest_gate3_ici_literature,
     phase1_clinical_trials::run_phase1_clinical_trials,
     phase1_literature::run_phase1_literature,
     phase1_ontologies::run_phase1_ontologies,
@@ -487,6 +488,15 @@ enum Commands {
         curated_dir: PathBuf,
         #[arg(long, default_value_t = 20261208)]
         seed: u64,
+    },
+    #[command(about = "Gate 3b: Ingest and citation-verify cannabinoid x ICI literature and per-lead mechanistic risk.")]
+    IngestGate3IciLiterature {
+        #[arg(long, default_value = ".scratch/gate3_cache/ici_lit")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
     },
 }
 
@@ -2151,6 +2161,15 @@ async fn main() -> Result<()> {
         } => {
             let out = run_gate3_cyp_efflux_kernel(&repo_root, &curated_dir, seed)?;
             print!("{out}");
+        }
+        Commands::IngestGate3IciLiterature {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (recs, leads) =
+                ingest_gate3_ici_literature(&repo_root, &cache_dir, &output_dir).await?;
+            println!("G3B_ICI_INGEST_OK citations={recs} leads={leads}");
         }
     }
     Ok(())

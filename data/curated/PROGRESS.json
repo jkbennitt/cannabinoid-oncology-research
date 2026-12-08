@@ -1158,8 +1158,14 @@
       "status": "done"
     },
     "g3b_ici_interaction_evidence": {
-      "outputs": [],
-      "status": "pending"
+      "completed_utc": "2026-12-08T06:28:43Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3b_ici_interaction_evidence.json",
+          "sha256": "afac921967f53b308b31a5cd2c8c89580ff68399ee7baaf67a9b1185c142cec1"
+        }
+      ],
+      "status": "done"
     },
     "g3c_synthesis_attestations": {
       "outputs": [],
@@ -1170,5 +1176,5 @@
       "status": "pending"
     }
   },
-  "updated_utc": "2026-12-08T06:26:10Z"
+  "updated_utc": "2026-12-08T06:28:43Z"
 }
