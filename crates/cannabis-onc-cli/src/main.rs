@@ -10,8 +10,8 @@ use cannabis_onc_compute::{
     render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier, round1,
     round_sigfigs_2, run_cpu_docking_shard, save_shard_bundle, save_shard_manifest,
     screen_virtual_library, selectivity_tier, sha256_file_hex, tanimoto_popcount_simd,
-    tanimoto_scalar, tanimoto_simd_chunks, validate_phase5_offline, verify_phase5_integrity,
-    verify_shard_bundle,
+    tanimoto_scalar, tanimoto_simd_chunks, validate_gate3_offline, validate_phase5_offline,
+    verify_gate3_integrity, verify_phase5_integrity, verify_shard_bundle,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -516,6 +516,16 @@ enum Commands {
     },
     #[command(about = "Gate 3d: Deterministically render Gate 3 dossier and pending maintainer decision scaffold.")]
     RenderGate3Dossier {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Offline validator for Gate 3 CYP/efflux Parquet, ICI literature Rule 6, synthesis tiers, and scores.")]
+    ValidateGate3 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Full Gate 3 offline integrity, manifest, checkpoint, dossier parity, and immutability verifier.")]
+    VerifyGate3 {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
@@ -2156,7 +2166,7 @@ async fn main() -> Result<()> {
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=9 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=10 elapsed_ms={ms:.2}");
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
@@ -2237,6 +2247,14 @@ async fn main() -> Result<()> {
                 mirror.len()
             );
         }
+        Commands::ValidateGate3 { repo_root } => {
+            let summary = validate_gate3_offline(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+        }
+        Commands::VerifyGate3 { repo_root } => {
+            let summary = verify_gate3_integrity(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+        }
     }
     Ok(())
 }
@@ -2262,6 +2280,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         let h_g2 = scope.spawn(|| gate2::verify_gate2_integrity(repo_root));
         let h_p4 = scope.spawn(|| phase4::verify_phase4_integrity(repo_root));
         let h_p5 = scope.spawn(|| verify_phase5_integrity(repo_root).map(|_| ()));
+        let h_g3 = scope.spawn(|| verify_gate3_integrity(repo_root).map(|_| ()));
         let h_v3 = scope.spawn(|| -> Result<()> {
             let c = repo_root.join("data").join("curated");
             run_validate_phase3(
@@ -2296,6 +2315,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_g2.join().expect("gate2 thread")?;
         h_p4.join().expect("phase4 thread")?;
         h_p5.join().expect("phase5 thread")?;
+        h_g3.join().expect("gate3 thread")?;
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;
