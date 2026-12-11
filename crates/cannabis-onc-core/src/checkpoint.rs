@@ -310,7 +310,7 @@ pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
         bail!("gates.gate2 mutated relative to Phase 4 baseline commit");
     }
     if let Some(g3) = progress["gates"].get("gate3") {
-        verify_gate3_decision_lock(g3)?;
+        verify_pending_gate3_lock(g3)?;
     }
     for (step_key, step_val) in baseline["steps"]
         .as_object()
@@ -334,7 +334,7 @@ pub fn verify_gate3_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<(
         bail!("gates.gate2 mutated relative to Phase 5 baseline commit");
     }
     if let Some(g3) = progress["gates"].get("gate3") {
-        verify_gate3_decision_lock(g3)?;
+        verify_pending_gate3_lock(g3)?;
     }
     for (step_key, step_val) in baseline["steps"]
         .as_object()
