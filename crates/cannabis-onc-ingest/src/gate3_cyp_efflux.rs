@@ -1,7 +1,7 @@
 use crate::http::{IngestHttp, load_config_json, run_uv_command, write_pretty_json};
 use crate::phase3_bioactivity::{median_f64, to_nm};
-use anyhow::{Result, bail};
-use cannabis_onc_core::provenance::LICENSE_LANE_PERMISSIVE;
+use anyhow::{Context, Result, bail};
+use cannabis_onc_core::provenance::LICENSE_LANE_SHARE_ALIKE_CC_BY_SA;
 use cannabis_onc_core::tabular::write_json_records_to_parquet;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -95,6 +95,9 @@ pub async fn ingest_gate3_cyp_efflux_training_datasets(
 
     for ep in &config.endpoints {
         let mut by_mol: BTreeMap<String, Vec<RawMeasurement>> = BTreeMap::new();
+        let mut fetched_rows = 0usize;
+        let mut expected_total: Option<usize> = None;
+        let mut truncated = false;
         for page_idx in 0..config.max_pages_per_target {
             let offset = page_idx * 1000;
             let url = format!(
@@ -103,11 +106,19 @@ pub async fn ingest_gate3_cyp_efflux_training_datasets(
             );
             let cache_path = cache_dir.join(format!("chembl_{}_p{page_idx}.json", ep.endpoint_id));
             let page = http.get_json_cached(&cache_path, &url).await?;
+            if expected_total.is_none() {
+                expected_total = page
+                    .get("page_meta")
+                    .and_then(|pm| pm.get("total_count"))
+                    .and_then(|v| v.as_u64())
+                    .map(|n| n as usize);
+            }
             let acts = page
                 .get("activities")
                 .and_then(|v| v.as_array())
                 .cloned()
                 .unwrap_or_default();
+            fetched_rows += acts.len();
             if acts.is_empty() {
                 break;
             }
@@ -185,6 +196,23 @@ pub async fn ingest_gate3_cyp_efflux_training_datasets(
             if !has_next {
                 break;
             }
+            if page_idx + 1 == config.max_pages_per_target {
+                truncated = true;
+            }
+        }
+        if truncated {
+            bail!(
+                "ChEMBL pagination truncated for {} after {} pages (fetched {fetched_rows}, total_count={expected_total:?})",
+                ep.endpoint_id,
+                config.max_pages_per_target
+            );
+        }
+        let tot_exp = expected_total.context("missing ChEMBL page_meta.total_count")?;
+        if fetched_rows < tot_exp {
+            bail!(
+                "ChEMBL incomplete fetch for {}: fetched {fetched_rows} < total_count {tot_exp}",
+                ep.endpoint_id
+            );
         }
 
         let mut ep_count = 0usize;
@@ -226,7 +254,7 @@ pub async fn ingest_gate3_cyp_efflux_training_datasets(
                 "document_year_min": min_year,
                 "document_chembl_ids": docs.into_iter().collect::<Vec<_>>().join(","),
                 "assay_chembl_id": items[0].assay_chembl_id,
-                "license_lane": LICENSE_LANE_PERMISSIVE,
+                "license_lane": LICENSE_LANE_SHARE_ALIKE_CC_BY_SA,
             }));
             ep_count += 1;
         }
@@ -239,7 +267,7 @@ pub async fn ingest_gate3_cyp_efflux_training_datasets(
         counts_by_endpoint.insert(ep.endpoint_id.clone(), ep_count);
     }
 
-    let parquet_path = output_dir.join("g3a_cyp_efflux_training_datasets.parquet");
+    let parquet_path = output_dir.join("g3a_cyp_efflux_training_datasets_cc_by_sa.parquet");
     let total_rows = write_json_records_to_parquet(&all_rows, &parquet_path, false)?;
     let summary_cache = cache_dir.join("g3a_training_ingest_summary.json");
     write_pretty_json(

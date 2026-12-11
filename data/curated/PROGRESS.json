@@ -1186,19 +1186,19 @@
       "status": "done"
     },
     "g3a_cyp_efflux_predictions": {
-      "completed_utc": "2026-12-08T06:26:10Z",
+      "completed_utc": "2026-12-11T20:23:14Z",
       "outputs": [
         {
-          "path": "data/curated/g3a_cyp_efflux_training_datasets.parquet",
-          "sha256": "6f23e7fbf9627f6ec51af62db34992807bb28a06ce154b60ca6da24be4ac64f8"
+          "path": "data/curated/g3a_cyp_efflux_training_datasets_cc_by_sa.parquet",
+          "sha256": "3b9d7d30cb0376a7d61ba94f512a81c74cd318bd0fa302e94a4fbfc775b929eb"
         },
         {
           "path": "data/curated/g3a_cyp_efflux_predictions.json",
-          "sha256": "6b742203d8cf14b7cc2ccdccd2ef0d747af4a326a066dc91def2396f6bffd7aa"
+          "sha256": "9795f898b9ab377fff9e8ff03a184686696089b5bc2d815bfbae3e831b683d44"
         },
         {
           "path": "data/curated/g3a_cyp_efflux_predictions.parquet",
-          "sha256": "a218a21b323f1646e62cbe26fc3823cb837357aab64296beae372c58250ad335"
+          "sha256": "93f6058b5e2e8727321a5cf87cce203eeb99fd139e0be8f6d831e1ece24aa359"
         }
       ],
       "status": "done"
@@ -1256,5 +1256,5 @@
       "status": "done"
     }
   },
-  "updated_utc": "2026-12-11T20:15:18Z"
+  "updated_utc": "2026-12-11T20:23:14Z"
 }

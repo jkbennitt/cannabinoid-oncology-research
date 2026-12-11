@@ -4,7 +4,7 @@
   "active_cutoff_um": 10.0,
   "active_cutoff_pic50": 5.0,
   "min_tanimoto_ad": 0.30,
-  "max_pages_per_target": 5,
+  "max_pages_per_target": 50,
   "endpoints": [
     {
       "endpoint_id": "CYP3A4_inhibition",

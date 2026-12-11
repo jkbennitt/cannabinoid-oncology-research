@@ -28,6 +28,7 @@ import sklearn
 from rdkit import Chem, DataStructs, RDLogger
 from rdkit.Chem import Descriptors, QED, RDConfig, rdFingerprintGenerator, rdMolDescriptors
 from rdkit.Chem.Scaffolds import MurckoScaffold
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import (
@@ -82,6 +83,69 @@ def round_sigfigs_2(val: float) -> float:
         return 0.0
     exp = math.floor(math.log10(abs(val)))
     return float(round(val, 1 - exp))
+
+
+def expected_calibration_error(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> float:
+    edges = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = float(len(y_true))
+    for i in range(n_bins):
+        lo, hi = edges[i], edges[i + 1]
+        if i == n_bins - 1:
+            mask = (y_prob >= lo) & (y_prob <= hi)
+        else:
+            mask = (y_prob >= lo) & (y_prob < hi)
+        cnt = int(np.sum(mask))
+        if cnt == 0:
+            continue
+        acc = float(np.mean(y_true[mask]))
+        conf = float(np.mean(y_prob[mask]))
+        ece += (cnt / n) * abs(acc - conf)
+    return float(ece)
+
+
+def tanimoto_cluster_groups(fps_list: list[Any], threshold: float = 0.50) -> np.ndarray:
+    n = len(fps_list)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    for i in range(n - 1):
+        sims = DataStructs.BulkTanimotoSimilarity(fps_list[i], fps_list[i + 1 :])
+        for offset, sim in enumerate(sims):
+            if sim >= threshold:
+                union(i, i + 1 + offset)
+
+    return np.array([find(i) for i in range(n)], dtype=np.int64)
+
+
+def fold_nn_bleed_fraction(
+    fps_list: list[Any],
+    folds: list[tuple[np.ndarray, np.ndarray]],
+    threshold: float = 0.50,
+) -> float:
+    ge_cnt = 0
+    tot = 0
+    for tr_idx, va_idx in folds:
+        tr_fps = [fps_list[int(i)] for i in tr_idx]
+        for vi in va_idx:
+            max_sim = max(DataStructs.BulkTanimotoSimilarity(fps_list[int(vi)], tr_fps))
+            if max_sim >= threshold:
+                ge_cnt += 1
+            tot += 1
+    return float(ge_cnt / tot) if tot > 0 else 0.0
 
 
 def featurize_smiles(smiles: str) -> dict[str, Any] | None:
@@ -151,6 +215,14 @@ def make_classifier(family: str, seed: int) -> Any:
     return LogisticRegression(C=0.25, max_iter=500, class_weight="balanced", random_state=seed)
 
 
+def make_calibrated_classifier(family: str, seed: int) -> CalibratedClassifierCV:
+    return CalibratedClassifierCV(
+        estimator=make_classifier(family, seed),
+        method="sigmoid",
+        cv=3,
+    )
+
+
 def make_regressor(family: str, seed: int) -> Any:
     if family == "rf_reg":
         return RandomForestRegressor(
@@ -206,9 +278,7 @@ def predict_reg_with_ci(
     return round(pred_pic50, 3), ic50_um, ic50_ci_low_um, ic50_ci_high_um
 
 
-def compute_bbb_efflux_index(
-    abcb1_prob: float,
-    abcg2_prob: float,
+def compute_bbb_physicochemical_heuristic(
     tpsa: float,
     hbd: float,
     mw: float,
@@ -220,17 +290,27 @@ def compute_bbb_efflux_index(
         + 0.20 * min(max((mw - 380.0) / 220.0, 0.0), 1.0)
         + 0.15 * min(max((4.5 - cns_mpo) / 2.5, 0.0), 1.0)
     )
-    transporter_risk = 0.60 * abcb1_prob + 0.40 * abcg2_prob
-    composite = round(0.60 * transporter_risk + 0.40 * phys_efflux_risk, 4)
-    tier = liability_tier(composite)
+    score = round(phys_efflux_risk, 4)
     return {
-        "composite_efflux_risk_score": composite,
-        "efflux_risk_tier": tier,
-        "transporter_ml_component": round(transporter_risk, 4),
-        "physicochemical_bbb_component": round(phys_efflux_risk, 4),
-        "units": "composite index [0,1] (0.60*transporter_ML + 0.40*physicochemical_BBB_efflux)",
-        "method": "Quantified ABCB1/ABCG2 ML + Desai/Hitchcock TPSA/HBD/MW/CNS_MPO weighting",
+        "physicochemical_bbb_efflux_score": score,
+        "bbb_heuristic_tier": liability_tier(score),
+        "units": "heuristic index [0,1] (TPSA/HBD/MW/CNS_MPO only)",
+        "method": "Desai/Hitchcock CNS physicochemical BBB/efflux heuristic (strictly separated from transporter inhibition IC50 models)",
     }
+
+
+def control_miss_note(ctrl_id: str, ep_id: str, in_domain: bool, max_sim: float) -> str:
+    if in_domain:
+        return (
+            f"Genuine in-domain misclassification (max_tanimoto={max_sim:.3f}) on {ep_id}; "
+            "likely polar functional group / pKa sensitivity near the IC50 <= 10 uM threshold."
+        )
+    if ctrl_id in {"fluconazole", "fluvoxamine"} and ep_id == "CYP2C19_inhibition":
+        return (
+            f"Out-of-domain miss (max_tanimoto={max_sim:.3f} < 0.30): low-MW polar heme-coordinating "
+            "motif under-represented among larger lipophilic ChEMBL CYP2C19 IC50 scaffolds."
+        )
+    return f"Out-of-domain miss (max_tanimoto={max_sim:.3f} < 0.30) on {ep_id}."
 
 
 def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
@@ -240,17 +320,21 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
     cfg_path = REPO_ROOT / "data" / "config" / "gate3_cyp_efflux_config.json"
     pins_path = REPO_ROOT / "data" / "config" / "gate3_tool_pins.json"
     pkg5e_path = curated_dir / "5e_gate3_evidence_package.json"
-    train_pq_path = curated_dir / "g3a_cyp_efflux_training_datasets.parquet"
+    train_pq_path = curated_dir / "g3a_cyp_efflux_training_datasets_cc_by_sa.parquet"
 
     cfg = json.loads(cfg_path.read_text())
     pins = json.loads(pins_path.read_text())
     pkg5e = json.loads(pkg5e_path.read_text())
     df_raw = pd.read_parquet(train_pq_path)
 
+    lanes = set(df_raw["license_lane"].unique())
+    if lanes != {"share_alike_cc_by_sa_3_0"}:
+        raise ValueError(f"Training parquet must use share_alike_cc_by_sa_3_0, got {lanes}")
+
     y_scramble_seeds: list[int] = [int(s) for s in pins["y_scramble_seeds"]]
     min_ad_tanimoto = float(cfg["min_tanimoto_ad"])
     now_utc = utc_now_iso()
-    model_version = f"sklearn-{sklearn.__version__}_seed-{seed}"
+    model_version = f"sklearn-{sklearn.__version__}_platt-calibrated_seed-{seed}"
 
     candidates = pkg5e["lead_gate3_evidence_candidates"]
     cand_feats: dict[str, dict[str, Any]] = {}
@@ -286,37 +370,27 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                 continue
             ik14 = feat["inchikey_14"]
             exact_flag = bool(row["exact_ic50"])
+            doc_year = int(row["document_year_min"]) if pd.notna(row["document_year_min"]) else None
+            rec = {
+                "molecule_chembl_id": str(row["molecule_chembl_id"]),
+                "inchikey": feat["inchikey"],
+                "inchikey_14": ik14,
+                "scaffold": feat["scaffold"],
+                "fp_obj": feat["fp_obj"],
+                "fp_arr": feat["fp_arr"],
+                "desc": feat["desc"],
+                "active": int(row["active_le_10um"]),
+                "exact_ic50": exact_flag,
+                "pic50": float(row["pic50"]) if pd.notna(row["pic50"]) else None,
+                "document_year_min": doc_year,
+            }
             if ik14 in seen_ik14:
                 prev_idx = seen_ik14[ik14]
                 if exact_flag and not records[prev_idx]["exact_ic50"]:
-                    records[prev_idx] = {
-                        "molecule_chembl_id": str(row["molecule_chembl_id"]),
-                        "inchikey": feat["inchikey"],
-                        "inchikey_14": ik14,
-                        "scaffold": feat["scaffold"],
-                        "fp_obj": feat["fp_obj"],
-                        "fp_arr": feat["fp_arr"],
-                        "desc": feat["desc"],
-                        "active": int(row["active_le_10um"]),
-                        "exact_ic50": exact_flag,
-                        "pic50": float(row["pic50"]) if pd.notna(row["pic50"]) else None,
-                    }
+                    records[prev_idx] = rec
                 continue
             seen_ik14[ik14] = len(records)
-            records.append(
-                {
-                    "molecule_chembl_id": str(row["molecule_chembl_id"]),
-                    "inchikey": feat["inchikey"],
-                    "inchikey_14": ik14,
-                    "scaffold": feat["scaffold"],
-                    "fp_obj": feat["fp_obj"],
-                    "fp_arr": feat["fp_arr"],
-                    "desc": feat["desc"],
-                    "active": int(row["active_le_10um"]),
-                    "exact_ic50": exact_flag,
-                    "pic50": float(row["pic50"]) if pd.notna(row["pic50"]) else None,
-                }
-            )
+            records.append(rec)
 
         n_total = len(records)
         n_active = sum(r["active"] for r in records)
@@ -330,40 +404,92 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         ik14_arr = np.array([r["inchikey_14"] for r in records])
 
         sgkf = StratifiedGroupKFold(n_splits=5)
+        scaffold_folds = [(tr_idx, va_idx) for tr_idx, va_idx in sgkf.split(fp_mat, y_cls, groups)]
+        scaffold_bleed = fold_nn_bleed_fraction(fps_list, scaffold_folds, threshold=0.50)
+
         cls_benchmarks: dict[str, Any] = {}
         best_cls_family = ""
         best_cls_auc = -1.0
         best_cls_brier = 999.0
 
         for fam in ("rf_balanced", "et_balanced", "logreg_l2"):
-            oof_probs = np.zeros(n_total, dtype=np.float64)
-            for fold_idx, (tr_idx, va_idx) in enumerate(sgkf.split(fp_mat, y_cls, groups)):
+            raw_oof = np.zeros(n_total, dtype=np.float64)
+            cal_oof = np.zeros(n_total, dtype=np.float64)
+            for fold_idx, (tr_idx, va_idx) in enumerate(scaffold_folds):
                 x_tr, sc = build_feature_matrix(fp_mat[tr_idx], desc_mat[tr_idx], fit_scaler=True)
                 x_va, _ = build_feature_matrix(fp_mat[va_idx], desc_mat[va_idx], scaler=sc, fit_scaler=False)
-                clf = make_classifier(fam, seed + fold_idx)
-                clf.fit(x_tr, y_cls[tr_idx])
-                oof_probs[va_idx] = clf.predict_proba(x_va)[:, 1]
-            roc = float(roc_auc_score(y_cls, oof_probs))
-            pr = float(average_precision_score(y_cls, oof_probs))
-            brier = float(brier_score_loss(y_cls, oof_probs))
-            bal_acc = float(balanced_accuracy_score(y_cls, (oof_probs >= 0.5).astype(int)))
+                raw_clf = make_classifier(fam, seed + fold_idx)
+                raw_clf.fit(x_tr, y_cls[tr_idx])
+                raw_oof[va_idx] = raw_clf.predict_proba(x_va)[:, 1]
+                cal_clf = make_calibrated_classifier(fam, seed + fold_idx)
+                cal_clf.fit(x_tr, y_cls[tr_idx])
+                cal_oof[va_idx] = cal_clf.predict_proba(x_va)[:, 1]
+            roc = float(roc_auc_score(y_cls, cal_oof))
+            pr = float(average_precision_score(y_cls, cal_oof))
+            raw_brier = float(brier_score_loss(y_cls, raw_oof))
+            cal_brier = float(brier_score_loss(y_cls, cal_oof))
+            raw_ece = expected_calibration_error(y_cls, raw_oof, n_bins=10)
+            cal_ece = expected_calibration_error(y_cls, cal_oof, n_bins=10)
+            bal_acc = float(balanced_accuracy_score(y_cls, (cal_oof >= 0.5).astype(int)))
             cls_benchmarks[fam] = {
                 "scaffold_cv_roc_auc": round(roc, 4),
                 "scaffold_cv_pr_auc": round(pr, 4),
-                "scaffold_cv_brier": round(brier, 4),
+                "scaffold_cv_raw_brier": round(raw_brier, 4),
+                "scaffold_cv_calibrated_brier": round(cal_brier, 4),
+                "scaffold_cv_raw_ece": round(raw_ece, 4),
+                "scaffold_cv_calibrated_ece": round(cal_ece, 4),
                 "scaffold_cv_balanced_accuracy": round(bal_acc, 4),
             }
-            if roc > best_cls_auc + 1e-6 or (abs(roc - best_cls_auc) <= 1e-6 and brier < best_cls_brier):
+            if roc > best_cls_auc + 1e-6 or (abs(roc - best_cls_auc) <= 1e-6 and cal_brier < best_cls_brier):
                 best_cls_auc = roc
-                best_cls_brier = brier
+                best_cls_brier = cal_brier
                 best_cls_family = fam
+
+        cluster_groups = tanimoto_cluster_groups(fps_list, threshold=0.50)
+        cluster_folds = [(tr_idx, va_idx) for tr_idx, va_idx in sgkf.split(fp_mat, y_cls, cluster_groups)]
+        cluster_bleed = fold_nn_bleed_fraction(fps_list, cluster_folds, threshold=0.50)
+        cl_oof = np.zeros(n_total, dtype=np.float64)
+        for fold_idx, (tr_idx, va_idx) in enumerate(cluster_folds):
+            x_tr, sc = build_feature_matrix(fp_mat[tr_idx], desc_mat[tr_idx], fit_scaler=True)
+            x_va, _ = build_feature_matrix(fp_mat[va_idx], desc_mat[va_idx], scaler=sc, fit_scaler=False)
+            cal_clf = make_calibrated_classifier(best_cls_family, seed + 100 + fold_idx)
+            cal_clf.fit(x_tr, y_cls[tr_idx])
+            cl_oof[va_idx] = cal_clf.predict_proba(x_va)[:, 1]
+        cluster_roc = float(roc_auc_score(y_cls, cl_oof))
+        cluster_pr = float(average_precision_score(y_cls, cl_oof))
+        cluster_brier = float(brier_score_loss(y_cls, cl_oof))
+        cluster_ece = expected_calibration_error(y_cls, cl_oof, n_bins=10)
+
+        tr_t_idx = np.array(
+            [i for i, r in enumerate(records) if r["document_year_min"] is not None and r["document_year_min"] <= 2018],
+            dtype=np.int64,
+        )
+        te_t_idx = np.array(
+            [i for i, r in enumerate(records) if r["document_year_min"] is not None and r["document_year_min"] > 2018],
+            dtype=np.int64,
+        )
+        if len(te_t_idx) >= 30 and len(np.unique(y_cls[te_t_idx])) == 2 and len(np.unique(y_cls[tr_t_idx])) == 2:
+            x_tr_t, sc_t = build_feature_matrix(fp_mat[tr_t_idx], desc_mat[tr_t_idx], fit_scaler=True)
+            x_te_t, _ = build_feature_matrix(fp_mat[te_t_idx], desc_mat[te_t_idx], scaler=sc_t, fit_scaler=False)
+            t_clf = make_calibrated_classifier(best_cls_family, seed + 300)
+            t_clf.fit(x_tr_t, y_cls[tr_t_idx])
+            t_probs = t_clf.predict_proba(x_te_t)[:, 1]
+            temp_roc = round(float(roc_auc_score(y_cls[te_t_idx], t_probs)), 4)
+            temp_pr = round(float(average_precision_score(y_cls[te_t_idx], t_probs)), 4)
+            temp_brier = round(float(brier_score_loss(y_cls[te_t_idx], t_probs)), 4)
+            temp_ece = round(expected_calibration_error(y_cls[te_t_idx], t_probs, n_bins=10), 4)
+        else:
+            temp_roc = None
+            temp_pr = None
+            temp_brier = None
+            temp_ece = None
 
         scramble_aucs: list[float] = []
         for s_seed in y_scramble_seeds:
             rng = np.random.default_rng(s_seed)
             y_perm = rng.permutation(y_cls)
             oof_perm = np.zeros(n_total, dtype=np.float64)
-            for fold_idx, (tr_idx, va_idx) in enumerate(sgkf.split(fp_mat, y_perm, groups)):
+            for fold_idx, (tr_idx, va_idx) in enumerate(scaffold_folds):
                 x_tr, sc = build_feature_matrix(fp_mat[tr_idx], desc_mat[tr_idx], fit_scaler=True)
                 x_va, _ = build_feature_matrix(fp_mat[va_idx], desc_mat[va_idx], scaler=sc, fit_scaler=False)
                 clf = make_classifier("logreg_l2", s_seed + fold_idx)
@@ -407,7 +533,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                 best_oof_q90 = q90
 
         x_full_cls, full_cls_scaler = build_feature_matrix(fp_mat, desc_mat, fit_scaler=True)
-        full_clf = make_classifier(best_cls_family, seed)
+        full_clf = make_calibrated_classifier(best_cls_family, seed)
         full_clf.fit(x_full_cls, y_cls)
 
         x_full_reg, full_reg_scaler = build_feature_matrix(fp_reg, desc_reg, fit_scaler=True)
@@ -416,31 +542,57 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
 
         mean_scr_auc = float(np.mean(scramble_aucs))
         max_scr_auc = float(np.max(scramble_aucs))
+        best_bench = cls_benchmarks[best_cls_family]
         print(
-            f"G3A_ENDPOINT {ep_id} n={n_total} cls={best_cls_family} auc={cls_benchmarks[best_cls_family]['scaffold_cv_roc_auc']:.4f} "
-            f"scr_auc={mean_scr_auc:.4f} reg={best_reg_family} rmse={reg_benchmarks[best_reg_family]['scaffold_cv_rmse_pic50']:.4f}",
+            f"G3A_ENDPOINT {ep_id} n={n_total} cls={best_cls_family} scaf_auc={best_bench['scaffold_cv_roc_auc']:.4f} "
+            f"clust_auc={cluster_roc:.4f} temp_auc={temp_roc} cal_ece={best_bench['scaffold_cv_calibrated_ece']:.4f} "
+            f"scr_auc={mean_scr_auc:.4f}",
             flush=True,
+        )
+        assay_scope = (
+            "transporter_IC50_inhibition_NOT_substrate_efflux"
+            if ep["role"] == "efflux_transporter"
+            else "cyp_isoform_inhibition_IC50"
         )
         endpoint_models_summary[ep_id] = {
             "endpoint_id": ep_id,
             "target_symbol": ep["target_symbol"],
             "target_chembl_id": ep["target_chembl_id"],
             "pubchem_reference_aid": ep["pubchem_reference_aid"],
+            "assay_scope": assay_scope,
+            "calibration_method": "sigmoid_platt_3fold",
+            "regression_role": "secondary_informational_estimate_only_not_gating",
             "n_unique_compounds": n_total,
             "n_active_le_10um": n_active,
             "n_inactive_gt_10um": n_inactive,
             "n_exact_ic50_regression": int(len(y_reg)),
             "selected_classifier_family": best_cls_family,
             "selected_regressor_family": best_reg_family,
-            "scaffold_cv_roc_auc": cls_benchmarks[best_cls_family]["scaffold_cv_roc_auc"],
-            "scaffold_cv_pr_auc": cls_benchmarks[best_cls_family]["scaffold_cv_pr_auc"],
-            "scaffold_cv_brier": cls_benchmarks[best_cls_family]["scaffold_cv_brier"],
-            "scaffold_cv_balanced_accuracy": cls_benchmarks[best_cls_family]["scaffold_cv_balanced_accuracy"],
+            "scaffold_cv_roc_auc": best_bench["scaffold_cv_roc_auc"],
+            "scaffold_cv_pr_auc": best_bench["scaffold_cv_pr_auc"],
+            "scaffold_cv_raw_brier": best_bench["scaffold_cv_raw_brier"],
+            "scaffold_cv_calibrated_brier": best_bench["scaffold_cv_calibrated_brier"],
+            "scaffold_cv_raw_ece": best_bench["scaffold_cv_raw_ece"],
+            "scaffold_cv_calibrated_ece": best_bench["scaffold_cv_calibrated_ece"],
+            "scaffold_cv_balanced_accuracy": best_bench["scaffold_cv_balanced_accuracy"],
+            "scaffold_cv_test_nn_ge_050_fraction": round(scaffold_bleed, 4),
+            "cluster_cv_roc_auc": round(cluster_roc, 4),
+            "cluster_cv_pr_auc": round(cluster_pr, 4),
+            "cluster_cv_calibrated_brier": round(cluster_brier, 4),
+            "cluster_cv_calibrated_ece": round(cluster_ece, 4),
+            "cluster_cv_test_nn_ge_050_fraction": round(cluster_bleed, 4),
+            "temporal_cutoff_year": 2018,
+            "temporal_n_train": int(len(tr_t_idx)),
+            "temporal_n_test": int(len(te_t_idx)),
+            "temporal_roc_auc": temp_roc,
+            "temporal_pr_auc": temp_pr,
+            "temporal_calibrated_brier": temp_brier,
+            "temporal_calibrated_ece": temp_ece,
             "scaffold_cv_rmse_pic50": reg_benchmarks[best_reg_family]["scaffold_cv_rmse_pic50"],
             "scaffold_cv_r2_pic50": reg_benchmarks[best_reg_family]["scaffold_cv_r2"],
             "y_scramble_mean_roc_auc": round(mean_scr_auc, 4),
             "y_scramble_max_roc_auc": round(max_scr_auc, 4),
-            "y_scramble_auc_margin": round(cls_benchmarks[best_cls_family]["scaffold_cv_roc_auc"] - mean_scr_auc, 4),
+            "y_scramble_auc_margin": round(best_bench["scaffold_cv_roc_auc"] - mean_scr_auc, 4),
             "classifier_benchmarks": cls_benchmarks,
             "regressor_benchmarks": reg_benchmarks,
             "model_version": model_version,
@@ -473,11 +625,13 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
             pred_obj = {
                 "endpoint_id": ep_id,
                 "target_symbol": ep["target_symbol"],
+                "assay_scope": assay_scope,
                 "predicted_inhibition_probability": prob,
                 "probability_units": ep["unit_probability"],
-                "predicted_pic50": pred_pic50,
+                "calibration_method": "sigmoid_platt_3fold",
+                "predicted_pic50_informational": pred_pic50,
                 "pic50_units": "-log10(M)",
-                "predicted_ic50_um": pred_ic50_um,
+                "predicted_ic50_um_informational": pred_ic50_um,
                 "ic50_ci90_low_um": ci_low,
                 "ic50_ci90_high_um": ci_high,
                 "potency_units": ep["unit_potency"],
@@ -488,7 +642,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                     "min_tanimoto_threshold": min_ad_tanimoto,
                     "in_domain": in_ad,
                 },
-                "classifier_model": best_cls_family,
+                "classifier_model": f"Calibrated({best_cls_family},sigmoid)",
                 "regressor_model": best_reg_family,
                 "model_version": model_version,
                 "seed": seed,
@@ -508,7 +662,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                     "liability_tier": tier,
                     "max_tanimoto_train": max_sim,
                     "in_domain": in_ad,
-                    "classifier_model": best_cls_family,
+                    "classifier_model": f"Calibrated({best_cls_family},sigmoid)",
                     "regressor_model": best_reg_family,
                     "seed": int(seed),
                     "evidence_tier": "in_silico",
@@ -519,7 +673,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         keep_cls = np.array([ik not in all_ctrl_ik14 for ik in ik14_arr], dtype=bool)
         if int(np.sum(~keep_cls)) > 0:
             x_tr_c, sc_c = build_feature_matrix(fp_mat[keep_cls], desc_mat[keep_cls], fit_scaler=True)
-            clf_c = make_classifier(best_cls_family, seed)
+            clf_c = make_calibrated_classifier(best_cls_family, seed)
             clf_c.fit(x_tr_c, y_cls[keep_cls])
             keep_reg = np.array(
                 [r["inchikey_14"] not in all_ctrl_ik14 for r, m in zip(records, exact_mask) if m],
@@ -528,16 +682,21 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
             x_tr_r, sc_r = build_feature_matrix(fp_reg[keep_reg], desc_reg[keep_reg], fit_scaler=True)
             reg_c = make_regressor(best_reg_family, seed)
             reg_c.fit(x_tr_r, y_reg[keep_reg])
+            ctrl_train_fps = [fp for fp, k in zip(fps_list, keep_cls) if k]
         else:
             sc_c = full_cls_scaler
             clf_c = full_clf
             sc_r = full_reg_scaler
             reg_c = full_reg
+            ctrl_train_fps = fps_list
 
         for ctrl in control_specs:
             ctrl_id = ctrl["control_id"]
             cf = ctrl_feats[ctrl_id]
             excluded_cnt = int(np.sum(ik14_arr == cf["inchikey_14"]))
+            c_sims = DataStructs.BulkTanimotoSimilarity(cf["fp_obj"], ctrl_train_fps)
+            c_max_sim = round(float(max(c_sims)), 4) if c_sims else 0.0
+            c_in_ad = bool(c_max_sim >= min_ad_tanimoto)
             xc, _ = build_feature_matrix(
                 cf["fp_arr"].reshape(1, -1),
                 cf["desc"].reshape(1, -1),
@@ -557,9 +716,12 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                 "predicted_pic50": pic50_c,
                 "predicted_ic50_um": ic50_c,
                 "excluded_matching_inchikey14_rows": excluded_cnt,
+                "max_tanimoto_train": c_max_sim,
+                "in_domain": c_in_ad,
             }
 
     drug_control_results: list[dict[str, Any]] = []
+    control_miss_disclosures: list[dict[str, Any]] = []
     for ctrl in cfg["drug_controls"]:
         cid = ctrl["control_id"]
         exp_map = ctrl["expected_classes"]
@@ -567,15 +729,32 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         checks: dict[str, Any] = {}
         all_passed = True
         for ep_id, exp_cls in exp_map.items():
-            prob = preds_for_ctrl[ep_id]["predicted_inhibition_probability"]
+            pred_info = preds_for_ctrl[ep_id]
+            prob = pred_info["predicted_inhibition_probability"]
             passed = (prob >= 0.50) if int(exp_cls) == 1 else (prob < 0.50)
             if not passed:
                 all_passed = False
+                control_miss_disclosures.append(
+                    {
+                        "control_id": cid,
+                        "name": ctrl["name"],
+                        "endpoint_id": ep_id,
+                        "expected_class": int(exp_cls),
+                        "predicted_probability": prob,
+                        "max_tanimoto_train": pred_info["max_tanimoto_train"],
+                        "in_domain": pred_info["in_domain"],
+                        "disclosure_note": control_miss_note(
+                            cid, ep_id, pred_info["in_domain"], pred_info["max_tanimoto_train"]
+                        ),
+                    }
+                )
             checks[ep_id] = {
                 "expected_class": int(exp_cls),
                 "predicted_probability": prob,
-                "predicted_ic50_um": preds_for_ctrl[ep_id]["predicted_ic50_um"],
-                "excluded_matching_inchikey14_rows": preds_for_ctrl[ep_id]["excluded_matching_inchikey14_rows"],
+                "predicted_ic50_um": pred_info["predicted_ic50_um"],
+                "excluded_matching_inchikey14_rows": pred_info["excluded_matching_inchikey14_rows"],
+                "max_tanimoto_train": pred_info["max_tanimoto_train"],
+                "in_domain": pred_info["in_domain"],
                 "passed": bool(passed),
             }
         row_ctrl = stamp_row_provenance(
@@ -621,9 +800,10 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         eps = cand_predictions[cid]
         abcb1_p = eps["ABCB1_efflux_transporter"]["predicted_inhibition_probability"]
         abcg2_p = eps["ABCG2_efflux_transporter"]["predicted_inhibition_probability"]
-        bbb_idx = compute_bbb_efflux_index(
-            abcb1_prob=abcb1_p,
-            abcg2_prob=abcg2_p,
+        max_tr_p = round(max(abcb1_p, abcg2_p), 4)
+        mean_tr_p = round((abcb1_p + abcg2_p) / 2.0, 4)
+
+        bbb_heur = compute_bbb_physicochemical_heuristic(
             tpsa=float(cf["desc"][2]),
             hbd=float(cf["desc"][3]),
             mw=float(cf["desc"][0]),
@@ -639,6 +819,10 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         high_cyp_count = sum(1 for p in cyp_probs if p >= 0.65)
         mod_cyp_count = sum(1 for p in cyp_probs if 0.35 <= p < 0.65)
 
+        sims_all = [ep_obj["applicability_domain"]["max_tanimoto_train"] for ep_obj in eps.values()]
+        in_dom_cnt = sum(1 for ep_obj in eps.values() if ep_obj["applicability_domain"]["in_domain"])
+        ood_cnt = len(eps) - in_dom_cnt
+
         phys_map = {name: round(float(val), 4) for name, val in zip(DESC_NAMES, cf["desc"])}
         row_lead = stamp_row_provenance(
             {
@@ -652,7 +836,23 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
                 "cns_mpo": float(c["cns_mpo"]),
                 "physicochemical_descriptors": phys_map,
                 "quantified_endpoints": eps,
-                "bbb_efflux_risk_index": bbb_idx,
+                "applicability_domain_summary": {
+                    "min_tanimoto_threshold": min_ad_tanimoto,
+                    "in_domain_endpoint_count": int(in_dom_cnt),
+                    "out_of_domain_endpoint_count": int(ood_cnt),
+                    "total_endpoints": int(len(eps)),
+                    "mean_max_tanimoto": round(sum(sims_all) / len(sims_all), 4),
+                    "extrapolation_warning": ood_cnt > 0,
+                },
+                "transporter_inhibition_summary": {
+                    "abcb1_inhibition_probability": abcb1_p,
+                    "abcg2_inhibition_probability": abcg2_p,
+                    "max_transporter_inhibition_probability": max_tr_p,
+                    "mean_transporter_inhibition_probability": mean_tr_p,
+                    "transporter_inhibition_tier": liability_tier(max_tr_p),
+                    "assay_scope_note": "Predicted IC50 inhibition of ABCB1/ABCG2 (DDI perpetrator risk), NOT substrate efflux ratio; wet-lab MDCK-MDR1/Caco-2 BA/AB transport required.",
+                },
+                "bbb_physicochemical_efflux_heuristic": bbb_heur,
                 "cyp_ddi_summary": {
                     "max_cyp_inhibition_probability": max_cyp_p,
                     "mean_cyp_inhibition_probability": mean_cyp_p,
@@ -684,6 +884,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
     digest_payload = {
         "endpoint_models": endpoint_models_summary,
         "drug_control_results": drug_control_results,
+        "control_miss_disclosures": control_miss_disclosures,
         "lead_predictions": lead_records,
     }
     digest_sha = hashlib.sha256(
@@ -695,15 +896,17 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
         "schema_version": "1.0",
         "generated_utc": now_utc,
         "license_lane": LICENSE_LANE_PERMISSIVE,
+        "training_data_license_lane": "share_alike_cc_by_sa_3_0",
         "evidence_tier": "in_silico",
-        "scope_guardrail": "Preclinical in silico ADME/CYP/transporter predictions only. Not a clinical drug-interaction clearance or patient dosing recommendation.",
+        "scope_guardrail": "Preclinical in silico ADME/CYP/transporter-inhibition predictions only. Transporter models measure IC50 inhibition (NOT substrate efflux) and include explicit applicability-domain uncertainty.",
         "deterministic_seed": int(seed),
         "model_version": model_version,
         "feature_set": "Morgan_ECFP4_2048bit + 16_RDKit_2D_PhysChem_Descriptors",
-        "training_parquet": "data/curated/g3a_cyp_efflux_training_datasets.parquet",
+        "training_parquet": "data/curated/g3a_cyp_efflux_training_datasets_cc_by_sa.parquet",
         "predictions_parquet": "data/curated/g3a_cyp_efflux_predictions.parquet",
         "endpoint_models": endpoint_models_summary,
         "drug_control_results": drug_control_results,
+        "control_miss_disclosures": control_miss_disclosures,
         "cannabinoid_benchmark_results": cannabinoid_benchmark_results,
         "oncology_regimen_ddi_matrix": cfg["oncology_regimen_ddi_matrix"],
         "lead_predictions": lead_records,
@@ -714,7 +917,7 @@ def run_predictor(curated_dir: Path, seed: int) -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Gate 3 quantified CYP450 and efflux ML predictor")
+    parser = argparse.ArgumentParser(description="Gate 3 calibrated CYP450 and transporter-inhibition ML predictor")
     parser.add_argument("--curated-dir", type=Path, default=REPO_ROOT / "data" / "curated")
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args()
@@ -722,7 +925,8 @@ def main() -> None:
     ctrl_pass = sum(1 for c in doc["drug_control_results"] if c["all_expected_checks_passed"])
     print(
         f"G3A_PREDICTOR_OK endpoints={len(doc['endpoint_models'])} leads={len(doc['lead_predictions'])} "
-        f"controls={ctrl_pass}/{len(doc['drug_control_results'])} digest={doc['deterministic_digest_sha256'][:16]}"
+        f"controls={ctrl_pass}/{len(doc['drug_control_results'])} misses={len(doc['control_miss_disclosures'])} "
+        f"digest={doc['deterministic_digest_sha256'][:16]}"
     )
 
 
