@@ -52,7 +52,7 @@ cargo run --locked -p cannabis-onc-cli -- verify-manifest --manifest data/manife
 | **5d OpenMM MD** | `OpenMM 8.6.1` + `amber14-all.xml` + `OpenFF Sage 2.2.0` (`OBC2_Cutoff1.2nm`, `4 fs` HMR, `50 ps` eq + `500 ps` prod) | `6/6` trajectories stable (`mean_ligand_rmsd` `0.88–1.70 Å`, contact persistence `87.8–94.4%`); medoid PDBs committed |
 | **5e–5f Gate 3 Evidence** | Ray-traced `PyMOL 3.2.0.3` figures, `5e_gate3_evidence_package.json`, [Phase 5 Gate 3 Dossier](dossiers/phase5_3d_physics_gate3_evidence.md) | `gate3_decision_status = pending_maintainer_review` (`recommended_pick: null`); offline CI verifier in [docs/PHASE5_REGENERATION.md](docs/PHASE5_REGENERATION.md) |
 
-## Gate 3 — Oncology Safety & Synthesizability (`in_silico`, Pending Maintainer Confirmation)
+## Gate 3 — Oncology Safety & Synthesizability (`in_silico`, Confirmed by Maintainer)
 
 | Workstream | Pipeline Engine & Protocol | Key Verified Outputs (`evidence_tier: in_silico`) |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ cargo run --locked -p cannabis-onc-cli -- verify-manifest --manifest data/manife
 | **g3a CYP & Efflux ML** | Sigmoid-calibrated `scikit-learn 1.9.1` (`seed=20261208`, scaffold + `Tanimoto >= 0.50` cluster + post-2018 temporal CV) on `21,095` untruncated ChEMBL rows (`share_alike_cc_by_sa_3_0`) | Scaffold AUCs `0.7771–0.8271`, cluster AUCs `0.6585–0.7310` (`bleed = 0.0`), temporal AUCs `0.6481–0.7333`, scramble `0.4924–0.5067`; `11/15` drug controls (`34/38` checks); explicit AD penalty |
 | **g3b ICI Literature** | NCBI PubMed `esummary` + CrossRef/OpenAlex verification (`25` citations including primary null cohorts `PMID:36535195` & `39704258`, reviews/guidelines `evidence_tier: null`) | `6` clinical (`4` harm, `2` primary null + `40184324` mixed/null), `12` preclinical `in_vivo`, `2` `in_vitro`, `5` `null`; heuristic polarity-caution index (`risk_model_type` labeled) |
 | **g3c Route & Vendors** | `RDKit 2025.9.5` `ReactionFromSmarts` product execution (`kernels/gate3_route_validator.py`) + live PubChem PUG-View named vendors + deduplicated patents + ChEMBL + ORD v2 | `15/15` product-verified routes (`100%` named commercial building blocks, `0` `"PubChem"` vendor false positives); `2` Tier-2, `8` Tier-3, `5` Tier-4 blocked (`unassigned stereo`) |
-| **g3d Decision Record** | Strict C1+C2+C3 gating (`C1 0.40 + C2a 0.20 + C2b 0.15 + C3 0.25`, `gpr55_scoring_weight = 0.0`), [Gate 3 Dossier](dossiers/gate3_oncology_safety_synthesizability.md), [Decision Record](docs/gate_decisions/gate3.md) | `status = pending_maintainer_review` (`recommended_pick: null`, `3/15` strictly eligible); proposed CNS `vcan_05934` (`TCGA-GBM`) & Peripheral `vcan_00845` (`TCGA-PAAD` + `TCGA-BRCA` jointly); regen in [docs/GATE3_REGENERATION.md](docs/GATE3_REGENERATION.md) |
+| **g3d Decision Record** | Strict C1+C2+C3 gating (`C1 0.40 + C2a 0.20 + C2b 0.15 + C3 0.25`, `gpr55_scoring_weight = 0.0`), [Gate 3 Dossier](dossiers/gate3_oncology_safety_synthesizability.md), [Decision Record](docs/gate_decisions/gate3.md) | `status = passed_maintainer_approved` (`3/15` strictly eligible): CNS `vcan_05934` (`TCGA-GBM`) & Peripheral `vcan_00845` (`TCGA-PAAD` + `TCGA-BRCA` jointly), gated on Phase 6 entry wet-lab polarity/CYP/efflux assays + commercial comparators (`Sch-336`, CB2 reference); regen in [docs/GATE3_REGENERATION.md](docs/GATE3_REGENERATION.md) |
 
 ![CB2 vs CB1 vs GPR55 Orthosteric Pocket Selectivity](dossiers/figures/phase5_pocket_selectivity_cb2_cb1_gpr55.png)
 

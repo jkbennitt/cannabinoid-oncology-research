@@ -657,6 +657,16 @@ pub fn score_gate3_from_inputs(repo_root: &Path, generated_utc_override: Option<
     } else {
         json!(["TCGA-PAAD", "TCGA-BRCA"])
     };
+    let phase6_entry_wetlab_gates = progress_gate3
+        .get("phase6_entry_wetlab_gates")
+        .filter(|v| v.is_array())
+        .cloned()
+        .unwrap_or_else(|| json!([]));
+    let commercial_benchmark_controls = progress_gate3
+        .get("commercial_benchmark_controls")
+        .filter(|v| v.is_array())
+        .cloned()
+        .unwrap_or_else(|| json!([]));
     let scope_guardrail = "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Not clinical efficacy, dosing, or patient guidance.";
 
     Ok(json!({
@@ -671,6 +681,8 @@ pub fn score_gate3_from_inputs(repo_root: &Path, generated_utc_override: Option<
         "decision_utc": decision_utc,
         "peripheral_cohort_disposition": peripheral_disposition,
         "carried_peripheral_cohorts": carried_peripheral_cohorts,
+        "phase6_entry_wetlab_gates": phase6_entry_wetlab_gates,
+        "commercial_benchmark_controls": commercial_benchmark_controls,
         "gpr55_scoring_weight": 0.0,
         "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD context only; remains QSAR-disqualified (weight 0.0).",
         "scope_guardrail": scope_guardrail,
@@ -808,6 +820,29 @@ pub fn render_gate3_dossier(repo_root: &Path) -> Result<String> {
             t0["cb2_driver_contacts"].as_array().map(|a| a.iter().filter_map(|v| v.as_str()).collect::<Vec<_>>()).unwrap_or_default(),
             t0["md_stable_pass"].as_bool().unwrap_or(false),
         ));
+    }
+
+    if let Some(gates) = g3d["phase6_entry_wetlab_gates"].as_array()
+        && !gates.is_empty()
+    {
+        md.push_str("### Phase 6 Entry Wet-Lab Gates (Mandatory Before Biological/ICI Arms)\n\n");
+        for g in gates {
+            if let Some(s) = g.as_str() {
+                md.push_str(&format!("- {s}\n"));
+            }
+        }
+        md.push('\n');
+    }
+    if let Some(ctrls) = g3d["commercial_benchmark_controls"].as_array()
+        && !ctrls.is_empty()
+    {
+        md.push_str("### Commercial Benchmark Controls (Parallel Phase 6 Comparators)\n\n");
+        for c in ctrls {
+            if let Some(s) = c.as_str() {
+                md.push_str(&format!("- {s}\n"));
+            }
+        }
+        md.push('\n');
     }
 
     md.push_str("## 2. Unified Per-Lead Gate 3 Decision Matrix (All 15 Candidates)\n\n");
@@ -1046,6 +1081,28 @@ pub fn render_gate3_decision_mirror(repo_root: &Path) -> Result<String> {
         md.push_str("| GPR55 Scoring Weight | `0.0` (QSAR-disqualified; structural context only) |\n");
         md.push_str("| Dossier | `dossiers/gate3_oncology_safety_synthesizability.md` |\n");
         md.push_str("| Decision Package | `data/curated/g3d_gate3_decision_package.json` |\n\n");
+        if let Some(gates) = g3d["phase6_entry_wetlab_gates"].as_array()
+            && !gates.is_empty()
+        {
+            md.push_str("## Phase 6 Entry Wet-Lab Gates (Mandatory Before Biological/ICI Arms)\n\n");
+            for g in gates {
+                if let Some(s) = g.as_str() {
+                    md.push_str(&format!("- {s}\n"));
+                }
+            }
+            md.push('\n');
+        }
+        if let Some(ctrls) = g3d["commercial_benchmark_controls"].as_array()
+            && !ctrls.is_empty()
+        {
+            md.push_str("## Commercial Benchmark Controls (Parallel Phase 6 Comparators)\n\n");
+            for c in ctrls {
+                if let Some(s) = c.as_str() {
+                    md.push_str(&format!("- {s}\n"));
+                }
+            }
+            md.push('\n');
+        }
     } else {
         md.push_str("# Gate 3 Decision Record (PROPOSED — AWAITING MAINTAINER CONFIRMATION)\n\n");
         md.push_str("> [!WARNING]\n");

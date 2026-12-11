@@ -3,17 +3,25 @@
     "TCGA-PAAD",
     "TCGA-BRCA"
   ],
-  "decided_by": null,
-  "decision_utc": null,
+  "commercial_benchmark_controls": [
+    "Peripheral commercial parent benchmark: Sch-336 (CHEMBL180465, 33 named PubChem vendors) run in parallel with vcan_00845",
+    "CNS literature CB2 reference benchmark (HU-308 / JWH-133 + SR144528 antagonist rescue) run in parallel with Tier 3 RDKit-verified vcan_05934"
+  ],
+  "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+  "decision_utc": "2026-12-11T21:56:38Z",
   "deterministic_digest_sha256": "75f431ebc2f2cf20d41c16b292bd1d0d73de4c0a8772133bebefc459c18f74cd",
   "evidence_tier": "in_silico",
-  "gate3_decision_status": "pending_maintainer_review",
+  "gate3_decision_status": "passed_maintainer_approved",
   "gate_id": "gate3",
   "generated_utc": "2026-12-08T06:39:27Z",
   "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD context only; remains QSAR-disqualified (weight 0.0).",
   "gpr55_scoring_weight": 0.0,
   "license_lane": "permissive_core",
   "peripheral_cohort_disposition": "within_band_no_lock_carried_jointly",
+  "phase6_entry_wetlab_gates": [
+    "CB2 functional polarity (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528) mandatory before any TNBC/ICI combination arm (resolving vcan_00845 high_ici_blunting_caution=0.6964)",
+    "Recombinant human CYP3A4/CYP2C9/CYP2C19 IC50 + MDCK-MDR1 (ABCB1) / Caco-2-BCRP (ABCG2) bidirectional BA/AB substrate efflux ratios to resolve out-of-domain in silico endpoints (vcan_05934: 2/5 OOD; vcan_00845: 3/5 OOD)"
+  ],
   "proposal_awaiting_maintainer": {
     "cns_rationale": "Proposed CNS pick vcan_05934 (eligible TCGA-GBM #1 across primary 76.23, equal-weights, and safety-heavy rankings; within-band eligible cohort=[\"vcan_05934\"]): meets strict C1 (-11.69 kcal/mol CB2 active docking, 0.08 kcal/mol strain, Boltz-2 pass + OpenMM CB2 MD pass), C2a (3/5 AD endpoints in-domain, calibrated CYP3A4 p=0.224, BBB physicochemical heuristic=0.260, AD penalty=0.08), C2b (moderate polarity-dependent ICI caution), and C3 (stereopure trans-4-methylcyclohexylamine RDKit product-verified 5-step route; 4/4 named commercial BBs; PMID:25272206 scaffold + C6-OMe BBr3 demethylation, SA=2.44).",
     "cns_within_band_candidates": [
@@ -1243,7 +1251,10 @@
       "source_id": "vcan_01315|gate3"
     }
   ],
-  "recommended_pick": null,
+  "recommended_pick": {
+    "cns_gbm": "vcan_05934",
+    "peripheral_paad_brca": "vcan_00845"
+  },
   "schema_version": "1.0",
   "scope_guardrail": "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Not clinical efficacy, dosing, or patient guidance.",
   "scoring_weights": {

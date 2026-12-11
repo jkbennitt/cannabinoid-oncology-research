@@ -353,8 +353,8 @@
     "gate3": {
       "cns_track": {
         "gdc_project": "TCGA-GBM",
-        "lock": "pending_maintainer_decision",
-        "selected_lead": null,
+        "lock": "hard",
+        "selected_lead": "vcan_05934",
         "within_band_candidates": [
           "vcan_05934"
         ]
@@ -362,11 +362,15 @@
       "cns_within_band_candidates": [
         "vcan_05934"
       ],
-      "decided_by": null,
+      "commercial_benchmark_controls": [
+        "Peripheral commercial parent benchmark: Sch-336 (CHEMBL180465, 33 named PubChem vendors) run in parallel with vcan_00845",
+        "CNS literature CB2 reference benchmark (HU-308 / JWH-133 + SR144528 antagonist rescue) run in parallel with Tier 3 RDKit-verified vcan_05934"
+      ],
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
       "decision_mirror": "docs/gate_decisions/gate3.md",
       "decision_package": "data/curated/g3d_gate3_decision_package.json",
       "decision_pr": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/6",
-      "decision_utc": null,
+      "decision_utc": "2026-12-11T21:56:38Z",
       "dossier": "dossiers/gate3_oncology_safety_synthesizability.md",
       "gate_id": "gate3",
       "gpr55_scoring_weight": 0.0,
@@ -376,8 +380,8 @@
           "TCGA-BRCA"
         ],
         "disposition": "within_band_no_lock_carried_jointly",
-        "lock": "unlocked_pending_maintainer_decision",
-        "selected_lead": null,
+        "lock": "unlocked_by_maintainer_decision",
+        "selected_lead": "vcan_00845",
         "within_band_candidates": [
           "vcan_00845"
         ]
@@ -385,11 +389,18 @@
       "peripheral_within_band_candidates": [
         "vcan_00845"
       ],
+      "phase6_entry_wetlab_gates": [
+        "CB2 functional polarity (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528) mandatory before any TNBC/ICI combination arm (resolving vcan_00845 high_ici_blunting_caution=0.6964)",
+        "Recombinant human CYP3A4/CYP2C9/CYP2C19 IC50 + MDCK-MDR1 (ABCB1) / Caco-2-BCRP (ABCG2) bidirectional BA/AB substrate efflux ratios to resolve out-of-domain in silico endpoints (vcan_05934: 2/5 OOD; vcan_00845: 3/5 OOD)"
+      ],
       "proposed_cns_pick": "vcan_05934",
       "proposed_peripheral_pick": "vcan_00845",
-      "recommended_pick": null,
-      "scope": "Preclinical hypothesis selection for wet-lab validation only; awaiting maintainer confirmation (recommended_pick remains null). Not clinical efficacy, treatment, or patient guidance.",
-      "status": "pending_maintainer_review"
+      "recommended_pick": {
+        "cns_gbm": "vcan_05934",
+        "peripheral_paad_brca": "vcan_00845"
+      },
+      "scope": "Preclinical hypothesis selection for Phase 6 wet-lab validation only. Confirmed by maintainer jkbennitt on remediated Gate 3 evidence (vcan_05934 CNS, vcan_00845 peripheral with TCGA-PAAD and TCGA-BRCA carried jointly within band), subject to Phase 6 entry wet-lab gates; not clinical efficacy, treatment, or patient guidance.",
+      "status": "passed_maintainer_approved"
     }
   },
   "license_lane": "permissive_core",
@@ -1219,19 +1230,19 @@
       "status": "done"
     },
     "g3d_gate3_decision_package": {
-      "completed_utc": "2026-12-11T20:36:32Z",
+      "completed_utc": "2026-12-11T21:57:08Z",
       "outputs": [
         {
           "path": "data/curated/g3d_gate3_decision_package.json",
-          "sha256": "e4225e9938034b7ec7d603f9424230a93a2d8208a918413617e98b9e95c799ec"
+          "sha256": "d6864bee05e30e0e488112e90f729ae999059c4153e1fc37f980c0515084fe0d"
         },
         {
           "path": "dossiers/gate3_oncology_safety_synthesizability.md",
-          "sha256": "b451dd686ced5af4b140a02c838c2527b83985a821c79fc58afd7d1f5f65b159"
+          "sha256": "134ddaa8ef262031436de64634044a05f47fa8ea34aa4f5d5035a0ef8c01c324"
         },
         {
           "path": "docs/gate_decisions/gate3.md",
-          "sha256": "40deead88e5da6d42753732cf63d352aa26e8a8de492bdde787bede872eaa95f"
+          "sha256": "31e6f6e3b886304f9c25b949b40d646b4aa3328a7e4d8b010f29d2d124259e8c"
         }
       ],
       "status": "done"
@@ -1251,5 +1262,5 @@
       "status": "done"
     }
   },
-  "updated_utc": "2026-12-11T20:36:32Z"
+  "updated_utc": "2026-12-11T21:57:08Z"
 }

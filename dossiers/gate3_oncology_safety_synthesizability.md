@@ -1,7 +1,7 @@
 # Gate 3 Oncology Safety & Synthesizability Decision Dossier
 
 > [!IMPORTANT]
-> **STATUS: `pending_maintainer_review` — PROPOSED RECOMMENDATION ONLY, AWAITING MAINTAINER CONFIRMATION (`recommended_pick: null`).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses remain separate from supportive care, preclinical models remain separate from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.
+> **STATUS: `passed_maintainer_approved` — CONFIRMED BY `jkbennitt (Jason Bennitt), maintainer` AT `2026-12-11T21:56:38Z` (`within_band_no_lock_carried_jointly`, `TCGA-PAAD` + `TCGA-BRCA` carried jointly into Phase 6 wet-lab validation).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses remain separate from supportive care, preclinical models remain separate from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.
 
 ## 1. Executive Summary & Strict Gate 3 Picks
 
@@ -9,13 +9,23 @@
 
 | Track | Lead | Eligible Within-Band (`<= 3.0` pts) | Primary Score | Status |
 | --- | --- | --- | ---: | --- |
-| CNS (`TCGA-GBM`) | `vcan_05934` (PROPOSED) | `vcan_05934` | 76.23 | pending_maintainer_review (`recommended_pick: null`) |
-| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` (PROPOSED) | `vcan_00845` | 73.82 | pending_maintainer_review (`recommended_pick: null`) |
+| CNS (`TCGA-GBM`) | `vcan_05934` (CONFIRMED) | `vcan_05934` | 76.23 | passed_maintainer_approved |
+| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` (CONFIRMED) | `vcan_00845` | 73.82 | passed_maintainer_approved |
 
 - **CNS Rationale (`TCGA-GBM`):** Proposed CNS pick vcan_05934 (eligible TCGA-GBM #1 across primary 76.23, equal-weights, and safety-heavy rankings; within-band eligible cohort=["vcan_05934"]): meets strict C1 (-11.69 kcal/mol CB2 active docking, 0.08 kcal/mol strain, Boltz-2 pass + OpenMM CB2 MD pass), C2a (3/5 AD endpoints in-domain, calibrated CYP3A4 p=0.224, BBB physicochemical heuristic=0.260, AD penalty=0.08), C2b (moderate polarity-dependent ICI caution), and C3 (stereopure trans-4-methylcyclohexylamine RDKit product-verified 5-step route; 4/4 named commercial BBs; PMID:25272206 scaffold + C6-OMe BBr3 demethylation, SA=2.44).
 - **Peripheral Rationale (`TCGA-PAAD` / `TCGA-BRCA`):** Proposed peripheral pick vcan_00845 (sole Gate 3-eligible peripheral lead, composite 73.82; within-band eligible cohort=["vcan_00845"]; vcan_01482 blocked at tier_4_blocked_unassigned_stereo): meets strict C1 (-11.48 kcal/mol CB2 docking, -4.14 ddG, Boltz-2 pass + g3e OpenMM CB2 MD pass 1.659 A / 90.1% contact persistence), C3 (parent CHEMBL180465 has 33 named PubChem vendors, 5/5 named commercial BBs, RDKit product-verified 7-step chiral-pool (S)-route from PMID:16115769, SA=2.83), and carries explicit AD extrapolation warning (2/5 in-domain) plus CB2 active-state ICI caution requiring wet-lab CYP, MDCK-MDR1/BCRP efflux, and syngeneic KPC/EMT6 profiling.
 
 - **Supplemental OpenMM 8.6.1 CB2 Active MD (`g3e`, `MD_G3_CB2_vcan_00845`):** `vcan_00845` on `OpenCL` (`AM1-BCC` charges, `50 ps` eq + `500 ps` prod) achieved mean ligand RMSD **`1.659 Å`** (`<= 2.5 Å`), pocket contact persistence **`0.9014`** (`>= 0.50`), CB2 selectivity driver contacts `["ILE110", "LEU182", "TYR25", "VAL261"]`, `md_stable_pass = true`.
+
+### Phase 6 Entry Wet-Lab Gates (Mandatory Before Biological/ICI Arms)
+
+- CB2 functional polarity (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528) mandatory before any TNBC/ICI combination arm (resolving vcan_00845 high_ici_blunting_caution=0.6964)
+- Recombinant human CYP3A4/CYP2C9/CYP2C19 IC50 + MDCK-MDR1 (ABCB1) / Caco-2-BCRP (ABCG2) bidirectional BA/AB substrate efflux ratios to resolve out-of-domain in silico endpoints (vcan_05934: 2/5 OOD; vcan_00845: 3/5 OOD)
+
+### Commercial Benchmark Controls (Parallel Phase 6 Comparators)
+
+- Peripheral commercial parent benchmark: Sch-336 (CHEMBL180465, 33 named PubChem vendors) run in parallel with vcan_00845
+- CNS literature CB2 reference benchmark (HU-308 / JWH-133 + SR144528 antagonist rescue) run in parallel with Tier 3 RDKit-verified vcan_05934
 
 ## 2. Unified Per-Lead Gate 3 Decision Matrix (All 15 Candidates)
 

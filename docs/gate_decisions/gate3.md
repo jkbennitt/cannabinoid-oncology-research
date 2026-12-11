@@ -1,20 +1,29 @@
-# Gate 3 Decision Record (PROPOSED — AWAITING MAINTAINER CONFIRMATION)
+# Gate 3 Decision Record (`passed_maintainer_approved`, peripheral within band)
 
-> [!WARNING]
-> **STATUS: pending_maintainer_review — AWAITING MAINTAINER CONFIRMATION.** This document is a decision-ready scaffold. `recommended_pick` remains `null` in `data/curated/PROGRESS.json` and `data/curated/g3d_gate3_decision_package.json` until the maintainer (`jkbennitt`) confirms or overrides the proposed selections and flips Gate 3.
+Preclinical hypothesis selection for Phase 6 wet-lab validation only. Not a medical or patient guidance decision. Primary record: `gates.gate3` in `data/curated/PROGRESS.json`.
 
 | Field | Value |
 | :--- | :--- |
 | Gate | `gate3` (Oncology Safety & Synthesizability) |
-| Status | `pending_maintainer_review` |
-| Recommended Pick | `None` (pending maintainer) |
-| Decided by | pending (`jkbennitt`) |
-| Decision UTC | `null` |
-| Proposed CNS Pick (`TCGA-GBM`) | `vcan_05934` (awaiting confirmation) |
-| Proposed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` (awaiting confirmation) |
+| Status | `passed_maintainer_approved` |
+| Confirmed CNS Pick (`TCGA-GBM`) | `vcan_05934` |
+| Confirmed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` |
+| Peripheral Cohort Disposition | `within_band_no_lock_carried_jointly` (`TCGA-PAAD`, `TCGA-BRCA` carried jointly) |
+| Decided by | `jkbennitt (Jason Bennitt), maintainer` |
+| Decision UTC | `2026-12-11T21:56:38Z` |
 | GPR55 Scoring Weight | `0.0` (QSAR-disqualified; structural context only) |
 | Dossier | `dossiers/gate3_oncology_safety_synthesizability.md` |
 | Decision Package | `data/curated/g3d_gate3_decision_package.json` |
+
+## Phase 6 Entry Wet-Lab Gates (Mandatory Before Biological/ICI Arms)
+
+- CB2 functional polarity (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528) mandatory before any TNBC/ICI combination arm (resolving vcan_00845 high_ici_blunting_caution=0.6964)
+- Recombinant human CYP3A4/CYP2C9/CYP2C19 IC50 + MDCK-MDR1 (ABCB1) / Caco-2-BCRP (ABCG2) bidirectional BA/AB substrate efflux ratios to resolve out-of-domain in silico endpoints (vcan_05934: 2/5 OOD; vcan_00845: 3/5 OOD)
+
+## Commercial Benchmark Controls (Parallel Phase 6 Comparators)
+
+- Peripheral commercial parent benchmark: Sch-336 (CHEMBL180465, 33 named PubChem vendors) run in parallel with vcan_00845
+- CNS literature CB2 reference benchmark (HU-308 / JWH-133 + SR144528 antagonist rescue) run in parallel with Tier 3 RDKit-verified vcan_05934
 
 ## Ranked Candidates Summary (`in_silico`)
 
@@ -47,6 +56,6 @@
 
 ## Maintainer Decision Checklist
 
-- [ ] Confirm or override proposed CNS lead (`TCGA-GBM`) and Peripheral lead (`TCGA-PAAD` / `TCGA-BRCA`).
-- [ ] Confirm whether peripheral indication stays within-band (`TCGA-PAAD` + `TCGA-BRCA` jointly) or locks in Phase 6.
-- [ ] Flip `PROGRESS.json` `gates.gate3.status`, `recommended_pick`, `decided_by`, and `decision_utc`.
+- [x] Confirmed CNS lead and Peripheral lead among strictly Gate 3-eligible candidates.
+- [x] Kept peripheral indication within band (`within_band_no_lock_carried_jointly`, carrying `TCGA-PAAD` + `TCGA-BRCA` jointly into Phase 6 wet-lab validation).
+- [x] Updated `PROGRESS.json` `gates.gate3.status`, `recommended_pick`, `decided_by`, and `decision_utc`.

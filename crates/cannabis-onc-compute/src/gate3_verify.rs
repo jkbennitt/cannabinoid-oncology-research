@@ -8,7 +8,7 @@ use crate::phase5_verify::verify_immutable_record_vs_baseline;
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::LicenseLane;
 use cannabis_onc_core::checkpoint::{
-    PHASE5_BASELINE_COMMIT, verify_gate3_checkpoint, verify_pending_gate3_lock,
+    PHASE5_BASELINE_COMMIT, verify_gate3_checkpoint, verify_gate3_decision_lock,
 };
 use cannabis_onc_core::provenance::{
     LICENSE_LANE_PERMISSIVE, LICENSE_LANE_SHARE_ALIKE_CC_BY_SA, canonical_json_ascii,
@@ -1315,20 +1315,28 @@ fn verify_g3d_decision_and_dossiers(
     let g3d_path = curated.join("g3d_gate3_decision_package.json");
     let g3d = load_json(&g3d_path)?;
     if g3d["gate_id"].as_str() != Some("gate3")
-        || g3d["gate3_decision_status"].as_str() != Some("pending_maintainer_review")
+        || g3d["gate3_decision_status"].as_str() != Some("passed_maintainer_approved")
         || g3d["gate3_decision_status"] != gate3_prog["status"]
-        || !g3d["recommended_pick"].is_null()
-        || !g3d["decided_by"].is_null()
-        || !g3d["decision_utc"].is_null()
         || g3d["recommended_pick"] != gate3_prog["recommended_pick"]
         || g3d["decided_by"] != gate3_prog["decided_by"]
         || g3d["decision_utc"] != gate3_prog["decision_utc"]
+        || g3d["phase6_entry_wetlab_gates"] != gate3_prog["phase6_entry_wetlab_gates"]
+        || g3d["commercial_benchmark_controls"] != gate3_prog["commercial_benchmark_controls"]
         || g3d["peripheral_cohort_disposition"] != gate3_prog["peripheral_track"]["disposition"]
         || g3d["carried_peripheral_cohorts"] != gate3_prog["peripheral_track"]["carried_cohorts"]
         || g3d["license_lane"].as_str() != Some(LICENSE_LANE_PERMISSIVE)
         || g3d["evidence_tier"].as_str() != Some("in_silico")
     {
-        bail!("g3d_gate3_decision_package.json decision metadata drifted from pending PROGRESS.json gates.gate3");
+        bail!("g3d_gate3_decision_package.json decision metadata drifted from PROGRESS.json gates.gate3");
+    }
+    if g3d["phase6_entry_wetlab_gates"]
+        .as_array()
+        .is_none_or(Vec::is_empty)
+        || g3d["commercial_benchmark_controls"]
+            .as_array()
+            .is_none_or(Vec::is_empty)
+    {
+        bail!("g3d must retain non-empty phase6_entry_wetlab_gates and commercial_benchmark_controls");
     }
     let g3d_guard = g3d["scope_guardrail"]
         .as_str()
@@ -1499,7 +1507,7 @@ pub fn validate_gate3_offline(repo_root: &Path) -> Result<Value> {
     let gate3_prog = progress["gates"]
         .get("gate3")
         .context("PROGRESS.json missing gates.gate3")?;
-    verify_pending_gate3_lock(gate3_prog)?;
+    verify_gate3_decision_lock(gate3_prog)?;
     if !is_close(
         gate3_prog["gpr55_scoring_weight"].as_f64().unwrap_or(-1.0),
         0.0,
