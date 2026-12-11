@@ -1204,11 +1204,11 @@
       "status": "done"
     },
     "g3b_ici_interaction_evidence": {
-      "completed_utc": "2026-12-08T06:28:43Z",
+      "completed_utc": "2026-12-11T20:24:51Z",
       "outputs": [
         {
           "path": "data/curated/g3b_ici_interaction_evidence.json",
-          "sha256": "afac921967f53b308b31a5cd2c8c89580ff68399ee7baaf67a9b1185c142cec1"
+          "sha256": "ecc0e5f930e7d6378a179289dc221df946e63184c4fae219508400deebb98e02"
         }
       ],
       "status": "done"
@@ -1256,5 +1256,5 @@
       "status": "done"
     }
   },
-  "updated_utc": "2026-12-11T20:23:14Z"
+  "updated_utc": "2026-12-11T20:24:51Z"
 }

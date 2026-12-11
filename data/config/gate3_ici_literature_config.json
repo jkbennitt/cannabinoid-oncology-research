@@ -47,8 +47,32 @@
       "ici_signal": "no_detriment_on_dual_ici",
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "tumor_scope": "dual_ici_durvalumab_tremelimumab_pooled",
-      "model_or_cohort": "Individual patient data pooled analysis across 4 CCTG trials (N=684) receiving dual ICI +/- chemotherapy; no significant OS or grade 3/4 irAE detriment (p=0.96, p=0.65).",
+      "model_or_cohort": "Individual patient data pooled analysis across 4 CCTG trials (N=684: 65 any-time, 32 baseline cannabinoid users) receiving dual ICI +/- chemotherapy; no significant detriment on OS (p=0.35), iBOR (p=0.15), PFS (p=0.12), grade 1/2 irAEs (p=0.96), or grade 3/4 irAEs (p=0.65); baseline iPFS p=0.05.",
       "cannabinoid_specificity": "whole_cannabis_or_cannabinoid_rx"
+    },
+    {
+      "pmid": "36535195",
+      "record_id": "ici_waissengrin_2023_nsclc_pembro",
+      "study_category": "clinical_observational",
+      "expected_evidence_tier": "clinical",
+      "endpoint_class": "ici_interaction",
+      "ici_signal": "no_detriment_on_ici",
+      "primary_target_axis": "cannabis_mixed_cb1_cb2",
+      "tumor_scope": "metastatic_nsclc_1l_pembrolizumab",
+      "model_or_cohort": "Prospective/observational cohort (N=201 metastatic NSCLC on 1L monotherapy pembrolizumab: 102 cannabis, 99 naive); TTP 5.6 vs 6.1 mo (p=0.386), OS 23.6 vs 54.9 mo (p=0.08, 95% CI 0.99-2.51, non-significant on multivariate analysis; higher baseline brain metastases 15.7% vs 5%, p=0.013); paired CT26 murine anti-PD-1 + THC arm showed no attenuation (median OS 54 vs 31 days).",
+      "cannabinoid_specificity": "whole_cannabis_mixed_and_thc"
+    },
+    {
+      "pmid": "39704258",
+      "record_id": "ici_hnscc_2025_marijuana_os",
+      "study_category": "clinical_observational",
+      "expected_evidence_tier": "clinical",
+      "endpoint_class": "ici_interaction",
+      "ici_signal": "no_detriment_on_ici",
+      "primary_target_axis": "cannabis_mixed_cb1_cb2",
+      "tumor_scope": "recurrent_metastatic_hnscc_ici",
+      "model_or_cohort": "Single-institution retrospective cohort (N=201 R/M HNSCC patients on ICI: 47 marijuana users, 154 non-users); marijuana use OS HR 0.93 (95% CI 0.58-1.49), no statistically significant association with OS.",
+      "cannabinoid_specificity": "whole_cannabis_mixed"
     },
     {
       "pmid": "38610922",
@@ -71,7 +95,7 @@
       "ici_signal": "potential_blunting_or_worse_outcome",
       "primary_target_axis": "CNR2",
       "tumor_scope": "syngeneic_solid_tumors_anti_pd1",
-      "model_or_cohort": "Syngeneic murine tumor models + Cnr2-/- KO & FLAG-Cnr2 knock-in; CNR2 agonism binds JAK1, suppresses STAT signaling in CD8+ T cells, and blunts anti-PD-1 efficacy.",
+      "model_or_cohort": "Syngeneic murine tumor models + Cnr2-/- KO & FLAG-Cnr2 knock-in; CNR2 agonism binds JAK1, suppresses STAT signaling in CD8+ T cells, and attenuates anti-PD-1 tumor-growth-inhibition signal in murine models.",
       "cannabinoid_specificity": "cb2_agonist_and_thc"
     },
     {
@@ -83,7 +107,7 @@
       "ici_signal": "potential_blunting_or_worse_outcome",
       "primary_target_axis": "CNR2",
       "tumor_scope": "murine_lung_cancer",
-      "model_or_cohort": "Syngeneic murine lung cancer models; delta9-THC (5 mg/kg i.p.) suppressed antitumor immunity and accelerated tumor implant growth, reversed by CB2 antagonist.",
+      "model_or_cohort": "Syngeneic murine lung cancer models; exogenous delta9-THC exposure suppressed antitumor immunity and accelerated tumor implant growth, reversed by CB2 antagonist.",
       "cannabinoid_specificity": "thc_cb2_dependent"
     },
     {

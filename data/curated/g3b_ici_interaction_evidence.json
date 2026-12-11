@@ -18,12 +18,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:30670598",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "e20fb68b4df65f1be99c3bafdebeb98f342f9dd520ed80699d499978bc1e04a6",
+      "provenance_sha256": "01d4b59172b7aa4a10f08a09e189d7e8f33912b4f103fdbb091032b1cda44eb6",
       "publisher": "Oxford University Press (OUP)",
       "pubmed_pubtype": [
         "Journal Article",
@@ -54,12 +54,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:32872248",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "9014674c48d8dc8c19c4795e77660e533568b4b61d183cc1172bf558625ded60",
+      "provenance_sha256": "c8b09561af2afce33c4b98f053914784ae164d42cf1fab5823c0141b868eb85d",
       "publisher": "MDPI AG",
       "pubmed_pubtype": [
         "Journal Article"
@@ -89,12 +89,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:39737331",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "069a11bb2830fa14c66da520d4992b437612bfca8616c74dcbcddd452a7a85f8",
+      "provenance_sha256": "2033bad95e0e0373ce623657b4604ca6db4a49303f9176768ba045325f1fc141",
       "publisher": "SAGE Publications",
       "pubmed_pubtype": [
         "Journal Article"
@@ -119,17 +119,17 @@
       "included_in_primary_ici_counts": true,
       "journal": "Immunotherapy",
       "license_lane": "permissive_core",
-      "model_or_cohort": "Individual patient data pooled analysis across 4 CCTG trials (N=684) receiving dual ICI +/- chemotherapy; no significant OS or grade 3/4 irAE detriment (p=0.96, p=0.65).",
+      "model_or_cohort": "Individual patient data pooled analysis across 4 CCTG trials (N=684: 65 any-time, 32 baseline cannabinoid users) receiving dual ICI +/- chemotherapy; no significant detriment on OS (p=0.35), iBOR (p=0.15), PFS (p=0.12), grade 1/2 irAEs (p=0.96), or grade 3/4 irAEs (p=0.65); baseline iPFS p=0.05.",
       "pmid": "40184324",
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:40184324",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "02ca31ed391cb1a45685161a959a8042c0b9bf1e2c99b4279f0d21377f4b40dc",
+      "provenance_sha256": "a622874656e4cd90ac0ca5205a98d73f5a9c2f3493bc7f358f072d10eb333c7b",
       "publisher": "Informa UK Limited",
       "pubmed_pubtype": [
         "Journal Article",
@@ -140,6 +140,76 @@
       "study_category": "clinical_pooled_trial_ipd",
       "title": "Effects of cannabinoids on immune checkpoint inhibitor response: CCTG pooled analysis of individual patient data.",
       "tumor_scope": "dual_ici_durvalumab_tremelimumab_pooled",
+      "verification_registry": "CrossRef",
+      "year": 2025
+    },
+    {
+      "cannabinoid_specificity": "whole_cannabis_mixed_and_thc",
+      "citation_verified": true,
+      "crossref_or_openalex_verified": true,
+      "doi": "10.1016/j.ejca.2022.11.022",
+      "endpoint_class": "ici_interaction",
+      "evidence_tier": "clinical",
+      "first_author": "Waissengrin B",
+      "ici_signal": "no_detriment_on_ici",
+      "included_in_primary_ici_counts": true,
+      "journal": "Eur J Cancer",
+      "license_lane": "permissive_core",
+      "model_or_cohort": "Prospective/observational cohort (N=201 metastatic NSCLC on 1L monotherapy pembrolizumab: 102 cannabis, 99 naive); TTP 5.6 vs 6.1 mo (p=0.386), OS 23.6 vs 54.9 mo (p=0.08, 95% CI 0.99-2.51, non-significant on multivariate analysis; higher baseline brain metastases 15.7% vs 5%, p=0.013); paired CT26 murine anti-PD-1 + THC arm showed no attenuation (median OS 54 vs 31 days).",
+      "pmid": "36535195",
+      "primary_target_axis": "cannabis_mixed_cb1_cb2",
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
+        "source_db": "PubMed_esummary+CrossRef",
+        "source_id": "PMID:36535195",
+        "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
+      },
+      "provenance_sha256": "5e0a55d7fa070d2d21205c7bdb9d14b1b94db969d9a66f1cccbbd4a7a127338d",
+      "publisher": "Elsevier BV",
+      "pubmed_pubtype": [
+        "Journal Article"
+      ],
+      "record_id": "ici_waissengrin_2023_nsclc_pembro",
+      "source_id": "PMID:36535195",
+      "study_category": "clinical_observational",
+      "title": "The use of medical cannabis concomitantly with immune checkpoint inhibitors in non-small cell lung cancer: A sigh of relief?",
+      "tumor_scope": "metastatic_nsclc_1l_pembrolizumab",
+      "verification_registry": "CrossRef",
+      "year": 2023
+    },
+    {
+      "cannabinoid_specificity": "whole_cannabis_mixed",
+      "citation_verified": true,
+      "crossref_or_openalex_verified": true,
+      "doi": "10.1111/ajco.14135",
+      "endpoint_class": "ici_interaction",
+      "evidence_tier": "clinical",
+      "first_author": "Alsavaf MB",
+      "ici_signal": "no_detriment_on_ici",
+      "included_in_primary_ici_counts": true,
+      "journal": "Asia Pac J Clin Oncol",
+      "license_lane": "permissive_core",
+      "model_or_cohort": "Single-institution retrospective cohort (N=201 R/M HNSCC patients on ICI: 47 marijuana users, 154 non-users); marijuana use OS HR 0.93 (95% CI 0.58-1.49), no statistically significant association with OS.",
+      "pmid": "39704258",
+      "primary_target_axis": "cannabis_mixed_cb1_cb2",
+      "provenance": {
+        "license_lane": "permissive_core",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
+        "source_db": "PubMed_esummary+CrossRef",
+        "source_id": "PMID:39704258",
+        "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
+      },
+      "provenance_sha256": "adfc48d87d9f26dd5d88d1b3121fc4ee033b6c4baa253ae90dc160a0e73f69d0",
+      "publisher": "Wiley",
+      "pubmed_pubtype": [
+        "Journal Article"
+      ],
+      "record_id": "ici_hnscc_2025_marijuana_os",
+      "source_id": "PMID:39704258",
+      "study_category": "clinical_observational",
+      "title": "Impact of Tobacco, Marijuana, and Alcohol Use on Overall Survival in Recurrent Metastatic Head and Neck Cancer Patients Treated With Immune Checkpoint Inhibitors.",
+      "tumor_scope": "recurrent_metastatic_hnscc_ici",
       "verification_registry": "CrossRef",
       "year": 2025
     },
@@ -160,12 +230,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:38610922",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "bdcf3c8c7ffb728a72599ca6f0a68baa81f2f11cb82e1a902144e7ca6e0b26c6",
+      "provenance_sha256": "48ab7d7bd558e35fb0cff44c318e7a4f72fe9d7aaa0b5d14e73ba4d94ce7080b",
       "publisher": "MDPI AG",
       "pubmed_pubtype": [
         "Journal Article"
@@ -190,17 +260,17 @@
       "included_in_primary_ici_counts": true,
       "journal": "Signal Transduct Target Ther",
       "license_lane": "permissive_core",
-      "model_or_cohort": "Syngeneic murine tumor models + Cnr2-/- KO & FLAG-Cnr2 knock-in; CNR2 agonism binds JAK1, suppresses STAT signaling in CD8+ T cells, and blunts anti-PD-1 efficacy.",
+      "model_or_cohort": "Syngeneic murine tumor models + Cnr2-/- KO & FLAG-Cnr2 knock-in; CNR2 agonism binds JAK1, suppresses STAT signaling in CD8+ T cells, and attenuates anti-PD-1 tumor-growth-inhibition signal in murine models.",
       "pmid": "35383142",
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:35383142",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "ae75118ca4514a38a81f2875abe555748b832a442a3210fc56dc74f6fd660c09",
+      "provenance_sha256": "36dfa8f7ab4c587bdd7a65d2d5c4726a62b9c4a972c82392c8276a608766a3ee",
       "publisher": "Springer Science and Business Media LLC",
       "pubmed_pubtype": [
         "Journal Article",
@@ -226,17 +296,17 @@
       "included_in_primary_ici_counts": true,
       "journal": "J Immunol",
       "license_lane": "permissive_core",
-      "model_or_cohort": "Syngeneic murine lung cancer models; delta9-THC (5 mg/kg i.p.) suppressed antitumor immunity and accelerated tumor implant growth, reversed by CB2 antagonist.",
+      "model_or_cohort": "Syngeneic murine lung cancer models; exogenous delta9-THC exposure suppressed antitumor immunity and accelerated tumor implant growth, reversed by CB2 antagonist.",
       "pmid": "10861074",
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:10861074",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "f558a4ab1611b5536dd42fbd63f0bd78bc6b29d234431e14036ff012fe86d51d",
+      "provenance_sha256": "006dd3c29aea80dd1f600f66d5e9c8ae11b806880be3f491fee5eb3ebf931a4d",
       "publisher": "Oxford University Press (OUP)",
       "pubmed_pubtype": [
         "Journal Article",
@@ -269,12 +339,12 @@
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:29968710",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "3992f651e9b2eb9867c3323dd67898cc03112cb9bddb727b2d9b4cfa523bacb0",
+      "provenance_sha256": "36c05510ef65a7a35d7f1d5207f8ca7e6f8de0143a88d4e60a17aa52e516bb10",
       "publisher": "Springer Science and Business Media LLC",
       "pubmed_pubtype": [
         "Journal Article",
@@ -305,12 +375,12 @@
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:38888628",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "14e223ef4d9d79f81190375d216283990fb4c5131f09317ccf668904a46b6c99",
+      "provenance_sha256": "c61e87359fc33d43f2d039fd6f2fb4a2193294472b0eb3b04b9e5a34d736972a",
       "publisher": "SAGE Publications",
       "pubmed_pubtype": [
         "Journal Article",
@@ -341,12 +411,12 @@
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:42748512",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "fc0f39482c24c317f42de31d1989076bd80effa16257fc1ee3e5c08acd4932ae",
+      "provenance_sha256": "83742595bbe241cffcb4ab458d34c15c6ee0377adb7dfd5aed8bbc97b3378c86",
       "publisher": "Elsevier BV",
       "pubmed_pubtype": [
         "Journal Article"
@@ -376,12 +446,12 @@
       "primary_target_axis": "cGAS_STING_non_CB2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:39226389",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "7fb7486756f8b71a5bfe3a0c2ed7e3869ce7bad901194638fdf0a8647dd07cc6",
+      "provenance_sha256": "d29c39498f4f75ab8cc6957d4883a86a0fa82dcf250debf2946d4b557bc1a88e",
       "publisher": "American Association for Cancer Research (AACR)",
       "pubmed_pubtype": [
         "Journal Article",
@@ -412,12 +482,12 @@
       "primary_target_axis": "PI3K_AKT_macrophage_non_CB2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:37577382",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "737a5152020c7c118b6c686119df6b2d19328459569016c2c1ede0b48778a12c",
+      "provenance_sha256": "2e84e73d11801253cb0aaeb939a162ab040cea00c8757b78c6bee23245d09cb1",
       "publisher": "Elsevier BV",
       "pubmed_pubtype": [
         "Journal Article"
@@ -447,12 +517,12 @@
       "primary_target_axis": "endocannabinoid_2ag",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:31078044",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "2702c5a7aa1a0a9c0840586c0acc40c88b80fec1381039e2936a9c77ffd9542b",
+      "provenance_sha256": "4609bcb767ce0abc214329d4ab457a4104daf0e1fa62d5e13b3aa844e3a3ba00",
       "publisher": "Elsevier BV",
       "pubmed_pubtype": [
         "Journal Article"
@@ -482,12 +552,12 @@
       "primary_target_axis": "GPR55",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:39885986",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "90fe5a9fe7211e8e6d2a30695a8563702b7ce2a3e32bbd924c309d408cae8438",
+      "provenance_sha256": "fc842782c522943bd6b1e5a66a9cbff5df243986e7cdbaa2a30e80a6a59a4a04",
       "publisher": "Frontiers Media SA",
       "pubmed_pubtype": [
         "Journal Article",
@@ -518,12 +588,12 @@
       "primary_target_axis": "non_cb2_neutrophil",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:40787437",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "e6223b65540a90d3ab62bced367ae438d7b1f1c4008619ad54c2217fb7276720",
+      "provenance_sha256": "d35d2e6ac4dcd17aae2fd0e4a3800d3631d3616a56a737a1dd82c5f9ea02515b",
       "publisher": "Frontiers Media SA",
       "pubmed_pubtype": [
         "Journal Article",
@@ -554,12 +624,12 @@
       "primary_target_axis": "CSF1_myeloid",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:37325437",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "f7d6248db86bcca0fa346ae735b1dbaabab68a523e2ce39f134fedfe7c2a6005",
+      "provenance_sha256": "16531a1c12ac5d733342c6844a309ab924ad2cddde50ad717a32a4f5f0670f52",
       "publisher": "Informa UK Limited",
       "pubmed_pubtype": [
         "Journal Article"
@@ -589,12 +659,12 @@
       "primary_target_axis": "myeloid_mdsc",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:41151304",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "3d076a680518338b1a8bf9a019fd1165f04725e9709b4cb890c6453cf2f91ffc",
+      "provenance_sha256": "e03716befe7ce641b2bc00da78e0a395af57cd2bf1a40f0e2e60b7836b533aa9",
       "publisher": "Elsevier BV",
       "pubmed_pubtype": [
         "Journal Article"
@@ -624,12 +694,12 @@
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:36835468",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "4a919a2f919ffa44c4301bf228f2987319ab9082b77eca4ede88159c505fa086",
+      "provenance_sha256": "a000612d68bbbc89e05a2dd9c7b3581eb7ab79764592d93d977a7b03ee7033d0",
       "publisher": "MDPI AG",
       "pubmed_pubtype": [
         "Journal Article"
@@ -659,12 +729,12 @@
       "primary_target_axis": "CNR2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:40307509",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "7e008598636201f96ed353cca9f0d77507bfa2b9300656f36eee592932d4ab1c",
+      "provenance_sha256": "5fa8601bbc6e77eef81bbf1397fa8f6819322b473bebb653799234fc874087e9",
       "publisher": "Springer Science and Business Media LLC",
       "pubmed_pubtype": [
         "Journal Article"
@@ -694,12 +764,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:38478773",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "87c84feb635a2bce191c6be59560e1c1563f51f213105592639c3dacbcce34ef",
+      "provenance_sha256": "b082068f29ff846a104af44c8f9ed2750100f8c0e707c4d030811c1a3b535ed5",
       "publisher": "American Society of Clinical Oncology (ASCO)",
       "pubmed_pubtype": [
         "Journal Article",
@@ -733,12 +803,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:36872397",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "151f21c18596e43124f6f743eade9ef55a43d7a5dc81cd2bd1c76ac759dd2899",
+      "provenance_sha256": "ce07c6ea24e4084f68f0c771c41656c7856e71cce6bea0b4449d5d899df63ed1",
       "publisher": "Springer Science and Business Media LLC",
       "pubmed_pubtype": [
         "Systematic Review",
@@ -770,12 +840,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:39921765",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "42bf5ab0e17295bfb06ef72e2df7882b1250cc80111669d41c737bf4893d2046",
+      "provenance_sha256": "a71cbda8143334e2dc720709e43c4d1a256a9c4dd2582e7df9504eba5cb57cb8",
       "publisher": "Springer Science and Business Media LLC",
       "pubmed_pubtype": [
         "Journal Article",
@@ -806,12 +876,12 @@
       "primary_target_axis": "cannabis_mixed_cb1_cb2",
       "provenance": {
         "license_lane": "permissive_core",
-        "retrieved_utc": "2026-12-08T06:27:49Z",
+        "retrieved_utc": "2026-12-11T20:24:49Z",
         "source_db": "PubMed_esummary+CrossRef",
         "source_id": "PMID:40940851",
         "upstream_license": "Public_Domain_NCBI+CrossRef_Metadata"
       },
-      "provenance_sha256": "b4d4bf0f5291f8ef5abf0513daf8c5fe95671e090d082aa5cff10b2ea727dceb",
+      "provenance_sha256": "37eb7df9edb859eda9ed217a3c4272169f9f9d5b54b5dd13e5d7159f94cea2ce",
       "publisher": "MDPI AG",
       "pubmed_pubtype": [
         "Comment",
@@ -826,8 +896,8 @@
       "year": 2025
     }
   ],
-  "deterministic_digest_sha256": "616d7444f508e0e31e8175765cbdf1811ee26b35adc905902b3dace207907620",
-  "generated_utc": "2026-12-08T06:27:49Z",
+  "deterministic_digest_sha256": "3490f1574980df7ecec159a1c68dc73011d8b506115537a77a4b22c7351762a1",
+  "generated_utc": "2026-12-11T20:24:49Z",
   "license_lane": "permissive_core",
   "per_lead_mechanistic_risk": [
     {
@@ -846,20 +916,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.693,
       "mechanistic_ici_risk_tier": "high_ici_blunting_caution",
-      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.80 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis.",
+      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.80 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 2,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL596579",
-      "provenance_sha256": "3152afb3de16805f46c51156f0f1bdad9e7f3be6ba17ce155b2d6a3c8a70d0af",
+      "provenance_sha256": "62c285e0d1efdd65cfa2af46120c8ba486ecf1660b915e265b6598cc9f81cd9f",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_01482|CHEMBL596579",
       "supporting_citation_pmids": [
         "35383142",
@@ -869,6 +940,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -888,20 +961,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.6964,
       "mechanistic_ici_risk_tier": "high_ici_blunting_caution",
-      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.82 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis.",
+      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.82 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL180465",
-      "provenance_sha256": "e4687a58393613d1d63a3d4dcb224899b489de2320c633555384de55cbe4265a",
+      "provenance_sha256": "b448341a15501a568e2bfcc3d2d4996aeaf8fca09f394733c85a41c021694863",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_00845|CHEMBL180465",
       "supporting_citation_pmids": [
         "35383142",
@@ -911,6 +985,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -930,19 +1006,20 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.427,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.45 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.45 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL3353441",
-      "provenance_sha256": "01bbf4ea37c572d15f4c7e83d41cdf4d9a70b96c9e11b3c5f670f6d61b4a043b",
+      "provenance_sha256": "9207e7c40cd7b2dfb2b86839c5b078d76ae085ead6960d05dd88f4760f33109f",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_05934|CHEMBL3353441",
       "supporting_citation_pmids": [
         "35383142",
@@ -952,6 +1029,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -971,20 +1050,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.6274,
       "mechanistic_ici_risk_tier": "high_ici_blunting_caution",
-      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.39 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis.",
+      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.39 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 2,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL596579",
-      "provenance_sha256": "253b994ece8ff68d860f97c87005bb80dfa784588dabf90e8d614c056dcc4c35",
+      "provenance_sha256": "6c8d718f1e3ffbfe0026c284dfd9ebb7819620e1dc7ab0c8599ceb8284a56c1f",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_01315|CHEMBL596579",
       "supporting_citation_pmids": [
         "35383142",
@@ -994,6 +1074,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1013,20 +1095,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.5858,
       "mechanistic_ici_risk_tier": "high_ici_blunting_caution",
-      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.13 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis.",
+      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.13 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL596387",
-      "provenance_sha256": "e9f3ca5609322bd7cf1b02d29884ed976a91e8caef5d25562ed5710eeaed2fc0",
+      "provenance_sha256": "d4f45bd8a223408522d00e0560c115b038e7dd5588184900a977f42983848553",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_02677|CHEMBL596387",
       "supporting_citation_pmids": [
         "35383142",
@@ -1036,6 +1119,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1055,7 +1140,7 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.3,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 0.78 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 0.78 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "IC50",
         "Ki",
@@ -1065,13 +1150,14 @@
       "parent_cb2_chembl_activity_count": 6,
       "parent_functional_polarity": "inverse_agonist_or_antagonist_reported_in_parent_chembl",
       "parent_id": "CHEMBL3353442",
-      "provenance_sha256": "26812d2e21289f952e31a327476cd42b221970f7253fd03a03af23b6e70949ef",
+      "provenance_sha256": "399e4d3271b1a32d977299ca1e87bf9492f7443063a1be8f8dc5319f085ac1e4",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_02940|CHEMBL3353442",
       "supporting_citation_pmids": [
         "35383142",
@@ -1081,6 +1167,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1100,20 +1188,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.434,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.18 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.18 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL180465",
-      "provenance_sha256": "3dbcc5e48aa93157ef7330e1042e5ef66ee126c6319286a52675d974fd4bf115",
+      "provenance_sha256": "54cf79633338a5e085f1905ad2e9c7612368718daccae077be0e538ec3bd300f",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_04045|CHEMBL180465",
       "supporting_citation_pmids": [
         "35383142",
@@ -1123,6 +1212,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1142,20 +1233,21 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.6548,
       "mechanistic_ici_risk_tier": "high_ici_blunting_caution",
-      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.56 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis.",
+      "mechanistic_paradox_assessment": "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by -1.56 kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL1822941",
-      "provenance_sha256": "7fad4b7b0ad1c4afab56771873b8e4fc5561c03bc41f22185a6590a0726dd568",
+      "provenance_sha256": "bd9fa64a6e974b3c9c09b7a0fa34b76910a80a77c7d8eb5b39359b4def664f72",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine TNBC (EMT6 or 4T1, HER2-negative) combination arm +/- anti-PD-L1 (per PMID:39226389 & PMID:35383142)",
         "Syngeneic murine PDAC (KPC) monotherapy vs gemcitabine; restrict anti-PD-1 interaction testing to dMMR/MSI-H arm"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_05897|CHEMBL1822941",
       "supporting_citation_pmids": [
         "35383142",
@@ -1165,6 +1257,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1184,19 +1278,20 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.355,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 0.30 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 0.30 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL1822942",
-      "provenance_sha256": "94f14336fe34e5eb4c94f333fb3a97bf25edb0d78ce6b601857f00159973252f",
+      "provenance_sha256": "fb3eb468cab4475787a0e520ddeacf806b18ed8cfc434a8a2bfd732260c5d883",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_02660|CHEMBL1822942",
       "supporting_citation_pmids": [
         "35383142",
@@ -1206,6 +1301,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1225,7 +1322,7 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.522,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.28 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.28 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Emax",
         "IC50",
@@ -1234,12 +1331,13 @@
       "parent_cb2_chembl_activity_count": 3,
       "parent_functional_polarity": "agonist_reported_in_parent_chembl",
       "parent_id": "CHEMBL2387186",
-      "provenance_sha256": "3700641bae7689f2e23d8351a3afa6cd4cdea5b3ba8716bf4bc041a62aa6e156",
+      "provenance_sha256": "b84dc0d00c5d21a0160dfb2a7cef0b526f9c539b87c64c12a3ccc3651f5649a7",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_00624|CHEMBL2387186",
       "supporting_citation_pmids": [
         "35383142",
@@ -1249,6 +1347,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1268,7 +1368,7 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.25,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 1.06 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is 1.06 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "IC50",
         "Ki",
@@ -1278,12 +1378,13 @@
       "parent_cb2_chembl_activity_count": 6,
       "parent_functional_polarity": "inverse_agonist_or_antagonist_reported_in_parent_chembl",
       "parent_id": "CHEMBL3353442",
-      "provenance_sha256": "17d26f6c7764bd62f15cd983c5884ee2737bdc834396bcdc9ba9f36e51e5b1c8",
+      "provenance_sha256": "26228b6e480bb6937108a72f3bc081e6eb69b745676315964461eaa9bf18c470",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_01409|CHEMBL3353442",
       "supporting_citation_pmids": [
         "35383142",
@@ -1293,6 +1394,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1312,19 +1415,20 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.3694,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.09 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.09 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL3353448",
-      "provenance_sha256": "1f510a2833d374b910f7fa236fb8496c01d0e3564cccf0cebe37a0a847ab5581",
+      "provenance_sha256": "14183ad5fe9528cd4e009c3a6a4f6056de5687328fe1020da1d4c92f24e1e20a",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_05933|CHEMBL3353448",
       "supporting_citation_pmids": [
         "35383142",
@@ -1334,6 +1438,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1353,7 +1459,7 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.5215,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.28 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.28 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Emax",
         "IC50",
@@ -1362,12 +1468,13 @@
       "parent_cb2_chembl_activity_count": 3,
       "parent_functional_polarity": "agonist_reported_in_parent_chembl",
       "parent_id": "CHEMBL2387186",
-      "provenance_sha256": "0c6c95dbf9857c1b66501dea43c0f4eb77f90aee7751d210b9eed95bdb341f0e",
+      "provenance_sha256": "bbbf5b2bf3dfebdcbd5f421047170fb1368798925b79357c43592bd0bfca2a8d",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_05456|CHEMBL2387186",
       "supporting_citation_pmids": [
         "35383142",
@@ -1377,6 +1484,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1396,19 +1505,20 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.4238,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.43 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.43 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL3353423",
-      "provenance_sha256": "3060b9ae214740ba3130f608762b8135e560d1f3bf86f841181b65be4fd36185",
+      "provenance_sha256": "fe177f4261ea1eb429bdbd7ff828bfd95ef6fb00e1d7e124a1ad114d731db883",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_01564|CHEMBL3353423",
       "supporting_citation_pmids": [
         "35383142",
@@ -1418,6 +1528,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     },
@@ -1437,19 +1549,20 @@
       "license_lane": "permissive_core",
       "mechanistic_ici_risk_score": 0.4454,
       "mechanistic_ici_risk_tier": "moderate_polarity_dependent_caution",
-      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.56 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628).",
+      "mechanistic_paradox_assessment": "Active vs inactive CNR2 docking gap is -0.56 kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324).",
       "parent_cb2_assay_types": [
         "Ki"
       ],
       "parent_cb2_chembl_activity_count": 1,
       "parent_functional_polarity": "binding_only_functional_polarity_unknown",
       "parent_id": "CHEMBL1822942",
-      "provenance_sha256": "98ba617573aa748bbca70ebcba31346351d9e3a0d2878b11e6d20b4958b0d9c6",
+      "provenance_sha256": "cae014e0c25522bae5809ae3016c73d33fac6d27bac1c72a9c0bbc41de37c2e4",
       "required_wetlab_derisking_assays": [
         "CB2 functional polarity assay (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528)",
         "Primary human CD8+ T-cell p-JAK1/p-STAT1 & IFN-gamma release assay (per PMID:35383142 and PMID:42748512)",
         "Syngeneic murine GBM (GL261 or SB28) TAM + CD8+ T-cell profiling +/- anti-PD-1 (per PMID:38888628)"
       ],
+      "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
       "source_id": "vcan_01391|CHEMBL1822942",
       "supporting_citation_pmids": [
         "35383142",
@@ -1459,6 +1572,8 @@
         "30670598",
         "32872248",
         "39737331",
+        "36535195",
+        "39704258",
         "40184324"
       ]
     }
@@ -1467,15 +1582,15 @@
   "scope_guardrail": "Preclinical hypothesis and oncology DDI/ICI safety curation only. Clinical cohorts are observational/pooled trial analyses; mechanistic findings are preclinical; reviews/guidelines carry evidence_tier: null.",
   "summary_counts": {
     "all_citations_verified": true,
-    "clinical_primary_count": 4,
+    "clinical_primary_count": 6,
     "counts_by_endpoint_class": {
       "antitumor_immunomodulation": 8,
       "guideline_or_review": 3,
-      "ici_interaction": 10,
+      "ici_interaction": 12,
       "supportive_care": 2
     },
     "counts_by_evidence_tier": {
-      "clinical": 4,
+      "clinical": 6,
       "in_vitro": 2,
       "in_vivo": 12,
       "null": 5
@@ -1487,12 +1602,13 @@
       "mixed_or_confounded": 1,
       "mixed_or_descriptive": 1,
       "no_detriment_on_dual_ici": 1,
+      "no_detriment_on_ici": 2,
       "potential_blunting_or_worse_outcome": 8,
       "supportive_care_or_guideline": 4
     },
     "excluded_non_primary_count": 5,
     "preclinical_in_vitro_count": 2,
     "preclinical_in_vivo_count": 12,
-    "total_records": 23
+    "total_records": 25
   }
 }

@@ -43,12 +43,16 @@ fn is_non_primary_pubtype(pubtypes: &[String], study_category: &str) -> bool {
             pt.as_str(),
             "Review"
                 | "Systematic Review"
+                | "Scoping Review"
                 | "Practice Guideline"
+                | "Guideline"
                 | "Editorial"
                 | "Comment"
                 | "Letter"
                 | "Published Erratum"
                 | "Meta-Analysis"
+                | "Retracted Publication"
+                | "Retraction of Publication"
         )
     })
 }
@@ -179,7 +183,7 @@ pub async fn ingest_gate3_ici_literature(
     let now = utc_now_iso();
 
     let pmids: Vec<&str> = config.records.iter().map(|r| r.pmid.as_str()).collect();
-    let esum_cache = cache_dir.join("pubmed_esummary_g3b.json");
+    let esum_cache = cache_dir.join(format!("pubmed_esummary_g3b_{}.json", pmids.len()));
     let esum_url = format!(
         "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id={}",
         pmids.join(",")
@@ -416,11 +420,11 @@ pub async fn ingest_gate3_ici_literature(
 
         let paradox_note = if state_gap <= -1.0 {
             format!(
-                "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by {state_gap:.2} kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism may blunt anti-PD-1/PD-L1 immunity even while inducing tumor-intrinsic apoptosis."
+                "Structural docking favors active-state CNR2 (6PT0) over inactive (5ZTY) by {state_gap:.2} kcal/mol (agonist-like profile). Per PMID:35383142 (CNR2-JAK1/STAT1 CD8+ T-cell suppression) and PMID:38888628 (GBM CB2 TAM suppression), CB2 agonism carries mechanistic anti-PD-1/PD-L1 blunting caution, although clinical observational studies remain mixed (detriment in PMID:30670598/32872248/39737331 vs null in PMID:36535195/39704258/40184324)."
             )
         } else {
             format!(
-                "Active vs inactive CNR2 docking gap is {state_gap:.2} kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting risk per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628)."
+                "Active vs inactive CNR2 docking gap is {state_gap:.2} kcal/mol (equivocal/balanced 6PT0 vs 5ZTY). Experimental cAMP/beta-arrestin assay is mandatory to distinguish CB2 agonism (ICI-blunting caution per PMID:35383142) from neutral antagonism/inverse agonism (potential TME immune derepression per PMID:38888628), alongside mixed clinical cohorts (PMID:36535195/39704258/40184324)."
             )
         };
 
@@ -440,6 +444,7 @@ pub async fn ingest_gate3_ici_literature(
                 "parent_cb2_chembl_activity_count": act_count,
                 "parent_cb2_assay_types": st_types,
                 "parent_functional_polarity": parent_pol,
+                "risk_model_type": "heuristic_structural_polarity_index_not_calibrated_clinical_risk",
                 "mechanistic_ici_risk_score": risk_score,
                 "mechanistic_ici_risk_tier": risk_tier,
                 "mechanistic_paradox_assessment": paradox_note,
@@ -451,6 +456,8 @@ pub async fn ingest_gate3_ici_literature(
                     "30670598",
                     "32872248",
                     "39737331",
+                    "36535195",
+                    "39704258",
                     "40184324"
                 ],
                 "required_wetlab_derisking_assays": required_assays,
