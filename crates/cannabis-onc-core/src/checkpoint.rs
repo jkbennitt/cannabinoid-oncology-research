@@ -39,6 +39,7 @@ pub const GATE3_STEPS: &[&str] = &[
     "g3a_cyp_efflux_predictions",
     "g3b_ici_interaction_evidence",
     "g3c_synthesis_attestations",
+    "g3e_supplemental_md_stability",
     "g3d_gate3_decision_package",
 ];
 

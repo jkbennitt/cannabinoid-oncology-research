@@ -1240,7 +1240,21 @@
         }
       ],
       "status": "done"
+    },
+    "g3e_supplemental_md_stability": {
+      "completed_utc": "2026-12-11T20:15:18Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3e_supplemental_md_stability.json",
+          "sha256": "b0825836004361e1cc7d19b2bceaa0b398e4f823e30bbd1cfda0586165b9be1c"
+        },
+        {
+          "path": "data/curated/gate3_structures/md_medoid_G3_CB2_vcan_00845.pdb",
+          "sha256": "f4aa33231326f730d74d90e3b9ff9ef92c9f765626cd87602cd7f2421ebee4fd"
+        }
+      ],
+      "status": "done"
     }
   },
-  "updated_utc": "2026-12-11T20:09:46Z"
+  "updated_utc": "2026-12-11T20:15:18Z"
 }
