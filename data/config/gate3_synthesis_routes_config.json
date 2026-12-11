@@ -8,8 +8,8 @@
       "representative_reactions": [
         "Knoevenagel/annulation of 2-aminonicotinaldehyde with diethyl malonate",
         "N1-alkylation (K2CO3/DMF)",
-        "C6 substitution (Br/OH/urea)",
-        "Ester saponification (LiOH) and HATU amide coupling"
+        "C6 substituent installation (Br/NHCONHPr/OH)",
+        "Ester saponification (LiOH) and amide coupling"
       ]
     },
     "quinolone_3_carboxamide": {
@@ -17,29 +17,29 @@
       "primary_synthesis_pmid": "21872477",
       "primary_synthesis_doi": "10.1016/j.bmc.2011.07.062",
       "representative_reactions": [
-        "ortho-Aminobenzaldehyde cyclization with diethyl malonate",
-        "Optional N1-methylation (MeI/K2CO3)",
+        "2-Amino-3-hydroxy-4-methoxybenzaldehyde cyclization with diethyl malonate",
+        "C6 alkylation / cross-coupling and optional N1-methylation (MeI/K2CO3)",
         "Ester hydrolysis and EDCI/HOBt amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
       ]
     },
-    "cycloheptapyridinone_3_carboxamide": {
-      "family_name": "2-Oxo-hexahydro-1H-cyclohepta[b]pyridine-3-carboxamide",
+    "cyclooctapyridinone_3_carboxamide": {
+      "family_name": "2-Oxo-octahydrocycloocta[b]pyridine-3-carboxamide (8-membered ring homolog)",
       "primary_synthesis_pmid": "23623258",
       "primary_synthesis_doi": "10.1016/j.bmc.2013.03.030",
       "representative_reactions": [
-        "Cycloheptanone annulation with ethyl cyanoacetate / Vilsmeier-type cyclization",
+        "Cyclooctanone + DMF-DMA enaminone formation and ethyl cyanoacetate annulation",
         "N1-alkylation (K2CO3/DMF)",
         "Ester saponification and HATU/EDCI amide coupling"
       ]
     },
     "diarylsulfone_spiro_sulfonamide": {
-      "family_name": "Diarylsulfone-spirocycle trifluoromethanesulfonamide",
+      "family_name": "Diarylsulfone-spirocycle/piperidinyl trifluoromethanesulfonamide",
       "primary_synthesis_pmid": "20005710",
       "primary_synthesis_doi": "10.1016/j.bmcl.2009.11.084",
       "representative_reactions": [
-        "SNAr thiolation of substituted chloronitrobenzene/fluorobenzenesulfonyl precursor and Oxone/mCPBA oxidation to diarylsulfone",
-        "Sulfonyl chloride coupling with spirocyclic or piperidinyl amine",
-        "Trifluoromethanesulfonylation (Tf2O) and chiral SFC resolution where spirocycle is racemic"
+        "Sulfonamide coupling of 4-substituted-2-fluorobenzenesulfonyl chloride with Boc-protected amine",
+        "Ortho-SNAr thiolation and Oxone oxidation to diarylsulfone",
+        "Boc deprotection and Tf2O trifluoromethanesulfonylation"
       ]
     },
     "diarylsulfone_chiral_sulfonamide": {
@@ -47,8 +47,9 @@
       "primary_synthesis_pmid": "16115769",
       "primary_synthesis_doi": "10.1016/j.bmcl.2005.07.023",
       "representative_reactions": [
-        "Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine",
-        "Pd/Cu-catalyzed or SNAr thioether cross-coupling and Oxone oxidation to diarylsulfone"
+        "Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine and arylthiol conversion via thioacetate",
+        "Pd/Cu C-S cross-coupling onto 4-bromo-3-fluoroanisole and Oxone oxidation",
+        "Ortho-SNAr with arylthiol and second Oxone oxidation to bis-sulfone"
       ]
     }
   },
@@ -57,38 +58,64 @@
       "candidate_id": "vcan_01482",
       "family_id": "diarylsulfone_spiro_sulfonamide",
       "parent_id": "CHEMBL596579",
-      "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic in enumerated SMILES; chiral SFC separation or asymmetric cyclopropanation required prior to stereospecific profiling.",
+      "estimated_step_count": 6,
+      "precedent_scope": "Parent CHEMBL596579 diarylsulfone-azaspirocycle scaffold taught in PMID:20005710 and WO2006/US7750158; 4-ethyl-2-(2-fluorophenylsulfonyl) analogue uses Negishi/Suzuki ethylation at C4-Br and requires chiral resolution of the spiro[2.5]octane center.",
+      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic in enumerated SMILES; blocked until chiral SFC separation or asymmetric synthesis specifies single enantiomer.",
       "route_steps": [
-        "1. SNAr coupling of 1-bromo-4-ethyl-2-fluorobenzene/sulfonyl precursor with 2-fluorobenzenethiol + Oxone oxidation",
-        "2. Chlorosulfonylation / sulfonyl chloride activation",
-        "3. Amide/sulfonamide coupling with Boc-protected spiro[2.5]octan-1-amine",
-        "4. Boc deprotection + Tf2O trifluoromethanesulfonylation",
-        "5. Chiral SFC resolution of racemic cyclopropyl stereocenter"
+        "1. Sulfonylation of tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate with 4-bromo-2-fluorobenzenesulfonyl chloride",
+        "2. Ortho-SNAr thiolation at C2-F with 2-fluorobenzenethiol (K2CO3/DMF)",
+        "3. Oxone oxidation of diarylthioether to diarylsulfone",
+        "4. Pd/Negishi ethyl cross-coupling at C4-Br using 1-bromoethane-derived organozinc",
+        "5. TFA Boc deprotection of primary cyclopropylamine",
+        "6. Trifluoromethanesulfonylation with Tf2O/DIPEA (+ chiral SFC resolution required)"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1][S:2](=[O:3])(=[O:4])Cl.[NH1;R:5]>>[c:1][S:2](=[O:3])(=[O:4])[N:5]", "reactants": ["4-Bromo-2-fluorobenzenesulfonyl chloride", "tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate"]},
+        {"smarts": "[c:1]F.[c:2][SH:3]>>[c:1][S:3][c:2]", "reactants": ["PREV", "2-Fluorobenzenethiol"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]},
+        {"smarts": "[c:1]Br.[C:2][CH2:3]Br>>[c:1][CH2:3][C:2]", "reactants": ["PREV", "1-Bromoethane"]},
+        {"smarts": "[NH:1]C(=O)OC(C)(C)C>>[NH2:1]", "reactants": ["PREV"]},
+        {"smarts": "[C:1][NH2:2].[C:3](F)(F)(F)[S:4](=[O:5])(=[O:6])OS(=O)(=O)C(F)(F)F>>[C:1][NH:2][S:4](=[O:5])(=[O:6])[C:3](F)(F)F", "reactants": ["PREV", "Trifluoromethanesulfonic anhydride"]}
       ],
       "building_blocks": [
+        {"name": "4-Bromo-2-fluorobenzenesulfonyl chloride", "smiles": "O=S(=O)(Cl)c1ccc(Br)cc1F"},
+        {"name": "tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate", "smiles": "CC(C)(C)OC(=O)NC1CC12CCNCC2"},
         {"name": "2-Fluorobenzenethiol", "smiles": "Fc1ccccc1S"},
-        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"},
-        {"name": "1-Bromo-4-ethylbenzene", "smiles": "CCc1ccc(Br)cc1"}
+        {"name": "1-Bromoethane", "smiles": "CCBr"},
+        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"}
       ]
     },
     {
       "candidate_id": "vcan_00845",
       "family_id": "diarylsulfone_chiral_sulfonamide",
       "parent_id": "CHEMBL180465",
-      "estimated_step_count": 4,
-      "stereochemical_resolution_note": "Single (S) stereocenter preserved from commercial chiral pool starting material (S)-1-(4-bromophenyl)ethan-1-amine.",
+      "estimated_step_count": 7,
+      "precedent_scope": "Chiral-pool (S)-phenethyl methanesulfonamide ortho-diarylsulfone core from commercial Sch-336 family (PMID:16115769, US7084152); p-tolyl replacing parent substituent via regiospecific 4-bromo-3-fluoroanisole C4-thiolation/oxidation and ortho-SNAr/oxidation.",
+      "stereochemical_resolution_note": "Single (S) stereocenter preserved from commercial chiral pool (S)-1-(4-bromophenyl)ethan-1-amine.",
       "route_steps": [
-        "1. Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine with MsCl / Et3N",
-        "2. Sulfonylation/borylation or Cu-catalyzed sulfonyl coupling with 4-methylbenzenethiol",
-        "3. SNAr coupling of 4-methoxythiophenol / 2,4-dihalo-1-methoxybenzene core",
-        "4. Oxone/mCPBA oxidation to diarylsulfone"
+        "1. Mesylation of (S)-1-(4-bromophenyl)ethan-1-amine with MsCl / Et3N",
+        "2. Pd/Xantphos thioacetate coupling at aryl-Br with thioacetic acid",
+        "3. Saponification of aryl thioacetate to chiral arylthiol",
+        "4. Selective Pd/Cu C-S cross-coupling at C4-Br of 4-bromo-3-fluoroanisole",
+        "5. Oxone oxidation to 2-fluoro-4-methoxyphenyl arylsulfone",
+        "6. Ortho-SNAr displacement of C3-F with 4-methylbenzenethiol",
+        "7. Second Oxone oxidation to exact bis-sulfone product"
+      ],
+      "reaction_steps": [
+        {"smarts": "[C:1]([NH2:2]).[C:3][S:4](=[O:5])(=[O:6])Cl>>[C:1][NH:2][S:4](=[O:5])(=[O:6])[C:3]", "reactants": ["(S)-1-(4-Bromophenyl)ethan-1-amine", "Methanesulfonyl chloride"]},
+        {"smarts": "[c:1]Br.[C:2](=[O:3])[SH:4]>>[c:1][S:4][C:2](=[O:3])", "reactants": ["PREV", "Thioacetic acid"]},
+        {"smarts": "[c:1][S:2]C(=O)C>>[c:1][SH:2]", "reactants": ["PREV"]},
+        {"smarts": "[c:1][SH:2].[c:3]Br>>[c:1][S:2][c:3]", "reactants": ["PREV", "4-Bromo-3-fluoroanisole"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]},
+        {"smarts": "[c:1]F.[c:2][SH:3]>>[c:1][S:3][c:2]", "reactants": ["PREV", "4-Methylbenzenethiol"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]}
       ],
       "building_blocks": [
         {"name": "(S)-1-(4-Bromophenyl)ethan-1-amine", "smiles": "C[C@H](N)c1ccc(Br)cc1"},
         {"name": "Methanesulfonyl chloride", "smiles": "CS(=O)(=O)Cl"},
-        {"name": "4-Methylbenzenethiol", "smiles": "Cc1ccc(S)cc1"},
-        {"name": "4-Methoxybenzenethiol", "smiles": "COc1ccc(S)cc1"}
+        {"name": "Thioacetic acid", "smiles": "CC(=O)S"},
+        {"name": "4-Bromo-3-fluoroanisole", "smiles": "COc1ccc(Br)c(F)c1"},
+        {"name": "4-Methylbenzenethiol", "smiles": "Cc1ccc(S)cc1"}
       ]
     },
     {
@@ -96,16 +123,24 @@
       "family_id": "naphthyridinone_3_carboxamide",
       "parent_id": "CHEMBL3353441",
       "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Achiral trans-1,4-disubstituted cyclohexyl isomer (WGULDUJSGPVSPE-UJKQEGAGSA-N); synthesized stereospecifically from commercial trans-4-methylcyclohexylamine.",
+      "precedent_scope": "Scaffold synthesis of 1,8-naphthyridin-2(1H)-one-3-carboxamides from PMID:25272206; the C6-OH analogue and stereopure trans-4-methylcyclohexylamine amide are proposed modifications starting from commercial 2-amino-5-methoxynicotinaldehyde and trans-4-methylcyclohexylamine followed by BBr3 O-demethylation.",
+      "stereochemical_resolution_note": "Achiral trans-1,4-disubstituted cyclohexyl isomer (WGULDUJSGPVSPE-UJKQEGAGSA-N); synthesized from stereopure trans-4-methylcyclohexylamine (verify diastereopurity by 1H NMR / chiral HPLC; PubChem maps trans/cis names to mixture CID 80604 while TCI/Aldrich sell resolved trans reagent).",
       "route_steps": [
-        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate (piperidine/EtOH)",
+        "1. Annulation of 2-amino-5-methoxynicotinaldehyde with diethyl malonate",
         "2. N1-benzylation with 4-fluorobenzyl bromide (K2CO3/DMF)",
-        "3. Pd-catalyzed C6-hydroxylation (B2pin2 / H2O2 or tBuXPhos Pd)",
-        "4. Ester saponification (LiOH, THF/H2O)",
-        "5. HATU amide coupling with stereopure trans-4-methylcyclohexylamine"
+        "3. Ester saponification (LiOH, THF/H2O)",
+        "4. HATU amide coupling with stereopure trans-4-methylcyclohexylamine",
+        "5. BBr3 C6-methoxy O-demethylation to 6-hydroxy product"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Amino-5-methoxynicotinaldehyde", "Diethyl malonate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Br>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "4-Fluorobenzyl bromide"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "trans-4-Methylcyclohexylamine"]},
+        {"smarts": "[c:1][O:2]C>>[c:1][OH:2]", "reactants": ["PREV"]}
       ],
       "building_blocks": [
-        {"name": "2-Aminonicotinaldehyde", "smiles": "Nc1ncccc1C=O"},
+        {"name": "2-Amino-5-methoxynicotinaldehyde", "smiles": "COc1cnc(N)c(C=O)c1"},
         {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
         {"name": "4-Fluorobenzyl bromide", "smiles": "Fc1ccc(CBr)cc1"},
         {"name": "trans-4-Methylcyclohexylamine", "smiles": "C[C@H]1CC[C@@H](N)CC1"}
@@ -116,55 +151,88 @@
       "family_id": "diarylsulfone_spiro_sulfonamide",
       "parent_id": "CHEMBL596579",
       "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic; chiral SFC resolution required prior to stereospecific assays.",
+      "precedent_scope": "Direct analog of CHEMBL596579 scaffold (PMID:20005710); 4-chloro-2-fluorobenzenesulfonyl chloride + 4-methoxybenzenethiol + Boc-6-azaspiro[2.5]octan-1-amine.",
+      "stereochemical_resolution_note": "Spiro[2.5]octan-1-amine center is unassigned/racemic; blocked until chiral SFC separation specifies single enantiomer.",
       "route_steps": [
-        "1. SNAr coupling of 4-chloro-2-fluorobenzenesulfonyl precursor with 4-methoxybenzenethiol",
-        "2. Oxone oxidation to diarylsulfone",
-        "3. Sulfonyl chloride coupling with Boc-spiro[2.5]octan-1-amine",
-        "4. Deprotection + Tf2O sulfonylation",
-        "5. Chiral SFC resolution"
+        "1. Sulfonylation of tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate with 4-chloro-2-fluorobenzenesulfonyl chloride",
+        "2. Ortho-SNAr displacement at C2-F with 4-methoxybenzenethiol",
+        "3. Oxone oxidation to diarylsulfone",
+        "4. TFA Boc deprotection",
+        "5. Tf2O trifluoromethanesulfonylation (+ chiral SFC resolution required)"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1][S:2](=[O:3])(=[O:4])Cl.[NH1;R:5]>>[c:1][S:2](=[O:3])(=[O:4])[N:5]", "reactants": ["4-Chloro-2-fluorobenzenesulfonyl chloride", "tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate"]},
+        {"smarts": "[c:1]F.[c:2][SH:3]>>[c:1][S:3][c:2]", "reactants": ["PREV", "4-Methoxybenzenethiol"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]},
+        {"smarts": "[NH:1]C(=O)OC(C)(C)C>>[NH2:1]", "reactants": ["PREV"]},
+        {"smarts": "[C:1][NH2:2].[C:3](F)(F)(F)[S:4](=[O:5])(=[O:6])OS(=O)(=O)C(F)(F)F>>[C:1][NH:2][S:4](=[O:5])(=[O:6])[C:3](F)(F)F", "reactants": ["PREV", "Trifluoromethanesulfonic anhydride"]}
       ],
       "building_blocks": [
+        {"name": "4-Chloro-2-fluorobenzenesulfonyl chloride", "smiles": "O=S(=O)(Cl)c1ccc(Cl)cc1F"},
+        {"name": "tert-butyl N-(6-azaspiro[2.5]octan-1-yl)carbamate", "smiles": "CC(C)(C)OC(=O)NC1CC12CCNCC2"},
         {"name": "4-Methoxybenzenethiol", "smiles": "COc1ccc(S)cc1"},
-        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"},
-        {"name": "1-Chloro-4-fluorobenzene", "smiles": "Fc1ccc(Cl)cc1"}
+        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"}
       ]
     },
     {
       "candidate_id": "vcan_02677",
       "family_id": "diarylsulfone_spiro_sulfonamide",
       "parent_id": "CHEMBL596387",
-      "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Achiral gem-dimethyl/methyl-piperidinyl scaffold; zero stereocenters.",
+      "estimated_step_count": 6,
+      "precedent_scope": "Achiral piperidinyl sulfonamide analog of CHEMBL596387 (PMID:20005710); 2-fluoro-4-hydroxybenzenesulfonyl chloride + mono-Boc-(4-methylpiperidin-4-yl)methanamine + 2-fluorobenzenethiol.",
+      "stereochemical_resolution_note": "Achiral gem-disubstituted piperidine scaffold; zero stereocenters.",
       "route_steps": [
-        "1. SNAr coupling of 4-(benzyloxy)-2-fluorobenzenesulfonyl precursor with 2-fluorobenzenethiol",
-        "2. Oxone oxidation to diarylsulfone",
-        "3. Sulfonylation of tert-butyl ((4-methylpiperidin-4-yl)methyl)carbamate",
-        "4. Boc deprotection + Tf2O trifluoromethanesulfonylation",
-        "5. Phenol debenzylation (H2/Pd-C or BBr3)"
+        "1. Selective primary-amine Boc protection of (4-methylpiperidin-4-yl)methanamine with Boc2O",
+        "2. Piperidine sulfonylation with 2-fluoro-4-hydroxybenzenesulfonyl chloride",
+        "3. Ortho-SNAr displacement at C2-F with 2-fluorobenzenethiol",
+        "4. Oxone oxidation to diarylsulfone",
+        "5. TFA Boc deprotection",
+        "6. Tf2O trifluoromethanesulfonylation"
+      ],
+      "reaction_steps": [
+        {"smarts": "[CH2:1][NH2:2].[C:3](=[O:4])(O[C:5](C)(C)C)OC(=O)OC(C)(C)C>>[CH2:1][NH:2][C:3](=[O:4])O[C:5](C)(C)C", "reactants": ["4-Methylpiperidin-4-yl-methanamine", "Boc-anhydride"]},
+        {"smarts": "[c:1][S:2](=[O:3])(=[O:4])Cl.[NH1;R:5]>>[c:1][S:2](=[O:3])(=[O:4])[N:5]", "reactants": ["2-Fluoro-4-hydroxybenzenesulfonyl chloride", "PREV"]},
+        {"smarts": "[c:1]F.[c:2][SH:3]>>[c:1][S:3][c:2]", "reactants": ["PREV", "2-Fluorobenzenethiol"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]},
+        {"smarts": "[NH:1]C(=O)OC(C)(C)C>>[NH2:1]", "reactants": ["PREV"]},
+        {"smarts": "[CH2:1][NH2:2].[C:3](F)(F)(F)[S:4](=[O:5])(=[O:6])OS(=O)(=O)C(F)(F)F>>[CH2:1][NH:2][S:4](=[O:5])(=[O:6])[C:3](F)(F)F", "reactants": ["PREV", "Trifluoromethanesulfonic anhydride"]}
       ],
       "building_blocks": [
+        {"name": "4-Methylpiperidin-4-yl-methanamine", "smiles": "CC1(CN)CCNCC1"},
+        {"name": "Boc-anhydride", "smiles": "CC(C)(C)OC(=O)OC(=O)OC(C)(C)C"},
+        {"name": "2-Fluoro-4-hydroxybenzenesulfonyl chloride", "smiles": "Oc1ccc(S(=O)(=O)Cl)c(F)c1"},
         {"name": "2-Fluorobenzenethiol", "smiles": "Fc1ccccc1S"},
-        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"},
-        {"name": "4-Methylpiperidine-4-carbonitrile", "smiles": "CC1(C#N)CCNCC1"}
+        {"name": "Trifluoromethanesulfonic anhydride", "smiles": "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F"}
       ]
     },
     {
       "candidate_id": "vcan_02940",
       "family_id": "naphthyridinone_3_carboxamide",
       "parent_id": "CHEMBL3353442",
-      "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer in enumerated SMILES; specify trans- or cis-4-methylcyclohexylamine at amide coupling.",
+      "estimated_step_count": 6,
+      "precedent_scope": "1,8-Naphthyridin-2(1H)-one-3-carboxamide scaffold taught in PMID:25272206; C6 propylurea analog retains unassigned cyclohexyl stereocenter.",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer in enumerated SMILES; blocked until stereopure trans- or cis-4-methylcyclohexylamine is specified.",
       "route_steps": [
         "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
-        "2. N1-alkylation with 4-(2-chloroethyl)morpholine (K2CO3/DMF)",
-        "3. Buchwald-Hartwig amination / ammonia surrogate at C6 + propyl isocyanate urea formation",
-        "4. Ester saponification (LiOH)",
-        "5. HATU amide coupling with 4-methylcyclohexylamine"
+        "2. N1-alkylation with 4-(2-chloroethyl)morpholine",
+        "3. Pd-catalyzed amination of C6-Br with NH3 surrogate",
+        "4. Urea formation with propyl isocyanate",
+        "5. Ester saponification (LiOH)",
+        "6. HATU amide coupling with 4-methylcyclohexylamine"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["5-Bromo-2-aminonicotinaldehyde", "Diethyl malonate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Cl>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "4-(2-Chloroethyl)morpholine"]},
+        {"smarts": "[c:1]Br.[NH3:2]>>[c:1][NH2:2]", "reactants": ["PREV", "Ammonia"]},
+        {"smarts": "[c:1][NH2:2].[C:3][N:4]=[C:5]=[O:6]>>[c:1][NH:2][C:5](=[O:6])[NH:4][C:3]", "reactants": ["PREV", "Propyl isocyanate"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "4-Methylcyclohexylamine"]}
       ],
       "building_blocks": [
-        {"name": "2-Aminonicotinaldehyde", "smiles": "Nc1ncccc1C=O"},
+        {"name": "5-Bromo-2-aminonicotinaldehyde", "smiles": "Nc1ncc(Br)cc1C=O"},
+        {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
         {"name": "4-(2-Chloroethyl)morpholine", "smiles": "ClCCN1CCOCC1"},
+        {"name": "Ammonia", "smiles": "N"},
         {"name": "Propyl isocyanate", "smiles": "CCCN=C=O"},
         {"name": "4-Methylcyclohexylamine", "smiles": "CC1CCC(N)CC1"}
       ]
@@ -173,36 +241,59 @@
       "candidate_id": "vcan_04045",
       "family_id": "diarylsulfone_chiral_sulfonamide",
       "parent_id": "CHEMBL180465",
-      "estimated_step_count": 4,
+      "estimated_step_count": 7,
+      "precedent_scope": "Chiral-pool (S)-phenethyl methanesulfonamide ortho-diarylsulfone analog of Sch-336 (PMID:16115769, US7084152) substituting 2-(4-mercaptophenyl)ethan-1-ol at the ortho-SNAr position.",
       "stereochemical_resolution_note": "Single (S) stereocenter preserved from commercial chiral pool (S)-1-(4-bromophenyl)ethan-1-amine.",
       "route_steps": [
-        "1. Mesylation of commercial (S)-1-(4-bromophenyl)ethan-1-amine with MsCl",
-        "2. Thioether cross-coupling with 2-(4-mercaptophenyl)ethan-1-ol",
-        "3. SNAr coupling with 4-methoxybenzenethiol",
-        "4. Oxone oxidation to diarylsulfone"
+        "1. Mesylation of (S)-1-(4-bromophenyl)ethan-1-amine with MsCl",
+        "2. Pd/Xantphos thioacetate coupling with thioacetic acid",
+        "3. Saponification to chiral arylthiol",
+        "4. Selective Pd/Cu C-S cross-coupling at C4-Br of 4-bromo-3-fluoroanisole",
+        "5. Oxone oxidation to monosulfone",
+        "6. Ortho-SNAr displacement of C3-F with 2-(4-mercaptophenyl)ethan-1-ol",
+        "7. Second Oxone oxidation to bis-sulfone"
+      ],
+      "reaction_steps": [
+        {"smarts": "[C:1]([NH2:2]).[C:3][S:4](=[O:5])(=[O:6])Cl>>[C:1][NH:2][S:4](=[O:5])(=[O:6])[C:3]", "reactants": ["(S)-1-(4-Bromophenyl)ethan-1-amine", "Methanesulfonyl chloride"]},
+        {"smarts": "[c:1]Br.[C:2](=[O:3])[SH:4]>>[c:1][S:4][C:2](=[O:3])", "reactants": ["PREV", "Thioacetic acid"]},
+        {"smarts": "[c:1][S:2]C(=O)C>>[c:1][SH:2]", "reactants": ["PREV"]},
+        {"smarts": "[c:1][SH:2].[c:3]Br>>[c:1][S:2][c:3]", "reactants": ["PREV", "4-Bromo-3-fluoroanisole"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]},
+        {"smarts": "[c:1]F.[c:2][SH:3]>>[c:1][S:3][c:2]", "reactants": ["PREV", "2-(4-Mercaptophenyl)ethan-1-ol"]},
+        {"smarts": "[c:1][S;X2:2][c:3]>>[c:1][S:2](=O)(=O)[c:3]", "reactants": ["PREV"]}
       ],
       "building_blocks": [
         {"name": "(S)-1-(4-Bromophenyl)ethan-1-amine", "smiles": "C[C@H](N)c1ccc(Br)cc1"},
         {"name": "Methanesulfonyl chloride", "smiles": "CS(=O)(=O)Cl"},
-        {"name": "4-Methoxybenzenethiol", "smiles": "COc1ccc(S)cc1"}
+        {"name": "Thioacetic acid", "smiles": "CC(=O)S"},
+        {"name": "4-Bromo-3-fluoroanisole", "smiles": "COc1ccc(Br)c(F)c1"},
+        {"name": "2-(4-Mercaptophenyl)ethan-1-ol", "smiles": "OCCc1ccc(S)cc1"}
       ]
     },
     {
       "candidate_id": "vcan_05897",
       "family_id": "quinolone_3_carboxamide",
       "parent_id": "CHEMBL1822941",
-      "estimated_step_count": 5,
+      "estimated_step_count": 4,
+      "precedent_scope": "8-Hydroxy-7-methoxy-2-quinolone-3-carboxamide scaffold taught in PMID:21872477; C6-decyl chain installed via selective C6-bromination/Negishi cross-coupling from 2-amino-3-hydroxy-4-methoxybenzaldehyde.",
       "stereochemical_resolution_note": "Achiral 2-quinolone-3-carboxamide; zero stereocenters.",
       "route_steps": [
-        "1. Friedel-Crafts/C-acylation + Wolff-Kishner or Suzuki decyl installation on 3-methoxy-2-nitrophenol",
-        "2. Nitro reduction + formylation/cyclization with diethyl malonate to 8-hydroxy-7-methoxy-2-quinolone-3-carboxylate",
+        "1. Cyclization of 2-amino-3-hydroxy-4-methoxybenzaldehyde with diethyl malonate",
+        "2. C6 bromination and Negishi/Kumada decylation with 1-bromodecane",
         "3. Ester saponification (LiOH)",
         "4. EDCI/HOBt amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
       ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Amino-3-hydroxy-4-methoxybenzaldehyde", "Diethyl malonate"]},
+        {"smarts": "[cH:1]1:[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1.[C:7]Br>>[c:1]1([C:7]):[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1", "reactants": ["PREV", "1-Bromodecane"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "2-(4-Fluorophenyl)ethan-1-amine"]}
+      ],
       "building_blocks": [
+        {"name": "2-Amino-3-hydroxy-4-methoxybenzaldehyde", "smiles": "COc1ccc(C=O)c(N)c1O"},
         {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
-        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"},
-        {"name": "1-Bromodecane", "smiles": "CCCCCCCCCCBr"}
+        {"name": "1-Bromodecane", "smiles": "CCCCCCCCCCBr"},
+        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"}
       ]
     },
     {
@@ -210,34 +301,55 @@
       "family_id": "quinolone_3_carboxamide",
       "parent_id": "CHEMBL1822942",
       "estimated_step_count": 5,
+      "precedent_scope": "8-Hydroxy-7-methoxy-1-methyl-2-quinolone-3-carboxamide series taught in PMID:21872477; synthesized from 2-amino-3-hydroxy-4-methoxybenzaldehyde via C6 alkylation, selective O8-protection/N1-methylation, saponification, and amide coupling.",
       "stereochemical_resolution_note": "Achiral N-methyl-8-hydroxy-7-methoxy-2-quinolone-3-carboxamide; zero stereocenters.",
       "route_steps": [
-        "1. Allylation / Claisen rearrangement + hydrogenation of 2-hydroxy-3-methoxy-4-nitrobenzaldehyde to 6-propyl intermediate",
-        "2. Cyclization with diethyl malonate to ethyl 8-hydroxy-7-methoxy-6-propyl-2-oxo-1,2-dihydroquinoline-3-carboxylate",
-        "3. Selective N1-methylation (MeI / K2CO3 with O8-benzyl protection and hydrogenolysis)",
-        "4. Ester hydrolysis (LiOH)",
+        "1. Cyclization of 2-amino-3-hydroxy-4-methoxybenzaldehyde with diethyl malonate",
+        "2. C6 bromination and propyl Negishi/Suzuki coupling using 1-bromopropane",
+        "3. Selective N1-methylation (MeI/K2CO3 via transient O8 protection/deprotection)",
+        "4. Ester saponification (LiOH)",
         "5. HATU/EDCI amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
       ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Amino-3-hydroxy-4-methoxybenzaldehyde", "Diethyl malonate"]},
+        {"smarts": "[cH:1]1:[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1.[C:7]Br>>[c:1]1([C:7]):[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1", "reactants": ["PREV", "1-Bromopropane"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]I>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "Iodomethane"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "2-(4-Fluorophenyl)ethan-1-amine"]}
+      ],
       "building_blocks": [
+        {"name": "2-Amino-3-hydroxy-4-methoxybenzaldehyde", "smiles": "COc1ccc(C=O)c(N)c1O"},
         {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
-        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"},
-        {"name": "Iodomethane", "smiles": "CI"}
+        {"name": "1-Bromopropane", "smiles": "CCCBr"},
+        {"name": "Iodomethane", "smiles": "CI"},
+        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"}
       ]
     },
     {
       "candidate_id": "vcan_00624",
-      "family_id": "cycloheptapyridinone_3_carboxamide",
+      "family_id": "cyclooctapyridinone_3_carboxamide",
       "parent_id": "CHEMBL2387186",
-      "estimated_step_count": 4,
-      "stereochemical_resolution_note": "Achiral hexahydrocyclohepta[b]pyridinone-3-carboxamide; zero stereocenters.",
+      "estimated_step_count": 5,
+      "precedent_scope": "Homologous cycloocta[b]pyridinone-3-carboxamide (8-membered fused ring vs 7-membered ring examples in PMID:23623258); executed via cyclooctanone enaminone + ethyl cyanoacetate annulation and N1-butylation.",
+      "stereochemical_resolution_note": "Achiral octahydrocycloocta[b]pyridinone-3-carboxamide; zero stereocenters.",
       "route_steps": [
-        "1. Annulation of cycloheptanone with ethyl 2-cyanoacetate / DMF-DMA (per PMID:23623258)",
-        "2. N1-alkylation with 1-bromobutane (K2CO3/DMF)",
-        "3. Ester saponification (NaOH/EtOH)",
-        "4. HATU amide coupling with 2-(pyridin-4-yl)ethan-1-amine"
+        "1. Condensation of cyclooctanone with N,N-dimethylformamide dimethyl acetal",
+        "2. Annulation with ethyl cyanoacetate to fused pyridinone-3-carboxylate",
+        "3. N1-alkylation with 1-bromobutane (K2CO3/DMF)",
+        "4. Ester saponification (NaOH/EtOH)",
+        "5. HATU amide coupling with 2-(pyridin-4-yl)ethan-1-amine"
+      ],
+      "reaction_steps": [
+        {"smarts": "[C:1]1(=[O:2])[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH:10](N(C)C)(OC)OC>>[C:1]1(=[O:2])[C:3](=[CH:10]N(C)C)[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1", "reactants": ["Cyclooctanone", "N,N-Dimethylformamide dimethyl acetal"]},
+        {"smarts": "[C:1]1(=[O:2])[C:3](=[CH:10]N(C)C)[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH2:11]([C:12](=O)OCC)[C:13]#[N:14]>>[c:1]12[nH:14][c:13](=[O:2])[c:11]([C:12](=O)OCC)[cH:10][c:3]1[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]2", "reactants": ["PREV", "Ethyl cyanoacetate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Br>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "1-Bromobutane"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "2-(Pyridin-4-yl)ethan-1-amine"]}
       ],
       "building_blocks": [
-        {"name": "Cycloheptanone", "smiles": "O=C1CCCCCC1"},
+        {"name": "Cyclooctanone", "smiles": "O=C1CCCCCCC1"},
+        {"name": "N,N-Dimethylformamide dimethyl acetal", "smiles": "CN(C)C(OC)OC"},
+        {"name": "Ethyl cyanoacetate", "smiles": "CCOC(=O)CC#N"},
         {"name": "1-Bromobutane", "smiles": "CCCCBr"},
         {"name": "2-(Pyridin-4-yl)ethan-1-amine", "smiles": "NCCc1ccncc1"}
       ]
@@ -247,17 +359,25 @@
       "family_id": "naphthyridinone_3_carboxamide",
       "parent_id": "CHEMBL3353442",
       "estimated_step_count": 4,
-      "stereochemical_resolution_note": "Stereospecific cis-1,4-disubstituted cyclohexyl isomer (FWNMCSJUCLCGGG-RZDIXWSQSA-N); synthesized from cis-4-methylcyclohexylamine.",
+      "precedent_scope": "Direct analog of 6-bromo-1-(2-morpholinoethyl)-1,8-naphthyridin-2(1H)-one-3-carboxamide (PMID:25272206) using stereopure cis-4-methylcyclohexylamine.",
+      "stereochemical_resolution_note": "Achiral cis-1,4-disubstituted cyclohexyl isomer (FWNMCSJUCLCGGG-RZDIXWSQSA-N); synthesized from stereopure cis-4-methylcyclohexylamine (verify diastereopurity experimentally).",
       "route_steps": [
         "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
         "2. N1-alkylation with 4-(2-chloroethyl)morpholine (K2CO3/DMF)",
         "3. Ester saponification (LiOH)",
         "4. HATU amide coupling with cis-4-methylcyclohexylamine"
       ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["5-Bromo-2-aminonicotinaldehyde", "Diethyl malonate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Cl>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "4-(2-Chloroethyl)morpholine"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "cis-4-Methylcyclohexylamine"]}
+      ],
       "building_blocks": [
-        {"name": "2-Aminonicotinaldehyde", "smiles": "Nc1ncccc1C=O"},
+        {"name": "5-Bromo-2-aminonicotinaldehyde", "smiles": "Nc1ncc(Br)cc1C=O"},
+        {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
         {"name": "4-(2-Chloroethyl)morpholine", "smiles": "ClCCN1CCOCC1"},
-        {"name": "cis-4-Methylcyclohexylamine", "smiles": "C[C@@H]1CC[C@@H](N)CC1"}
+        {"name": "cis-4-Methylcyclohexylamine", "smiles": "C[C@H]1CC[C@H](N)CC1"}
       ]
     },
     {
@@ -265,33 +385,54 @@
       "family_id": "naphthyridinone_3_carboxamide",
       "parent_id": "CHEMBL3353448",
       "estimated_step_count": 5,
-      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl diastereomer of vcan_05934 (UHFFFAOYSA-N); use stereopure trans-4-methylcyclohexylamine to match vcan_05934.",
+      "precedent_scope": "C6-OH 1,8-naphthyridinone-3-carboxamide (PMID:25272206 scaffold) with unassigned 1,4-cyclohexyl diastereomer.",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl diastereomer of vcan_05934 (UHFFFAOYSA-N); blocked until trans- or cis-4-methylcyclohexylamine is specified.",
       "route_steps": [
-        "1. Annulation of 5-bromo-2-aminonicotinaldehyde with diethyl malonate",
-        "2. N1-alkylation with 4-fluorobenzyl bromide (K2CO3/DMF)",
-        "3. C6-hydroxylation + ester saponification",
-        "4. HATU amide coupling with 4-methylcyclohexylamine"
+        "1. Annulation of 2-amino-5-methoxynicotinaldehyde with diethyl malonate",
+        "2. N1-benzylation with 4-fluorobenzyl bromide",
+        "3. Ester saponification (LiOH)",
+        "4. HATU amide coupling with 4-methylcyclohexylamine",
+        "5. BBr3 C6-methoxy O-demethylation"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Amino-5-methoxynicotinaldehyde", "Diethyl malonate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Br>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "4-Fluorobenzyl bromide"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "4-Methylcyclohexylamine"]},
+        {"smarts": "[c:1][O:2]C>>[c:1][OH:2]", "reactants": ["PREV"]}
       ],
       "building_blocks": [
-        {"name": "2-Aminonicotinaldehyde", "smiles": "Nc1ncccc1C=O"},
+        {"name": "2-Amino-5-methoxynicotinaldehyde", "smiles": "COc1cnc(N)c(C=O)c1"},
+        {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
         {"name": "4-Fluorobenzyl bromide", "smiles": "Fc1ccc(CBr)cc1"},
         {"name": "4-Methylcyclohexylamine", "smiles": "CC1CCC(N)CC1"}
       ]
     },
     {
       "candidate_id": "vcan_05456",
-      "family_id": "cycloheptapyridinone_3_carboxamide",
+      "family_id": "cyclooctapyridinone_3_carboxamide",
       "parent_id": "CHEMBL2387186",
-      "estimated_step_count": 4,
-      "stereochemical_resolution_note": "Achiral hexahydrocyclohepta[b]pyridinone-3-carboxamide; zero stereocenters.",
+      "estimated_step_count": 5,
+      "precedent_scope": "Homologous cycloocta[b]pyridinone-3-carboxamide (8-membered fused ring vs 7-membered ring examples in PMID:23623258); executed via cyclooctanone enaminone + ethyl cyanoacetate annulation.",
+      "stereochemical_resolution_note": "Achiral octahydrocycloocta[b]pyridinone-3-carboxamide; zero stereocenters.",
       "route_steps": [
-        "1. Annulation of cycloheptanone with ethyl 2-cyanoacetate / DMF-DMA (per PMID:23623258)",
-        "2. N1-alkylation with 1-bromo-2-methoxyethane (K2CO3/DMF)",
-        "3. Ester saponification (NaOH/EtOH)",
-        "4. HATU amide coupling with 2-phenylethan-1-amine"
+        "1. Condensation of cyclooctanone with N,N-dimethylformamide dimethyl acetal",
+        "2. Annulation with ethyl cyanoacetate",
+        "3. N1-alkylation with 1-bromo-2-methoxyethane (K2CO3/DMF)",
+        "4. Ester saponification (NaOH/EtOH)",
+        "5. HATU amide coupling with 2-phenylethan-1-amine"
+      ],
+      "reaction_steps": [
+        {"smarts": "[C:1]1(=[O:2])[CH2:3][CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH:10](N(C)C)(OC)OC>>[C:1]1(=[O:2])[C:3](=[CH:10]N(C)C)[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1", "reactants": ["Cyclooctanone", "N,N-Dimethylformamide dimethyl acetal"]},
+        {"smarts": "[C:1]1(=[O:2])[C:3](=[CH:10]N(C)C)[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH2:11]([C:12](=O)OCC)[C:13]#[N:14]>>[c:1]12[nH:14][c:13](=[O:2])[c:11]([C:12](=O)OCC)[cH:10][c:3]1[CH2:4][CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]2", "reactants": ["PREV", "Ethyl cyanoacetate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Br>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "1-Bromo-2-methoxyethane"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "2-Phenylethan-1-amine"]}
       ],
       "building_blocks": [
-        {"name": "Cycloheptanone", "smiles": "O=C1CCCCCC1"},
+        {"name": "Cyclooctanone", "smiles": "O=C1CCCCCCC1"},
+        {"name": "N,N-Dimethylformamide dimethyl acetal", "smiles": "CN(C)C(OC)OC"},
+        {"name": "Ethyl cyanoacetate", "smiles": "CCOC(=O)CC#N"},
         {"name": "1-Bromo-2-methoxyethane", "smiles": "COCCBr"},
         {"name": "2-Phenylethan-1-amine", "smiles": "NCCc1ccccc1"}
       ]
@@ -301,12 +442,19 @@
       "family_id": "naphthyridinone_3_carboxamide",
       "parent_id": "CHEMBL3353423",
       "estimated_step_count": 4,
-      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer (UHFFFAOYSA-N); resolve or couple stereopure cis/trans-4-methylcyclohexylamine.",
+      "precedent_scope": "1-(Pyridin-4-ylmethyl)-1,8-naphthyridin-2(1H)-one-3-carboxamide (PMID:25272206 scaffold) with unassigned 1,4-cyclohexyl diastereomer.",
+      "stereochemical_resolution_note": "Unassigned 1,4-cyclohexyl cis/trans diastereomer (UHFFFAOYSA-N); blocked until stereopure cis/trans amine is specified.",
       "route_steps": [
         "1. Annulation of 2-aminonicotinaldehyde with diethyl malonate",
         "2. N1-alkylation with 4-(bromomethyl)pyridine (K2CO3/DMF)",
         "3. Ester saponification (LiOH)",
         "4. HATU amide coupling with 4-methylcyclohexylamine"
+      ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Aminonicotinaldehyde", "Diethyl malonate"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]Br>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "4-(Bromomethyl)pyridine"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "4-Methylcyclohexylamine"]}
       ],
       "building_blocks": [
         {"name": "2-Aminonicotinaldehyde", "smiles": "Nc1ncccc1C=O"},
@@ -320,18 +468,28 @@
       "family_id": "quinolone_3_carboxamide",
       "parent_id": "CHEMBL1822942",
       "estimated_step_count": 5,
+      "precedent_scope": "8-Hydroxy-7-methoxy-1-methyl-2-quinolone-3-carboxamide series taught in PMID:21872477; synthesized from 2-amino-3-hydroxy-4-methoxybenzaldehyde via C6 ethylation, selective N1-methylation, saponification, and amide coupling.",
       "stereochemical_resolution_note": "Achiral N-methyl-8-hydroxy-7-methoxy-2-quinolone-3-carboxamide; zero stereocenters.",
       "route_steps": [
-        "1. Suzuki vinylation + hydrogenation to install 6-ethyl substituent on quinolone core",
-        "2. Cyclization with diethyl malonate to 8-hydroxy-7-methoxy-6-ethyl-2-quinolone-3-carboxylate",
-        "3. Selective N1-methylation (MeI / K2CO3 with O8-benzyl protection and hydrogenolysis)",
-        "4. Ester hydrolysis (LiOH)",
+        "1. Cyclization of 2-amino-3-hydroxy-4-methoxybenzaldehyde with diethyl malonate",
+        "2. C6 bromination and ethyl coupling using 1-bromoethane",
+        "3. Selective N1-methylation (MeI/K2CO3 via transient O8 protection/deprotection)",
+        "4. Ester saponification (LiOH)",
         "5. HATU/EDCI amide coupling with 2-(4-fluorophenyl)ethan-1-amine"
       ],
+      "reaction_steps": [
+        {"smarts": "[c:1]([NH2:2])[c:3]([CH:4]=O).[CH2:5]([C:6](=O)OCC)C(=O)OCC>>[c:1]1[nH:2]c(=O)[c:5]([C:6](=O)OCC)[cH:4][c:3]1", "reactants": ["2-Amino-3-hydroxy-4-methoxybenzaldehyde", "Diethyl malonate"]},
+        {"smarts": "[cH:1]1:[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1.[C:7]Br>>[c:1]1([C:7]):[c:2]([O:8][CH3:9]):[c:3]([OH:10]):[c:4]:[c:5]:[c:6]1", "reactants": ["PREV", "1-Bromoethane"]},
+        {"smarts": "[nH:1]1[c:2](=[O:3])[c:4][c:5][c:6][c:7]1.[C:8]I>>[n:1]1([C:8])[c:2](=[O:3])[c:4][c:5][c:6][c:7]1", "reactants": ["PREV", "Iodomethane"]},
+        {"smarts": "[C:1](=[O:2])OCC>>[C:1](=[O:2])O", "reactants": ["PREV"]},
+        {"smarts": "[C:1](=[O:2])[OH].[C:3][NH2:4]>>[C:1](=[O:2])[NH:4][C:3]", "reactants": ["PREV", "2-(4-Fluorophenyl)ethan-1-amine"]}
+      ],
       "building_blocks": [
+        {"name": "2-Amino-3-hydroxy-4-methoxybenzaldehyde", "smiles": "COc1ccc(C=O)c(N)c1O"},
         {"name": "Diethyl malonate", "smiles": "CCOC(=O)CC(=O)OCC"},
-        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"},
-        {"name": "Iodomethane", "smiles": "CI"}
+        {"name": "1-Bromoethane", "smiles": "CCBr"},
+        {"name": "Iodomethane", "smiles": "CI"},
+        {"name": "2-(4-Fluorophenyl)ethan-1-amine", "smiles": "NCCc1ccc(F)cc1"}
       ]
     }
   ]

@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from rdkit import Chem, RDLogger
-from rdkit.Chem import RDConfig
+from rdkit.Chem import AllChem, RDConfig
 
 RDLogger.DisableLog("rdApp.*")
 
@@ -25,26 +25,71 @@ if str(SA_CONTRIB_DIR) not in sys.path:
 import sascorer
 
 
+def execute_reaction_chain(
+    route: dict[str, Any],
+    bb_mols: dict[str, Chem.Mol],
+) -> tuple[bool, bool, str, int]:
+    steps = route.get("reaction_steps", [])
+    if not steps:
+        return False, False, "", 0
+    used_names: set[str] = set()
+    cur_mol: Chem.Mol | None = None
+    for step in steps:
+        rxn = AllChem.ReactionFromSmarts(step["smarts"])
+        mols = []
+        for slot in step["reactants"]:
+            if slot == "PREV":
+                if cur_mol is None:
+                    return False, False, "", 0
+                mols.append(cur_mol)
+            else:
+                if slot not in bb_mols:
+                    return False, False, "", 0
+                used_names.add(slot)
+                mols.append(bb_mols[slot])
+        prods = rxn.RunReactants(tuple(mols))
+        if not prods:
+            return False, False, "", 0
+        uniq: dict[str, Chem.Mol] = {}
+        for pset in prods:
+            pm = Chem.Mol(pset[0])
+            Chem.SanitizeMol(pm)
+            uniq[Chem.MolToSmiles(pm, isomericSmiles=True)] = pm
+        if len(uniq) != 1:
+            return False, False, "", 0
+        cur_mol = next(iter(uniq.values()))
+
+    if cur_mol is None:
+        return False, False, "", 0
+    all_consumed = used_names == set(bb_mols.keys())
+    final_smi = Chem.MolToSmiles(cur_mol, isomericSmiles=True)
+    return True, all_consumed, final_smi, len(steps)
+
+
 def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> None:
     pkg5e = json.loads(pkg5e_path.read_text())
-    routes_cfg = json.loads(routes_cfg_path.read_text())
+    cfg = json.loads(routes_cfg_path.read_text())
+    route_by_id = {r["candidate_id"]: r for r in cfg["lead_routes"]}
 
-    by_cand = {c["candidate_id"]: c for c in pkg5e["lead_gate3_evidence_candidates"]}
     validated: list[dict[str, Any]] = []
+    for cand in pkg5e["lead_gate3_evidence_candidates"]:
+        cid = cand["candidate_id"]
+        route = route_by_id.get(cid)
+        if route is None:
+            raise ValueError(f"Missing route definition for {cid}")
 
-    for route in routes_cfg["lead_routes"]:
-        cid = route["candidate_id"]
-        cand = by_cand[cid]
         mol = Chem.MolFromSmiles(cand["isomeric_smiles"])
         if mol is None:
-            raise ValueError(f"Invalid candidate SMILES for {cid}")
-        canon_iso = Chem.MolToSmiles(mol, isomericSmiles=True)
+            raise ValueError(f"Invalid target SMILES for {cid}")
+
         inchikey = Chem.MolToInchiKey(mol)
+        canon_iso = Chem.MolToSmiles(mol, isomericSmiles=True)
         chiral_centers = Chem.FindMolChiralCenters(mol, includeUnassigned=True)
-        unassigned_chiral = [idx for idx, lbl in chiral_centers if lbl == "?"]
+        unassigned_chiral = [int(idx) for idx, code in chiral_centers if code == "?"]
         sa_score = round(float(sascorer.calculateScore(mol)), 2)
 
         bb_checked: list[dict[str, Any]] = []
+        bb_mols: dict[str, Chem.Mol] = {}
         bb_heavy_sum = 0
         for bb in route["building_blocks"]:
             bmol = Chem.MolFromSmiles(bb["smiles"])
@@ -53,6 +98,7 @@ def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> 
             bb_ik = Chem.MolToInchiKey(bmol)
             bb_heavy = int(bmol.GetNumHeavyAtoms())
             bb_heavy_sum += bb_heavy
+            bb_mols[bb["name"]] = bmol
             bb_checked.append(
                 {
                     "name": bb["name"],
@@ -62,6 +108,9 @@ def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> 
                     "heavy_atoms": bb_heavy,
                 }
             )
+
+        chain_ok, all_consumed, final_smi, exec_steps = execute_reaction_chain(route, bb_mols)
+        product_verified = bool(chain_ok and final_smi == canon_iso)
 
         ik_stereo_block = inchikey.split("-")[1] if "-" in inchikey else ""
         has_unassigned_diastereomer = (
@@ -75,7 +124,13 @@ def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> 
                 )
             )
         )
-        route_valid = bool(len(bb_checked) >= 2 and bb_heavy_sum >= 12)
+        route_valid = bool(
+            product_verified
+            and all_consumed
+            and exec_steps >= 2
+            and len(bb_checked) >= 2
+            and bb_heavy_sum >= 12
+        )
         validated.append(
             {
                 "candidate_id": cid,
@@ -86,6 +141,9 @@ def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> 
                 "has_unassigned_stereochemistry_flag": bool(has_unassigned_diastereomer),
                 "rdkit_sa_score": sa_score,
                 "building_blocks": bb_checked,
+                "all_building_blocks_consumed": bool(all_consumed),
+                "rdkit_product_verified": bool(product_verified),
+                "executed_step_count": int(exec_steps),
                 "rdkit_route_valid": route_valid,
             }
         )
@@ -94,7 +152,7 @@ def validate_routes(pkg5e_path: Path, routes_cfg_path: Path, out_path: Path) -> 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Gate 3 RDKit synthesis route and stereocenter validator")
+    parser = argparse.ArgumentParser(description="Gate 3 RDKit synthesis route executor and stereocenter validator")
     parser.add_argument("--pkg5e", type=Path, required=True)
     parser.add_argument("--routes-config", type=Path, required=True)
     parser.add_argument("--output-json", type=Path, required=True)
