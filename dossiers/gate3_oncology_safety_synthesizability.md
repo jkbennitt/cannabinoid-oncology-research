@@ -126,10 +126,13 @@ Phase 5 flagged all 15 candidates with `ORD=0 / vendor=false`. Gate 3c resolves 
 
 | Tool / Registry | Version | License | Isolation / Scope |
 | --- | --- | --- | --- |
+| `chembl_database` | `chembl-rest-api-v34` | `CC-BY-SA-3.0` | ChEMBL bioactivity dataset isolated in g3a_cyp_efflux_training_datasets_cc_by_sa.parquet under share_alike_cc_by_sa_3_0 lane |
 | `joblib` | `1.6.0` | `BSD-3-Clause` | Permissive BSD-3-Clause deterministic artifact serialization (isolated uv script) |
 | `numpy` | `2.5.5` | `BSD-3-Clause` | Permissive BSD-3-Clause numerical array dependency (isolated uv script) |
 | `open_reaction_database` | `ord-v2-api` | `CC-BY-SA-4.0+Apache-2.0` | External ORD v2 REST reaction precedent query + Apache-2.0 ord-schema attribution |
 | `pandas` | `3.1.2` | `BSD-3-Clause` | Permissive BSD-3-Clause tabular kernel dependency (isolated uv script) |
+| `pubchem_database` | `pug-rest-v1` | `NCBI-Public-Domain-With-Third-Party-Notices` | NLM/NCBI public domain terms and third-party vendor/patent notices |
+| `pubmed_database` | `eutils-v2` | `NCBI-Public-Domain-With-Publisher-Copyright` | NLM/NCBI esummary/efetch metadata only (publisher abstract prose excluded) |
 | `pyarrow` | `26.0.1` | `Apache-2.0` | Permissive Apache-2.0 Parquet IPC & serialization dependency (isolated uv script) |
 | `rdkit` | `2025.9.5` | `BSD-3-Clause` | Permissive BSD-3-Clause cheminformatics kernel (isolated uv script) |
 | `scikit_learn` | `1.9.1` | `BSD-3-Clause` | Permissive BSD-3-Clause calibrated ML classifiers & regressors (isolated uv script) |

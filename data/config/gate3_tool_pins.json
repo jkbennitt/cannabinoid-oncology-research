@@ -8,7 +8,13 @@
   ],
   "phase5_baseline_commit": "35ee9f311f5d45bad8724cbec035642d93d98bf0",
   "deterministic_seed": 20261208,
-  "y_scramble_seeds": [201, 202, 203, 204, 205],
+  "y_scramble_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
   "pep723_python_pins": {
     "rdkit": "2025.9.5",
     "numpy": "2.5.5",
@@ -35,17 +41,18 @@
     "/Users/"
   ],
   "required_license_files": [
-    ".licenses/rdkit_LICENSE.txt",
+    ".licenses/rdkit_2025_9_5_LICENSE.txt",
     ".licenses/scikit_learn_LICENSE.txt",
     ".licenses/scipy_LICENSE.txt",
     ".licenses/numpy_LICENSE.txt",
     ".licenses/pandas_LICENSE.txt",
     ".licenses/pyarrow_LICENSE.txt",
+    ".licenses/pyarrow_NOTICE.txt",
     ".licenses/joblib_LICENSE.txt",
     ".licenses/ord_LICENSE.txt",
-    ".licenses/chembl_database_LICENSE.txt",
-    ".licenses/pubchem_database_LICENSE.txt",
-    ".licenses/pubmed_database_LICENSE.txt"
+    ".licenses/cc_by_sa_3_0_LICENSE.txt",
+    ".licenses/cc_by_sa_4_0_LICENSE.txt",
+    ".licenses/ncbi_public_domain_terms.txt"
   ],
   "pinned_tools": {
     "rdkit": {
@@ -53,7 +60,7 @@
       "license": "BSD-3-Clause",
       "license_scope": "Permissive BSD-3-Clause cheminformatics kernel (isolated uv script)",
       "license_files": [
-        ".licenses/rdkit_LICENSE.txt"
+        ".licenses/rdkit_2025_9_5_LICENSE.txt"
       ]
     },
     "scikit_learn": {
@@ -93,7 +100,8 @@
       "license": "Apache-2.0",
       "license_scope": "Permissive Apache-2.0 Parquet IPC & serialization dependency (isolated uv script)",
       "license_files": [
-        ".licenses/pyarrow_LICENSE.txt"
+        ".licenses/pyarrow_LICENSE.txt",
+        ".licenses/pyarrow_NOTICE.txt"
       ]
     },
     "joblib": {
@@ -109,7 +117,32 @@
       "license": "CC-BY-SA-4.0+Apache-2.0",
       "license_scope": "External ORD v2 REST reaction precedent query + Apache-2.0 ord-schema attribution",
       "license_files": [
-        ".licenses/ord_LICENSE.txt"
+        ".licenses/ord_LICENSE.txt",
+        ".licenses/cc_by_sa_4_0_LICENSE.txt"
+      ]
+    },
+    "chembl_database": {
+      "version": "chembl-rest-api-v34",
+      "license": "CC-BY-SA-3.0",
+      "license_scope": "ChEMBL bioactivity dataset isolated in g3a_cyp_efflux_training_datasets_cc_by_sa.parquet under share_alike_cc_by_sa_3_0 lane",
+      "license_files": [
+        ".licenses/cc_by_sa_3_0_LICENSE.txt"
+      ]
+    },
+    "pubchem_database": {
+      "version": "pug-rest-v1",
+      "license": "NCBI-Public-Domain-With-Third-Party-Notices",
+      "license_scope": "NLM/NCBI public domain terms and third-party vendor/patent notices",
+      "license_files": [
+        ".licenses/ncbi_public_domain_terms.txt"
+      ]
+    },
+    "pubmed_database": {
+      "version": "eutils-v2",
+      "license": "NCBI-Public-Domain-With-Publisher-Copyright",
+      "license_scope": "NLM/NCBI esummary/efetch metadata only (publisher abstract prose excluded)",
+      "license_files": [
+        ".licenses/ncbi_public_domain_terms.txt"
       ]
     }
   }
