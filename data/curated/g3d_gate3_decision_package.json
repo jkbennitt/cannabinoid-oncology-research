@@ -1,14 +1,19 @@
 {
-  "decided_by": null,
-  "decision_utc": null,
+  "carried_peripheral_cohorts": [
+    "TCGA-PAAD",
+    "TCGA-BRCA"
+  ],
+  "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+  "decision_utc": "2026-12-11T18:01:59Z",
   "deterministic_digest_sha256": "985448db84c075179cd0a444f9d4d3e1474faab7a066342495920936b341f65b",
   "evidence_tier": "in_silico",
-  "gate3_decision_status": "pending_maintainer_review",
+  "gate3_decision_status": "passed_maintainer_approved",
   "gate_id": "gate3",
   "generated_utc": "2026-12-08T06:39:27Z",
   "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD context only; remains QSAR-disqualified (weight 0.0).",
   "gpr55_scoring_weight": 0.0,
   "license_lane": "permissive_core",
+  "peripheral_cohort_disposition": "within_band_no_lock_carried_jointly",
   "proposal_awaiting_maintainer": {
     "cns_rationale": "Proposed CNS pick vcan_05934 (TCGA-GBM #1 across primary 74.87, equal-weights, and safety-heavy rankings; within-band cohort=[\"vcan_05934\"]): combines low-strain active CB2 docking (-11.69 kcal/mol, strain 0.08 kcal/mol, CB2-over-CB1 ddG -2.69), Boltz-2 co-folding + OpenMM MD pass, low CYP/BBB-efflux composite risk (0.347 BBB index, CYP3A4 p=0.354), stereopure trans-4-methylcyclohexylamine route (PMID:25272206, SA=2.44), and requires experimental cAMP/beta-arrestin polarity + GL261/SB28 CD8+ T-cell verification prior to ICI pairing.",
     "cns_within_band_candidates": [
@@ -1104,9 +1109,12 @@
       "source_id": "vcan_05897|gate3"
     }
   ],
-  "recommended_pick": null,
+  "recommended_pick": {
+    "cns_gbm": "vcan_05934",
+    "peripheral_paad_brca": "vcan_00845"
+  },
   "schema_version": "1.0",
-  "scope_guardrail": "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Gate 3 awaits maintainer confirmation.",
+  "scope_guardrail": "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Maintainer-confirmed leads proceed to wet-lab validation only (peripheral cohorts carried jointly within band).",
   "scoring_weights": {
     "primary_weights": {
       "criterion_1_3d_binding": 0.4,

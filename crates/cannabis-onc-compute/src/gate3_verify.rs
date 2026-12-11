@@ -4,7 +4,7 @@ use crate::gate3::{
 use crate::phase5_verify::verify_immutable_record_vs_baseline;
 use anyhow::{Context, Result, bail};
 use cannabis_onc_core::checkpoint::{
-    PHASE5_BASELINE_COMMIT, verify_gate3_checkpoint, verify_pending_gate3_lock,
+    PHASE5_BASELINE_COMMIT, verify_gate3_checkpoint, verify_gate3_decision_lock,
 };
 use cannabis_onc_core::provenance::{
     LICENSE_LANE_PERMISSIVE, canonical_json_ascii, canonical_row_sha256, is_close, sha256_bytes,
@@ -860,18 +860,21 @@ fn verify_g3d_decision_and_dossiers(
     repo_root: &Path,
     curated: &Path,
     tier_map: &BTreeMap<String, String>,
+    gate3_prog: &Value,
 ) -> Result<Value> {
     let g3d_path = curated.join("g3d_gate3_decision_package.json");
     let g3d = load_json(&g3d_path)?;
     if g3d["gate_id"].as_str() != Some("gate3")
-        || g3d["gate3_decision_status"].as_str() != Some("pending_maintainer_review")
-        || !g3d["recommended_pick"].is_null()
-        || !g3d["decided_by"].is_null()
-        || !g3d["decision_utc"].is_null()
+        || g3d["gate3_decision_status"] != gate3_prog["status"]
+        || g3d["recommended_pick"] != gate3_prog["recommended_pick"]
+        || g3d["decided_by"] != gate3_prog["decided_by"]
+        || g3d["decision_utc"] != gate3_prog["decision_utc"]
+        || g3d["peripheral_cohort_disposition"] != gate3_prog["peripheral_track"]["disposition"]
+        || g3d["carried_peripheral_cohorts"] != gate3_prog["peripheral_track"]["carried_cohorts"]
         || g3d["license_lane"].as_str() != Some(LICENSE_LANE_PERMISSIVE)
         || g3d["evidence_tier"].as_str() != Some("in_silico")
     {
-        bail!("g3d_gate3_decision_package.json must stay pending_maintainer_review with null recommended_pick");
+        bail!("g3d_gate3_decision_package.json decision metadata drifted from PROGRESS.json gates.gate3");
     }
     let gpr55_w = g3d["gpr55_scoring_weight"]
         .as_f64()
@@ -1000,7 +1003,10 @@ fn verify_g3d_decision_and_dossiers(
         "gate3_eligible": g3d["summary"]["gate3_eligible_count"],
         "proposed_cns_pick": g3d["proposal_awaiting_maintainer"]["proposed_cns_pick"],
         "proposed_peripheral_pick": g3d["proposal_awaiting_maintainer"]["proposed_peripheral_pick"],
-        "recommended_pick": Value::Null,
+        "recommended_pick": g3d["recommended_pick"],
+        "decided_by": g3d["decided_by"],
+        "decision_utc": g3d["decision_utc"],
+        "peripheral_cohort_disposition": g3d["peripheral_cohort_disposition"],
         "gate3_decision_status": g3d["gate3_decision_status"],
         "digest": g3d["deterministic_digest_sha256"]
     }))
@@ -1015,7 +1021,7 @@ pub fn validate_gate3_offline(repo_root: &Path) -> Result<Value> {
     let gate3_prog = progress["gates"]
         .get("gate3")
         .context("PROGRESS.json missing gates.gate3")?;
-    verify_pending_gate3_lock(gate3_prog)?;
+    verify_gate3_decision_lock(gate3_prog)?;
     if !is_close(
         gate3_prog["gpr55_scoring_weight"].as_f64().unwrap_or(-1.0),
         0.0,
@@ -1040,7 +1046,7 @@ pub fn validate_gate3_offline(repo_root: &Path) -> Result<Value> {
     verify_g3a_cyp_efflux(&curated, &pins, &leads_5e)?;
     verify_g3b_ici_evidence(&curated, &leads_5e)?;
     let tier_map = verify_g3c_synthesis(&curated, &leads_5e)?;
-    verify_g3d_decision_and_dossiers(repo_root, &curated, &tier_map)
+    verify_g3d_decision_and_dossiers(repo_root, &curated, &tier_map, gate3_prog)
 }
 
 fn verify_prior_gates_and_phases_immutable(repo_root: &Path) -> Result<()> {

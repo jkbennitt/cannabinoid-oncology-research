@@ -52,14 +52,14 @@ cargo run --locked -p cannabis-onc-cli -- verify-manifest --manifest data/manife
 | **5d OpenMM MD** | `OpenMM 8.6.1` + `amber14-all.xml` + `OpenFF Sage 2.2.0` (`OBC2_Cutoff1.2nm`, `4 fs` HMR, `50 ps` eq + `500 ps` prod) | `6/6` trajectories stable (`mean_ligand_rmsd` `0.88–1.70 Å`, contact persistence `87.8–94.4%`); medoid PDBs committed |
 | **5e–5f Gate 3 Evidence** | Ray-traced `PyMOL 3.2.0.3` figures, `5e_gate3_evidence_package.json`, [Phase 5 Gate 3 Dossier](dossiers/phase5_3d_physics_gate3_evidence.md) | `gate3_decision_status = pending_maintainer_review` (`recommended_pick: null`); offline CI verifier in [docs/PHASE5_REGENERATION.md](docs/PHASE5_REGENERATION.md) |
 
-## Gate 3 — Oncology Safety & Synthesizability (`in_silico`, Awaiting Maintainer)
+## Gate 3 — Oncology Safety & Synthesizability (`in_silico`, Confirmed by Maintainer)
 
 | Workstream | Pipeline Engine & Protocol | Key Verified Outputs (`evidence_tier: in_silico`) |
 | --- | --- | --- |
 | **g3a CYP & Efflux ML** | Calibrated `scikit-learn 1.9.1` (`seed=20261208`, Murcko-scaffold 5-fold CV + 5-seed Y-scrambling) trained on 14,349 ChEMBL `IC50` rows | `CYP3A4`/`2C9`/`2C19` & `ABCB1`/`ABCG2` ROC-AUCs `0.7804–0.8574` (scramble `0.5004–0.5174`); `12/15` out-of-sample drug controls (`25/25` negative controls) |
 | **g3b ICI Literature** | NCBI PubMed `esummary` + CrossRef/OpenAlex verification (`23` citations; reviews/guidelines strictly excluded as `evidence_tier: null`) | `4` clinical, `12` preclinical `in_vivo`, `2` `in_vitro`, `5` non-primary `null`; per-lead mechanistic CB2 paradox & wet-lab de-risking plan |
 | **g3c Route & Vendors** | `RDKit 2025.9.5` route validation (`kernels/gate3_route_validator.py`) + live PubChem CID/patent/vendor + ChEMBL + ORD v2 search | `15/15` literature-verified & RDKit-valid routes; `9` Tier-2 (parent patents/vendors/ORD hits), `6` Tier-3 wet-lab plans, `0` blocked |
-| **g3d Decision Scaffold** | Unified per-lead ranking (`C1 0.40 + C2a 0.20 + C2b 0.15 + C3 0.25`, `gpr55_scoring_weight = 0.0`), [Gate 3 Dossier](dossiers/gate3_oncology_safety_synthesizability.md), [Decision Record](docs/gate_decisions/gate3.md) | `status = pending_maintainer_review` (`recommended_pick: null`); proposes CNS `vcan_05934` & Peripheral `vcan_00845`; regen in [docs/GATE3_REGENERATION.md](docs/GATE3_REGENERATION.md) |
+| **g3d Decision Record** | Unified per-lead ranking (`C1 0.40 + C2a 0.20 + C2b 0.15 + C3 0.25`, `gpr55_scoring_weight = 0.0`), [Gate 3 Dossier](dossiers/gate3_oncology_safety_synthesizability.md), [Decision Record](docs/gate_decisions/gate3.md) | `status = passed_maintainer_approved`: CNS `vcan_05934` (`TCGA-GBM`) & Peripheral `vcan_00845` (`TCGA-PAAD` + `TCGA-BRCA` carried jointly within band); regen in [docs/GATE3_REGENERATION.md](docs/GATE3_REGENERATION.md) |
 
 ![CB2 vs CB1 vs GPR55 Orthosteric Pocket Selectivity](dossiers/figures/phase5_pocket_selectivity_cb2_cb1_gpr55.png)
 

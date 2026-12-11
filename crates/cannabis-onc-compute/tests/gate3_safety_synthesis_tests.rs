@@ -91,8 +91,18 @@ fn gate3_integrity_and_offline_validation_pass_on_repo() {
     assert_eq!(val["status"], "validated");
     assert_eq!(val["candidates"], 15);
     assert_eq!(val["gate3_eligible"], 15);
-    assert!(val["recommended_pick"].is_null());
-    assert_eq!(val["gate3_decision_status"], "pending_maintainer_review");
+    assert_eq!(
+        val["recommended_pick"],
+        json!({
+            "cns_gbm": "vcan_05934",
+            "peripheral_paad_brca": "vcan_00845"
+        })
+    );
+    assert_eq!(val["gate3_decision_status"], "passed_maintainer_approved");
+    assert_eq!(
+        val["peripheral_cohort_disposition"],
+        "within_band_no_lock_carried_jointly"
+    );
 
     let ver = verify_gate3_integrity(&root).expect("verify_gate3_integrity passes");
     assert_eq!(ver["checkpoint_and_manifest_verified"], true);
@@ -251,21 +261,27 @@ fn rejects_tampered_g3a_predictions_parquet_float_with_same_row_count() {
 }
 
 #[test]
-fn rejects_flipped_gate3_status_or_non_null_recommended_pick() {
+fn rejects_tampered_gate3_decision_record_or_unapproved_pick() {
     let tmp = clone_gate3_fixture(&repo_root());
     let prog_path = tmp.path().join("data").join("curated").join("PROGRESS.json");
-    let mut prog = read_json_doc(&prog_path);
-    prog["gates"]["gate3"]["recommended_pick"] = json!("vcan_05934");
-    write_json_doc(&prog_path, &prog);
 
+    let mut prog = read_json_doc(&prog_path);
+    prog["gates"]["gate3"]["recommended_pick"]["peripheral_paad_brca"] = json!("vcan_01482");
+    write_json_doc(&prog_path, &prog);
     assert!(validate_gate3_offline(tmp.path()).is_err());
     assert!(verify_gate3_checkpoint(tmp.path(), &tmp.path().join("data").join("curated")).is_err());
 
     let mut prog2 = read_json_doc(&prog_path);
-    prog2["gates"]["gate3"]["recommended_pick"] = Value::Null;
-    prog2["gates"]["gate3"]["status"] = json!("passed");
+    prog2["gates"]["gate3"]["recommended_pick"]["peripheral_paad_brca"] = json!("vcan_00845");
+    prog2["gates"]["gate3"]["status"] = json!("pending_maintainer_review");
     write_json_doc(&prog_path, &prog2);
+    assert!(validate_gate3_offline(tmp.path()).is_err());
+    assert!(verify_gate3_checkpoint(tmp.path(), &tmp.path().join("data").join("curated")).is_err());
 
+    let mut prog3 = read_json_doc(&prog_path);
+    prog3["gates"]["gate3"]["status"] = json!("passed_maintainer_approved");
+    prog3["gates"]["gate3"]["peripheral_track"]["disposition"] = json!("locked_single_cohort");
+    write_json_doc(&prog_path, &prog3);
     assert!(validate_gate3_offline(tmp.path()).is_err());
     assert!(verify_gate3_checkpoint(tmp.path(), &tmp.path().join("data").join("curated")).is_err());
 }

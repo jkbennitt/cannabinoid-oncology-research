@@ -564,19 +564,57 @@ pub fn score_gate3_from_inputs(repo_root: &Path, generated_utc_override: Option<
         );
     }
 
+    let progress_gate3 = fs::read_to_string(curated.join("PROGRESS.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+        .and_then(|v| v["gates"].get("gate3").cloned())
+        .unwrap_or(Value::Null);
+    let gate3_decision_status = progress_gate3["status"]
+        .as_str()
+        .unwrap_or("pending_maintainer_review")
+        .to_string();
+    let recommended_pick = progress_gate3
+        .get("recommended_pick")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let decided_by = progress_gate3
+        .get("decided_by")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let decision_utc = progress_gate3
+        .get("decision_utc")
+        .cloned()
+        .unwrap_or(Value::Null);
+    let peripheral_disposition = progress_gate3["peripheral_track"]["disposition"]
+        .as_str()
+        .unwrap_or("within_band_no_lock_carried_jointly")
+        .to_string();
+    let carried_peripheral_cohorts = if progress_gate3["peripheral_track"]["carried_cohorts"].is_array() {
+        progress_gate3["peripheral_track"]["carried_cohorts"].clone()
+    } else {
+        json!(["TCGA-PAAD", "TCGA-BRCA"])
+    };
+    let scope_guardrail = if gate3_decision_status == "passed_maintainer_approved" {
+        "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Maintainer-confirmed leads proceed to wet-lab validation only (peripheral cohorts carried jointly within band)."
+    } else {
+        "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Gate 3 awaits maintainer confirmation."
+    };
+
     Ok(json!({
         "schema_version": "1.0",
         "generated_utc": now,
         "license_lane": LICENSE_LANE_PERMISSIVE,
         "evidence_tier": "in_silico",
         "gate_id": "gate3",
-        "gate3_decision_status": "pending_maintainer_review",
-        "recommended_pick": Value::Null,
-        "decided_by": Value::Null,
-        "decision_utc": Value::Null,
+        "gate3_decision_status": gate3_decision_status,
+        "recommended_pick": recommended_pick,
+        "decided_by": decided_by,
+        "decision_utc": decision_utc,
+        "peripheral_cohort_disposition": peripheral_disposition,
+        "carried_peripheral_cohorts": carried_peripheral_cohorts,
         "gpr55_scoring_weight": 0.0,
         "gpr55_role_note": "Structural selectivity and Boltz-2 co-folding / OpenMM MD context only; remains QSAR-disqualified (weight 0.0).",
-        "scope_guardrail": "Preclinical hypothesis prioritization only. Every prediction is in_silico / predicted; antitumor hypotheses remain separate from supportive care and preclinical studies remain separate from clinical cohorts. Gate 3 awaits maintainer confirmation.",
+        "scope_guardrail": scope_guardrail,
         "summary": {
             "total_candidates_evaluated": scored_rows.len(),
             "gate3_eligible_count": eligible_count,
@@ -631,33 +669,69 @@ pub fn render_gate3_dossier(repo_root: &Path) -> Result<String> {
     let g3c: Value = serde_json::from_str(&fs::read_to_string(curated.join("g3c_synthesis_availability_attestations.json"))?)?;
     let pins: Value = serde_json::from_str(&fs::read_to_string(repo_root.join("data").join("config").join("gate3_tool_pins.json"))?)?;
 
+    let status = g3d["gate3_decision_status"].as_str().unwrap_or("pending_maintainer_review");
+    let approved = status == "passed_maintainer_approved";
     let mut md = String::new();
     md.push_str("# Gate 3 Oncology Safety & Synthesizability Decision Dossier\n\n");
     md.push_str("> [!IMPORTANT]\n");
-    md.push_str(&format!(
-        "> **STATUS: `{}` — PROPOSED RECOMMENDATION ONLY, AWAITING MAINTAINER CONFIRMATION (`recommended_pick: null`).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses are strictly separated from supportive care, preclinical models are strictly separated from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.\n\n",
-        g3d["gate3_decision_status"].as_str().unwrap_or("pending_maintainer_review"),
-    ));
+    if approved {
+        let decider = g3d["decided_by"].as_str().unwrap_or("jkbennitt (Jason Bennitt), maintainer");
+        let dec_utc = g3d["decision_utc"].as_str().unwrap_or("-");
+        let disp = g3d["peripheral_cohort_disposition"]
+            .as_str()
+            .unwrap_or("within_band_no_lock_carried_jointly");
+        md.push_str(&format!(
+            "> **STATUS: `{status}` — CONFIRMED BY `{decider}` AT `{dec_utc}` (`{disp}`, `TCGA-PAAD` + `TCGA-BRCA` carried jointly into Phase 6 wet-lab validation).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses are strictly separated from supportive care, preclinical models are strictly separated from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.\n\n",
+        ));
+    } else {
+        md.push_str(&format!(
+            "> **STATUS: `{status}` — PROPOSED RECOMMENDATION ONLY, AWAITING MAINTAINER CONFIRMATION (`recommended_pick: null`).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses are strictly separated from supportive care, preclinical models are strictly separated from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.\n\n",
+        ));
+    }
 
     let prop = &g3d["proposal_awaiting_maintainer"];
-    md.push_str("## 1. Executive Summary & Proposed Picks (Awaiting Maintainer)\n\n");
-    md.push_str("| Track | Proposed Pick | Within-Band Cohort (`<= 3.0` pts) | Primary Score | Maintainer Status |\n");
+    if approved {
+        md.push_str("## 1. Executive Summary & Confirmed Gate 3 Picks\n\n");
+        md.push_str("| Track | Confirmed Pick | Within-Band Cohort (`<= 3.0` pts) | Primary Score | Disposition & Status |\n");
+    } else {
+        md.push_str("## 1. Executive Summary & Proposed Picks (Awaiting Maintainer)\n\n");
+        md.push_str("| Track | Proposed Pick | Within-Band Cohort (`<= 3.0` pts) | Primary Score | Maintainer Status |\n");
+    }
     md.push_str("| --- | --- | --- | ---: | --- |\n");
     let rows = g3d["ranked_candidates"].as_array().context("ranked_candidates missing")?;
-    let cns_id = prop["proposed_cns_pick"].as_str().unwrap_or("-");
-    let periph_id = prop["proposed_peripheral_pick"].as_str().unwrap_or("-");
+    let cns_id = if approved {
+        g3d["recommended_pick"]["cns_gbm"].as_str().unwrap_or("-")
+    } else {
+        prop["proposed_cns_pick"].as_str().unwrap_or("-")
+    };
+    let periph_id = if approved {
+        g3d["recommended_pick"]["peripheral_paad_brca"].as_str().unwrap_or("-")
+    } else {
+        prop["proposed_peripheral_pick"].as_str().unwrap_or("-")
+    };
     let cns_score = rows.iter().find(|r| r["candidate_id"].as_str() == Some(cns_id)).and_then(|r| r["composite_scores"]["primary_weighted"].as_f64()).unwrap_or(0.0);
     let periph_score = rows.iter().find(|r| r["candidate_id"].as_str() == Some(periph_id)).and_then(|r| r["composite_scores"]["primary_weighted"].as_f64()).unwrap_or(0.0);
     let cns_band: Vec<&str> = prop["cns_within_band_candidates"].as_array().map(|a| a.iter().filter_map(|v| v.as_str()).collect()).unwrap_or_default();
     let periph_band: Vec<&str> = prop["peripheral_within_band_candidates"].as_array().map(|a| a.iter().filter_map(|v| v.as_str()).collect()).unwrap_or_default();
-    md.push_str(&format!(
-        "| CNS (`TCGA-GBM`) | `{cns_id}` (PROPOSED) | `{}` | {cns_score:.2} | `pending_maintainer_review` (`recommended_pick: null`) |\n",
-        cns_band.join(", "),
-    ));
-    md.push_str(&format!(
-        "| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `{periph_id}` (PROPOSED) | `{}` | {periph_score:.2} | `pending_maintainer_review` (`recommended_pick: null`) |\n\n",
-        periph_band.join(", "),
-    ));
+    if approved {
+        md.push_str(&format!(
+            "| CNS (`TCGA-GBM`) | `{cns_id}` (CONFIRMED) | `{}` | {cns_score:.2} | `passed_maintainer_approved` (`TCGA-GBM` hard lock) |\n",
+            cns_band.join(", "),
+        ));
+        md.push_str(&format!(
+            "| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `{periph_id}` (CONFIRMED) | `{}` | {periph_score:.2} | `passed_maintainer_approved` (`within_band_no_lock_carried_jointly`) |\n\n",
+            periph_band.join(", "),
+        ));
+    } else {
+        md.push_str(&format!(
+            "| CNS (`TCGA-GBM`) | `{cns_id}` (PROPOSED) | `{}` | {cns_score:.2} | `pending_maintainer_review` (`recommended_pick: null`) |\n",
+            cns_band.join(", "),
+        ));
+        md.push_str(&format!(
+            "| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `{periph_id}` (PROPOSED) | `{}` | {periph_score:.2} | `pending_maintainer_review` (`recommended_pick: null`) |\n\n",
+            periph_band.join(", "),
+        ));
+    }
     md.push_str(&format!("- **CNS Rationale (`TCGA-GBM`):** {}\n", prop["cns_rationale"].as_str().unwrap_or("")));
     md.push_str(&format!("- **Peripheral Rationale (`TCGA-PAAD` / `TCGA-BRCA`):** {}\n\n", prop["peripheral_rationale"].as_str().unwrap_or("")));
 
@@ -874,29 +948,56 @@ pub fn render_gate3_decision_mirror(repo_root: &Path) -> Result<String> {
     let prop = &g3d["proposal_awaiting_maintainer"];
     let rows = g3d["ranked_candidates"].as_array().context("ranked_candidates missing")?;
 
-    let mut md = String::new();
-    md.push_str("# Gate 3 Decision Record (PROPOSED — AWAITING MAINTAINER CONFIRMATION)\n\n");
-    md.push_str("> [!WARNING]\n");
-    md.push_str("> **STATUS: pending_maintainer_review — AWAITING MAINTAINER CONFIRMATION.** This document is a decision-ready scaffold. `recommended_pick` remains `null` in `data/curated/PROGRESS.json` and `data/curated/g3d_gate3_decision_package.json` until the maintainer (`jkbennitt`) confirms or overrides the proposed selections and flips Gate 3.\n\n");
+    let status = g3d["gate3_decision_status"].as_str().unwrap_or("pending_maintainer_review");
+    let approved = status == "passed_maintainer_approved";
 
-    md.push_str("| Field | Value |\n");
-    md.push_str("| :--- | :--- |\n");
-    md.push_str("| Gate | `gate3` (Oncology Safety & Synthesizability) |\n");
-    md.push_str("| Status | `pending_maintainer_review` |\n");
-    md.push_str("| Recommended Pick | `None` (pending maintainer) |\n");
-    md.push_str("| Decided by | pending (`jkbennitt`) |\n");
-    md.push_str("| Decision UTC | `null` |\n");
-    md.push_str(&format!(
-        "| Proposed CNS Pick (`TCGA-GBM`) | `{}` (awaiting confirmation) |\n",
-        prop["proposed_cns_pick"].as_str().unwrap_or("-")
-    ));
-    md.push_str(&format!(
-        "| Proposed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `{}` (awaiting confirmation) |\n",
-        prop["proposed_peripheral_pick"].as_str().unwrap_or("-")
-    ));
-    md.push_str("| GPR55 Scoring Weight | `0.0` (QSAR-disqualified; structural context only) |\n");
-    md.push_str("| Dossier | `dossiers/gate3_oncology_safety_synthesizability.md` |\n");
-    md.push_str("| Decision Package | `data/curated/g3d_gate3_decision_package.json` |\n\n");
+    let mut md = String::new();
+    if approved {
+        let decider = g3d["decided_by"].as_str().unwrap_or("jkbennitt (Jason Bennitt), maintainer");
+        let dec_utc = g3d["decision_utc"].as_str().unwrap_or("-");
+        let cns_pick = g3d["recommended_pick"]["cns_gbm"].as_str().unwrap_or("-");
+        let periph_pick = g3d["recommended_pick"]["peripheral_paad_brca"].as_str().unwrap_or("-");
+        let disp = g3d["peripheral_cohort_disposition"]
+            .as_str()
+            .unwrap_or("within_band_no_lock_carried_jointly");
+        md.push_str("# Gate 3 Decision Record (`passed_maintainer_approved`, peripheral within band)\n\n");
+        md.push_str("Preclinical hypothesis selection for Phase 6 wet-lab validation only. Not a medical or patient guidance decision. Primary record: `gates.gate3` in `data/curated/PROGRESS.json`.\n\n");
+        md.push_str("| Field | Value |\n");
+        md.push_str("| :--- | :--- |\n");
+        md.push_str("| Gate | `gate3` (Oncology Safety & Synthesizability) |\n");
+        md.push_str(&format!("| Status | `{status}` |\n"));
+        md.push_str(&format!("| Confirmed CNS Pick (`TCGA-GBM`) | `{cns_pick}` |\n"));
+        md.push_str(&format!("| Confirmed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `{periph_pick}` |\n"));
+        md.push_str(&format!("| Peripheral Cohort Disposition | `{disp}` (`TCGA-PAAD`, `TCGA-BRCA` carried jointly) |\n"));
+        md.push_str(&format!("| Decided by | `{decider}` |\n"));
+        md.push_str(&format!("| Decision UTC | `{dec_utc}` |\n"));
+        md.push_str("| GPR55 Scoring Weight | `0.0` (QSAR-disqualified; structural context only) |\n");
+        md.push_str("| Dossier | `dossiers/gate3_oncology_safety_synthesizability.md` |\n");
+        md.push_str("| Decision Package | `data/curated/g3d_gate3_decision_package.json` |\n\n");
+    } else {
+        md.push_str("# Gate 3 Decision Record (PROPOSED — AWAITING MAINTAINER CONFIRMATION)\n\n");
+        md.push_str("> [!WARNING]\n");
+        md.push_str("> **STATUS: pending_maintainer_review — AWAITING MAINTAINER CONFIRMATION.** This document is a decision-ready scaffold. `recommended_pick` remains `null` in `data/curated/PROGRESS.json` and `data/curated/g3d_gate3_decision_package.json` until the maintainer (`jkbennitt`) confirms or overrides the proposed selections and flips Gate 3.\n\n");
+
+        md.push_str("| Field | Value |\n");
+        md.push_str("| :--- | :--- |\n");
+        md.push_str("| Gate | `gate3` (Oncology Safety & Synthesizability) |\n");
+        md.push_str("| Status | `pending_maintainer_review` |\n");
+        md.push_str("| Recommended Pick | `None` (pending maintainer) |\n");
+        md.push_str("| Decided by | pending (`jkbennitt`) |\n");
+        md.push_str("| Decision UTC | `null` |\n");
+        md.push_str(&format!(
+            "| Proposed CNS Pick (`TCGA-GBM`) | `{}` (awaiting confirmation) |\n",
+            prop["proposed_cns_pick"].as_str().unwrap_or("-")
+        ));
+        md.push_str(&format!(
+            "| Proposed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `{}` (awaiting confirmation) |\n",
+            prop["proposed_peripheral_pick"].as_str().unwrap_or("-")
+        ));
+        md.push_str("| GPR55 Scoring Weight | `0.0` (QSAR-disqualified; structural context only) |\n");
+        md.push_str("| Dossier | `dossiers/gate3_oncology_safety_synthesizability.md` |\n");
+        md.push_str("| Decision Package | `data/curated/g3d_gate3_decision_package.json` |\n\n");
+    }
 
     md.push_str("## Ranked Candidates Summary (`in_silico`)\n\n");
     md.push_str("| Overall Rank | Candidate | Context | C1 3D | C2a CYP/Efflux | C2b ICI | C3 Synth | Primary Score | Gate 3 Eligible |\n");
@@ -940,8 +1041,14 @@ pub fn render_gate3_decision_mirror(repo_root: &Path) -> Result<String> {
     }
 
     md.push_str("\n## Maintainer Decision Checklist\n\n");
-    md.push_str("- [ ] Confirm or override proposed CNS lead (`TCGA-GBM`) and Peripheral lead (`TCGA-PAAD` / `TCGA-BRCA`).\n");
-    md.push_str("- [ ] Confirm whether peripheral indication stays within-band (`TCGA-PAAD` + `TCGA-BRCA` jointly) or locks in Phase 6.\n");
-    md.push_str("- [ ] Flip `PROGRESS.json` `gates.gate3.status`, `recommended_pick`, `decided_by`, and `decision_utc`.\n");
+    if approved {
+        md.push_str("- [x] Confirmed CNS lead `vcan_05934` (`TCGA-GBM`) and Peripheral lead `vcan_00845` (`TCGA-PAAD` / `TCGA-BRCA`).\n");
+        md.push_str("- [x] Kept peripheral indication within band (`within_band_no_lock_carried_jointly`, carrying `TCGA-PAAD` + `TCGA-BRCA` jointly into Phase 6 wet-lab validation).\n");
+        md.push_str("- [x] Updated `PROGRESS.json` `gates.gate3.status`, `recommended_pick`, `decided_by`, and `decision_utc`.\n");
+    } else {
+        md.push_str("- [ ] Confirm or override proposed CNS lead (`TCGA-GBM`) and Peripheral lead (`TCGA-PAAD` / `TCGA-BRCA`).\n");
+        md.push_str("- [ ] Confirm whether peripheral indication stays within-band (`TCGA-PAAD` + `TCGA-BRCA` jointly) or locks in Phase 6.\n");
+        md.push_str("- [ ] Flip `PROGRESS.json` `gates.gate3.status`, `recommended_pick`, `decided_by`, and `decision_utc`.\n");
+    }
     Ok(md)
 }

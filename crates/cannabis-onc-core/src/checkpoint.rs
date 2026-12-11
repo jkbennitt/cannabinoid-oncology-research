@@ -247,6 +247,58 @@ pub fn verify_pending_gate3_lock(gate3: &Value) -> Result<()> {
     Ok(())
 }
 
+pub fn verify_gate3_decision_lock(gate3: &Value) -> Result<()> {
+    if gate3.get("gate_id").and_then(|v| v.as_str()) != Some("gate3") {
+        bail!("gates.gate3.gate_id must be 'gate3'");
+    }
+    if gate3.get("status").and_then(|v| v.as_str()) != Some("passed_maintainer_approved") {
+        bail!("gates.gate3.status must be 'passed_maintainer_approved'");
+    }
+    if gate3.get("decided_by").and_then(|v| v.as_str())
+        != Some("jkbennitt (Jason Bennitt), maintainer")
+    {
+        bail!("gates.gate3.decided_by must name maintainer jkbennitt");
+    }
+    let decision_utc = gate3
+        .get("decision_utc")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    if decision_utc.is_empty() || !decision_utc.ends_with('Z') {
+        bail!("gates.gate3.decision_utc must be a UTC ISO-8601 timestamp ending with Z");
+    }
+    let pick = gate3
+        .get("recommended_pick")
+        .and_then(Value::as_object)
+        .context("gates.gate3.recommended_pick must be a structured object")?;
+    if pick.get("cns_gbm").and_then(Value::as_str) != Some("vcan_05934") {
+        bail!("gates.gate3.recommended_pick.cns_gbm must be 'vcan_05934'");
+    }
+    if pick.get("peripheral_paad_brca").and_then(Value::as_str) != Some("vcan_00845") {
+        bail!("gates.gate3.recommended_pick.peripheral_paad_brca must be 'vcan_00845'");
+    }
+    if gate3["cns_track"]["gdc_project"].as_str() != Some("TCGA-GBM")
+        || gate3["cns_track"]["lock"].as_str() != Some("hard")
+        || gate3["cns_track"]["selected_lead"].as_str() != Some("vcan_05934")
+    {
+        bail!("gates.gate3.cns_track must lock TCGA-GBM lead vcan_05934");
+    }
+    if gate3["peripheral_track"]["disposition"].as_str() != Some("within_band_no_lock_carried_jointly")
+        || gate3["peripheral_track"]["lock"].as_str() != Some("unlocked_by_maintainer_decision")
+        || gate3["peripheral_track"]["selected_lead"].as_str() != Some("vcan_00845")
+        || gate3["peripheral_track"]["carried_cohorts"] != json!(["TCGA-PAAD", "TCGA-BRCA"])
+    {
+        bail!("gates.gate3.peripheral_track must carry TCGA-PAAD and TCGA-BRCA jointly within band for vcan_00845");
+    }
+    let gpr55_w = gate3
+        .get("gpr55_scoring_weight")
+        .and_then(Value::as_f64)
+        .context("gates.gate3.gpr55_scoring_weight missing")?;
+    if (gpr55_w - 0.0).abs() > 1e-12 {
+        bail!("gates.gate3.gpr55_scoring_weight must remain 0.0, got {gpr55_w}");
+    }
+    Ok(())
+}
+
 pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<()> {
     let progress = load_progress(curated_dir)?;
     let baseline = load_baseline_progress(repo_root, PHASE4_BASELINE_COMMIT)?;
@@ -257,7 +309,7 @@ pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
         bail!("gates.gate2 mutated relative to Phase 4 baseline commit");
     }
     if let Some(g3) = progress["gates"].get("gate3") {
-        verify_pending_gate3_lock(g3)?;
+        verify_gate3_decision_lock(g3)?;
     }
     for (step_key, step_val) in baseline["steps"]
         .as_object()
@@ -281,7 +333,7 @@ pub fn verify_gate3_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<(
         bail!("gates.gate2 mutated relative to Phase 5 baseline commit");
     }
     if let Some(g3) = progress["gates"].get("gate3") {
-        verify_pending_gate3_lock(g3)?;
+        verify_gate3_decision_lock(g3)?;
     }
     for (step_key, step_val) in baseline["steps"]
         .as_object()

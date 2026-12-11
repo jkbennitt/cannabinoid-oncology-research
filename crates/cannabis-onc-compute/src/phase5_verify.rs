@@ -82,13 +82,14 @@ pub fn verify_immutable_record_vs_baseline(repo_root: &Path) -> Result<()> {
         .join("gate3.md");
     if gate3_md_path.exists() {
         let g3_text = fs::read_to_string(&gate3_md_path)?;
-        if !g3_text.contains("pending_maintainer_review")
-            || !g3_text.contains("AWAITING MAINTAINER CONFIRMATION")
-            || !g3_text.contains("| Recommended Pick | `None`")
-            || !g3_text.contains("| Decided by | pending (`jkbennitt`)")
-            || g3_text.contains("passed_")
+        if !g3_text.contains("passed_maintainer_approved")
+            || !g3_text.contains("jkbennitt (Jason Bennitt), maintainer")
+            || !g3_text.contains("| Confirmed CNS Pick (`TCGA-GBM`) | `vcan_05934` |")
+            || !g3_text.contains("| Confirmed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` |")
+            || !g3_text.contains("within_band_no_lock_carried_jointly")
+            || g3_text.contains("pending_maintainer_review")
         {
-            bail!("docs/gate_decisions/gate3.md must remain a pending_maintainer_review scaffold");
+            bail!("docs/gate_decisions/gate3.md does not match confirmed Gate 3 maintainer decision record");
         }
     }
     let immutable_paths = [

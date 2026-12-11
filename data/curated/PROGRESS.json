@@ -351,25 +351,50 @@
       }
     },
     "gate3": {
+      "cns_track": {
+        "gdc_project": "TCGA-GBM",
+        "lock": "hard",
+        "selected_lead": "vcan_05934",
+        "within_band_candidates": [
+          "vcan_05934"
+        ]
+      },
       "cns_within_band_candidates": [
         "vcan_05934"
       ],
-      "decided_by": null,
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
       "decision_mirror": "docs/gate_decisions/gate3.md",
       "decision_package": "data/curated/g3d_gate3_decision_package.json",
-      "decision_utc": null,
+      "decision_pr": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/6",
+      "decision_utc": "2026-12-11T18:01:59Z",
       "dossier": "dossiers/gate3_oncology_safety_synthesizability.md",
       "gate_id": "gate3",
       "gpr55_scoring_weight": 0.0,
+      "peripheral_track": {
+        "carried_cohorts": [
+          "TCGA-PAAD",
+          "TCGA-BRCA"
+        ],
+        "disposition": "within_band_no_lock_carried_jointly",
+        "lock": "unlocked_by_maintainer_decision",
+        "selected_lead": "vcan_00845",
+        "within_band_candidates": [
+          "vcan_00845",
+          "vcan_01482"
+        ]
+      },
       "peripheral_within_band_candidates": [
         "vcan_00845",
         "vcan_01482"
       ],
       "proposed_cns_pick": "vcan_05934",
       "proposed_peripheral_pick": "vcan_00845",
-      "recommended_pick": null,
-      "scope": "Preclinical safety, ICI-interaction risk, and synthesizability readiness ranking. Awaiting maintainer review; not a clinical efficacy, treatment, or patient guidance decision.",
-      "status": "pending_maintainer_review"
+      "recommended_pick": {
+        "cns_gbm": "vcan_05934",
+        "peripheral_paad_brca": "vcan_00845"
+      },
+      "scope": "Preclinical hypothesis selection for wet-lab validation only. Confirmed by maintainer jkbennitt with TCGA-PAAD and TCGA-BRCA carried jointly within band; not clinical efficacy, treatment, or patient guidance.",
+      "status": "passed_maintainer_approved"
     }
   },
   "license_lane": "permissive_core",
@@ -1199,23 +1224,23 @@
       "status": "done"
     },
     "g3d_gate3_decision_package": {
-      "completed_utc": "2026-12-08T06:39:47Z",
+      "completed_utc": "2026-12-11T18:02:07Z",
       "outputs": [
         {
           "path": "data/curated/g3d_gate3_decision_package.json",
-          "sha256": "5d88a21c61498d7fbd1228c2ebee9b0d6839e7bff9d2a6c6dde1b907322656f2"
+          "sha256": "1cca7d29d7458db908c7ea2c2b5ba2fb40a4419d4838aca325f8a75f3629789d"
         },
         {
           "path": "dossiers/gate3_oncology_safety_synthesizability.md",
-          "sha256": "d42281affeada2076546b15dce974f75f5f9d3c944873498f190e3d3ac5a4694"
+          "sha256": "b654dba8dbc5f360e1361b63e3ba25e60d4e80615f9b9b4a4bd776071cc1347b"
         },
         {
           "path": "docs/gate_decisions/gate3.md",
-          "sha256": "a13ae3de34f5f154fee257fbc810382a999df24fdfab24a89599b4020fda0483"
+          "sha256": "af36cfc9e54599e1d06acf2087287dd533e5fc07331103b2d4abe8127772bfc8"
         }
       ],
       "status": "done"
     }
   },
-  "updated_utc": "2026-12-08T06:39:47Z"
+  "updated_utc": "2026-12-11T18:02:07Z"
 }

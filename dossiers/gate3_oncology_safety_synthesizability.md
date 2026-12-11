@@ -1,14 +1,14 @@
 # Gate 3 Oncology Safety & Synthesizability Decision Dossier
 
 > [!IMPORTANT]
-> **STATUS: `pending_maintainer_review` — PROPOSED RECOMMENDATION ONLY, AWAITING MAINTAINER CONFIRMATION (`recommended_pick: null`).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses are strictly separated from supportive care, preclinical models are strictly separated from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.
+> **STATUS: `passed_maintainer_approved` — CONFIRMED BY `jkbennitt (Jason Bennitt), maintainer` AT `2026-12-11T18:01:59Z` (`within_band_no_lock_carried_jointly`, `TCGA-PAAD` + `TCGA-BRCA` carried jointly into Phase 6 wet-lab validation).** All computational models (`g3a`, `g3b` risk scores, `g3d` rankings) are **`in_silico` / predicted** hypotheses under `license_lane: permissive_core`. Antitumor hypotheses are strictly separated from supportive care, preclinical models are strictly separated from clinical cohorts, and `GPR55` carries `gpr55_scoring_weight: 0.0`.
 
-## 1. Executive Summary & Proposed Picks (Awaiting Maintainer)
+## 1. Executive Summary & Confirmed Gate 3 Picks
 
-| Track | Proposed Pick | Within-Band Cohort (`<= 3.0` pts) | Primary Score | Maintainer Status |
+| Track | Confirmed Pick | Within-Band Cohort (`<= 3.0` pts) | Primary Score | Disposition & Status |
 | --- | --- | --- | ---: | --- |
-| CNS (`TCGA-GBM`) | `vcan_05934` (PROPOSED) | `vcan_05934` | 74.87 | `pending_maintainer_review` (`recommended_pick: null`) |
-| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` (PROPOSED) | `vcan_00845, vcan_01482` | 72.00 | `pending_maintainer_review` (`recommended_pick: null`) |
+| CNS (`TCGA-GBM`) | `vcan_05934` (CONFIRMED) | `vcan_05934` | 74.87 | `passed_maintainer_approved` (`TCGA-GBM` hard lock) |
+| Peripheral (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` (CONFIRMED) | `vcan_00845, vcan_01482` | 72.00 | `passed_maintainer_approved` (`within_band_no_lock_carried_jointly`) |
 
 - **CNS Rationale (`TCGA-GBM`):** Proposed CNS pick vcan_05934 (TCGA-GBM #1 across primary 74.87, equal-weights, and safety-heavy rankings; within-band cohort=["vcan_05934"]): combines low-strain active CB2 docking (-11.69 kcal/mol, strain 0.08 kcal/mol, CB2-over-CB1 ddG -2.69), Boltz-2 co-folding + OpenMM MD pass, low CYP/BBB-efflux composite risk (0.347 BBB index, CYP3A4 p=0.354), stereopure trans-4-methylcyclohexylamine route (PMID:25272206, SA=2.44), and requires experimental cAMP/beta-arrestin polarity + GL261/SB28 CD8+ T-cell verification prior to ICI pairing.
 - **Peripheral Rationale (`TCGA-PAAD` / `TCGA-BRCA`):** Proposed peripheral pick vcan_00845 (TCGA-PAAD/TCGA-BRCA #1, composite 72.00; within-band cohort=["vcan_00845", "vcan_01482"]): leads peripheral candidates by pairing strong selective CB2 docking (-11.48 kcal/mol, ddG -4.14), Boltz-2 co-folding, commercial parent availability (CHEMBL180465 PubChem vendors=true, 19 patents), chiral-pool (S)-enantiomer synthesis (PMID:16115769, SA=2.83, 4/4 commercial building blocks), and avoids the unassigned racemic spirocycle stereocenter of vcan_01482; both top peripheral leads carry high active-state CB2 ICI-blunting caution requiring syngeneic KPC/EMT6 validation.
