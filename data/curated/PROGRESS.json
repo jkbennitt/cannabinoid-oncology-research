@@ -349,6 +349,58 @@
         "max_target_binding_nm": 1000.0,
         "min_normal_cell_selectivity_index": 3.0
       }
+    },
+    "gate3": {
+      "cns_track": {
+        "gdc_project": "TCGA-GBM",
+        "lock": "hard",
+        "selected_lead": "vcan_05934",
+        "within_band_candidates": [
+          "vcan_05934"
+        ]
+      },
+      "cns_within_band_candidates": [
+        "vcan_05934"
+      ],
+      "commercial_benchmark_controls": [
+        "Peripheral commercial parent benchmark: Sch-336 (CHEMBL180465, 33 named PubChem vendors) run in parallel with vcan_00845",
+        "CNS literature CB2 reference benchmark (HU-308 / JWH-133 + SR144528 antagonist rescue) run in parallel with Tier 3 RDKit-verified vcan_05934"
+      ],
+      "decided_by": "jkbennitt (Jason Bennitt), maintainer",
+      "decision_mirror": "docs/gate_decisions/gate3.md",
+      "decision_package": "data/curated/g3d_gate3_decision_package.json",
+      "decision_pr": "https://github.com/jkbennitt/cannabinoid-oncology-research/pull/6",
+      "decision_utc": "2026-12-11T21:56:38Z",
+      "dossier": "dossiers/gate3_oncology_safety_synthesizability.md",
+      "gate_id": "gate3",
+      "gpr55_scoring_weight": 0.0,
+      "peripheral_track": {
+        "carried_cohorts": [
+          "TCGA-PAAD",
+          "TCGA-BRCA"
+        ],
+        "disposition": "within_band_no_lock_carried_jointly",
+        "lock": "unlocked_by_maintainer_decision",
+        "selected_lead": "vcan_00845",
+        "within_band_candidates": [
+          "vcan_00845"
+        ]
+      },
+      "peripheral_within_band_candidates": [
+        "vcan_00845"
+      ],
+      "phase6_entry_wetlab_gates": [
+        "CB2 functional polarity (cAMP inhibition + beta-arrestin2 recruitment vs WIN 55,212-2 and SR144528) mandatory before any TNBC/ICI combination arm (resolving vcan_00845 high_ici_blunting_caution=0.6964)",
+        "Recombinant human CYP3A4/CYP2C9/CYP2C19 IC50 + MDCK-MDR1 (ABCB1) / Caco-2-BCRP (ABCG2) bidirectional BA/AB substrate efflux ratios to resolve out-of-domain in silico endpoints (vcan_05934: 2/5 OOD; vcan_00845: 3/5 OOD)"
+      ],
+      "proposed_cns_pick": "vcan_05934",
+      "proposed_peripheral_pick": "vcan_00845",
+      "recommended_pick": {
+        "cns_gbm": "vcan_05934",
+        "peripheral_paad_brca": "vcan_00845"
+      },
+      "scope": "Preclinical hypothesis selection for Phase 6 wet-lab validation only. Confirmed by maintainer jkbennitt on remediated Gate 3 evidence (vcan_05934 CNS, vcan_00845 peripheral with TCGA-PAAD and TCGA-BRCA carried jointly within band), subject to Phase 6 entry wet-lab gates; not clinical efficacy, treatment, or patient guidance.",
+      "status": "passed_maintainer_approved"
     }
   },
   "license_lane": "permissive_core",
@@ -1138,7 +1190,77 @@
         }
       ],
       "status": "done"
+    },
+    "g3a_cyp_efflux_predictions": {
+      "completed_utc": "2026-12-11T20:23:14Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3a_cyp_efflux_training_datasets_cc_by_sa.parquet",
+          "sha256": "3b9d7d30cb0376a7d61ba94f512a81c74cd318bd0fa302e94a4fbfc775b929eb"
+        },
+        {
+          "path": "data/curated/g3a_cyp_efflux_predictions.json",
+          "sha256": "9795f898b9ab377fff9e8ff03a184686696089b5bc2d815bfbae3e831b683d44"
+        },
+        {
+          "path": "data/curated/g3a_cyp_efflux_predictions.parquet",
+          "sha256": "93f6058b5e2e8727321a5cf87cce203eeb99fd139e0be8f6d831e1ece24aa359"
+        }
+      ],
+      "status": "done"
+    },
+    "g3b_ici_interaction_evidence": {
+      "completed_utc": "2026-12-11T20:24:51Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3b_ici_interaction_evidence.json",
+          "sha256": "ecc0e5f930e7d6378a179289dc221df946e63184c4fae219508400deebb98e02"
+        }
+      ],
+      "status": "done"
+    },
+    "g3c_synthesis_attestations": {
+      "completed_utc": "2026-12-11T20:31:36Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3c_synthesis_availability_attestations.json",
+          "sha256": "b0bf66e45efa916f54de6c73154dc529f8d49f5381dd4eb67db38e20e018f30e"
+        }
+      ],
+      "status": "done"
+    },
+    "g3d_gate3_decision_package": {
+      "completed_utc": "2026-12-11T21:57:08Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3d_gate3_decision_package.json",
+          "sha256": "d6864bee05e30e0e488112e90f729ae999059c4153e1fc37f980c0515084fe0d"
+        },
+        {
+          "path": "dossiers/gate3_oncology_safety_synthesizability.md",
+          "sha256": "134ddaa8ef262031436de64634044a05f47fa8ea34aa4f5d5035a0ef8c01c324"
+        },
+        {
+          "path": "docs/gate_decisions/gate3.md",
+          "sha256": "31e6f6e3b886304f9c25b949b40d646b4aa3328a7e4d8b010f29d2d124259e8c"
+        }
+      ],
+      "status": "done"
+    },
+    "g3e_supplemental_md_stability": {
+      "completed_utc": "2026-12-11T20:15:18Z",
+      "outputs": [
+        {
+          "path": "data/curated/g3e_supplemental_md_stability.json",
+          "sha256": "b0825836004361e1cc7d19b2bceaa0b398e4f823e30bbd1cfda0586165b9be1c"
+        },
+        {
+          "path": "data/curated/gate3_structures/md_medoid_G3_CB2_vcan_00845.pdb",
+          "sha256": "f4aa33231326f730d74d90e3b9ff9ef92c9f765626cd87602cd7f2421ebee4fd"
+        }
+      ],
+      "status": "done"
     }
   },
-  "updated_utc": "2026-12-08T05:02:49Z"
+  "updated_utc": "2026-12-11T21:57:08Z"
 }

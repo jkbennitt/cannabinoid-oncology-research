@@ -35,10 +35,19 @@ pub const PHASE5_STEPS: &[&str] = &[
     "5f_phase5_gate3_evidence_dossier",
 ];
 
+pub const GATE3_STEPS: &[&str] = &[
+    "g3a_cyp_efflux_predictions",
+    "g3b_ici_interaction_evidence",
+    "g3c_synthesis_attestations",
+    "g3e_supplemental_md_stability",
+    "g3d_gate3_decision_package",
+];
+
 pub const GATE1_BASELINE_COMMIT: &str = "7b0ab651c7400a9a2ec949a433bc34d2d7205e33";
 pub const GATE2_BASELINE_COMMIT: &str = "c35fbc4bf9a56caa35f450bab2b25c3022a43510";
 pub const GATE2_SOURCE_COMMIT: &str = "1e34ab1ec01640740e61f3663896f71d927a9970";
 pub const PHASE4_BASELINE_COMMIT: &str = "f1b832105c1761ea13ed52d2982abd81456d6401";
+pub const PHASE5_BASELINE_COMMIT: &str = "35ee9f311f5d45bad8724cbec035642d93d98bf0";
 
 pub fn current_git_head(repo_root: &Path) -> String {
     match Command::new("git")
@@ -220,6 +229,77 @@ pub fn verify_phase4_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
     Ok(())
 }
 
+pub fn verify_pending_gate3_lock(gate3: &Value) -> Result<()> {
+    if gate3.get("gate_id").and_then(|v| v.as_str()) != Some("gate3") {
+        bail!("gates.gate3.gate_id must be 'gate3'");
+    }
+    if gate3.get("status").and_then(|v| v.as_str()) != Some("pending_maintainer_review") {
+        bail!("gates.gate3.status must remain pending_maintainer_review until maintainer flips it");
+    }
+    if !gate3.get("recommended_pick").is_some_and(Value::is_null) {
+        bail!("gates.gate3.recommended_pick must remain null before maintainer review");
+    }
+    if !gate3.get("decided_by").is_some_and(Value::is_null) {
+        bail!("gates.gate3.decided_by must remain null before maintainer review");
+    }
+    if !gate3.get("decision_utc").is_some_and(Value::is_null) {
+        bail!("gates.gate3.decision_utc must remain null before maintainer review");
+    }
+    Ok(())
+}
+
+pub fn verify_gate3_decision_lock(gate3: &Value) -> Result<()> {
+    if gate3.get("gate_id").and_then(|v| v.as_str()) != Some("gate3") {
+        bail!("gates.gate3.gate_id must be 'gate3'");
+    }
+    if gate3.get("status").and_then(|v| v.as_str()) != Some("passed_maintainer_approved") {
+        bail!("gates.gate3.status must be 'passed_maintainer_approved'");
+    }
+    if gate3.get("decided_by").and_then(|v| v.as_str())
+        != Some("jkbennitt (Jason Bennitt), maintainer")
+    {
+        bail!("gates.gate3.decided_by must name maintainer jkbennitt");
+    }
+    let decision_utc = gate3
+        .get("decision_utc")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    if decision_utc.is_empty() || !decision_utc.ends_with('Z') {
+        bail!("gates.gate3.decision_utc must be a UTC ISO-8601 timestamp ending with Z");
+    }
+    let pick = gate3
+        .get("recommended_pick")
+        .and_then(Value::as_object)
+        .context("gates.gate3.recommended_pick must be a structured object")?;
+    if pick.get("cns_gbm").and_then(Value::as_str) != Some("vcan_05934") {
+        bail!("gates.gate3.recommended_pick.cns_gbm must be 'vcan_05934'");
+    }
+    if pick.get("peripheral_paad_brca").and_then(Value::as_str) != Some("vcan_00845") {
+        bail!("gates.gate3.recommended_pick.peripheral_paad_brca must be 'vcan_00845'");
+    }
+    if gate3["cns_track"]["gdc_project"].as_str() != Some("TCGA-GBM")
+        || gate3["cns_track"]["lock"].as_str() != Some("hard")
+        || gate3["cns_track"]["selected_lead"].as_str() != Some("vcan_05934")
+    {
+        bail!("gates.gate3.cns_track must lock TCGA-GBM lead vcan_05934");
+    }
+    if gate3["peripheral_track"]["disposition"].as_str() != Some("within_band_no_lock_carried_jointly")
+        || gate3["peripheral_track"]["lock"].as_str() != Some("unlocked_by_maintainer_decision")
+        || gate3["peripheral_track"]["selected_lead"].as_str() != Some("vcan_00845")
+        || gate3["peripheral_track"]["carried_cohorts"] != json!(["TCGA-PAAD", "TCGA-BRCA"])
+    {
+        bail!("gates.gate3.peripheral_track must carry TCGA-PAAD and TCGA-BRCA jointly within band for vcan_00845");
+    }
+    let gpr55_w = gate3
+        .get("gpr55_scoring_weight")
+        .and_then(Value::as_f64)
+        .context("gates.gate3.gpr55_scoring_weight missing")?;
+    if (gpr55_w - 0.0).abs() > 1e-12 {
+        bail!("gates.gate3.gpr55_scoring_weight must remain 0.0, got {gpr55_w}");
+    }
+    Ok(())
+}
+
 pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<()> {
     let progress = load_progress(curated_dir)?;
     let baseline = load_baseline_progress(repo_root, PHASE4_BASELINE_COMMIT)?;
@@ -229,8 +309,8 @@ pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
     if progress["gates"]["gate2"] != baseline["gates"]["gate2"] {
         bail!("gates.gate2 mutated relative to Phase 4 baseline commit");
     }
-    if progress["gates"].get("gate3").is_some() {
-        bail!("gates.gate3 must not be written or flipped before maintainer review");
+    if let Some(g3) = progress["gates"].get("gate3") {
+        verify_gate3_decision_lock(g3)?;
     }
     for (step_key, step_val) in baseline["steps"]
         .as_object()
@@ -244,12 +324,37 @@ pub fn verify_phase5_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<
     Ok(())
 }
 
+pub fn verify_gate3_checkpoint(repo_root: &Path, curated_dir: &Path) -> Result<()> {
+    let progress = load_progress(curated_dir)?;
+    let baseline = load_baseline_progress(repo_root, PHASE5_BASELINE_COMMIT)?;
+    if progress["gates"]["gate1"] != baseline["gates"]["gate1"] {
+        bail!("gates.gate1 mutated relative to Phase 5 baseline commit");
+    }
+    if progress["gates"]["gate2"] != baseline["gates"]["gate2"] {
+        bail!("gates.gate2 mutated relative to Phase 5 baseline commit");
+    }
+    if let Some(g3) = progress["gates"].get("gate3") {
+        verify_gate3_decision_lock(g3)?;
+    }
+    for (step_key, step_val) in baseline["steps"]
+        .as_object()
+        .context("baseline steps must be object")?
+    {
+        if progress["steps"].get(step_key) != Some(step_val) {
+            bail!("Phase 1-5 step {step_key} mutated relative to Phase 5 baseline");
+        }
+    }
+    verify_manifest_and_step_outputs(repo_root, curated_dir, &progress)?;
+    Ok(())
+}
+
 pub fn valid_steps_for_phase(phase: u8) -> Result<&'static [&'static str]> {
     match phase {
         3 => Ok(PHASE3_STEPS),
         4 => Ok(PHASE4_STEPS),
         5 => Ok(PHASE5_STEPS),
-        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, or 5"),
+        6 => Ok(GATE3_STEPS),
+        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, 5, or 6"),
     }
 }
 
@@ -340,6 +445,7 @@ pub fn verify_phase_checkpoint(repo_root: &Path, curated_dir: &Path, phase: u8) 
         3 => verify_phase3_checkpoint(repo_root, curated_dir),
         4 => verify_phase4_checkpoint(repo_root, curated_dir),
         5 => verify_phase5_checkpoint(repo_root, curated_dir),
-        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, or 5"),
+        6 => verify_gate3_checkpoint(repo_root, curated_dir),
+        _ => bail!("unsupported checkpoint phase {phase}; expected 3, 4, 5, or 6"),
     }
 }

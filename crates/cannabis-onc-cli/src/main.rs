@@ -4,13 +4,14 @@ use cannabis_onc_compute::{
     GPR55_MODEL_STATUS, MdRawRecord, MmapFpStore2048, MorganFp2048, PopcountBaldiIndex,
     PoseStrainRecord, ShardManifest, ShardTask, Structure3D, VirtualScreenInput,
     VirtualScreenReport, assemble_cofolding_report, assemble_docking_rankings,
-    assemble_md_stability_report, build_gate3_evidence_package, compute_shortlist_digest,
-    load_and_verify_manifest, max_tanimoto_pruned, plan_docking_shards_from_shortlist,
-    popcount_words, recompute_candidate_context_scores, render_phase5_dossier, round1,
+    assemble_gate3_decision_package, assemble_md_stability_report, build_gate3_evidence_package,
+    compute_shortlist_digest, load_and_verify_manifest, max_tanimoto_pruned,
+    plan_docking_shards_from_shortlist, popcount_words, recompute_candidate_context_scores,
+    render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier, round1,
     round_sigfigs_2, run_cpu_docking_shard, save_shard_bundle, save_shard_manifest,
     screen_virtual_library, selectivity_tier, sha256_file_hex, tanimoto_popcount_simd,
-    tanimoto_scalar, tanimoto_simd_chunks, validate_phase5_offline, verify_phase5_integrity,
-    verify_shard_bundle,
+    tanimoto_scalar, tanimoto_simd_chunks, validate_gate3_offline, validate_phase5_offline,
+    verify_gate3_integrity, verify_phase5_integrity, verify_shard_bundle,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -18,6 +19,9 @@ use cannabis_onc_core::{
     gate2, merkle_cache, no_comments, phase4, provenance, tabular,
 };
 use cannabis_onc_ingest::{
+    gate3_cyp_efflux::{ingest_gate3_cyp_efflux_training_datasets, run_gate3_cyp_efflux_kernel},
+    gate3_ici_literature::ingest_gate3_ici_literature,
+    gate3_synthesis::ingest_gate3_synthesis,
     phase1_clinical_trials::run_phase1_clinical_trials,
     phase1_literature::run_phase1_literature,
     phase1_ontologies::run_phase1_ontologies,
@@ -466,6 +470,62 @@ enum Commands {
     },
     #[command(about = "Run reproducible compute, canonical hashing, CAS validation, and verify-all benchmarks.")]
     Bench {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3a: Ingest ChEMBL human CYP3A4/2C9/2C19 and ABCB1/ABCG2 IC50 training datasets into Parquet.")]
+    IngestGate3CypEfflux {
+        #[arg(long, default_value = ".scratch/gate3_cache/cyp_efflux")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3a: Run calibrated Murcko-scaffold CV CYP450/efflux ML predictors and score Gate 3 leads.")]
+    RunGate3CypEfflux {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        curated_dir: PathBuf,
+        #[arg(long, default_value_t = 20261208)]
+        seed: u64,
+    },
+    #[command(about = "Gate 3b: Ingest and citation-verify cannabinoid x ICI literature and per-lead mechanistic risk.")]
+    IngestGate3IciLiterature {
+        #[arg(long, default_value = ".scratch/gate3_cache/ici_lit")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3c: Attest synthetic routes, ORD/patent hits, and PubChem commercial vendors for Gate 3 leads.")]
+    IngestGate3Synthesis {
+        #[arg(long, default_value = ".scratch/gate3_cache/synthesis")]
+        cache_dir: PathBuf,
+        #[arg(long, default_value = "data/curated")]
+        output_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3d: Assemble unified Gate 3 decision package from 5b-5e and g3a-g3c outputs.")]
+    AssembleGate3 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Gate 3d: Deterministically render Gate 3 dossier and pending maintainer decision scaffold.")]
+    RenderGate3Dossier {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Offline validator for Gate 3 CYP/efflux Parquet, ICI literature Rule 6, synthesis tiers, and scores.")]
+    ValidateGate3 {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Full Gate 3 offline integrity, manifest, checkpoint, dossier parity, and immutability verifier.")]
+    VerifyGate3 {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
@@ -2106,11 +2166,94 @@ async fn main() -> Result<()> {
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=9 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=10 elapsed_ms={ms:.2}");
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
             println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Commands::IngestGate3CypEfflux {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (total, counts) =
+                ingest_gate3_cyp_efflux_training_datasets(&repo_root, &cache_dir, &output_dir)
+                    .await?;
+            println!(
+                "G3A_TRAINING_INGEST_OK total_rows={total} counts={}",
+                serde_json::to_string(&counts)?
+            );
+        }
+        Commands::RunGate3CypEfflux {
+            repo_root,
+            curated_dir,
+            seed,
+        } => {
+            let out = run_gate3_cyp_efflux_kernel(&repo_root, &curated_dir, seed)?;
+            print!("{out}");
+        }
+        Commands::IngestGate3IciLiterature {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (recs, leads) =
+                ingest_gate3_ici_literature(&repo_root, &cache_dir, &output_dir).await?;
+            println!("G3B_ICI_INGEST_OK citations={recs} leads={leads}");
+        }
+        Commands::IngestGate3Synthesis {
+            cache_dir,
+            output_dir,
+            repo_root,
+        } => {
+            let (leads, tiers) =
+                ingest_gate3_synthesis(&repo_root, &cache_dir, &output_dir).await?;
+            println!(
+                "G3C_SYNTHESIS_OK leads={leads} tiers={}",
+                serde_json::to_string(&tiers)?
+            );
+        }
+        Commands::AssembleGate3 { repo_root } => {
+            let pkg = assemble_gate3_decision_package(&repo_root)?;
+            println!(
+                "G3D_GATE3_PACKAGE_OK candidates={} proposed_cns={} proposed_periph={} digest={}",
+                pkg["summary"]["total_candidates_evaluated"].as_u64().unwrap_or(0),
+                pkg["proposal_awaiting_maintainer"]["proposed_cns_pick"].as_str().unwrap_or(""),
+                pkg["proposal_awaiting_maintainer"]["proposed_peripheral_pick"].as_str().unwrap_or(""),
+                pkg["deterministic_digest_sha256"].as_str().unwrap_or("")
+            );
+        }
+        Commands::RenderGate3Dossier { repo_root } => {
+            let dossier = render_gate3_dossier(&repo_root)?;
+            let mirror = render_gate3_decision_mirror(&repo_root)?;
+            fs::write(
+                repo_root
+                    .join("dossiers")
+                    .join("gate3_oncology_safety_synthesizability.md"),
+                &dossier,
+            )?;
+            fs::create_dir_all(repo_root.join("docs").join("gate_decisions"))?;
+            fs::write(
+                repo_root
+                    .join("docs")
+                    .join("gate_decisions")
+                    .join("gate3.md"),
+                &mirror,
+            )?;
+            println!(
+                "G3D_RENDER_OK dossier_bytes={} mirror_bytes={}",
+                dossier.len(),
+                mirror.len()
+            );
+        }
+        Commands::ValidateGate3 { repo_root } => {
+            let summary = validate_gate3_offline(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+        }
+        Commands::VerifyGate3 { repo_root } => {
+            let summary = verify_gate3_integrity(&repo_root)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
         }
     }
     Ok(())
@@ -2137,6 +2280,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         let h_g2 = scope.spawn(|| gate2::verify_gate2_integrity(repo_root));
         let h_p4 = scope.spawn(|| phase4::verify_phase4_integrity(repo_root));
         let h_p5 = scope.spawn(|| verify_phase5_integrity(repo_root).map(|_| ()));
+        let h_g3 = scope.spawn(|| verify_gate3_integrity(repo_root).map(|_| ()));
         let h_v3 = scope.spawn(|| -> Result<()> {
             let c = repo_root.join("data").join("curated");
             run_validate_phase3(
@@ -2171,6 +2315,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_g2.join().expect("gate2 thread")?;
         h_p4.join().expect("phase4 thread")?;
         h_p5.join().expect("phase5 thread")?;
+        h_g3.join().expect("gate3 thread")?;
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;

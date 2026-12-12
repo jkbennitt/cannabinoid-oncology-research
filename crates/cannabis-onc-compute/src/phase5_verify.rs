@@ -76,13 +76,22 @@ fn verify_row_hash(val: &Value, label: &str) -> Result<()> {
 }
 
 pub fn verify_immutable_record_vs_baseline(repo_root: &Path) -> Result<()> {
-    if repo_root
+    let gate3_md_path = repo_root
         .join("docs")
         .join("gate_decisions")
-        .join("gate3.md")
-        .exists()
-    {
-        bail!("docs/gate_decisions/gate3.md must not exist; Gate 3 is maintainer-only");
+        .join("gate3.md");
+    if gate3_md_path.exists() {
+        let g3_text = fs::read_to_string(&gate3_md_path)?;
+        if !g3_text.contains("passed_maintainer_approved")
+            || !g3_text.contains("jkbennitt (Jason Bennitt), maintainer")
+            || !g3_text.contains("| Confirmed CNS Pick (`TCGA-GBM`) | `vcan_05934` |")
+            || !g3_text.contains("| Confirmed Peripheral Pick (`TCGA-PAAD` / `TCGA-BRCA`) | `vcan_00845` |")
+            || !g3_text.contains("within_band_no_lock_carried_jointly")
+            || !g3_text.contains("Phase 6 Entry Wet-Lab Gates")
+            || g3_text.contains("pending_maintainer_review")
+        {
+            bail!("docs/gate_decisions/gate3.md does not match confirmed Gate 3 maintainer decision record");
+        }
     }
     let immutable_paths = [
         "docs/gate_decisions/gate1.md",

@@ -1,8 +1,8 @@
 use anyhow::{Context, Result, bail};
 use arrow_array::builder::{BooleanBuilder, Float64Builder, Int64Builder, LargeStringBuilder};
 use arrow_array::{
-    Array, ArrayRef, Float64Array, Int64Array, LargeStringArray, NullArray, RecordBatch,
-    StringArray,
+    Array, ArrayRef, BooleanArray, Float64Array, Int64Array, LargeStringArray, NullArray,
+    RecordBatch, StringArray,
 };
 use arrow_ipc::reader::FileReader as IpcFileReader;
 use arrow_ipc::writer::FileWriter as IpcFileWriter;
@@ -326,6 +326,26 @@ pub fn extract_i64_column(batches: &[RecordBatch], col_name: &str) -> Result<Vec
             .as_any()
             .downcast_ref::<Int64Array>()
             .with_context(|| format!("column '{col_name}' expected Int64, got {:?}", col.data_type()))?;
+        for i in 0..arr.len() {
+            out.push(if arr.is_null(i) { None } else { Some(arr.value(i)) });
+        }
+    }
+    Ok(out)
+}
+
+pub fn extract_bool_column(batches: &[RecordBatch], col_name: &str) -> Result<Vec<Option<bool>>> {
+    let total: usize = batches.iter().map(RecordBatch::num_rows).sum();
+    let mut out = Vec::with_capacity(total);
+    for batch in batches {
+        let idx = batch
+            .schema()
+            .index_of(col_name)
+            .with_context(|| format!("missing bool column '{col_name}' in RecordBatch"))?;
+        let col = batch.column(idx);
+        let arr = col
+            .as_any()
+            .downcast_ref::<BooleanArray>()
+            .with_context(|| format!("column '{col_name}' expected Boolean, got {:?}", col.data_type()))?;
         for i in 0..arr.len() {
             out.push(if arr.is_null(i) { None } else { Some(arr.value(i)) });
         }

@@ -20,7 +20,7 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build and test Rust workspace
         run: cargo test --workspace --locked
-      - name: Verify boundary, no-comments, Gate 1/2, Phase 3/4 & shard manifests (parallel)
+      - name: Verify boundary, no-comments, Gate 1/2/3, Phase 3/4/5 & shard manifests (parallel)
         run: cargo run --locked -p cannabis-onc-cli -- verify-all
       - name: Hygiene check (no secrets, personal DNA, or copyrighted PDFs)
         run: |
