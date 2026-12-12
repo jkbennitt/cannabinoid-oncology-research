@@ -8,6 +8,22 @@ This project combines a **Rust-First `Cargo` workspace** (Apache-2.0) with **her
 
 See the full 6-phase blueprint and quantitative Go/No-Go gates in [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md).
 
+## Donate Compute (Volunteer Quickstart)
+
+Anyone can help run Phase 5 CPU docking and GPU co-folding/MD shards with **no Rust toolchain required**:
+- **5-Minute Quickstart:** [docs/VOLUNTEER_QUICKSTART.md](docs/VOLUNTEER_QUICKSTART.md) (CPU binary download + Google Colab GPU track)
+- **Prebuilt Binaries & Checksums:** [GitHub Releases](https://github.com/jkbennitt/cannabinoid-oncology-research/releases) (static Linux `musl`, macOS, Windows + `SHA-256SUMS`; see [docs/RELEASE_REPRODUCIBILITY.md](docs/RELEASE_REPRODUCIBILITY.md))
+- **GPU Notebook (Free Colab/Kaggle):** [notebooks/colab/run_gpu_shard.ipynb](notebooks/colab/run_gpu_shard.ipynb)
+- **Submission & License Rules:** [CONTRIBUTING.md](CONTRIBUTING.md) (maintainer-gated v1 acceptance; Phase 7 trust roadmap in [docs/PHASE7_TRUST_MODEL.md](docs/PHASE7_TRUST_MODEL.md))
+
+```bash
+# Check host tools, list shards, run the 1-task example shard, and verify the submission bundle
+cannabis-onc shard doctor
+cannabis-onc shard list
+cannabis-onc shard run --manifest data/manifests/shards/example_shard.json
+cannabis-onc verify-shard-results --bundle shard_output/example_shard_0001/result_bundle.json
+```
+
 ## Architecture
 
 - `crates/cannabis-onc-core`: Strongly-typed schemas (`Compound`, `BioactivityNm`, `Provenance`, Gate 1/2/3 verdicts), Gate 1/2/4 integrity verifiers, checkpointing, dossier rendering, `check-no-comments`, and compile-time `LicenseLane` separation (`PermissiveCore` vs. `NonCommercialExploratory`).
@@ -34,6 +50,7 @@ cargo run --locked -p cannabis-onc-cli -- verify-gate3
 cargo run --locked -p cannabis-onc-cli -- verify-phase4
 cargo run --locked -p cannabis-onc-cli -- verify-phase5
 cargo run --locked -p cannabis-onc-cli -- verify-all
+cargo run --locked -p cannabis-onc-cli -- verify-shard-results
 
 # Inspect the CLI
 cargo run --locked -p cannabis-onc-cli -- --help

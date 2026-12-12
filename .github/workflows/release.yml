@@ -134,7 +134,8 @@ jobs:
           mkdir -p .tmp_vina
           URL="https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/${{ matrix.vina_asset }}"
           VINA_PATH=".tmp_vina/${{ matrix.vina_out }}"
-          python3 - "$URL" "$VINA_PATH" "${{ matrix.vina_sha256 }}" <<'PY'
+          PY=$(if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then echo python3; else echo python; fi)
+          "$PY" - "$URL" "$VINA_PATH" "${{ matrix.vina_sha256 }}" <<'PY'
           import hashlib, sys, urllib.request
           url, out_path, expected = sys.argv[1], sys.argv[2], sys.argv[3]
           req = urllib.request.Request(url, headers={"User-Agent": "cannabis-onc-release-ci"})
@@ -176,7 +177,8 @@ jobs:
           cp .licenses/autodock_vina_LICENSE.txt stage/licenses/autodock_vina_LICENSE.txt
 
           ARCHIVE="dist/cannabis-onc-${TAG}-${{ matrix.target }}.${{ matrix.archive_ext }}"
-          python3 - stage "$ARCHIVE" "$EPOCH" "${{ matrix.archive_ext }}" <<'PY'
+          PY=$(if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then echo python3; else echo python; fi)
+          "$PY" - stage "$ARCHIVE" "$EPOCH" "${{ matrix.archive_ext }}" <<'PY'
           import gzip, os, tarfile, zipfile, sys
           from datetime import datetime, timezone
           from pathlib import Path
@@ -221,7 +223,8 @@ jobs:
           rm -rf .smoke_bin .smoke_out
           mkdir -p .smoke_bin .smoke_out
           ARCHIVE=$(ls dist/cannabis-onc-*."${{ matrix.archive_ext }}")
-          python3 - "$ARCHIVE" .smoke_bin "${{ matrix.archive_ext }}" <<'PY'
+          PY=$(if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then echo python3; else echo python; fi)
+          "$PY" - "$ARCHIVE" .smoke_bin "${{ matrix.archive_ext }}" <<'PY'
           import sys, tarfile, zipfile
           arch, dest, ext = sys.argv[1], sys.argv[2], sys.argv[3]
           if ext == "tar.gz":

@@ -1,6 +1,6 @@
 # Volunteer Shard Result Submissions (`CC-BY 4.0` / `permissive_core`)
 
-> **Research & Preclinical Hypothesis Generation Only (`evidence_tier: in_silico`):** Submitted shard results are computational predictions for downstream prioritization and do not establish biological activity, clinical efficacy, safety, or treatment protocols.
+> **Research & Preclinical Hypothesis Generation Only (`evidence_tier: in_silico` | `license_lane: permissive_core`):** Submitted shard results are computational predictions for experimental wet-lab prioritization and are not medical advice or clinical protocols.
 
 ## Directory Convention
 
