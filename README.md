@@ -12,7 +12,7 @@ See the full 6-phase blueprint and quantitative Go/No-Go gates in [docs/RESEARCH
 
 Anyone can help run Phase 5 CPU docking and GPU co-folding/MD shards with **no Rust toolchain required**:
 - **5-Minute Quickstart:** [docs/VOLUNTEER_QUICKSTART.md](docs/VOLUNTEER_QUICKSTART.md) (CPU binary download + Google Colab GPU track)
-- **Prebuilt Binaries & Checksums:** [GitHub Releases](https://github.com/jkbennitt/cannabinoid-oncology-research/releases) (static Linux `musl`, macOS, Windows + `SHA-256SUMS`; see [docs/RELEASE_REPRODUCIBILITY.md](docs/RELEASE_REPRODUCIBILITY.md))
+- **Prebuilt Binaries & Checksums:** [GitHub Releases](https://github.com/jkbennitt/cannabinoid-oncology-research/releases) on dated milestone tags (`gate*-*`, `phase*-*`, `launch-kit-*`; static Linux `musl`, macOS, Windows + `SHA-256SUMS`; see [docs/RELEASE_REPRODUCIBILITY.md](docs/RELEASE_REPRODUCIBILITY.md))
 - **GPU Notebook (Free Colab/Kaggle):** [notebooks/colab/run_gpu_shard.ipynb](notebooks/colab/run_gpu_shard.ipynb)
 - **Submission & License Rules:** [CONTRIBUTING.md](CONTRIBUTING.md) (maintainer-gated v1 acceptance; Phase 7 trust roadmap in [docs/PHASE7_TRUST_MODEL.md](docs/PHASE7_TRUST_MODEL.md))
 

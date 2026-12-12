@@ -1,8 +1,20 @@
 # Release Binaries, External Tools & Reproducibility
 
-## 1. Prebuilt Release Matrix
+## 1. Prebuilt Release Matrix & Tag Convention
 
-Every tagged release (`v*`) via [.github/workflows/release.yml](../.github/workflows/release.yml) builds `cannabis-onc` in `--release --locked` mode with `rustc 1.100.1` across five targets and attaches both standalone binaries and self-contained bundle archives plus `SHA-256SUMS`:
+Every dated release tag matching `gate*-*`, `phase*-*`, or `launch-kit-*` via [.github/workflows/release.yml](../.github/workflows/release.yml) builds `cannabis-onc` in `--release --locked` mode with `rustc 1.100.1` across five targets and attaches both standalone binaries and self-contained bundle archives plus `SHA-256SUMS`:
+
+| Tag Prefix Pattern | Canonical Format | Examples |
+| --- | --- | --- |
+| `gate*-*` | `gate<N>-YYYY-MM-DD` (optional `-<suffix>`) | `gate1-2026-12-06`, `gate3-2026-12-11` |
+| `phase*-*` | `phase<N>-YYYY-MM-DD` (optional `-<suffix>`) | `phase4-2026-12-07`, `phase5-2026-12-08` |
+| `launch-kit-*` | `launch-kit-YYYY-MM-DD` (optional `-<suffix>`) | `launch-kit-2026-12-12` |
+
+### Non-Clobbering Upload, Idempotency & Backfill
+
+1. **Existing Release (Curated Notes Preserved):** When a GitHub Release already exists for the pushed tag, `checksums-and-release` runs `gh release upload <tag> release-assets/* --clobber` to attach or refresh all 10 binary/bundle files plus `SHA-256SUMS` without altering the release title or curated notes body. Re-running the workflow on the same tag refreshes assets idempotently.
+2. **Draft Protection & Minimal Fallback:** If only an unpublished draft release exists for the tag, the job fails explicitly so the maintainer publishes the draft notes first. Only when no release exists at all does the job create a minimal release with static notes (`--notes ...`; never `--generate-notes`).
+3. **Manual Dry-Run & Tag Backfill (`workflow_dispatch`):** Running `Release Binaries` with `upload_to_release=false` (default) builds workflow artifacts labeled with `release_tag` without publishing a release. Running with `release_tag=<existing-dated-tag>` and `upload_to_release=true` checks out `refs/tags/<existing-dated-tag>`, rebuilds all 5 targets, and attaches verified assets to that release via the same `--clobber` path.
 
 | Target Triple | Runner OS | Linking | Standalone Binary | Self-Contained Bundle |
 | --- | --- | --- | --- | --- |

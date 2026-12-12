@@ -97,3 +97,28 @@ fn release_workflow_preserves_five_targets_and_vina_pins() {
         );
     }
 }
+
+#[test]
+fn release_docs_match_dated_tag_convention() {
+    let doc_path = workspace_root()
+        .join("docs")
+        .join("RELEASE_REPRODUCIBILITY.md");
+    let doc = fs::read_to_string(&doc_path).expect("failed to read RELEASE_REPRODUCIBILITY.md");
+    for required in [
+        "gate*-*",
+        "phase*-*",
+        "launch-kit-*",
+        "--clobber",
+        "upload_to_release",
+    ] {
+        assert!(
+            doc.contains(required),
+            "RELEASE_REPRODUCIBILITY.md missing {required}"
+        );
+    }
+    assert!(
+        !doc.contains("(v*)"),
+        "RELEASE_REPRODUCIBILITY.md still documents removed (v*) trigger"
+    );
+}
+
