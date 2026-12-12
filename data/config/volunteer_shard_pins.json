@@ -83,7 +83,12 @@
       "max_temperature_k": 350.0
     }
   },
-  "reference_task_bounds": {},
+  "reference_task_bounds": {
+    "example_shard_0001::cb2_bcp_001": {
+      "reference_affinity_kcal_mol": -7.841,
+      "max_abs_delta_kcal_mol": 1.5
+    }
+  },
   "forbidden_submission_phrases": [
     "breakthrough",
     "miracle",

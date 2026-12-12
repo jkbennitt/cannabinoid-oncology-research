@@ -22,6 +22,8 @@ jobs:
         run: cargo test --workspace --locked
       - name: Verify boundary, no-comments, Gate 1/2/3, Phase 3/4/5 & shard manifests (parallel)
         run: cargo run --locked -p cannabis-onc-cli -- verify-all
+      - name: Verify volunteer shard submissions (verify-shard-results)
+        run: cargo run --locked -p cannabis-onc-cli -- verify-shard-results
       - name: Hygiene check (no secrets, personal DNA, or copyrighted PDFs)
         run: |
           if git ls-files | grep -E '(\.env$|23andme|\.pdf$|\.vcf(\.gz)?$)'; then

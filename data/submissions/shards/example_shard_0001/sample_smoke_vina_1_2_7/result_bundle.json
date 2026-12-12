@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.0",
+  "shard_id": "example_shard_0001",
+  "manifest_relpath": "data/manifests/shards/example_shard.json",
+  "manifest_sha256": "8521b33e3e237fd7521faca1c7d3c80362b1eb64c8d2eddeeb9086bf2db64336",
+  "engine": "auto_dock_vina",
+  "license_lane": "permissive_core",
+  "evidence_tier": "in_silico",
+  "cli_version": "0.1.0",
+  "generated_utc": "2026-12-12T04:26:19Z",
+  "host_arch": "macos-aarch64",
+  "dry_run": false,
+  "tool_provenance": {
+    "tool_name": "autodock_vina",
+    "tool_version": "1.2.7",
+    "tool_version_raw": "AutoDock Vina v1.2.7",
+    "binary_sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+    "weight_sha256s": {},
+    "force_fields": {},
+    "accelerator": "cpu",
+    "parameters": {
+      "cpu_per_task": 1,
+      "docking_box": {
+        "center_x": 98.379,
+        "center_y": 109.559,
+        "center_z": 123.801,
+        "size_x": 22.0,
+        "size_y": 22.0,
+        "size_z": 22.0
+      },
+      "energy_range": 3.0,
+      "exhaustiveness": 8,
+      "num_modes": 9
+    }
+  },
+  "results": [
+    {
+      "task_id": "cb2_bcp_001",
+      "receptor_symbol": "CNR2",
+      "receptor_pdb_or_af": "6PT0",
+      "ligand_id": "beta_caryophyllene",
+      "engine": "auto_dock_vina",
+      "random_seed": 42,
+      "best_affinity_kcal_mol": -7.841,
+      "modes": [
+        {
+          "mode": 1,
+          "affinity_kcal_mol": -7.841,
+          "rmsd_lb": 0.0,
+          "rmsd_ub": 0.0
+        },
+        {
+          "mode": 2,
+          "affinity_kcal_mol": -7.651,
+          "rmsd_lb": 5.511,
+          "rmsd_ub": 8.193
+        },
+        {
+          "mode": 3,
+          "affinity_kcal_mol": -7.438,
+          "rmsd_lb": 7.201,
+          "rmsd_ub": 9.423
+        },
+        {
+          "mode": 4,
+          "affinity_kcal_mol": -7.427,
+          "rmsd_lb": 6.294,
+          "rmsd_ub": 8.236
+        },
+        {
+          "mode": 5,
+          "affinity_kcal_mol": -7.341,
+          "rmsd_lb": 6.594,
+          "rmsd_ub": 8.667
+        },
+        {
+          "mode": 6,
+          "affinity_kcal_mol": -7.323,
+          "rmsd_lb": 7.942,
+          "rmsd_ub": 9.969
+        },
+        {
+          "mode": 7,
+          "affinity_kcal_mol": -7.321,
+          "rmsd_lb": 7.11,
+          "rmsd_ub": 9.253
+        },
+        {
+          "mode": 8,
+          "affinity_kcal_mol": -7.293,
+          "rmsd_lb": 5.194,
+          "rmsd_ub": 7.18
+        },
+        {
+          "mode": 9,
+          "affinity_kcal_mol": -7.288,
+          "rmsd_lb": 2.504,
+          "rmsd_ub": 4.301
+        }
+      ],
+      "pose_pdbqt_path": "poses/cb2_bcp_001_out.pdbqt",
+      "pose_pdbqt_sha256": "f20f9b9cf75bb315a5f97ac6a60f025255c0b49cd89ebb3b69fe8f542e61919d",
+      "command_preview": [
+        "vina_1.2.7_mac_aarch64",
+        "--receptor",
+        "receptors/6PT0.pdbqt",
+        "--ligand",
+        "ligands/beta_caryophyllene.pdbqt",
+        "--out",
+        "poses/cb2_bcp_001_out.pdbqt",
+        "--center_x",
+        "98.379",
+        "--center_y",
+        "109.559",
+        "--center_z",
+        "123.801",
+        "--size_x",
+        "22.000",
+        "--size_y",
+        "22.000",
+        "--size_z",
+        "22.000",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "9",
+        "--energy_range",
+        "3.00",
+        "--cpu",
+        "1",
+        "--seed",
+        "42"
+      ],
+      "elapsed_ms": 1633,
+      "status": "completed",
+      "input_hashes": {
+        "ligand_pdbqt_sha256": "5096e3408ecb91d5449419220da5d4c0d9f65cc4e65674272dc3dcc07dc5c7c7",
+        "ligand_smiles_sha256": "15b2ddc2a9ad6da23d903f9a0eb3e54099e72634ec7c817b101ebd394eb2b8f2",
+        "receptor_pdbqt_sha256": "d7ea4b19c103b81bfec9ce8ff4f20b7113e159c08a00c93cd1db2ff041531c83"
+      }
+    }
+  ],
+  "bundle_blake3": "fc250c2a999d633e0b7426a4fe46485ab34211c0944996da93a5389e167c1349",
+  "provenance_sha256": "4a598c9613cec86d8693e9244122fe302352e67c2b467b8cd088df8e4bf40f88"
+}

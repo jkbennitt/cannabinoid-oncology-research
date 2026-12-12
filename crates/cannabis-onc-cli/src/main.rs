@@ -10,10 +10,11 @@ use cannabis_onc_compute::{
     popcount_words, query_binary_version, recompute_candidate_context_scores,
     render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier,
     resolve_docking_box_for_manifest, round1, round_sigfigs_2, run_cpu_docking_shard,
-    save_shard_bundle, save_shard_manifest, screen_virtual_library, selectivity_tier,
-    sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar, tanimoto_simd_chunks,
-    validate_gate3_offline, validate_phase5_offline, verify_gate3_integrity,
-    verify_phase5_integrity, verify_shard_bundle,
+    save_shard_bundle, save_shard_manifest, screen_virtual_library, seal_shard_bundle,
+    selectivity_tier, sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar,
+    tanimoto_simd_chunks, validate_gate3_offline, validate_phase5_offline,
+    verify_all_shard_submissions, verify_gate3_integrity, verify_phase5_integrity,
+    verify_shard_bundle, verify_shard_submission,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -471,6 +472,17 @@ enum Commands {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
+    #[command(about = "Verify submitted volunteer shard result bundles against manifests, pins, and stochastic bounds.")]
+    VerifyShardResults {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long)]
+        submissions_dir: Option<PathBuf>,
+        #[arg(long)]
+        bundle: Option<PathBuf>,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+    },
     #[command(about = "Run reproducible compute, canonical hashing, CAS validation, and verify-all benchmarks.")]
     Bench {
         #[arg(long, default_value = ".")]
@@ -691,6 +703,11 @@ enum ShardCommands {
         repo_root: PathBuf,
         #[arg(long)]
         dest: Option<PathBuf>,
+    },
+    #[command(about = "Compute bundle_blake3 and canonical provenance_sha256 on a newly assembled GPU shard result bundle.")]
+    Seal {
+        #[arg(long)]
+        bundle: PathBuf,
     },
 }
 
@@ -1981,6 +1998,13 @@ async fn main() -> Result<()> {
             ShardCommands::FetchVina { repo_root, dest } => {
                 run_shard_fetch_vina(&repo_root, dest.as_deref()).await?;
             }
+            ShardCommands::Seal { bundle } => {
+                let sealed = seal_shard_bundle(&bundle)?;
+                println!(
+                    "SHARD_BUNDLE_SEALED shard={} blake3={} provenance_sha256={}",
+                    sealed.shard_id, sealed.bundle_blake3, sealed.provenance_sha256
+                );
+            }
         },
         Commands::ParquetInfo { path } => {
             let (rows, schema) = tabular::parquet_metadata_summary(&path)?;
@@ -2242,7 +2266,31 @@ async fn main() -> Result<()> {
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=10 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=11 elapsed_ms={ms:.2}");
+        }
+        Commands::VerifyShardResults {
+            repo_root,
+            submissions_dir,
+            bundle,
+            manifest,
+        } => {
+            if let Some(bundle_path) = bundle {
+                let summary =
+                    verify_shard_submission(&repo_root, &bundle_path, manifest.as_deref())?;
+                println!("{}", serde_json::to_string_pretty(&summary)?);
+                println!(
+                    "SHARD_RESULTS_VERIFIED bundles=1 tasks={} shard={}",
+                    summary.task_count, summary.shard_id
+                );
+            } else {
+                let report =
+                    verify_all_shard_submissions(&repo_root, submissions_dir.as_deref())?;
+                println!("{}", serde_json::to_string_pretty(&report)?);
+                println!(
+                    "SHARD_RESULTS_VERIFIED bundles={} tasks={}",
+                    report.verified_bundles, report.verified_tasks
+                );
+            }
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
@@ -2384,6 +2432,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
             }
             Ok(())
         });
+        let h_sub = scope.spawn(|| verify_all_shard_submissions(repo_root, None).map(|_| ()));
 
         h_boundary.join().expect("boundary thread")?;
         h_comments.join().expect("comments thread")?;
@@ -2395,6 +2444,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;
+        h_sub.join().expect("shard submissions thread")?;
         Ok(())
     })?;
     Ok(t0.elapsed().as_secs_f64() * 1000.0)
