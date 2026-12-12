@@ -15,8 +15,11 @@ cannabis-onc-compute = { path = "../cannabis-onc-compute" }
 cannabis-onc-core = { path = "../cannabis-onc-core" }
 cannabis-onc-ingest = { path = "../cannabis-onc-ingest" }
 clap.workspace = true
+hex.workspace = true
 rayon.workspace = true
+reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2.workspace = true
 tempfile.workspace = true
 tokio.workspace = true

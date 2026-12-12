@@ -1,15 +1,64 @@
 use crate::{ComputeEngine, ShardManifest, ShardTask, VirtualScreenReport, load_and_verify_manifest, manifest_sha256};
 use anyhow::{Context, Result, bail};
-use cannabis_onc_core::LicenseLane;
 use cannabis_onc_core::provenance::{canonical_row_sha256, is_close, sha256_file, utc_now_iso};
+use cannabis_onc_core::{EvidenceTier, LicenseLane};
 use rayon::ThreadPoolBuilder;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
+
+fn default_in_silico() -> EvidenceTier {
+    EvidenceTier::InSilico
+}
+
+fn sha256_hex_bytes(bytes: &[u8]) -> String {
+    let mut hasher = Sha256::new();
+    hasher.update(bytes);
+    hex::encode(hasher.finalize())
+}
+
+pub fn host_platform_key() -> String {
+    format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH)
+}
+
+pub fn default_vina_cache_dir() -> Option<PathBuf> {
+    #[cfg(windows)]
+    {
+        if let Some(local) = std::env::var_os("LOCALAPPDATA") {
+            return Some(PathBuf::from(local).join("cannabis-onc").join("tools"));
+        }
+        if let Some(profile) = std::env::var_os("USERPROFILE") {
+            return Some(
+                PathBuf::from(profile)
+                    .join(".cache")
+                    .join("cannabis-onc")
+                    .join("tools"),
+            );
+        }
+        None
+    }
+    #[cfg(not(windows))]
+    {
+        if let Some(xdg) = std::env::var_os("XDG_CACHE_HOME") {
+            return Some(PathBuf::from(xdg).join("cannabis-onc").join("tools"));
+        }
+        if let Some(home) = std::env::var_os("HOME") {
+            return Some(
+                PathBuf::from(home)
+                    .join(".cache")
+                    .join("cannabis-onc")
+                    .join("tools"),
+            );
+        }
+        None
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct DockingBox {
@@ -51,6 +100,25 @@ pub struct DockingRunConfig {
     pub cpu_per_task: u32,
     pub max_parallel_tasks: usize,
     pub dry_run: bool,
+    pub portable_output: bool,
+    pub manifest_relpath: Option<String>,
+    pub cli_version: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct ToolProvenance {
+    pub tool_name: String,
+    pub tool_version: String,
+    pub tool_version_raw: String,
+    #[serde(default)]
+    pub binary_sha256: Option<String>,
+    #[serde(default)]
+    pub weight_sha256s: BTreeMap<String, String>,
+    #[serde(default)]
+    pub force_fields: BTreeMap<String, String>,
+    pub accelerator: String,
+    #[serde(default)]
+    pub parameters: BTreeMap<String, Value>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -76,18 +144,34 @@ pub struct DockingTaskResult {
     pub command_preview: Vec<String>,
     pub elapsed_ms: u128,
     pub status: String,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub input_hashes: BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub metrics: BTreeMap<String, f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub artifact_relpath: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub artifact_sha256: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ShardResultBundle {
     pub schema_version: String,
     pub shard_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_relpath: Option<String>,
     pub manifest_sha256: String,
     pub engine: ComputeEngine,
     pub license_lane: LicenseLane,
+    #[serde(default = "default_in_silico")]
+    pub evidence_tier: EvidenceTier,
+    #[serde(default)]
+    pub cli_version: String,
     pub generated_utc: String,
     pub host_arch: String,
     pub dry_run: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tool_provenance: Option<ToolProvenance>,
     pub results: Vec<DockingTaskResult>,
     pub bundle_blake3: String,
     pub provenance_sha256: String,
@@ -175,7 +259,7 @@ pub fn default_cpu_binary_name(engine: ComputeEngine) -> Result<&'static str> {
         ComputeEngine::Smina => Ok("smina"),
         ComputeEngine::Boltz2Mit | ComputeEngine::OpenMmSage => {
             bail!(
-                "engine {:?} is a GPU kernel and cannot execute via native CPU docking driver",
+                "engine {:?} is a GPU kernel and cannot execute via native CPU docking driver; run it on a GPU via notebooks/colab/run_gpu_shard.ipynb (see docs/VOLUNTEER_QUICKSTART.md)",
                 engine
             )
         }
@@ -290,49 +374,221 @@ pub fn plan_docking_shards_from_shortlist(
     Ok(manifests)
 }
 
-fn resolve_executable(bin_name_or_path: &Path) -> Result<PathBuf> {
-    if bin_name_or_path.components().count() > 1 {
-        if bin_name_or_path.is_file() {
-            return Ok(bin_name_or_path.to_path_buf());
+fn candidate_binary_names(engine: ComputeEngine) -> Result<Vec<String>> {
+    let base = default_cpu_binary_name(engine)?;
+    let mut names = Vec::new();
+    #[cfg(windows)]
+    {
+        names.push(format!("{base}.exe"));
+        if engine == ComputeEngine::AutoDockVina {
+            names.push("vina_1.2.7_win.exe".to_string());
+        }
+    }
+    names.push(base.to_string());
+    if engine == ComputeEngine::AutoDockVina {
+        let plat = host_platform_key();
+        match plat.as_str() {
+            "macos-aarch64" => names.push("vina_1.2.7_mac_aarch64".to_string()),
+            "macos-x86_64" => names.push("vina_1.2.7_mac_x86_64".to_string()),
+            "linux-x86_64" => names.push("vina_1.2.7_linux_x86_64".to_string()),
+            "linux-aarch64" => names.push("vina_1.2.7_linux_aarch64".to_string()),
+            _ => {}
+        }
+    }
+    Ok(names)
+}
+
+fn find_in_dir(dir: &Path, names: &[String]) -> Option<PathBuf> {
+    for name in names {
+        let cand = dir.join(name);
+        if cand.is_file() {
+            return Some(cand);
+        }
+    }
+    None
+}
+
+pub fn discover_cpu_binary(explicit: Option<&Path>, engine: ComputeEngine) -> Result<PathBuf> {
+    let default_name = default_cpu_binary_name(engine)?;
+    if let Some(spec) = explicit {
+        if spec.components().count() > 1 {
+            if spec.is_file() {
+                return Ok(spec.to_path_buf());
+            }
+            bail!("docking executable {} does not exist", spec.display());
+        }
+        let names = {
+            #[cfg(windows)]
+            {
+                let mut v = vec![spec.to_string_lossy().to_string()];
+                if spec.extension().is_none() {
+                    v.push(format!("{}.exe", spec.to_string_lossy()));
+                }
+                v
+            }
+            #[cfg(not(windows))]
+            {
+                vec![spec.to_string_lossy().to_string()]
+            }
+        };
+        let path_var = std::env::var_os("PATH").unwrap_or_default();
+        for dir in std::env::split_paths(&path_var) {
+            if let Some(found) = find_in_dir(&dir, &names) {
+                return Ok(found);
+            }
         }
         bail!(
-            "docking executable {} does not exist",
-            bin_name_or_path.display()
+            "requested docking executable '{}' was not found on PATH; run `cannabis-onc shard fetch-vina` or pass --binary <path>",
+            spec.display()
         );
     }
+
+    let names = candidate_binary_names(engine)?;
+    if let Ok(exe_path) = std::env::current_exe()
+        && let Some(exe_dir) = exe_path.parent()
+        && let Some(found) = find_in_dir(exe_dir, &names)
+    {
+        return Ok(found);
+    }
+
     let path_var = std::env::var_os("PATH").unwrap_or_default();
     for dir in std::env::split_paths(&path_var) {
-        let candidate = dir.join(bin_name_or_path);
-        if candidate.is_file() {
-            return Ok(candidate);
+        if let Some(found) = find_in_dir(&dir, &names) {
+            return Ok(found);
         }
     }
+
+    if let Some(cache_dir) = default_vina_cache_dir()
+        && let Some(found) = find_in_dir(&cache_dir, &names)
+    {
+        return Ok(found);
+    }
+
     bail!(
-        "native docking executable '{}' not found on PATH (pass --dry-run to generate shard plan & command previews, or provide --binary)",
-        bin_name_or_path.display()
+        "native docking executable '{}' not found (checked next to cannabis-onc, PATH, and cache dir). Run `cannabis-onc shard fetch-vina` to download the SHA-256-verified AutoDock Vina 1.2.7 (Apache-2.0) binary, use a bundled GitHub Release archive, pass --binary <path>, or pass --dry-run",
+        default_name
     )
 }
 
-fn finalize_bundle(
+pub fn query_binary_version(exe: &Path) -> Result<(String, String)> {
+    let out = Command::new(exe)
+        .arg("--version")
+        .output()
+        .with_context(|| format!("querying version from {}", exe.display()))?;
+    let combined = format!(
+        "{}\n{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let raw_line = combined
+        .lines()
+        .map(str::trim)
+        .find(|l| !l.is_empty())
+        .unwrap_or("unknown")
+        .to_string();
+    let normalized = raw_line
+        .split_whitespace()
+        .rev()
+        .find(|tok| tok.chars().any(|c| c.is_ascii_digit()))
+        .map(|tok| tok.trim_start_matches('v').to_string())
+        .unwrap_or_else(|| raw_line.clone());
+    Ok((normalized, raw_line))
+}
+
+pub fn resolve_docking_box_for_manifest(
+    repo_root: &Path,
+    manifest: &ShardManifest,
+) -> Result<(String, DockingBox)> {
+    let pocket_path = repo_root
+        .join("data")
+        .join("curated")
+        .join("5a_pocket_selectivity_map.json");
+    let pocket_raw = fs::read_to_string(&pocket_path)
+        .with_context(|| format!("reading {}", pocket_path.display()))?;
+    let pocket_doc: Value = serde_json::from_str(&pocket_raw)
+        .with_context(|| format!("parsing {}", pocket_path.display()))?;
+    let boxes = pocket_doc["docking_boxes"]
+        .as_object()
+        .context("5a_pocket_selectivity_map.json missing docking_boxes")?;
+
+    if let Some(b) = boxes.get(&manifest.shard_id) {
+        let spec: DockingBox = serde_json::from_value(b.clone())?;
+        spec.validate()?;
+        return Ok((manifest.shard_id.clone(), spec));
+    }
+
+    let first_task = manifest
+        .tasks
+        .first()
+        .context("shard manifest has zero tasks")?;
+    let pdb = first_task.receptor_pdb_or_af.as_str();
+    let pins_path = repo_root
+        .join("data")
+        .join("config")
+        .join("volunteer_shard_pins.json");
+    let box_key = if pins_path.is_file() {
+        let pins_raw = fs::read_to_string(&pins_path)?;
+        let pins_doc: Value = serde_json::from_str(&pins_raw)?;
+        pins_doc["receptor_pdb_to_box_key"]
+            .get(pdb)
+            .and_then(|v| v.as_str())
+            .map(str::to_string)
+    } else {
+        None
+    }
+    .unwrap_or_else(|| match pdb {
+        "6PT0" => "CNR2_active_agonist".to_string(),
+        "5ZTY" => "CNR2_inactive_antagonist".to_string(),
+        "5XRA" => "CNR1_active_agonist".to_string(),
+        "5TGZ" => "CNR1_inactive_antagonist".to_string(),
+        "9GE2" => "GPR55_active_agonist".to_string(),
+        _ => String::new(),
+    });
+
+    if box_key.is_empty() {
+        bail!(
+            "could not resolve canonical docking box for shard '{}' (receptor '{}'); pass --center-x/--center-y/--center-z explicitly",
+            manifest.shard_id,
+            pdb
+        );
+    }
+    let b = boxes
+        .get(&box_key)
+        .with_context(|| format!("missing docking_boxes.{box_key} in {}", pocket_path.display()))?;
+    let spec: DockingBox = serde_json::from_value(b.clone())?;
+    spec.validate()?;
+    Ok((box_key, spec))
+}
+
+struct BundleMeta {
+    schema_version: String,
     shard_id: String,
+    manifest_relpath: Option<String>,
     manifest_sha256: String,
     engine: ComputeEngine,
+    cli_version: String,
     dry_run: bool,
-    mut results: Vec<DockingTaskResult>,
-) -> Result<ShardResultBundle> {
+    tool_provenance: Option<ToolProvenance>,
+}
+
+fn finalize_bundle(meta: BundleMeta, mut results: Vec<DockingTaskResult>) -> Result<ShardResultBundle> {
     results.sort_by(|a, b| a.task_id.cmp(&b.task_id));
     let bundle_blake3 = blake3::hash(&serde_json::to_vec(&results)?)
         .to_hex()
         .to_string();
     let mut bundle = ShardResultBundle {
-        schema_version: "1.0".to_string(),
-        shard_id,
-        manifest_sha256,
-        engine,
+        schema_version: meta.schema_version,
+        shard_id: meta.shard_id,
+        manifest_relpath: meta.manifest_relpath,
+        manifest_sha256: meta.manifest_sha256,
+        engine: meta.engine,
         license_lane: LicenseLane::PermissiveCore,
+        evidence_tier: EvidenceTier::InSilico,
+        cli_version: meta.cli_version,
         generated_utc: utc_now_iso(),
-        host_arch: format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH),
-        dry_run,
+        host_arch: host_platform_key(),
+        dry_run: meta.dry_run,
+        tool_provenance: meta.tool_provenance,
         results,
         bundle_blake3,
         provenance_sha256: String::new(),
@@ -343,6 +599,44 @@ fn finalize_bundle(
         .context("ShardResultBundle must serialize as JSON object")?;
     bundle.provenance_sha256 = canonical_row_sha256(obj);
     Ok(bundle)
+}
+
+fn build_tool_provenance_for_cpu(
+    engine: ComputeEngine,
+    exe: &Path,
+    cfg: &DockingRunConfig,
+) -> Result<ToolProvenance> {
+    let (tool_version, tool_version_raw) = query_binary_version(exe)?;
+    let bin_sha = sha256_file(exe)?;
+    let tool_name = match engine {
+        ComputeEngine::AutoDockVina => "autodock_vina",
+        ComputeEngine::Smina => "smina",
+        ComputeEngine::Boltz2Mit | ComputeEngine::OpenMmSage => {
+            bail!("not a CPU docking engine")
+        }
+    };
+    let mut parameters = BTreeMap::new();
+    parameters.insert(
+        "docking_box".to_string(),
+        serde_json::to_value(cfg.box_spec)?,
+    );
+    parameters.insert(
+        "exhaustiveness".to_string(),
+        Value::from(cfg.exhaustiveness),
+    );
+    parameters.insert("num_modes".to_string(), Value::from(cfg.num_modes));
+    parameters.insert("energy_range".to_string(), Value::from(cfg.energy_range));
+    parameters.insert("cpu_per_task".to_string(), Value::from(cfg.cpu_per_task.max(1)));
+    Ok(ToolProvenance {
+        tool_name: tool_name.to_string(),
+        tool_version,
+        tool_version_raw,
+        binary_sha256: Some(bin_sha),
+        weight_sha256s: BTreeMap::new(),
+        force_fields: BTreeMap::new(),
+        accelerator: "cpu".to_string(),
+        parameters,
+    })
 }
 
 pub fn run_cpu_docking_shard(
@@ -361,19 +655,31 @@ pub fn run_cpu_docking_shard(
         .unwrap_or_else(|| PathBuf::from(default_bin));
 
     fs::create_dir_all(output_dir)?;
+    let poses_dir = if cfg.portable_output {
+        let p = output_dir.join("poses");
+        fs::create_dir_all(&p)?;
+        p
+    } else {
+        output_dir.to_path_buf()
+    };
 
-    let results = if cfg.dry_run {
-        manifest
+    let (results, tool_provenance) = if cfg.dry_run {
+        let rows = manifest
             .tasks
             .iter()
             .map(|task| {
                 let rec = receptors_dir.join(format!("{}.pdbqt", task.receptor_pdb_or_af));
                 let lig = ligands_dir.join(format!("{}.pdbqt", task.ligand_id));
-                let out = output_dir.join(format!("{}_out.pdbqt", task.task_id));
+                let out = poses_dir.join(format!("{}_out.pdbqt", task.task_id));
                 let args = build_vina_args(task, &rec, &lig, &out, cfg);
                 let mut cmd_preview = Vec::with_capacity(args.len() + 1);
                 cmd_preview.push(bin_spec.to_string_lossy().to_string());
                 cmd_preview.extend(args);
+                let mut input_hashes = BTreeMap::new();
+                input_hashes.insert(
+                    "ligand_smiles_sha256".to_string(),
+                    sha256_hex_bytes(task.ligand_isomeric_smiles.as_bytes()),
+                );
                 DockingTaskResult {
                     task_id: task.task_id.clone(),
                     receptor_symbol: task.receptor_symbol.clone(),
@@ -388,17 +694,28 @@ pub fn run_cpu_docking_shard(
                     command_preview: cmd_preview,
                     elapsed_ms: 0,
                     status: "dry_run_planned".to_string(),
+                    input_hashes,
+                    metrics: BTreeMap::new(),
+                    artifact_relpath: None,
+                    artifact_sha256: None,
                 }
             })
-            .collect()
+            .collect();
+        (rows, None)
     } else {
-        let exe = resolve_executable(&bin_spec)?;
+        let exe = discover_cpu_binary(cfg.binary_path.as_deref(), manifest.engine)?;
+        let prov = build_tool_provenance_for_cpu(manifest.engine, &exe, cfg)?;
+        let exe_display_name = exe
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or(default_bin)
+            .to_string();
         let pool = ThreadPoolBuilder::new()
             .num_threads(cfg.max_parallel_tasks.max(1))
             .build()
             .context("building Rayon docking pool")?;
 
-        pool.install(|| {
+        let rows = pool.install(|| {
             manifest
                 .tasks
                 .par_iter()
@@ -411,11 +728,21 @@ pub fn run_cpu_docking_shard(
                     if !lig.exists() {
                         bail!("missing prepared ligand PDBQT: {}", lig.display());
                     }
-                    let out = output_dir.join(format!("{}_out.pdbqt", task.task_id));
+                    let out = poses_dir.join(format!("{}_out.pdbqt", task.task_id));
                     let args = build_vina_args(task, &rec, &lig, &out, cfg);
-                    let mut cmd_preview = Vec::with_capacity(args.len() + 1);
-                    cmd_preview.push(exe.to_string_lossy().to_string());
-                    cmd_preview.extend(args.iter().cloned());
+                    let cmd_preview = if cfg.portable_output {
+                        let rel_rec = PathBuf::from(format!("receptors/{}.pdbqt", task.receptor_pdb_or_af));
+                        let rel_lig = PathBuf::from(format!("ligands/{}.pdbqt", task.ligand_id));
+                        let rel_out = PathBuf::from(format!("poses/{}_out.pdbqt", task.task_id));
+                        let mut preview = vec![exe_display_name.clone()];
+                        preview.extend(build_vina_args(task, &rel_rec, &rel_lig, &rel_out, cfg));
+                        preview
+                    } else {
+                        let mut preview = Vec::with_capacity(args.len() + 1);
+                        preview.push(exe.to_string_lossy().to_string());
+                        preview.extend(args.iter().cloned());
+                        preview
+                    };
 
                     let t0 = Instant::now();
                     let output = Command::new(&exe)
@@ -446,6 +773,22 @@ pub fn run_cpu_docking_shard(
                     };
                     let best_affinity = modes.first().map(|m| m.affinity_kcal_mol);
                     let pose_sha = sha256_file(&out)?;
+                    let rec_sha = sha256_file(&rec)?;
+                    let lig_sha = sha256_file(&lig)?;
+
+                    let mut input_hashes = BTreeMap::new();
+                    input_hashes.insert("receptor_pdbqt_sha256".to_string(), rec_sha);
+                    input_hashes.insert("ligand_pdbqt_sha256".to_string(), lig_sha);
+                    input_hashes.insert(
+                        "ligand_smiles_sha256".to_string(),
+                        sha256_hex_bytes(task.ligand_isomeric_smiles.as_bytes()),
+                    );
+
+                    let pose_path_str = if cfg.portable_output {
+                        format!("poses/{}_out.pdbqt", task.task_id)
+                    } else {
+                        out.to_string_lossy().to_string()
+                    };
 
                     Ok(DockingTaskResult {
                         task_id: task.task_id.clone(),
@@ -456,22 +799,41 @@ pub fn run_cpu_docking_shard(
                         random_seed: task.random_seed,
                         best_affinity_kcal_mol: best_affinity,
                         modes,
-                        pose_pdbqt_path: Some(out.to_string_lossy().to_string()),
+                        pose_pdbqt_path: Some(pose_path_str),
                         pose_pdbqt_sha256: Some(pose_sha),
                         command_preview: cmd_preview,
                         elapsed_ms,
                         status: "completed".to_string(),
+                        input_hashes,
+                        metrics: BTreeMap::new(),
+                        artifact_relpath: None,
+                        artifact_sha256: None,
                     })
                 })
                 .collect::<Result<Vec<_>>>()
-        })?
+        })?;
+        (rows, Some(prov))
     };
 
     finalize_bundle(
-        manifest.shard_id,
-        manifest_sha,
-        manifest.engine,
-        cfg.dry_run,
+        BundleMeta {
+            schema_version: if cfg.portable_output {
+                "2.0".to_string()
+            } else {
+                "1.0".to_string()
+            },
+            shard_id: manifest.shard_id,
+            manifest_relpath: cfg.manifest_relpath.clone(),
+            manifest_sha256: manifest_sha,
+            engine: manifest.engine,
+            cli_version: if cfg.cli_version.is_empty() {
+                env!("CARGO_PKG_VERSION").to_string()
+            } else {
+                cfg.cli_version.clone()
+            },
+            dry_run: cfg.dry_run,
+            tool_provenance,
+        },
         results,
     )
 }
@@ -609,6 +971,7 @@ pub fn save_shard_manifest(manifest: &ShardManifest, output_path: &Path) -> Resu
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(unix)]
     use std::os::unix::fs::PermissionsExt;
 
     fn sample_box() -> DockingBox {
@@ -708,6 +1071,9 @@ ENDMDL\n";
             cpu_per_task: 1,
             max_parallel_tasks: 2,
             dry_run: true,
+            portable_output: true,
+            manifest_relpath: Some("data/manifests/shards/shard_1.json".to_string()),
+            cli_version: "0.1.0".to_string(),
         };
         let bundle = run_cpu_docking_shard(
             &manifest_path,
@@ -728,6 +1094,7 @@ ENDMDL\n";
         assert!(verify_shard_bundle(&manifest_path, &tampered_path).is_err());
     }
 
+    #[cfg(unix)]
     #[test]
     fn executes_native_driver_against_mock_vina_executable_and_verifies_bundle() {
         let tmp = tempfile::tempdir().unwrap();
@@ -742,6 +1109,10 @@ ENDMDL\n";
         let fake_vina = tmp.path().join("fake_vina.sh");
         let script = "\
 #!/bin/sh
+if [ \"$1\" = \"--version\" ]; then
+  echo \"AutoDock Vina v1.2.7\"
+  exit 0
+fi
 out_file=\"\"
 while [ $# -gt 0 ]; do
   if [ \"$1\" = \"--out\" ]; then
@@ -794,15 +1165,36 @@ EOF
             cpu_per_task: 1,
             max_parallel_tasks: 1,
             dry_run: false,
+            portable_output: true,
+            manifest_relpath: Some("data/manifests/shards/example_shard.json".to_string()),
+            cli_version: "0.1.0".to_string(),
         };
         let bundle =
             run_cpu_docking_shard(&manifest_path, &rec_dir, &lig_dir, &out_dir, &cfg).unwrap();
+        assert_eq!(bundle.schema_version, "2.0");
         assert_eq!(bundle.results.len(), 1);
         assert_eq!(bundle.results[0].status, "completed");
+        assert_eq!(
+            bundle.results[0].pose_pdbqt_path.as_deref(),
+            Some("poses/cnr2_bcp_out.pdbqt")
+        );
+        assert!(bundle.tool_provenance.is_some());
+        assert_eq!(bundle.tool_provenance.as_ref().unwrap().tool_version, "1.2.7");
         assert!((bundle.results[0].best_affinity_kcal_mol.unwrap() + 8.75).abs() < 1e-12);
 
         let bundle_path = tmp.path().join("bundle.json");
         save_shard_bundle(&bundle, &bundle_path).unwrap();
         verify_shard_bundle(&manifest_path, &bundle_path).unwrap();
+    }
+
+    #[test]
+    fn resolves_canonical_docking_box_for_example_shard() {
+        let root = workspace_root();
+        let manifest_path = root.join("data/manifests/shards/example_shard.json");
+        let (manifest, _) = load_and_verify_manifest(&manifest_path).unwrap();
+        let (key, box_spec) = resolve_docking_box_for_manifest(&root, &manifest).unwrap();
+        assert_eq!(key, "CNR2_active_agonist");
+        assert!((box_spec.center_x - 98.379).abs() < 1e-6);
+        assert!((box_spec.size_x - 22.0).abs() < 1e-6);
     }
 }

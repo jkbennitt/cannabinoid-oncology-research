@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "license_lane": "permissive_core",
+  "vina_version": "1.2.7",
+  "vina_license": "Apache-2.0",
+  "vina_license_file": ".licenses/autodock_vina_LICENSE.txt",
+  "vina_platforms": {
+    "linux-x86_64": {
+      "asset_name": "vina_1.2.7_linux_x86_64",
+      "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_x86_64",
+      "size_bytes": 4056088,
+      "sha256": "f31f774f723bba7bbe6e9d1c47577020eea9a8da16424284c043d22593570644"
+    },
+    "linux-aarch64": {
+      "asset_name": "vina_1.2.7_linux_aarch64",
+      "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_aarch64",
+      "size_bytes": 4414616,
+      "sha256": "d30c18a7d5f6f8ea9146e1cbc0aa7ade0bbb105b54ece08b4e5a7fa53edb6c62"
+    },
+    "macos-x86_64": {
+      "asset_name": "vina_1.2.7_mac_x86_64",
+      "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_mac_x86_64",
+      "size_bytes": 1215392,
+      "sha256": "9f44ccbb163223613283a75d0be53235d9e63f4da08292cb7196144f9838b7f9"
+    },
+    "macos-aarch64": {
+      "asset_name": "vina_1.2.7_mac_aarch64",
+      "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_mac_aarch64",
+      "size_bytes": 1171704,
+      "sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1"
+    },
+    "windows-x86_64": {
+      "asset_name": "vina_1.2.7_win.exe",
+      "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_win.exe",
+      "size_bytes": 1233920,
+      "sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5"
+    }
+  },
+  "receptor_pdb_to_box_key": {
+    "6PT0": "CNR2_active_agonist",
+    "5ZTY": "CNR2_inactive_antagonist",
+    "5XRA": "CNR1_active_agonist",
+    "5TGZ": "CNR1_inactive_antagonist",
+    "9GE2": "GPR55_active_agonist"
+  },
+  "pinned_inputs": {
+    "receptors": {
+      "6PT0": {
+        "relpath": "data/manifests/inputs/receptors/6PT0.pdbqt",
+        "sha256": "d7ea4b19c103b81bfec9ce8ff4f20b7113e159c08a00c93cd1db2ff041531c83"
+      }
+    },
+    "ligands": {
+      "beta_caryophyllene": {
+        "relpath": "data/manifests/inputs/ligands/beta_caryophyllene.pdbqt",
+        "sha256": "5096e3408ecb91d5449419220da5d4c0d9f65cc4e65674272dc3dcc07dc5c7c7",
+        "smiles_inchikey": "ZUHGCSWLZMRWFQ-MCNOCZSGSA-N"
+      }
+    }
+  },
+  "sanity_bounds": {
+    "vina": {
+      "min_affinity_kcal_mol": -25.0,
+      "max_affinity_kcal_mol": 5.0,
+      "min_exhaustiveness": 8,
+      "max_exhaustiveness": 64,
+      "min_num_modes": 1,
+      "max_num_modes": 20,
+      "min_energy_range": 1.0,
+      "max_energy_range": 10.0,
+      "max_rmsd_ub_angstrom": 50.0,
+      "box_coord_tolerance_angstrom": 0.001,
+      "pose_box_margin_angstrom": 15.0
+    },
+    "boltz2": {
+      "min_recycling_steps": 1,
+      "min_sampling_steps": 10
+    },
+    "openmm": {
+      "max_ligand_rmsd_angstrom": 30.0,
+      "max_ligand_rmsd_sd_angstrom": 20.0,
+      "min_temperature_k": 250.0,
+      "max_temperature_k": 350.0
+    }
+  },
+  "reference_task_bounds": {},
+  "forbidden_submission_phrases": [
+    "breakthrough",
+    "miracle",
+    "revolutionary",
+    "clinical cure",
+    "cure cancer",
+    "cures cancer",
+    "clinical dosing",
+    "dosing regimen",
+    "prescribe",
+    "prescribed",
+    "therapeutic efficacy in patients",
+    "treats cancer",
+    "clinical efficacy",
+    "treatment recommendation",
+    "dosage",
+    "/Users/",
+    "C:\\Users\\",
+    "/home/"
+  ]
+}
