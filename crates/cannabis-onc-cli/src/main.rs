@@ -5,13 +5,16 @@ use cannabis_onc_compute::{
     PoseStrainRecord, ShardManifest, ShardTask, Structure3D, VirtualScreenInput,
     VirtualScreenReport, assemble_cofolding_report, assemble_docking_rankings,
     assemble_gate3_decision_package, assemble_md_stability_report, build_gate3_evidence_package,
-    compute_shortlist_digest, load_and_verify_manifest, max_tanimoto_pruned,
-    plan_docking_shards_from_shortlist, popcount_words, recompute_candidate_context_scores,
-    render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier, round1,
-    round_sigfigs_2, run_cpu_docking_shard, save_shard_bundle, save_shard_manifest,
-    screen_virtual_library, selectivity_tier, sha256_file_hex, tanimoto_popcount_simd,
-    tanimoto_scalar, tanimoto_simd_chunks, validate_gate3_offline, validate_phase5_offline,
-    verify_gate3_integrity, verify_phase5_integrity, verify_shard_bundle,
+    compute_shortlist_digest, default_vina_cache_dir, discover_cpu_binary, host_platform_key,
+    load_and_verify_manifest, max_tanimoto_pruned, plan_docking_shards_from_shortlist,
+    popcount_words, query_binary_version, recompute_candidate_context_scores,
+    render_gate3_decision_mirror, render_gate3_dossier, render_phase5_dossier,
+    resolve_docking_box_for_manifest, round1, round_sigfigs_2, run_cpu_docking_shard,
+    save_shard_bundle, save_shard_manifest, screen_virtual_library, seal_shard_bundle,
+    selectivity_tier, sha256_file_hex, tanimoto_popcount_simd, tanimoto_scalar,
+    tanimoto_simd_chunks, validate_gate3_offline, validate_phase5_offline,
+    verify_all_shard_submissions, verify_gate3_integrity, verify_phase5_integrity,
+    verify_shard_bundle, verify_shard_submission,
 };
 use cannabis_onc_core::{
     BioactivityNm, CORE_TARGET_PANEL, Compound, CuratedDataset, EvidenceTier, GateVerdict,
@@ -41,6 +44,7 @@ use clap::{Parser, Subcommand};
 use rayon::prelude::*;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::hint::black_box;
@@ -468,6 +472,17 @@ enum Commands {
         #[arg(long, default_value = ".")]
         repo_root: PathBuf,
     },
+    #[command(about = "Verify submitted volunteer shard result bundles against manifests, pins, and stochastic bounds.")]
+    VerifyShardResults {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long)]
+        submissions_dir: Option<PathBuf>,
+        #[arg(long)]
+        bundle: Option<PathBuf>,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+    },
     #[command(about = "Run reproducible compute, canonical hashing, CAS validation, and verify-all benchmarks.")]
     Bench {
         #[arg(long, default_value = ".")]
@@ -629,25 +644,27 @@ enum ShardCommands {
         #[arg(long)]
         manifest: PathBuf,
         #[arg(long)]
-        receptors_dir: PathBuf,
+        receptors_dir: Option<PathBuf>,
         #[arg(long)]
-        ligands_dir: PathBuf,
+        ligands_dir: Option<PathBuf>,
         #[arg(long)]
-        output_dir: PathBuf,
+        output_dir: Option<PathBuf>,
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
         #[arg(long)]
         binary: Option<PathBuf>,
         #[arg(long)]
-        center_x: f64,
+        center_x: Option<f64>,
         #[arg(long)]
-        center_y: f64,
+        center_y: Option<f64>,
         #[arg(long)]
-        center_z: f64,
-        #[arg(long, default_value_t = 22.0)]
-        size_x: f64,
-        #[arg(long, default_value_t = 22.0)]
-        size_y: f64,
-        #[arg(long, default_value_t = 22.0)]
-        size_z: f64,
+        center_z: Option<f64>,
+        #[arg(long)]
+        size_x: Option<f64>,
+        #[arg(long)]
+        size_y: Option<f64>,
+        #[arg(long)]
+        size_z: Option<f64>,
         #[arg(long, default_value_t = 8)]
         exhaustiveness: u32,
         #[arg(long, default_value_t = 9)]
@@ -665,6 +682,30 @@ enum ShardCommands {
     VerifyBundle {
         #[arg(long)]
         manifest: PathBuf,
+        #[arg(long)]
+        bundle: PathBuf,
+    },
+    #[command(about = "List available CPU/GPU volunteer compute shards and submission status.")]
+    List {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+    },
+    #[command(about = "Check host platform, pinned AutoDock Vina binary, and shard input readiness.")]
+    Doctor {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long)]
+        binary: Option<PathBuf>,
+    },
+    #[command(about = "Download and SHA-256 verify the pinned official AutoDock Vina 1.2.7 (Apache-2.0) binary.")]
+    FetchVina {
+        #[arg(long, default_value = ".")]
+        repo_root: PathBuf,
+        #[arg(long)]
+        dest: Option<PathBuf>,
+    },
+    #[command(about = "Compute bundle_blake3 and canonical provenance_sha256 on a newly assembled GPU shard result bundle.")]
+    Seal {
         #[arg(long)]
         bundle: PathBuf,
     },
@@ -1848,6 +1889,7 @@ async fn main() -> Result<()> {
                 receptors_dir,
                 ligands_dir,
                 output_dir,
+                repo_root,
                 binary,
                 center_x,
                 center_y,
@@ -1862,31 +1904,73 @@ async fn main() -> Result<()> {
                 max_parallel,
                 dry_run,
             } => {
+                let (loaded_manifest, _) = load_and_verify_manifest(&manifest)?;
+                let box_spec = match (center_x, center_y, center_z) {
+                    (Some(cx), Some(cy), Some(cz)) => DockingBox {
+                        center_x: cx,
+                        center_y: cy,
+                        center_z: cz,
+                        size_x: size_x.unwrap_or(22.0),
+                        size_y: size_y.unwrap_or(22.0),
+                        size_z: size_z.unwrap_or(22.0),
+                    },
+                    (None, None, None) => {
+                        let (_key, mut resolved) =
+                            resolve_docking_box_for_manifest(&repo_root, &loaded_manifest)?;
+                        if let Some(sx) = size_x {
+                            resolved.size_x = sx;
+                        }
+                        if let Some(sy) = size_y {
+                            resolved.size_y = sy;
+                        }
+                        if let Some(sz) = size_z {
+                            resolved.size_z = sz;
+                        }
+                        resolved
+                    }
+                    _ => bail!(
+                        "provide all three of --center-x, --center-y, --center-z, or omit all three to auto-resolve from 5a_pocket_selectivity_map.json"
+                    ),
+                };
+                let resolved_receptors = receptors_dir.unwrap_or_else(|| {
+                    repo_root
+                        .join("data")
+                        .join("manifests")
+                        .join("inputs")
+                        .join("receptors")
+                });
+                let resolved_ligands = ligands_dir.unwrap_or_else(|| {
+                    repo_root
+                        .join("data")
+                        .join("manifests")
+                        .join("inputs")
+                        .join("ligands")
+                });
+                let resolved_output = output_dir.unwrap_or_else(|| {
+                    PathBuf::from("shard_output").join(&loaded_manifest.shard_id)
+                });
+                let manifest_rel = normalize_manifest_relpath(&repo_root, &manifest);
                 let cfg = DockingRunConfig {
                     binary_path: binary,
-                    box_spec: DockingBox {
-                        center_x,
-                        center_y,
-                        center_z,
-                        size_x,
-                        size_y,
-                        size_z,
-                    },
+                    box_spec,
                     exhaustiveness,
                     num_modes,
                     energy_range,
                     cpu_per_task,
                     max_parallel_tasks: max_parallel,
                     dry_run,
+                    portable_output: true,
+                    manifest_relpath: manifest_rel,
+                    cli_version: env!("CARGO_PKG_VERSION").to_string(),
                 };
                 let bundle = run_cpu_docking_shard(
                     &manifest,
-                    &receptors_dir,
-                    &ligands_dir,
-                    &output_dir,
+                    &resolved_receptors,
+                    &resolved_ligands,
+                    &resolved_output,
                     &cfg,
                 )?;
-                let bundle_path = output_dir.join(format!("{}_bundle.json", bundle.shard_id));
+                let bundle_path = resolved_output.join("result_bundle.json");
                 save_shard_bundle(&bundle, &bundle_path)?;
                 println!(
                     "SHARD_RUN_OK shard={} tasks={} dry_run={} blake3={} bundle={}",
@@ -1903,6 +1987,22 @@ async fn main() -> Result<()> {
                     "SHARD_BUNDLE_VERIFIED manifest={} bundle={}",
                     manifest.display(),
                     bundle.display()
+                );
+            }
+            ShardCommands::List { repo_root } => {
+                run_shard_list(&repo_root)?;
+            }
+            ShardCommands::Doctor { repo_root, binary } => {
+                run_shard_doctor(&repo_root, binary.as_deref())?;
+            }
+            ShardCommands::FetchVina { repo_root, dest } => {
+                run_shard_fetch_vina(&repo_root, dest.as_deref()).await?;
+            }
+            ShardCommands::Seal { bundle } => {
+                let sealed = seal_shard_bundle(&bundle)?;
+                println!(
+                    "SHARD_BUNDLE_SEALED shard={} blake3={} provenance_sha256={}",
+                    sealed.shard_id, sealed.bundle_blake3, sealed.provenance_sha256
                 );
             }
         },
@@ -2166,7 +2266,31 @@ async fn main() -> Result<()> {
         }
         Commands::VerifyAll { repo_root } => {
             let ms = run_verify_all(&repo_root)?;
-            println!("VERIFY_ALL_PASSED checks=10 elapsed_ms={ms:.2}");
+            println!("VERIFY_ALL_PASSED checks=11 elapsed_ms={ms:.2}");
+        }
+        Commands::VerifyShardResults {
+            repo_root,
+            submissions_dir,
+            bundle,
+            manifest,
+        } => {
+            if let Some(bundle_path) = bundle {
+                let summary =
+                    verify_shard_submission(&repo_root, &bundle_path, manifest.as_deref())?;
+                println!("{}", serde_json::to_string_pretty(&summary)?);
+                println!(
+                    "SHARD_RESULTS_VERIFIED bundles=1 tasks={} shard={}",
+                    summary.task_count, summary.shard_id
+                );
+            } else {
+                let report =
+                    verify_all_shard_submissions(&repo_root, submissions_dir.as_deref())?;
+                println!("{}", serde_json::to_string_pretty(&report)?);
+                println!(
+                    "SHARD_RESULTS_VERIFIED bundles={} tasks={}",
+                    report.verified_bundles, report.verified_tasks
+                );
+            }
         }
         Commands::Bench { repo_root } => {
             let report = run_bench(&repo_root)?;
@@ -2308,6 +2432,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
             }
             Ok(())
         });
+        let h_sub = scope.spawn(|| verify_all_shard_submissions(repo_root, None).map(|_| ()));
 
         h_boundary.join().expect("boundary thread")?;
         h_comments.join().expect("comments thread")?;
@@ -2319,6 +2444,7 @@ fn run_verify_all(repo_root: &Path) -> Result<f64> {
         h_v3.join().expect("validate3 thread")?;
         h_v4.join().expect("validate4 thread")?;
         h_man.join().expect("manifest thread")?;
+        h_sub.join().expect("shard submissions thread")?;
         Ok(())
     })?;
     Ok(t0.elapsed().as_secs_f64() * 1000.0)
@@ -2651,6 +2777,9 @@ fn run_bench(repo_root: &Path) -> Result<Value> {
         cpu_per_task: 1,
         max_parallel_tasks: 4,
         dry_run: true,
+        portable_output: false,
+        manifest_relpath: None,
+        cli_version: env!("CARGO_PKG_VERSION").to_string(),
     };
     let bundle = run_cpu_docking_shard(
         &shard_manifest_path,
@@ -2881,6 +3010,9 @@ fn run_phase5_vina_all(args: &Phase5VinaAllArgs<'_>) -> Result<()> {
             cpu_per_task: args.cpu_per_task,
             max_parallel_tasks: args.max_parallel,
             dry_run: false,
+            portable_output: false,
+            manifest_relpath: None,
+            cli_version: env!("CARGO_PKG_VERSION").to_string(),
         };
         let bundle = run_cpu_docking_shard(
             &manifest_path,
@@ -3177,6 +3309,323 @@ fn run_score_phase5_md(
         report.stable_complex_count,
         report.positive_control_stable,
         report.deterministic_digest_sha256
+    );
+    Ok(())
+}
+
+fn normalize_manifest_relpath(repo_root: &Path, manifest: &Path) -> Option<String> {
+    if manifest.is_relative() {
+        let s = manifest.to_string_lossy().replace('\\', "/");
+        return Some(s.trim_start_matches("./").to_string());
+    }
+    let abs_root = fs::canonicalize(repo_root).ok()?;
+    let abs_man = fs::canonicalize(manifest).ok()?;
+    abs_man
+        .strip_prefix(&abs_root)
+        .ok()
+        .map(|p| p.to_string_lossy().replace('\\', "/"))
+}
+
+fn count_existing_shard_submissions(repo_root: &Path, shard_id: &str) -> usize {
+    let dir = repo_root
+        .join("data")
+        .join("submissions")
+        .join("shards")
+        .join(shard_id);
+    let Ok(entries) = fs::read_dir(&dir) else {
+        return 0;
+    };
+    entries
+        .filter_map(|e| e.ok().map(|x| x.path()))
+        .filter(|p| p.is_dir() && p.join("result_bundle.json").is_file())
+        .count()
+}
+
+fn inputs_ready_for_manifest(repo_root: &Path, manifest: &ShardManifest) -> bool {
+    if !matches!(
+        manifest.engine,
+        ComputeEngine::AutoDockVina | ComputeEngine::Smina
+    ) {
+        return false;
+    }
+    let inputs_dir = repo_root.join("data").join("manifests").join("inputs");
+    manifest.tasks.iter().all(|t| {
+        inputs_dir
+            .join("receptors")
+            .join(format!("{}.pdbqt", t.receptor_pdb_or_af))
+            .is_file()
+            && inputs_dir
+                .join("ligands")
+                .join(format!("{}.pdbqt", t.ligand_id))
+                .is_file()
+    })
+}
+
+fn run_shard_list(repo_root: &Path) -> Result<()> {
+    let shards_dir = repo_root.join("data").join("manifests").join("shards");
+    let mut paths: Vec<PathBuf> = fs::read_dir(&shards_dir)
+        .with_context(|| format!("reading {}", shards_dir.display()))?
+        .filter_map(|e| e.ok().map(|x| x.path()))
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))
+        .collect();
+    paths.sort();
+
+    println!(
+        "{:<36}  {:<15}  {:<18}  {:>5}  {:<12}  {:>4}  INPUTS",
+        "MANIFEST", "ENGINE", "TRACK", "TASKS", "SHA256_12", "SUBS"
+    );
+    for path in paths {
+        let fname = path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("unknown");
+        let (manifest, digest) = load_and_verify_manifest(&path)?;
+        let (engine_label, track_label) = match manifest.engine {
+            ComputeEngine::AutoDockVina => ("auto_dock_vina", "CPU (Vina)"),
+            ComputeEngine::Smina => ("smina", "CPU (Smina)"),
+            ComputeEngine::Boltz2Mit => ("boltz2_mit", "GPU (Colab/CUDA)"),
+            ComputeEngine::OpenMmSage => ("open_mm_sage", "GPU (Colab/CUDA)"),
+        };
+        let subs = count_existing_shard_submissions(repo_root, &manifest.shard_id);
+        let ready = if matches!(
+            manifest.engine,
+            ComputeEngine::AutoDockVina | ComputeEngine::Smina
+        ) {
+            if inputs_ready_for_manifest(repo_root, &manifest) {
+                "ready"
+            } else {
+                "prep_needed"
+            }
+        } else {
+            "colab_gpu"
+        };
+        println!(
+            "{:<36}  {:<15}  {:<18}  {:>5}  {:<12}  {:>4}  {}",
+            fname,
+            engine_label,
+            track_label,
+            manifest.tasks.len(),
+            &digest[..12],
+            subs,
+            ready
+        );
+    }
+    println!();
+    println!("Quick smoke shard (CPU): cannabis-onc shard run --manifest data/manifests/shards/example_shard.json");
+    println!("GPU shards (Colab/Kaggle): open notebooks/colab/run_gpu_shard.ipynb");
+    Ok(())
+}
+
+fn builtin_vina_pin_for_platform(platform: &str) -> Result<(&'static str, &'static str, u64, &'static str)> {
+    match platform {
+        "linux-x86_64" => Ok((
+            "vina_1.2.7_linux_x86_64",
+            "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_x86_64",
+            4056088,
+            "f31f774f723bba7bbe6e9d1c47577020eea9a8da16424284c043d22593570644",
+        )),
+        "linux-aarch64" => Ok((
+            "vina_1.2.7_linux_aarch64",
+            "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_linux_aarch64",
+            4414616,
+            "d30c18a7d5f6f8ea9146e1cbc0aa7ade0bbb105b54ece08b4e5a7fa53edb6c62",
+        )),
+        "macos-x86_64" => Ok((
+            "vina_1.2.7_mac_x86_64",
+            "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_mac_x86_64",
+            1215392,
+            "9f44ccbb163223613283a75d0be53235d9e63f4da08292cb7196144f9838b7f9",
+        )),
+        "macos-aarch64" => Ok((
+            "vina_1.2.7_mac_aarch64",
+            "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_mac_aarch64",
+            1171704,
+            "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+        )),
+        "windows-x86_64" => Ok((
+            "vina_1.2.7_win.exe",
+            "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_win.exe",
+            1233920,
+            "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+        )),
+        other => bail!(
+            "no prebuilt AutoDock Vina 1.2.7 pin for platform '{other}'; install AutoDock Vina 1.2.7 manually and pass --binary <path>"
+        ),
+    }
+}
+
+fn resolve_pinned_vina_entry(
+    repo_root: &Path,
+    platform: &str,
+) -> Result<(String, String, u64, String)> {
+    let pins_path = repo_root
+        .join("data")
+        .join("config")
+        .join("volunteer_shard_pins.json");
+    if pins_path.is_file() {
+        let raw = fs::read_to_string(&pins_path)?;
+        let doc: Value = serde_json::from_str(&raw)?;
+        if let Some(entry) = doc["vina_platforms"].get(platform) {
+            let asset_name = entry["asset_name"]
+                .as_str()
+                .context("missing vina_platforms asset_name")?
+                .to_string();
+            let url = entry["url"]
+                .as_str()
+                .context("missing vina_platforms url")?
+                .to_string();
+            let size_bytes = entry["size_bytes"]
+                .as_u64()
+                .context("missing vina_platforms size_bytes")?;
+            let sha256 = entry["sha256"]
+                .as_str()
+                .context("missing vina_platforms sha256")?
+                .to_string();
+            return Ok((asset_name, url, size_bytes, sha256));
+        }
+    }
+    let (asset_name, url, size_bytes, sha256) = builtin_vina_pin_for_platform(platform)?;
+    Ok((
+        asset_name.to_string(),
+        url.to_string(),
+        size_bytes,
+        sha256.to_string(),
+    ))
+}
+
+fn run_shard_doctor(repo_root: &Path, explicit_binary: Option<&Path>) -> Result<()> {
+    let platform = host_platform_key();
+    println!("platform: {platform}");
+    println!("cannabis_onc_version: {}", env!("CARGO_PKG_VERSION"));
+
+    let expected_vina_sha = resolve_pinned_vina_entry(repo_root, &platform)
+        .ok()
+        .map(|(_, _, _, sha)| sha);
+
+    let vina_ok = match discover_cpu_binary(explicit_binary, ComputeEngine::AutoDockVina) {
+        Ok(exe) => {
+            let (ver, raw_ver) = query_binary_version(&exe)?;
+            let sha = sha256_file_hex(&exe)?;
+            let pin_status = match expected_vina_sha.as_deref() {
+                Some(exp) if exp == sha => "PIN_MATCH",
+                Some(exp) => {
+                    println!(
+                        "vina_warning: binary SHA-256 {} differs from pinned Vina 1.2.7 SHA-256 {}",
+                        sha, exp
+                    );
+                    "PIN_MISMATCH"
+                }
+                None => "NO_PLATFORM_PIN",
+            };
+            println!(
+                "vina_status: FOUND version={ver} ({raw_ver}) path={} sha256={sha} pin={pin_status}",
+                exe.display()
+            );
+            ver == "1.2.7" && pin_status == "PIN_MATCH"
+        }
+        Err(err) => {
+            println!("vina_status: MISSING ({err})");
+            false
+        }
+    };
+
+    let example_manifest = repo_root
+        .join("data")
+        .join("manifests")
+        .join("shards")
+        .join("example_shard.json");
+    let inputs_ok = if example_manifest.is_file() {
+        let (manifest, digest) = load_and_verify_manifest(&example_manifest)?;
+        let ready = inputs_ready_for_manifest(repo_root, &manifest);
+        println!(
+            "example_shard: manifest={} sha256={} inputs_ready={}",
+            example_manifest.display(),
+            digest,
+            ready
+        );
+        ready
+    } else {
+        println!(
+            "example_shard: NOT_FOUND (pass --repo-root <path-to-repo> when running outside repo)"
+        );
+        false
+    };
+
+    if vina_ok && inputs_ok {
+        println!("DOCTOR_READY: run `cannabis-onc shard run --manifest data/manifests/shards/example_shard.json`");
+    } else if !vina_ok {
+        println!("DOCTOR_ACTION_REQUIRED: run `cannabis-onc shard fetch-vina` (or unpack the bundled release archive)");
+    } else {
+        println!("DOCTOR_ACTION_REQUIRED: run inside repository root or pass --repo-root <path>");
+    }
+    Ok(())
+}
+
+async fn run_shard_fetch_vina(repo_root: &Path, dest: Option<&Path>) -> Result<()> {
+    let platform = host_platform_key();
+    let (asset_name, url, expected_size, expected_sha) =
+        resolve_pinned_vina_entry(repo_root, &platform)?;
+
+    let out_path = match dest {
+        Some(p) if p.is_dir() => {
+            let fname = if cfg!(windows) { "vina.exe" } else { "vina" };
+            p.join(fname)
+        }
+        Some(p) => p.to_path_buf(),
+        None => {
+            let cache_dir = default_vina_cache_dir()
+                .context("cannot determine cache directory; pass --dest <path>")?;
+            let fname = if cfg!(windows) { "vina.exe" } else { "vina" };
+            cache_dir.join(fname)
+        }
+    };
+    let parent = out_path
+        .parent()
+        .context("destination path must have parent directory")?;
+    fs::create_dir_all(parent)?;
+
+    println!("Downloading pinned AutoDock Vina 1.2.7 ({asset_name}, Apache-2.0)...");
+    let client = reqwest::Client::builder()
+        .user_agent(concat!("cannabis-onc/", env!("CARGO_PKG_VERSION")))
+        .build()?;
+    let resp = client
+        .get(&url)
+        .send()
+        .await
+        .with_context(|| format!("downloading {url}"))?
+        .error_for_status()
+        .with_context(|| format!("HTTP error downloading {url}"))?;
+    let bytes = resp.bytes().await?;
+    if bytes.len() as u64 != expected_size {
+        bail!(
+            "downloaded Vina size {} != expected {} bytes",
+            bytes.len(),
+            expected_size
+        );
+    }
+
+    let mut hasher = Sha256::new();
+    hasher.update(&bytes);
+    let actual_sha = hex::encode(hasher.finalize());
+    if actual_sha != expected_sha {
+        bail!("downloaded Vina SHA-256 mismatch: {actual_sha} != {expected_sha}");
+    }
+
+    let tmp_path = out_path.with_extension("download.tmp");
+    fs::write(&tmp_path, &bytes)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mut perms = fs::metadata(&tmp_path)?.permissions();
+        perms.set_mode(0o755);
+        fs::set_permissions(&tmp_path, perms)?;
+    }
+    fs::rename(&tmp_path, &out_path)?;
+    println!(
+        "VINA_FETCH_OK path={} size_bytes={} sha256={}",
+        out_path.display(),
+        bytes.len(),
+        actual_sha
     );
     Ok(())
 }

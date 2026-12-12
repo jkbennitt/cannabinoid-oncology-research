@@ -259,9 +259,12 @@ dependencies = [
  "cannabis-onc-core",
  "cannabis-onc-ingest",
  "clap",
+ "hex",
  "rayon",
+ "reqwest",
  "serde",
  "serde_json",
+ "sha2",
  "tempfile",
  "tokio",
 ]

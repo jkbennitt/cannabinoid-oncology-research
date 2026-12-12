@@ -14,6 +14,7 @@ pub mod phase5_docking;
 pub mod phase5_md;
 pub mod phase5_verify;
 pub mod screening;
+pub mod shard_submissions;
 pub mod structure3d;
 pub use docking::*;
 pub use fp_index::*;
@@ -24,6 +25,7 @@ pub use phase5_docking::*;
 pub use phase5_md::*;
 pub use phase5_verify::*;
 pub use screening::*;
+pub use shard_submissions::*;
 pub use structure3d::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
