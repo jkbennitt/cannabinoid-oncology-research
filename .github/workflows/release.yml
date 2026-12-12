@@ -3,13 +3,21 @@ name: Release Binaries
 on:
   push:
     tags:
-      - "v*"
+      - "gate*-*"
+      - "phase*-*"
+      - "launch-kit-*"
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Tag label for dry-run artifacts"
+        description: "Tag label for dry-run artifacts, or existing dated tag to backfill"
         required: false
         default: "dry-run"
+        type: string
+      upload_to_release:
+        description: "Attach built assets and SHA-256SUMS to the release_tag GitHub Release without altering curated notes"
+        required: false
+        default: false
+        type: boolean
   pull_request:
     paths:
       - ".gitattributes"
@@ -19,6 +27,10 @@ on:
       - "crates/**"
       - "data/config/volunteer_shard_pins.json"
       - "data/manifests/**"
+
+concurrency:
+  group: release-${{ inputs.release_tag || github.ref_name }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -30,8 +42,70 @@ env:
   CARGO_PROFILE_RELEASE_STRIP: "symbols"
 
 jobs:
+  resolve-release:
+    name: Resolve Release Target
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      checkout_ref: ${{ steps.resolve.outputs.checkout_ref }}
+      should_upload: ${{ steps.resolve.outputs.should_upload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve tag, checkout ref, and upload mode
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG_REGEX='^(gate[0-9]+|phase[0-9]+|launch-kit)-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[a-z0-9-]+)?$'
+          EVENT="${{ github.event_name }}"
+          REF="${{ github.ref }}"
+          REF_NAME="${{ github.ref_name }}"
+          INPUT_TAG="${{ inputs.release_tag }}"
+          INPUT_UPLOAD="${{ inputs.upload_to_release }}"
+
+          if [ "$EVENT" = "push" ] && [[ "$REF" == refs/tags/* ]]; then
+            TAG="$REF_NAME"
+            if [[ ! "$TAG" =~ $TAG_REGEX ]]; then
+              echo "ERROR: Tag '$TAG' does not match dated release convention ($TAG_REGEX)."
+              exit 1
+            fi
+            CHECKOUT_REF="$REF"
+            SHOULD_UPLOAD="true"
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            TAG="${INPUT_TAG:-dry-run}"
+            if [ "$INPUT_UPLOAD" = "true" ]; then
+              if [[ ! "$TAG" =~ $TAG_REGEX ]]; then
+                echo "ERROR: release_tag '$TAG' does not match dated release convention ($TAG_REGEX)."
+                exit 1
+              fi
+              if ! git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null; then
+                echo "ERROR: Git tag 'refs/tags/$TAG' does not exist in this repository."
+                exit 1
+              fi
+              CHECKOUT_REF="refs/tags/$TAG"
+              SHOULD_UPLOAD="true"
+            else
+              CHECKOUT_REF=""
+              SHOULD_UPLOAD="false"
+            fi
+          else
+            TAG="dry-run"
+            CHECKOUT_REF=""
+            SHOULD_UPLOAD="false"
+          fi
+
+          echo "Resolved release target: tag=$TAG checkout_ref=${CHECKOUT_REF:-<event-default>} should_upload=$SHOULD_UPLOAD"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "checkout_ref=$CHECKOUT_REF" >> "$GITHUB_OUTPUT"
+          echo "should_upload=$SHOULD_UPLOAD" >> "$GITHUB_OUTPUT"
+
   build-matrix:
     name: Build (${{ matrix.target }})
+    needs: resolve-release
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -76,6 +150,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.resolve-release.outputs.checkout_ref }}
           fetch-depth: 0
 
       - name: Install musl C toolchain on Linux
@@ -158,13 +233,7 @@ jobs:
       - name: Package standalone binary and self-contained bundle
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            TAG="${{ github.ref_name }}"
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.release_tag }}" ]; then
-            TAG="${{ inputs.release_tag }}"
-          else
-            TAG="dry-run"
-          fi
+          TAG="${{ needs.resolve-release.outputs.tag }}"
           EPOCH=$(git log -1 --format=%ct)
           mkdir -p dist stage/licenses
           BIN_SRC="target/${{ matrix.target }}/release/cannabis-onc${{ matrix.bin_ext }}"
@@ -254,7 +323,7 @@ jobs:
 
   checksums-and-release:
     name: Checksums & Release
-    needs: build-matrix
+    needs: [resolve-release, build-matrix]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -270,6 +339,12 @@ jobs:
         run: |
           cd release-assets
           rm -f SHA-256SUMS
+          COUNT=$(LC_ALL=C ls -1 | wc -l | tr -d ' ')
+          if [ "$COUNT" -ne 10 ]; then
+            echo "ERROR: Expected 10 release binary/archive assets across 5 targets, found $COUNT."
+            ls -la
+            exit 1
+          fi
           LC_ALL=C sha256sum $(LC_ALL=C ls -1 | sort) > SHA-256SUMS
           sha256sum -c SHA-256SUMS
           cat SHA-256SUMS
@@ -280,12 +355,36 @@ jobs:
           path: release-assets/*
           if-no-files-found: error
 
-      - name: Create GitHub Release on version tag
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      - name: Attach assets to GitHub Release
+        if: needs.resolve-release.outputs.should_upload == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          gh release create "${{ github.ref_name }}" release-assets/* \
-            --title "${{ github.ref_name }}" \
-            --generate-notes
+          set -euo pipefail
+          TAG="${{ needs.resolve-release.outputs.tag }}"
+          REPO="${{ github.repository }}"
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Existing release found for $TAG; uploading assets with --clobber without modifying release notes."
+            gh release upload "$TAG" release-assets/* --repo "$REPO" --clobber
+          else
+            DRAFT_ID=$(gh api "repos/$REPO/releases" --paginate --jq ".[] | select(.tag_name == \"$TAG\" and .draft == true) | .id" | head -n 1 || true)
+            if [ -n "$DRAFT_ID" ]; then
+              echo "ERROR: Draft release id=$DRAFT_ID exists for $TAG; publish the draft release first so curated notes are preserved."
+              exit 1
+            fi
+            echo "No release found for $TAG; creating minimal release with static notes."
+            gh release create "$TAG" release-assets/* \
+              --repo "$REPO" \
+              --title "$TAG" \
+              --notes "Prebuilt release binaries and SHA-256SUMS for $TAG. See docs/RELEASE_REPRODUCIBILITY.md for verification."
+          fi
+
+          ATTACHED=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets | length')
+          EXPECTED=$(ls -1 release-assets | wc -l | tr -d ' ')
+          echo "Verified release $TAG has $ATTACHED assets (expected >= $EXPECTED)."
+          if [ "$ATTACHED" -lt "$EXPECTED" ]; then
+            echo "ERROR: Expected at least $EXPECTED assets on $TAG, found $ATTACHED."
+            exit 1
+          fi
