@@ -12,6 +12,7 @@ on:
         default: "dry-run"
   pull_request:
     paths:
+      - ".gitattributes"
       - ".github/workflows/release.yml"
       - "Cargo.toml"
       - "Cargo.lock"
