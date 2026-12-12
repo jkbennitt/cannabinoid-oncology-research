@@ -763,12 +763,12 @@ pub fn run_cpu_docking_shard(
                         bail!("docking output PDBQT not written: {}", out.display());
                     }
 
-                    let stdout_text = String::from_utf8_lossy(&output.stdout);
-                    let modes = match parse_vina_stdout(&stdout_text) {
+                    let pdbqt_text = fs::read_to_string(&out)?;
+                    let modes = match parse_pdbqt_vina_remarks(&pdbqt_text) {
                         Ok(m) => m,
                         Err(_) => {
-                            let pdbqt_text = fs::read_to_string(&out)?;
-                            parse_pdbqt_vina_remarks(&pdbqt_text)?
+                            let stdout_text = String::from_utf8_lossy(&output.stdout);
+                            parse_vina_stdout(&stdout_text)?
                         }
                     };
                     let best_affinity = modes.first().map(|m| m.affinity_kcal_mol);
@@ -1125,6 +1125,9 @@ done
 cat <<'EOF' > \"$out_file\"
 MODEL 1
 REMARK VINA RESULT:   -8.750      0.000      0.000
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:   -8.120      1.500      2.100
 ENDMDL
 EOF
 cat <<'EOF'
